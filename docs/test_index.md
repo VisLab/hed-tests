@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 268 test cases in the HED test suite.
+Complete index of 269 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -40,7 +40,7 @@ Complete index of 268 test cases in the HED test suite.
 - [TEMPORAL_TAG_ERROR](#temporal-tag-error) (31 tests)
 - [UNITS_INVALID](#units-invalid) (8 tests)
 - [VALUE_INVALID](#value-invalid) (7 tests)
-- [WIKI_DELIMITERS_INVALID](#wiki-delimiters-invalid) (1 test)
+- [WIKI_DELIMITERS_INVALID](#wiki-delimiters-invalid) (2 tests)
 
 ## CHARACTER_INVALID
 
@@ -944,7 +944,7 @@ Complete index of 268 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 2 fail, 1 pass
+- `schema_tests`: 2 fail, 3 pass
 
 ### schema-character-invalid-tag
 
@@ -2478,7 +2478,7 @@ Complete index of 268 test cases in the HED test suite.
 
 **Tests**:
 
-- `string_tests`: 8 fail, 2 pass
+- `string_tests`: 6 fail, 2 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
@@ -3093,6 +3093,7 @@ Complete index of 268 test cases in the HED test suite.
 
 **Tests**:
 
+- `string_tests`: 2 fail, 0 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
@@ -3158,3 +3159,13 @@ Complete index of 268 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 1 fail, 0 pass
+
+### wiki-delimiters-invalid-comma-in-extras-row (correction guidance) (examples)
+
+**Description**: A comma in a value other than description splits a Sources, Prefixes, or External annotations row into a piece that is not a name=value pair. The description value, the last pair, may contain commas.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 2 fail, 2 pass

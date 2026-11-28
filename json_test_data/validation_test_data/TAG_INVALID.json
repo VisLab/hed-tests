@@ -618,8 +618,6 @@
                     "Event//Sensory-event",
                     "//Event",
                     "Body-part/Head-part//Brain",
-                     "Def/Acc/4.5//",
-                    "Def/Acc/4.5/",
                     "/ /Def/Acc/4.5 ms/"
                 ],
                 "passes": [

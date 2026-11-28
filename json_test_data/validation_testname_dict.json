@@ -696,6 +696,7 @@
     "value-invalid-#-substitution": [
         "VALUE_INVALID",
         "CHARACTER_INVALID",
+        "DEF_INVALID",
         "TAG_INVALID"
     ],
     "value-invalid-incompatible-value-class": [
