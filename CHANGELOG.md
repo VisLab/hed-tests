@@ -1,5 +1,7 @@
 # Unreleased
 
+- DEFINITION_INVALID definition-invalid-beside-other-tags no longer accepts TAG_INVALID: hed-specification Appendix B gives only DEFINITION_INVALID (reason k) for a definition beside other tags, so `alt_codes` is empty and the explanation no longer offers TAG_INVALID. TEMPORAL_TAG_ERROR temporal-tag-error-inset-outside-its-event gains an events fails table in which an `Inset` follows the `Offset` of its event (Onset at 1.0, Offset at 2.0, Inset at 3.0; reason j, hed-specification 3.2.8.3). hed-javascript (issue #1000) and hed-typescript (issue #357) accept that table and report TAG_INVALID for the definition case until they are fixed (hed-tests issue #107).
+
 - Slashes inside a value are not TAG_INVALID c (hed-specification 3.2.2: a slash inside a value is part of the value): removed `Def/Acc/4.5//` and `Def/Acc/4.5/` from the string fails of TAG_INVALID tag-has-leading-trailing-or-consecutive-slashes and added them as string fails of VALUE_INVALID value-invalid-#-substitution (reason a: `4.5/` replaces the `#` of `Acceleration/# m-per-s^2` and is not a number). That case now also accepts DEF_INVALID (reason c, a placeholder value of incorrect format) and gains a correction example. `/ /Def/Acc/4.5 ms/` still fails TAG_INVALID for its leading slash.
 
 - Commas in the prologue and epilogue are allowed (hed-specification 3.1.4.2 and 3.1.4.9, Appendix B SCHEMA_CHARACTER_INVALID d): schema-character-invalid-prologue gains two passes schemas, one with a comma in the prologue and one with a comma in the epilogue (hed-python issue #1505).
