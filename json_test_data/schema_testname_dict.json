@@ -195,5 +195,8 @@
     ],
     "schema-section-missing": [
         "SCHEMA_SECTION_MISSING"
+    ],
+    "wiki-delimiters-invalid-comma-in-extras-row": [
+        "WIKI_DELIMITERS_INVALID"
     ]
 }

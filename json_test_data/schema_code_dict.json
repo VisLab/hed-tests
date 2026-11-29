@@ -26,7 +26,8 @@
         "attribute-invalid-value-class"
     ],
     "WIKI_DELIMITERS_INVALID": [
-        "attribute-conversion-format"
+        "attribute-conversion-format",
+        "wiki-delimiters-invalid-comma-in-extras-row"
     ],
     "SCHEMA_CHARACTER_INVALID": [
         "schema-character-invalid-prologue",

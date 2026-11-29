@@ -244,7 +244,8 @@
         "def-invalid-bad-placeholder-value",
         "def-invalid-bad-value-from-value-column",
         "sidecar-braces-invalid-spot",
-        "units-invalid-def-value-units"
+        "units-invalid-def-value-units",
+        "value-invalid-#-substitution"
     ],
     "DEF_EXPAND_INVALID": [
         "def-expand-invalid-name-not-definition",

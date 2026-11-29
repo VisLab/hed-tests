@@ -21123,8 +21123,6 @@
                     "Event//Sensory-event",
                     "//Event",
                     "Body-part/Head-part//Brain",
-                    "Def/Acc/4.5//",
-                    "Def/Acc/4.5/",
                     "/ /Def/Acc/4.5 ms/"
                 ],
                 "passes": [
@@ -30338,6 +30336,7 @@
         "error_code": "VALUE_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID",
+            "DEF_INVALID",
             "TAG_INVALID"
         ],
         "name": "value-invalid-#-substitution",
@@ -30369,6 +30368,11 @@
                 "wrong": "Item-count/abc",
                 "correct": "Item-count/5",
                 "explanation": "Replaced text with valid integer for count"
+            },
+            {
+                "wrong": "Def/Acc/4.5/",
+                "correct": "Def/Acc/4.5",
+                "explanation": "A slash after the value is part of the value, and 4.5/ is not a number; removed the slash"
             }
         ],
         "correction_patterns": [
@@ -30404,7 +30408,10 @@
         ],
         "tests": {
             "string_tests": {
-                "fails": [],
+                "fails": [
+                    "Def/Acc/4.5//",
+                    "Def/Acc/4.5/"
+                ],
                 "passes": []
             },
             "sidecar_tests": {
