@@ -2756,7 +2756,7 @@ Complete index of 269 test cases in the HED test suite.
 
 **Tests**:
 
-- `event_tests`: 1 fail, 1 pass
+- `event_tests`: 2 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### temporal-tag-error-inset-outside-its-event-delay (correction guidance) (examples)

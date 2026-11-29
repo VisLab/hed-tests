@@ -1760,6 +1760,28 @@
                             0,
                             "(Def/MyColor, Offset)"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ],
+                        [
+                            3.0,
+                            0,
+                            "(Def/MyColor, Inset)"
+                        ]
                     ]
                 ],
                 "passes": [

@@ -106,8 +106,7 @@
         "PLACEHOLDER_INVALID"
     ],
     "definition-invalid-beside-other-tags": [
-        "DEFINITION_INVALID",
-        "TAG_INVALID"
+        "DEFINITION_INVALID"
     ],
     "definition-invalid-identical-in-one-string": [
         "DEFINITION_INVALID"

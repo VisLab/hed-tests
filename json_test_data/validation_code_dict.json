@@ -33,7 +33,6 @@
         "definition-invalid-placeholder-incorrect-of-positions",
         "definition-invalid-placeholder-conflict",
         "definition-not-allowed-here",
-        "definition-invalid-beside-other-tags",
         "tag-group-error-missing",
         "tag-invalid-in-schema",
         "tag-has-extra-whitespace",

@@ -3628,9 +3628,7 @@
     },
     {
         "error_code": "DEFINITION_INVALID",
-        "alt_codes": [
-            "TAG_INVALID"
-        ],
+        "alt_codes": [],
         "name": "definition-invalid-beside-other-tags",
         "description": "A sidecar categorical annotation contains a definition and a tag that is not a definition.",
         "warning": false,
@@ -3639,7 +3637,7 @@
         "common_causes": [
             "Adding an ordinary tag to an annotation that holds definitions"
         ],
-        "explanation": "A sidecar annotation that contains a definition must contain only definitions. This holds for each annotation by itself, also when every annotation of the column has a definition. A validator may report the extra tag as TAG_INVALID instead.",
+        "explanation": "A sidecar annotation that contains a definition must contain only definitions. This holds for each annotation by itself, also when every annotation of the column has a definition.",
         "correction_strategy": "Remove the other tag, or move it to an annotation without definitions",
         "correction_examples": [
             {
@@ -24161,6 +24159,28 @@
                             5.5,
                             0,
                             "(Def/MyColor, Offset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ],
+                        [
+                            3.0,
+                            0,
+                            "(Def/MyColor, Inset)"
                         ]
                     ]
                 ],
