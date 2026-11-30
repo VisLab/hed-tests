@@ -1,5 +1,7 @@
 # Unreleased
 
+- SCHEMA_ANNOTATION_INVALID schema-annotation-invalid now covers reason e (hed-specification Appendix B SCHEMA_ANNOTATION_INVALID, A.1.8): a library partnered with 8.5.0 whose External annotations section has a `nowhere:` row, a prefix in neither its Prefixes section nor the standard schema's, fails; a library External annotations row for `prov:`, a Prefixes row of the 8.5.0 standard schema only, passes, and an `annotation` attribute using it passes too. The description, explanation, common causes, correction examples and specification reference now cover five reasons.
+
 - TEMPORAL_TAG_ERROR temporal-tag-error-offset-with-no-onset gains an events fails table with an `Offset` after an `Offset` of the same anchor (`Onset` at 1.0, `Offset` at 2.0 and 3.0) and a passes table with an `Onset` between them (hed-specification 3.2.8.3); its explanation and correction examples now cover that case.
 
 - TAG_EXPRESSION_REPEATED: added tag-expression-repeated-onsets-equal-as-numbers (rows at onsets `"1.0"` and `"1.00"`, written as JSON strings, are one event marker, so `Red` in both fails; `"1.0"` and `"1.5"` pass; hed-specification 3.2.10.4), and tag-expression-repeated-na-onset-row gains a combo passes table with two `n/a` rows that both carry `Red` (a row whose onset is `n/a` is never joined with another row, 3.2.10.4).
