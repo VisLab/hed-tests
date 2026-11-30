@@ -716,13 +716,13 @@ Complete index of 272 test cases in the HED test suite.
 
 ### schema-annotation-invalid (warning) (correction guidance) (examples)
 
-**Description**: An annotation attribute value does not follow the prefix:id value grammar or cites a source that has no row in the Sources section.
+**Description**: An annotation attribute value does not follow the prefix:id value grammar or cites a source that has no row in the Sources section, or an External annotations row has a prefix that is not a Prefixes row.
 
 **Schema**: any **Category**: schema_development
 
 **Tests**:
 
-- `schema_tests`: 8 fail, 7 pass
+- `schema_tests`: 9 fail, 8 pass
 
 ## SCHEMA_ATTRIBUTE_INVALID
 
