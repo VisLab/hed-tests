@@ -26,6 +26,11 @@
                 "wrong": "Task-context/Face-viewing, Task-context/Word-reading",
                 "correct": "Task-context/Face-viewing",
                 "explanation": "Removed duplicate task context, keeping most relevant one"
+            },
+            {
+                "wrong": "Rows: 1.0 (Event-context, (Red)); 1.00 (Event-context, (Blue))",
+                "correct": "Rows: 1.0 (Event-context, (Red, Blue)); 1.00 Blue",
+                "explanation": "Rows whose onsets are equal as numbers form one event marker, which may hold one Event-context group"
             }
         ],
         "correction_patterns": [
@@ -46,7 +51,8 @@
             "Check schema for unique attribute on tags",
             "Scan entire event annotation for duplicate unique tags",
             "Verify merged content maintains semantic coherence",
-            "Ensure single clear context per event"
+            "Ensure single clear context per event",
+            "In a timeline table, check the joined annotation of all rows at the same onset time"
         ],
         "specification_reference": "3.2.10.3. Event-level processing",
         "related_errors": [
@@ -99,6 +105,23 @@
                             0,
                             "(Event-context, (Red, Blue)), (Event-context, (Green, Yellow))"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Event-context, (Red))"
+                        ],
+                        [
+                            "1.00",
+                            0,
+                            "(Event-context, (Blue))"
+                        ]
                     ]
                 ],
                 "passes": [
@@ -112,6 +135,23 @@
                             4.5,
                             0,
                             "(Event-context, (Red, Blue))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Event-context, (Red))"
+                        ],
+                        [
+                            "2.0",
+                            0,
+                            "(Event-context, (Blue))"
                         ]
                     ]
                 ]

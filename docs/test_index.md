@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 269 test cases in the HED test suite.
+Complete index of 272 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -20,7 +20,7 @@ Complete index of 269 test cases in the HED test suite.
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (3 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (23 tests)
-- [SCHEMA_LOAD_FAILED](#schema-load-failed) (44 tests)
+- [SCHEMA_LOAD_FAILED](#schema-load-failed) (46 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
 - [SCHEMA_SECTION_MISSING](#schema-section-missing) (1 test)
@@ -29,7 +29,7 @@ Complete index of 269 test cases in the HED test suite.
 - [SIDECAR_KEY_MISSING](#sidecar-key-missing) (2 tests)
 - [TABULAR_INVALID](#tabular-invalid) (6 tests)
 - [TAG_EMPTY](#tag-empty) (3 tests)
-- [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (10 tests)
+- [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (11 tests)
 - [TAG_EXTENDED](#tag-extended) (1 test)
 - [TAG_EXTENSION_INVALID](#tag-extension-invalid) (9 tests)
 - [TAG_GROUP_ERROR](#tag-group-error) (6 tests)
@@ -1586,6 +1586,16 @@ Complete index of 269 test cases in the HED test suite.
 
 - `string_tests`: 0 fail, 2 pass
 
+### namespace-name-not-ascii-letters (correction guidance) (examples)
+
+**Description**: A namespace name in a version specification that is not made of ASCII letters only fails to load.
+
+**Schema**: 8.5.0, v2:testconflict_2.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
 ### namespaced-groups-load-independently (correction guidance) (examples)
 
 **Description**: Schemas with different namespace prefixes form independent merge groups whose partners need not match.
@@ -1745,6 +1755,16 @@ Complete index of 269 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 2 fail, 0 pass
+
+### standard-schema-before-8-0-0-early-schema (correction guidance) (examples)
+
+**Description**: A version specification that names a standard schema earlier than 8.0.0 fails to load.
+
+**Schema**: 7.2.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 1 fail, 0 pass
 
 ### standard-version-twice-in-namespace-differing-case (correction guidance) (examples)
 
@@ -2158,7 +2178,7 @@ Complete index of 269 test cases in the HED test suite.
 
 **Tests**:
 
-- `combo_tests`: 3 fail, 3 pass
+- `combo_tests`: 3 fail, 4 pass
 
 ### tag-expression-repeated-namespace-case (correction guidance) (examples)
 
@@ -2171,6 +2191,16 @@ Complete index of 269 test cases in the HED test suite.
 - `string_tests`: 1 fail, 0 pass
 - `sidecar_tests`: 1 fail, 0 pass
 - `event_tests`: 1 fail, 0 pass
+
+### tag-expression-repeated-onsets-equal-as-numbers (correction guidance) (examples)
+
+**Description**: Two rows whose onsets are written differently but are equal as numbers (1.0 and 1.00) form one event marker, so a tag in both rows is repeated. The onsets are JSON strings so that the two rows carry different text for the same number.
+
+**Schema**: 8.5.0 **Category**: semantic
+
+**Tests**:
+
+- `event_tests`: 1 fail, 1 pass
 
 ### tag-expression-repeated-reference-removed (correction guidance) (examples)
 
@@ -2565,7 +2595,7 @@ Complete index of 269 test cases in the HED test suite.
 
 - `string_tests`: 1 fail, 1 pass
 - `sidecar_tests`: 1 fail, 1 pass
-- `event_tests`: 1 fail, 1 pass
+- `event_tests`: 2 fail, 2 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ## TAG_REQUIRES_CHILD
@@ -2871,7 +2901,7 @@ Complete index of 269 test cases in the HED test suite.
 
 **Tests**:
 
-- `event_tests`: 1 fail, 1 pass
+- `event_tests`: 2 fail, 2 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### temporal-tag-error-onset-has-more-groups (correction guidance) (examples)

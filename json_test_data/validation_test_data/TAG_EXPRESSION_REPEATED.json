@@ -653,6 +653,94 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "name": "tag-expression-repeated-onsets-equal-as-numbers",
+        "description": "Two rows whose onsets are written differently but are equal as numbers (1.0 and 1.00) form one event marker, so a tag in both rows is repeated. The onsets are JSON strings so that the two rows carry different text for the same number.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "semantic",
+        "common_causes": [
+            "Writing the same onset time with different numbers of decimal places in different rows",
+            "Assuming that rows are joined only when their onset text is identical",
+            "Annotating one event in two rows that both carry a shared tag"
+        ],
+        "explanation": "Rows of a timeline table whose onset values are equal as numbers form a single event marker, however the numbers are written: 1.0, 1.00 and 1 are the same time. The assembled annotations of those rows are joined with a comma and checked as one annotation, so a tag that appears in both rows is a repeated expression.",
+        "correction_strategy": "Keep each tag once among the rows that share an onset time, or give a row that belongs to another time its correct onset",
+        "correction_examples": [
+            {
+                "wrong": "Rows: 1.0 Red; 1.00 Red",
+                "correct": "Rows: 1.0 Red; 1.00 Blue",
+                "explanation": "The two rows are one event marker; each tag now appears once in the joined annotation"
+            },
+            {
+                "wrong": "Rows: 1.0 Red; 1.00 Red",
+                "correct": "Rows: 1.0 Red; 1.5 Red",
+                "explanation": "The second row belongs to a later time; with its correct onset it is a separate event marker"
+            }
+        ],
+        "correction_patterns": [
+            "Compare onset values as numbers, not as text, when looking for rows at the same time",
+            "Keep each tag once among the rows of one event marker"
+        ],
+        "fix_instructions": [
+            "1. Find rows whose onset values are equal as numbers",
+            "2. Join their assembled annotations",
+            "3. Remove a tag that appears in more than one of those rows, or correct the onset of a misplaced row"
+        ],
+        "validation_hints": [
+            "1.0, 1.00 and 1 are the same onset time",
+            "Rows at the same onset time are checked as one annotation"
+        ],
+        "specification_reference": "3.2.10.4. Table-level processing",
+        "related_errors": [
+            "TAG_NOT_UNIQUE",
+            "TEMPORAL_TAG_ERROR"
+        ],
+        "tests": {
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "1.00",
+                            0,
+                            "Red"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "1.5",
+                            0,
+                            "Red"
+                        ]
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_EXPRESSION_REPEATED",
+        "alt_codes": [],
         "name": "tag-expression-repeated-na-onset-row",
         "description": "A tag is repeated in the assembled annotation of a row whose onset is n/a.",
         "warning": false,
@@ -682,7 +770,8 @@
         ],
         "validation_hints": [
             "A row with an n/a onset is validated wherever it appears: first, in the middle, or last",
-            "Its assembled annotation is checked for repeats like any other row's"
+            "Its assembled annotation is checked for repeats like any other row's",
+            "Two rows whose onset is n/a are not joined with each other, so a tag in both is not repeated"
         ],
         "specification_reference": "3.2.7.4. Repeated expressions",
         "related_errors": [
@@ -942,6 +1031,42 @@
                                 0,
                                 "show",
                                 "Yellow"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "show": "Sensory-event, Visual-presentation",
+                                    "press": "Agent-action"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                "n/a",
+                                0,
+                                "show",
+                                "Red"
+                            ],
+                            [
+                                "n/a",
+                                0,
+                                "show",
+                                "Red"
+                            ],
+                            [
+                                1.5,
+                                0,
+                                "press",
+                                "Blue"
                             ]
                         ]
                     }
