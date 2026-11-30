@@ -1,5 +1,13 @@
 # Unreleased
 
+- TEMPORAL_TAG_ERROR temporal-tag-error-offset-with-no-onset gains an events fails table with an `Offset` after an `Offset` of the same anchor (`Onset` at 1.0, `Offset` at 2.0 and 3.0) and a passes table with an `Onset` between them (hed-specification 3.2.8.3); its explanation and correction examples now cover that case.
+
+- TAG_EXPRESSION_REPEATED: added tag-expression-repeated-onsets-equal-as-numbers (rows at onsets `"1.0"` and `"1.00"`, written as JSON strings, are one event marker, so `Red` in both fails; `"1.0"` and `"1.5"` pass; hed-specification 3.2.10.4), and tag-expression-repeated-na-onset-row gains a combo passes table with two `n/a` rows that both carry `Red` (a row whose onset is `n/a` is never joined with another row, 3.2.10.4).
+
+- TAG_NOT_UNIQUE tag-not-unique gains events tables for rows that form one event marker: `(Event-context, (Red))` at `"1.0"` and `(Event-context, (Blue))` at `"1.00"` fail, the same at `"1.0"` and `"2.0"` pass (hed-specification 3.2.10.3 and 3.2.10.4).
+
+- SCHEMA_LOAD_FAILED: added standard-schema-before-8-0-0-early-schema (`["7.2.0"]`: a standard schema earlier than 8.0.0 fails to load, rejected from its version number before any file is looked up) and namespace-name-not-ascii-letters (`["8.5.0", "v2:testconflict_2.0.0"]`: a namespace name must be ASCII letters only; `v2:Red` and `Red` fail), both hed-specification 3.1.1.
+
 - DEFINITION_INVALID definition-invalid-beside-other-tags no longer accepts TAG_INVALID: hed-specification Appendix B gives only DEFINITION_INVALID (reason k) for a definition beside other tags, so `alt_codes` is empty and the explanation no longer offers TAG_INVALID. TEMPORAL_TAG_ERROR temporal-tag-error-inset-outside-its-event gains an events fails table in which an `Inset` follows the `Offset` of its event (Onset at 1.0, Offset at 2.0, Inset at 3.0; reason j, hed-specification 3.2.8.3). hed-javascript (issue #1000) and hed-typescript (issue #357) accept that table and report TAG_INVALID for the definition case until they are fixed (hed-tests issue #107).
 
 - Slashes inside a value are not TAG_INVALID c (hed-specification 3.2.2: a slash inside a value is part of the value): removed `Def/Acc/4.5//` and `Def/Acc/4.5/` from the string fails of TAG_INVALID tag-has-leading-trailing-or-consecutive-slashes and added them as string fails of VALUE_INVALID value-invalid-#-substitution (reason a: `4.5/` replaces the `#` of `Acceleration/# m-per-s^2` and is not a number). That case now also accepts DEF_INVALID (reason c, a placeholder value of incorrect format) and gains a correction example. `/ /Def/Acc/4.5 ms/` still fails TAG_INVALID for its leading slash.

@@ -1046,7 +1046,7 @@
             "Incorrect temporal event pairing",
             "Misunderstanding Onset/Offset relationship requirements"
         ],
-        "explanation": "Offset tags must have corresponding Onset tags to establish proper temporal relationships. An Offset without an Onset creates an incomplete temporal sequence.",
+        "explanation": "Offset tags must have corresponding Onset tags to establish proper temporal relationships. An Offset without an Onset creates an incomplete temporal sequence. An Offset also needs an Onset of its anchor between it and any earlier Offset of the same anchor: once an Offset has ended the event process, a second Offset has nothing to end.",
         "correction_strategy": "Add corresponding Onset tag or remove orphaned Offset",
         "correction_examples": [
             {
@@ -1058,6 +1058,11 @@
                 "wrong": "Red, (Offset), Blue",
                 "correct": "(Onset, Def/MyEvent), Red, (Offset), Blue",
                 "explanation": "Added Onset before the temporal sequence"
+            },
+            {
+                "wrong": "Rows: 1.0 (Def/MyColor, Onset); 2.0 (Def/MyColor, Offset); 3.0 (Def/MyColor, Offset)",
+                "correct": "Rows: 1.0 (Def/MyColor, Onset); 2.0 (Def/MyColor, Offset); 3.0 (Def/MyColor, Onset); 4.0 (Def/MyColor, Offset)",
+                "explanation": "Started the event process again before the second Offset; removing the second Offset is the other fix"
             }
         ],
         "correction_patterns": [
@@ -1074,7 +1079,8 @@
         "validation_hints": [
             "Check for Offset tags without preceding Onset",
             "Verify temporal event pairing",
-            "Ensure logical temporal sequence"
+            "Ensure logical temporal sequence",
+            "Check for an Offset that follows an earlier Offset of the same anchor with no Onset between them"
         ],
         "specification_reference": "3.2.8.3. Onset/Offset pairing requirements",
         "related_errors": [
@@ -1117,6 +1123,28 @@
                             0,
                             "(Def/MyColor, Offset)"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ],
+                        [
+                            3.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ]
                     ]
                 ],
                 "passes": [
@@ -1140,6 +1168,33 @@
                             6.5,
                             0,
                             "Red"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ],
+                        [
+                            3.0,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            4.0,
+                            0,
+                            "(Def/MyColor, Offset)"
                         ]
                     ]
                 ]

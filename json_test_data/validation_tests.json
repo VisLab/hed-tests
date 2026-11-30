@@ -9861,6 +9861,83 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
+        "name": "standard-schema-before-8-0-0-early-schema",
+        "description": "A version specification that names a standard schema earlier than 8.0.0 fails to load.",
+        "warning": false,
+        "schema": [
+            "7.2.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Standard schema versions earlier than 8.0.0 are not supported: a version specification that names one fails to load. Validators reject 7.2.0 from its version number alone, before they look for a schema file, so no 7.x schema file is needed and the result does not depend on whether one can be found.",
+        "common_causes": [
+            "Copying the HED version of an old dataset annotated with a 7.x schema",
+            "Assuming that every released standard schema version can still be loaded"
+        ],
+        "correction_strategy": "Name a standard schema version of 8.0.0 or later and revise the annotations to use its tags.",
+        "correction_examples": [
+            {
+                "wrong": "[\"7.2.0\"]",
+                "correct": "[\"8.5.0\"]",
+                "explanation": "8.5.0 is a supported standard schema; annotations written for a 7.x schema must be revised to the tags of 8.5.0."
+            }
+        ],
+        "specification_reference": "3.1.1. Schema versions",
+        "related_errors": [
+            "SCHEMA_VERSION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "namespace-name-not-ascii-letters",
+        "description": "A namespace name in a version specification that is not made of ASCII letters only fails to load.",
+        "warning": false,
+        "schema": [
+            "8.5.0",
+            "v2:testconflict_2.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "A namespace name is one or more ASCII letters (A-Z, a-z) and nothing else. v2 contains a digit, so the version specification fails to load, and no annotation can be validated against it: neither v2:Red nor the unprefixed Red. testconflict_2.0.0 is an existing library partnered with 8.5.0, so the namespace name is the only problem.",
+        "common_causes": [
+            "Putting a version number or other digit in a namespace name",
+            "Using an underscore or hyphen in a namespace name, as in my_lib"
+        ],
+        "correction_strategy": "Use a namespace name made of ASCII letters only, and write the same name before the tags that come from that schema.",
+        "correction_examples": [
+            {
+                "wrong": "[\"8.5.0\", \"v2:testconflict_2.0.0\"] with the tag v2:Red",
+                "correct": "[\"8.5.0\", \"vb:testconflict_2.0.0\"] with the tag vb:Red",
+                "explanation": "vb is made of ASCII letters only; the annotation uses the same prefix."
+            }
+        ],
+        "specification_reference": "3.1.1. Schema versions",
+        "related_errors": [
+            "SCHEMA_VERSION_INVALID",
+            "TAG_NAMESPACE_PREFIX_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "v2:Red",
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
         "name": "duplicate-schema-in-merge-group",
         "description": "The same schema (same name and version) listed twice in one merge group is an error; a schema name may appear only once in a merge group.",
         "warning": false,
@@ -16207,6 +16284,94 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "name": "tag-expression-repeated-onsets-equal-as-numbers",
+        "description": "Two rows whose onsets are written differently but are equal as numbers (1.0 and 1.00) form one event marker, so a tag in both rows is repeated. The onsets are JSON strings so that the two rows carry different text for the same number.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "semantic",
+        "common_causes": [
+            "Writing the same onset time with different numbers of decimal places in different rows",
+            "Assuming that rows are joined only when their onset text is identical",
+            "Annotating one event in two rows that both carry a shared tag"
+        ],
+        "explanation": "Rows of a timeline table whose onset values are equal as numbers form a single event marker, however the numbers are written: 1.0, 1.00 and 1 are the same time. The assembled annotations of those rows are joined with a comma and checked as one annotation, so a tag that appears in both rows is a repeated expression.",
+        "correction_strategy": "Keep each tag once among the rows that share an onset time, or give a row that belongs to another time its correct onset",
+        "correction_examples": [
+            {
+                "wrong": "Rows: 1.0 Red; 1.00 Red",
+                "correct": "Rows: 1.0 Red; 1.00 Blue",
+                "explanation": "The two rows are one event marker; each tag now appears once in the joined annotation"
+            },
+            {
+                "wrong": "Rows: 1.0 Red; 1.00 Red",
+                "correct": "Rows: 1.0 Red; 1.5 Red",
+                "explanation": "The second row belongs to a later time; with its correct onset it is a separate event marker"
+            }
+        ],
+        "correction_patterns": [
+            "Compare onset values as numbers, not as text, when looking for rows at the same time",
+            "Keep each tag once among the rows of one event marker"
+        ],
+        "fix_instructions": [
+            "1. Find rows whose onset values are equal as numbers",
+            "2. Join their assembled annotations",
+            "3. Remove a tag that appears in more than one of those rows, or correct the onset of a misplaced row"
+        ],
+        "validation_hints": [
+            "1.0, 1.00 and 1 are the same onset time",
+            "Rows at the same onset time are checked as one annotation"
+        ],
+        "specification_reference": "3.2.10.4. Table-level processing",
+        "related_errors": [
+            "TAG_NOT_UNIQUE",
+            "TEMPORAL_TAG_ERROR"
+        ],
+        "tests": {
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "1.00",
+                            0,
+                            "Red"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "1.5",
+                            0,
+                            "Red"
+                        ]
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_EXPRESSION_REPEATED",
+        "alt_codes": [],
         "name": "tag-expression-repeated-na-onset-row",
         "description": "A tag is repeated in the assembled annotation of a row whose onset is n/a.",
         "warning": false,
@@ -16236,7 +16401,8 @@
         ],
         "validation_hints": [
             "A row with an n/a onset is validated wherever it appears: first, in the middle, or last",
-            "Its assembled annotation is checked for repeats like any other row's"
+            "Its assembled annotation is checked for repeats like any other row's",
+            "Two rows whose onset is n/a are not joined with each other, so a tag in both is not repeated"
         ],
         "specification_reference": "3.2.7.4. Repeated expressions",
         "related_errors": [
@@ -16496,6 +16662,42 @@
                                 0,
                                 "show",
                                 "Yellow"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "show": "Sensory-event, Visual-presentation",
+                                    "press": "Agent-action"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                "n/a",
+                                0,
+                                "show",
+                                "Red"
+                            ],
+                            [
+                                "n/a",
+                                0,
+                                "show",
+                                "Red"
+                            ],
+                            [
+                                1.5,
+                                0,
+                                "press",
+                                "Blue"
                             ]
                         ]
                     }
@@ -21930,6 +22132,11 @@
                 "wrong": "Task-context/Face-viewing, Task-context/Word-reading",
                 "correct": "Task-context/Face-viewing",
                 "explanation": "Removed duplicate task context, keeping most relevant one"
+            },
+            {
+                "wrong": "Rows: 1.0 (Event-context, (Red)); 1.00 (Event-context, (Blue))",
+                "correct": "Rows: 1.0 (Event-context, (Red, Blue)); 1.00 Blue",
+                "explanation": "Rows whose onsets are equal as numbers form one event marker, which may hold one Event-context group"
             }
         ],
         "correction_patterns": [
@@ -21950,7 +22157,8 @@
             "Check schema for unique attribute on tags",
             "Scan entire event annotation for duplicate unique tags",
             "Verify merged content maintains semantic coherence",
-            "Ensure single clear context per event"
+            "Ensure single clear context per event",
+            "In a timeline table, check the joined annotation of all rows at the same onset time"
         ],
         "specification_reference": "3.2.10.3. Event-level processing",
         "related_errors": [
@@ -22003,6 +22211,23 @@
                             0,
                             "(Event-context, (Red, Blue)), (Event-context, (Green, Yellow))"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Event-context, (Red))"
+                        ],
+                        [
+                            "1.00",
+                            0,
+                            "(Event-context, (Blue))"
+                        ]
                     ]
                 ],
                 "passes": [
@@ -22016,6 +22241,23 @@
                             4.5,
                             0,
                             "(Event-context, (Red, Blue))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Event-context, (Red))"
+                        ],
+                        [
+                            "2.0",
+                            0,
+                            "(Event-context, (Blue))"
                         ]
                     ]
                 ]
@@ -23446,7 +23688,7 @@
             "Incorrect temporal event pairing",
             "Misunderstanding Onset/Offset relationship requirements"
         ],
-        "explanation": "Offset tags must have corresponding Onset tags to establish proper temporal relationships. An Offset without an Onset creates an incomplete temporal sequence.",
+        "explanation": "Offset tags must have corresponding Onset tags to establish proper temporal relationships. An Offset without an Onset creates an incomplete temporal sequence. An Offset also needs an Onset of its anchor between it and any earlier Offset of the same anchor: once an Offset has ended the event process, a second Offset has nothing to end.",
         "correction_strategy": "Add corresponding Onset tag or remove orphaned Offset",
         "correction_examples": [
             {
@@ -23458,6 +23700,11 @@
                 "wrong": "Red, (Offset), Blue",
                 "correct": "(Onset, Def/MyEvent), Red, (Offset), Blue",
                 "explanation": "Added Onset before the temporal sequence"
+            },
+            {
+                "wrong": "Rows: 1.0 (Def/MyColor, Onset); 2.0 (Def/MyColor, Offset); 3.0 (Def/MyColor, Offset)",
+                "correct": "Rows: 1.0 (Def/MyColor, Onset); 2.0 (Def/MyColor, Offset); 3.0 (Def/MyColor, Onset); 4.0 (Def/MyColor, Offset)",
+                "explanation": "Started the event process again before the second Offset; removing the second Offset is the other fix"
             }
         ],
         "correction_patterns": [
@@ -23474,7 +23721,8 @@
         "validation_hints": [
             "Check for Offset tags without preceding Onset",
             "Verify temporal event pairing",
-            "Ensure logical temporal sequence"
+            "Ensure logical temporal sequence",
+            "Check for an Offset that follows an earlier Offset of the same anchor with no Onset between them"
         ],
         "specification_reference": "3.2.8.3. Onset/Offset pairing requirements",
         "related_errors": [
@@ -23517,6 +23765,28 @@
                             0,
                             "(Def/MyColor, Offset)"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ],
+                        [
+                            3.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ]
                     ]
                 ],
                 "passes": [
@@ -23540,6 +23810,33 @@
                             6.5,
                             0,
                             "Red"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ],
+                        [
+                            3.0,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            4.0,
+                            0,
+                            "(Def/MyColor, Offset)"
                         ]
                     ]
                 ]

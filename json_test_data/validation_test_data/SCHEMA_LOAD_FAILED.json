@@ -778,6 +778,83 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
+        "name": "standard-schema-before-8-0-0-early-schema",
+        "description": "A version specification that names a standard schema earlier than 8.0.0 fails to load.",
+        "warning": false,
+        "schema": [
+            "7.2.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Standard schema versions earlier than 8.0.0 are not supported: a version specification that names one fails to load. Validators reject 7.2.0 from its version number alone, before they look for a schema file, so no 7.x schema file is needed and the result does not depend on whether one can be found.",
+        "common_causes": [
+            "Copying the HED version of an old dataset annotated with a 7.x schema",
+            "Assuming that every released standard schema version can still be loaded"
+        ],
+        "correction_strategy": "Name a standard schema version of 8.0.0 or later and revise the annotations to use its tags.",
+        "correction_examples": [
+            {
+                "wrong": "[\"7.2.0\"]",
+                "correct": "[\"8.5.0\"]",
+                "explanation": "8.5.0 is a supported standard schema; annotations written for a 7.x schema must be revised to the tags of 8.5.0."
+            }
+        ],
+        "specification_reference": "3.1.1. Schema versions",
+        "related_errors": [
+            "SCHEMA_VERSION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "namespace-name-not-ascii-letters",
+        "description": "A namespace name in a version specification that is not made of ASCII letters only fails to load.",
+        "warning": false,
+        "schema": [
+            "8.5.0",
+            "v2:testconflict_2.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "A namespace name is one or more ASCII letters (A-Z, a-z) and nothing else. v2 contains a digit, so the version specification fails to load, and no annotation can be validated against it: neither v2:Red nor the unprefixed Red. testconflict_2.0.0 is an existing library partnered with 8.5.0, so the namespace name is the only problem.",
+        "common_causes": [
+            "Putting a version number or other digit in a namespace name",
+            "Using an underscore or hyphen in a namespace name, as in my_lib"
+        ],
+        "correction_strategy": "Use a namespace name made of ASCII letters only, and write the same name before the tags that come from that schema.",
+        "correction_examples": [
+            {
+                "wrong": "[\"8.5.0\", \"v2:testconflict_2.0.0\"] with the tag v2:Red",
+                "correct": "[\"8.5.0\", \"vb:testconflict_2.0.0\"] with the tag vb:Red",
+                "explanation": "vb is made of ASCII letters only; the annotation uses the same prefix."
+            }
+        ],
+        "specification_reference": "3.1.1. Schema versions",
+        "related_errors": [
+            "SCHEMA_VERSION_INVALID",
+            "TAG_NAMESPACE_PREFIX_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "v2:Red",
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
         "name": "duplicate-schema-in-merge-group",
         "description": "The same schema (same name and version) listed twice in one merge group is an error; a schema name may appear only once in a merge group.",
         "warning": false,

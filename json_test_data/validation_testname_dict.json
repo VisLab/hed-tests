@@ -270,6 +270,12 @@
         "SCHEMA_LOAD_FAILED",
         "FILE_NOT_FOUND"
     ],
+    "standard-schema-before-8-0-0-early-schema": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "namespace-name-not-ascii-letters": [
+        "SCHEMA_LOAD_FAILED"
+    ],
     "duplicate-schema-in-merge-group": [
         "SCHEMA_LOAD_FAILED"
     ],
@@ -430,6 +436,9 @@
         "TAG_EXPRESSION_REPEATED"
     ],
     "tags-with-duplicated-onsets-across-multiple-rows": [
+        "TAG_EXPRESSION_REPEATED"
+    ],
+    "tag-expression-repeated-onsets-equal-as-numbers": [
         "TAG_EXPRESSION_REPEATED"
     ],
     "tag-expression-repeated-na-onset-row": [
