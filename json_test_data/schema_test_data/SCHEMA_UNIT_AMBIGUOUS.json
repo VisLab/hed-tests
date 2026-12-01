@@ -1,0 +1,150 @@
+[
+    {
+        "error_code": "SCHEMA_UNIT_AMBIGUOUS",
+        "name": "schema-unit-ambiguous",
+        "warning": true,
+        "description": "Two unit classes list the same unit name, or unit names that differ only in case. The schema is valid, but a validator reports a warning.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "A unit was copied into a second unit class instead of being kept in one class",
+            "Two unit classes were written for overlapping quantities (for example electric potential and voltage) and both list the same unit",
+            "A unit name was added to a second class in a different case (volt in one class, Volt in another)",
+            "Two schemas were merged and each defined the same unit in its own unit class"
+        ],
+        "explanation": "A unit name tells a reader and a validator which quantity a value measures. When two unit classes list the same unit name, or names that differ only in case, a value written with that unit, or with a unit that a careless annotator could confuse with it, no longer points to one unit class. The specification allows this (the schema is valid) but recommends against it, so schema loading reports a warning. Inside one unit class, units whose names differ only in case (ohm and Ohm) are different units and may both be listed; the warning is only about names shared across classes. A unit class that lists the same unit name twice is a different problem, the error SCHEMA_DUPLICATE_NODE. When two classes list exactly the same unit name, the unit must also have the same conversionFactor in both, or no conversionFactor in either; a mismatch is the error SCHEMA_ATTRIBUTE_VALUE_INVALID.",
+        "correction_strategy": "Keep each unit name in one unit class only: remove the copy from the other class, or rename one of the units so that no two classes share a name in any case",
+        "correction_examples": [
+            {
+                "wrong": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1.0}\n* voltageUnits\n** volt {SIUnit, conversionFactor=1.0}",
+                "correct": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1.0}",
+                "explanation": "The second class duplicated the first; the unit is now listed by one class only"
+            },
+            {
+                "wrong": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1.0}\n* signalUnits\n** Volt {SIUnit, conversionFactor=1.0}",
+                "correct": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1.0}\n** Volt {SIUnit, conversionFactor=1.0}",
+                "explanation": "Names that differ only in case belong in one unit class, where they may both be listed"
+            }
+        ],
+        "specification_reference": "3.1.4.4. Unit classes and units; Appendix B SCHEMA_UNIT_AMBIGUOUS",
+        "related_errors": [
+            "SCHEMA_DUPLICATE_NODE",
+            "SCHEMA_ATTRIBUTE_VALUE_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* electricPotentialUnits {defaultUnits=volt}",
+                        "** volt {SIUnit, conversionFactor=1.0}",
+                        "* voltageUnits {defaultUnits=volt}",
+                        "** volt {SIUnit, conversionFactor=1.0}",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* SIUnit {unitProperty}",
+                        "* conversionFactor {unitProperty}",
+                        "* defaultUnits {unitClassProperty}",
+                        "'''Properties'''",
+                        "* unitProperty",
+                        "* unitClassProperty",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* electricPotentialUnits {defaultUnits=volt}",
+                        "** volt {SIUnit, conversionFactor=1.0}",
+                        "* signalUnits {defaultUnits=Volt}",
+                        "** Volt {SIUnit, conversionFactor=1.0}",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* SIUnit {unitProperty}",
+                        "* conversionFactor {unitProperty}",
+                        "* defaultUnits {unitClassProperty}",
+                        "'''Properties'''",
+                        "* unitProperty",
+                        "* unitClassProperty",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* electricalResistanceUnits {defaultUnits=ohm}",
+                        "** ohm {SIUnit, conversionFactor=1.0}",
+                        "** Ohm {SIUnit, unitSymbol, conversionFactor=1.0}",
+                        "* electricPotentialUnits {defaultUnits=volt}",
+                        "** volt {SIUnit, conversionFactor=1.0}",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* SIUnit {unitProperty}",
+                        "* unitSymbol {unitProperty}",
+                        "* conversionFactor {unitProperty}",
+                        "* defaultUnits {unitClassProperty}",
+                        "'''Properties'''",
+                        "* unitProperty",
+                        "* unitClassProperty",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* electricPotentialUnits {defaultUnits=volt}",
+                        "** volt {SIUnit, conversionFactor=1.0}",
+                        "* electricalResistanceUnits {defaultUnits=ohm}",
+                        "** ohm {SIUnit, conversionFactor=1.0}",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* SIUnit {unitProperty}",
+                        "* conversionFactor {unitProperty}",
+                        "* defaultUnits {unitClassProperty}",
+                        "'''Properties'''",
+                        "* unitProperty",
+                        "* unitClassProperty",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    }
+]

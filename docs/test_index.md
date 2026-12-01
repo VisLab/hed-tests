@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 272 test cases in the HED test suite.
+Complete index of 273 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -24,6 +24,7 @@ Complete index of 272 test cases in the HED test suite.
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
 - [SCHEMA_SECTION_MISSING](#schema-section-missing) (1 test)
+- [SCHEMA_UNIT_AMBIGUOUS](#schema-unit-ambiguous) (1 test)
 - [SIDECAR_BRACES_INVALID](#sidecar-braces-invalid) (6 tests)
 - [SIDECAR_INVALID](#sidecar-invalid) (6 tests)
 - [SIDECAR_KEY_MISSING](#sidecar-key-missing) (2 tests)
@@ -763,13 +764,13 @@ Complete index of 272 test cases in the HED test suite.
 
 ### attribute-conversion-factor-invalid (correction guidance) (examples)
 
-**Description**: A schema unit has an invalid conversion factor
+**Description**: A schema unit has an invalid conversion factor: not a positive number, or, for a unit name listed by two unit classes, not the same in both. The last failing schema lists volt in two unit classes with conversionFactor 1 and 1000; it also gets the warning SCHEMA_UNIT_AMBIGUOUS, which this test does not check.
 
 **Schema**: any **Category**: schema_development
 
 **Tests**:
 
-- `schema_tests`: 4 fail, 1 pass
+- `schema_tests`: 5 fail, 1 pass
 
 ### attribute-default-unit-invalid (correction guidance) (examples)
 
@@ -1051,7 +1052,7 @@ Complete index of 272 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 7 fail, 1 pass
+- `schema_tests`: 6 fail, 1 pass
 
 ### attribute-duplicate-node-derived-in-two-classes (correction guidance) (examples)
 
@@ -1856,6 +1857,20 @@ Complete index of 272 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 9 fail, 1 pass
+
+## SCHEMA_UNIT_AMBIGUOUS
+
+**File**: `json_test_data/schema_test_data/SCHEMA_UNIT_AMBIGUOUS.json`
+
+### schema-unit-ambiguous (warning) (correction guidance) (examples)
+
+**Description**: Two unit classes list the same unit name, or unit names that differ only in case. The schema is valid, but a validator reports a warning.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 2 fail, 2 pass
 
 ## SIDECAR_BRACES_INVALID
 

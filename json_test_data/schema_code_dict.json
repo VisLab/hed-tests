@@ -90,5 +90,8 @@
     ],
     "SCHEMA_SECTION_MISSING": [
         "schema-section-missing"
+    ],
+    "SCHEMA_UNIT_AMBIGUOUS": [
+        "schema-unit-ambiguous"
     ]
 }
