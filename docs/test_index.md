@@ -354,8 +354,7 @@ Complete index of 272 test cases in the HED test suite.
 
 **Tests**:
 
-- `string_tests`: 2 fail, 0 pass
-- `sidecar_tests`: 1 fail, 1 pass
+- `sidecar_tests`: 3 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### definition-invalid-value-case (correction guidance) (examples)
@@ -1046,13 +1045,13 @@ Complete index of 272 test cases in the HED test suite.
 
 ### attribute-duplicate-node (correction guidance) (examples)
 
-**Description**: A schema attribute issue, saying there is a duplicate node.
+**Description**: A schema attribute issue, saying there is a duplicate node, where node names are compared without regard to case.
 
 **Schema**: any **Category**: schema_development
 
 **Tests**:
 
-- `schema_tests`: 6 fail, 1 pass
+- `schema_tests`: 7 fail, 1 pass
 
 ### attribute-duplicate-node-derived-in-two-classes (correction guidance) (examples)
 
@@ -1066,13 +1065,13 @@ Complete index of 272 test cases in the HED test suite.
 
 ### attribute-duplicate-node-unit
 
-**Description**: A schema has duplicate unit entries with case-insensitive name collision.
+**Description**: Units in a unit class are compared exactly as written: units whose names differ only in case (volt and Volt) are different units and a schema may list both, but a unit class that lists the same unit name twice (volt and volt) is a duplicate (reason d).
 
 **Schema**: any
 
 **Tests**:
 
-- `schema_tests`: 1 fail, 1 pass
+- `schema_tests`: 1 fail, 2 pass
 
 ## SCHEMA_HEADER_INVALID
 
@@ -2454,7 +2453,7 @@ Complete index of 272 test cases in the HED test suite.
 
 **Tests**:
 
-- `string_tests`: 3 fail, 2 pass
+- `string_tests`: 2 fail, 2 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 2 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass

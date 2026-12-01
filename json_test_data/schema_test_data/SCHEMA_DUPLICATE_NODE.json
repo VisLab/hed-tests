@@ -3,7 +3,7 @@
     "error_code": "SCHEMA_DUPLICATE_NODE",
     "name": "attribute-duplicate-node",
     "warning": false,
-    "description": "A schema attribute issue, saying there is a duplicate node.",
+    "description": "A schema attribute issue, saying there is a duplicate node, where node names are compared without regard to case.",
     "schema": "",
     "error_category": "schema_development",
     "common_causes": [
@@ -163,6 +163,25 @@
             "* unitProperty <nowiki></nowiki>",
             "'''Epilogue'''",
             "!# end hed"
+          ],
+          [
+            "HED version=\"1.0.0\"",
+            "'''Prologue'''",
+            "!# start schema",
+            "'''Item'''",
+            "* Fruit-food",
+            "'''Property'''",
+            "* fruit-food",
+            "!# end schema",
+            "'''Unit classes'''",
+            "'''Unit modifiers'''",
+            "'''Value classes'''",
+            "'''Schema attributes''' <nowiki></nowiki>",
+            "* unitAttribute <nowiki></nowiki>",
+            "'''Properties''' <nowiki></nowiki>",
+            "* unitProperty <nowiki></nowiki>",
+            "'''Epilogue'''",
+            "!# end hed"
           ]
         ],
         "passes": [
@@ -191,12 +210,34 @@
     "error_code": "SCHEMA_DUPLICATE_NODE",
     "name": "attribute-duplicate-node-unit",
     "warning": false,
-    "description": "A schema has duplicate unit entries with case-insensitive name collision.",
+    "description": "Units in a unit class are compared exactly as written: units whose names differ only in case (volt and Volt) are different units and a schema may list both, but a unit class that lists the same unit name twice (volt and volt) is a duplicate (reason d).",
     "schema": "",
     "definitions": [],
     "tests": {
       "schema_tests": {
         "fails": [
+          [
+            "HED version=\"1.0.0\"",
+            "'''Prologue'''",
+            "!# start schema",
+            "'''Tag'''",
+            "!# end schema",
+            "'''Unit classes''' <nowiki></nowiki>",
+            "* unitClass1 <nowiki></nowiki>",
+            "** volt {SIUnit} <nowiki></nowiki>",
+            "** volt {SIUnit} <nowiki></nowiki>",
+            "'''Unit modifiers'''",
+            "'''Value classes'''",
+            "'''Schema attributes''' <nowiki></nowiki>",
+            "* unitSymbol {unitProperty}<nowiki></nowiki>",
+            "* SIUnit {unitProperty}<nowiki></nowiki>",
+            "'''Properties''' <nowiki></nowiki>",
+            "* unitProperty <nowiki></nowiki>",
+            "'''Epilogue'''",
+            "!# end hed"
+          ]
+        ],
+        "passes": [
           [
             "HED version=\"1.0.0\"",
             "'''Prologue'''",
@@ -215,10 +256,11 @@
             "'''Properties''' <nowiki></nowiki>",
             "* unitProperty <nowiki></nowiki>",
             "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
             "!# end hed"
-          ]
-        ],
-        "passes": [
+          ],
           [
             "HED version=\"1.0.0\"",
             "'''Prologue'''",
