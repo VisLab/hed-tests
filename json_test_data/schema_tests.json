@@ -1278,7 +1278,7 @@
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
         "name": "attribute-conversion-factor-invalid",
         "warning": false,
-        "description": "A schema unit has an invalid conversion factor: not a positive number, or, for a unit name listed by two unit classes, not the same in both. The last failing schema lists volt in two unit classes with conversionFactor 1 and 1000; it also gets the warning SCHEMA_UNIT_AMBIGUOUS, which this test does not check.",
+        "description": "A schema unit has an invalid conversion factor: not a positive number.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
@@ -1288,7 +1288,7 @@
             "Incorrect scientific notation in conversion factors",
             "Using text instead of numeric values for conversions"
         ],
-        "explanation": "Conversion factors must be valid numeric values that specify how to convert between different units. Invalid conversion factors prevent proper unit validation and conversion. When two unit classes list the same unit name, the unit must have the same conversionFactor in each of them, or no conversionFactor in any of them; otherwise one unit name would convert to two different default-unit values.",
+        "explanation": "Conversion factors must be valid numeric values that specify how to convert between different units. Invalid conversion factors prevent proper unit validation and conversion.",
         "correction_strategy": "Use valid numeric values for conversion factors",
         "correction_examples": [
             {
@@ -1300,11 +1300,6 @@
                 "wrong": "conversionFactor=\"1.0e+abc\"",
                 "correct": "conversionFactor=\"1.0e+3\"",
                 "explanation": "Fixed invalid scientific notation format"
-            },
-            {
-                "wrong": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1}\n* voltageUnits\n** volt {SIUnit, conversionFactor=1000}",
-                "correct": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1}",
-                "explanation": "A unit listed by two unit classes had two conversion factors; it is now listed by one class only, which also removes the warning SCHEMA_UNIT_AMBIGUOUS"
             }
         ],
         "correction_patterns": [
@@ -1409,32 +1404,6 @@
                         "'''Value classes'''",
                         "'''Schema attributes'''",
                         "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "* electricPotentialUnits {defaultUnits=volt}",
-                        "** volt {SIUnit, conversionFactor=1}",
-                        "* voltageUnits {defaultUnits=volt}",
-                        "** volt {SIUnit, conversionFactor=1000}",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "* SIUnit {unitProperty}",
-                        "* conversionFactor {unitProperty}",
-                        "* defaultUnits {unitClassProperty}",
-                        "'''Properties'''",
-                        "* unitProperty",
-                        "* unitClassProperty",
                         "'''Epilogue'''",
                         "'''Sources'''",
                         "'''Prefixes'''",
@@ -5289,6 +5258,119 @@
     },
     {
         "error_code": "SCHEMA_DUPLICATE_NODE",
+        "name": "attribute-duplicate-node-unit-two-classes",
+        "warning": false,
+        "description": "Two unit classes list the same unit name, compared exactly as written (reason e). A unit name belongs to one unit class; names that differ only in case (volt in one class, Volt in another) are different units and give the warning SCHEMA_UNIT_AMBIGUOUS instead.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "A unit was copied into a second unit class instead of being kept in one class",
+            "Two unit classes were written for overlapping quantities (for example electric potential and voltage) and both list the same unit",
+            "Two schemas were merged and each defined the same unit in its own unit class"
+        ],
+        "explanation": "A unit name identifies one unit of one unit class. If two classes list the same name, a value written with that unit points to two classes, the unit has two hedIds, and the JSON schema format, which keys units by name, cannot hold both. The error is reported whether or not the two listings have the same conversionFactor.",
+        "correction_strategy": "Keep each unit name in one unit class only",
+        "correction_examples": [
+            {
+                "wrong": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1.0}\n* voltageUnits\n** volt {SIUnit, conversionFactor=1.0}",
+                "correct": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1.0}",
+                "explanation": "The second class duplicated the first; the unit is now listed by one class only"
+            }
+        ],
+        "specification_reference": "3.1.4.4. Unit classes and units; Appendix B SCHEMA_DUPLICATE_NODE (e)",
+        "related_errors": [
+            "SCHEMA_UNIT_AMBIGUOUS"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* electricPotentialUnits {defaultUnits=volt}",
+                        "** volt {SIUnit, conversionFactor=1.0}",
+                        "* voltageUnits {defaultUnits=volt}",
+                        "** volt {SIUnit, conversionFactor=1.0}",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* SIUnit {unitProperty}",
+                        "* conversionFactor {unitProperty}",
+                        "* defaultUnits {unitClassProperty}",
+                        "'''Properties'''",
+                        "* unitProperty",
+                        "* unitClassProperty",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* electricPotentialUnits {defaultUnits=volt}",
+                        "** volt {SIUnit, conversionFactor=1}",
+                        "* voltageUnits {defaultUnits=volt}",
+                        "** volt {SIUnit, conversionFactor=1000}",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* SIUnit {unitProperty}",
+                        "* conversionFactor {unitProperty}",
+                        "* defaultUnits {unitClassProperty}",
+                        "'''Properties'''",
+                        "* unitProperty",
+                        "* unitClassProperty",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* electricPotentialUnits {defaultUnits=volt}",
+                        "** volt {SIUnit, conversionFactor=1.0}",
+                        "* electricalResistanceUnits {defaultUnits=ohm}",
+                        "** ohm {SIUnit, conversionFactor=1.0}",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* SIUnit {unitProperty}",
+                        "* conversionFactor {unitProperty}",
+                        "* defaultUnits {unitClassProperty}",
+                        "'''Properties'''",
+                        "* unitProperty",
+                        "* unitClassProperty",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_DUPLICATE_NODE",
         "name": "attribute-duplicate-node-derived-in-two-classes",
         "warning": false,
         "description": "A unit string is derived by two unit classes (SI modifier applied to a unit of each) and listed by neither, so it would be ambiguous on a placeholder that accepts any unit.",
@@ -5297,7 +5379,7 @@
         "common_causes": [
             "Two SI unit symbols in different classes whose modified forms coincide (da + Q and d + aQ both give daQ)"
         ],
-        "explanation": "Specification 4.0.0 lets a placeholder accept a unit from any unit class (unitClass=anyUnits), so every unit string must resolve to one class. A string listed in one class and derived in another is fine: the listed unit wins. A string that two classes derive and neither lists has no winner and is a SCHEMA_DUPLICATE_NODE error. Two classes that list the same unit name, or unit names that differ only in case, give the warning SCHEMA_UNIT_AMBIGUOUS, not this error.",
+        "explanation": "Specification 4.0.0 lets a placeholder accept a unit from any unit class (unitClass=anyUnits), so every unit string must resolve to one class. A string listed in one class and derived in another is fine: the listed unit wins. A string that two classes derive and neither lists has no winner and is a SCHEMA_DUPLICATE_NODE error. Two classes that list the same unit name are reason e of this code; two classes that list unit names that differ only in case give the warning SCHEMA_UNIT_AMBIGUOUS.",
         "correction_strategy": "Rename or drop one of the units so that no modified form coincides, or list the shared form in one class",
         "correction_examples": [
             {
@@ -10368,23 +10450,17 @@
         "error_code": "SCHEMA_UNIT_AMBIGUOUS",
         "name": "schema-unit-ambiguous",
         "warning": true,
-        "description": "Two unit classes list the same unit name, or unit names that differ only in case. The schema is valid, but a validator reports a warning.",
+        "description": "Two unit classes list unit names that differ only in case (volt in one, Volt in the other). The schema is valid, but a validator reports a warning. Two unit classes that list the same unit name are the error SCHEMA_DUPLICATE_NODE (reason e), not this warning.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
-            "A unit was copied into a second unit class instead of being kept in one class",
-            "Two unit classes were written for overlapping quantities (for example electric potential and voltage) and both list the same unit",
             "A unit name was added to a second class in a different case (volt in one class, Volt in another)",
-            "Two schemas were merged and each defined the same unit in its own unit class"
+            "Two unit classes were written for overlapping quantities (for example electric potential and voltage), and each spells the same unit in its own case",
+            "Two schemas were merged and each defined the same unit, in a different case, in its own unit class"
         ],
-        "explanation": "A unit name tells a reader and a validator which quantity a value measures. When two unit classes list the same unit name, or names that differ only in case, a value written with that unit, or with a unit that a careless annotator could confuse with it, no longer points to one unit class. The specification allows this (the schema is valid) but recommends against it, so schema loading reports a warning. Inside one unit class, units whose names differ only in case (ohm and Ohm) are different units and may both be listed; the warning is only about names shared across classes. A unit class that lists the same unit name twice is a different problem, the error SCHEMA_DUPLICATE_NODE. When two classes list exactly the same unit name, the unit must also have the same conversionFactor in both, or no conversionFactor in either; a mismatch is the error SCHEMA_ATTRIBUTE_VALUE_INVALID.",
-        "correction_strategy": "Keep each unit name in one unit class only: remove the copy from the other class, or rename one of the units so that no two classes share a name in any case",
+        "explanation": "Units are case-sensitive, so volt and Volt are different units, and a schema that lists them in two unit classes is valid. But a value written with one of them is easily confused with the other, and the two no longer point to one unit class, so the specification recommends against it and a schema validator reports a warning. Two classes that list exactly the same unit name are an error, SCHEMA_DUPLICATE_NODE (e), because one unit name would then belong to two classes.",
+        "correction_strategy": "Keep unit names that differ only in case in one unit class, where they may both be listed, or rename one of them",
         "correction_examples": [
-            {
-                "wrong": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1.0}\n* voltageUnits\n** volt {SIUnit, conversionFactor=1.0}",
-                "correct": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1.0}",
-                "explanation": "The second class duplicated the first; the unit is now listed by one class only"
-            },
             {
                 "wrong": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1.0}\n* signalUnits\n** Volt {SIUnit, conversionFactor=1.0}",
                 "correct": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1.0}\n** Volt {SIUnit, conversionFactor=1.0}",
@@ -10400,32 +10476,6 @@
         "tests": {
             "schema_tests": {
                 "fails": [
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "* electricPotentialUnits {defaultUnits=volt}",
-                        "** volt {SIUnit, conversionFactor=1.0}",
-                        "* voltageUnits {defaultUnits=volt}",
-                        "** volt {SIUnit, conversionFactor=1.0}",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "* SIUnit {unitProperty}",
-                        "* conversionFactor {unitProperty}",
-                        "* defaultUnits {unitClassProperty}",
-                        "'''Properties'''",
-                        "* unitProperty",
-                        "* unitClassProperty",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
                     [
                         "HED version=\"1.0.0\"",
                         "'''Prologue'''",

@@ -49,6 +49,7 @@
     "SCHEMA_DUPLICATE_NODE": [
         "attribute-duplicate-node",
         "attribute-duplicate-node-unit",
+        "attribute-duplicate-node-unit-two-classes",
         "attribute-duplicate-node-derived-in-two-classes"
     ],
     "SCHEMA_HEADER_INVALID": [

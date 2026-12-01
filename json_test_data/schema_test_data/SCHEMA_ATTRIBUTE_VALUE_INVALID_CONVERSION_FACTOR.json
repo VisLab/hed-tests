@@ -3,7 +3,7 @@
     "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
     "name": "attribute-conversion-factor-invalid",
     "warning": false,
-    "description": "A schema unit has an invalid conversion factor: not a positive number, or, for a unit name listed by two unit classes, not the same in both. The last failing schema lists volt in two unit classes with conversionFactor 1 and 1000; it also gets the warning SCHEMA_UNIT_AMBIGUOUS, which this test does not check.",
+    "description": "A schema unit has an invalid conversion factor: not a positive number.",
     "schema": "",
     "error_category": "schema_development",
     "common_causes": [
@@ -13,7 +13,7 @@
       "Incorrect scientific notation in conversion factors",
       "Using text instead of numeric values for conversions"
     ],
-    "explanation": "Conversion factors must be valid numeric values that specify how to convert between different units. Invalid conversion factors prevent proper unit validation and conversion. When two unit classes list the same unit name, the unit must have the same conversionFactor in each of them, or no conversionFactor in any of them; otherwise one unit name would convert to two different default-unit values.",
+    "explanation": "Conversion factors must be valid numeric values that specify how to convert between different units. Invalid conversion factors prevent proper unit validation and conversion.",
     "correction_strategy": "Use valid numeric values for conversion factors",
     "correction_examples": [
       {
@@ -25,11 +25,6 @@
         "wrong": "conversionFactor=\"1.0e+abc\"",
         "correct": "conversionFactor=\"1.0e+3\"",
         "explanation": "Fixed invalid scientific notation format"
-      },
-      {
-        "wrong": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1}\n* voltageUnits\n** volt {SIUnit, conversionFactor=1000}",
-        "correct": "* electricPotentialUnits\n** volt {SIUnit, conversionFactor=1}",
-        "explanation": "A unit listed by two unit classes had two conversion factors; it is now listed by one class only, which also removes the warning SCHEMA_UNIT_AMBIGUOUS"
       }
     ],
     "correction_patterns": [
@@ -130,32 +125,6 @@
             "'''Value classes'''",
             "'''Schema attributes'''",
             "'''Properties'''",
-            "'''Epilogue'''",
-            "'''Sources'''",
-            "'''Prefixes'''",
-            "'''External annotations'''",
-            "!# end hed"
-          ],
-          [
-            "HED version=\"1.0.0\"",
-            "'''Prologue'''",
-            "!# start schema",
-            "'''Tag'''",
-            "!# end schema",
-            "'''Unit classes'''",
-            "* electricPotentialUnits {defaultUnits=volt}",
-            "** volt {SIUnit, conversionFactor=1}",
-            "* voltageUnits {defaultUnits=volt}",
-            "** volt {SIUnit, conversionFactor=1000}",
-            "'''Unit modifiers'''",
-            "'''Value classes'''",
-            "'''Schema attributes'''",
-            "* SIUnit {unitProperty}",
-            "* conversionFactor {unitProperty}",
-            "* defaultUnits {unitClassProperty}",
-            "'''Properties'''",
-            "* unitProperty",
-            "* unitClassProperty",
             "'''Epilogue'''",
             "'''Sources'''",
             "'''Prefixes'''",

@@ -103,6 +103,9 @@
     "attribute-duplicate-node-unit": [
         "SCHEMA_DUPLICATE_NODE"
     ],
+    "attribute-duplicate-node-unit-two-classes": [
+        "SCHEMA_DUPLICATE_NODE"
+    ],
     "attribute-duplicate-node-derived-in-two-classes": [
         "SCHEMA_DUPLICATE_NODE"
     ],

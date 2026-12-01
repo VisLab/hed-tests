@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 273 test cases in the HED test suite.
+Complete index of 274 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -17,7 +17,7 @@ Complete index of 273 test cases in the HED test suite.
 - [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (14 tests)
 - [SCHEMA_CHARACTER_INVALID](#schema-character-invalid) (6 tests)
 - [SCHEMA_DEPRECATION_ERROR](#schema-deprecation-error) (7 tests)
-- [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
+- [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (4 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (3 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (23 tests)
 - [SCHEMA_LOAD_FAILED](#schema-load-failed) (46 tests)
@@ -764,13 +764,13 @@ Complete index of 273 test cases in the HED test suite.
 
 ### attribute-conversion-factor-invalid (correction guidance) (examples)
 
-**Description**: A schema unit has an invalid conversion factor: not a positive number, or, for a unit name listed by two unit classes, not the same in both. The last failing schema lists volt in two unit classes with conversionFactor 1 and 1000; it also gets the warning SCHEMA_UNIT_AMBIGUOUS, which this test does not check.
+**Description**: A schema unit has an invalid conversion factor: not a positive number.
 
 **Schema**: any **Category**: schema_development
 
 **Tests**:
 
-- `schema_tests`: 5 fail, 1 pass
+- `schema_tests`: 4 fail, 1 pass
 
 ### attribute-default-unit-invalid (correction guidance) (examples)
 
@@ -1073,6 +1073,16 @@ Complete index of 273 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 1 fail, 2 pass
+
+### attribute-duplicate-node-unit-two-classes (correction guidance) (examples)
+
+**Description**: Two unit classes list the same unit name, compared exactly as written (reason e). A unit name belongs to one unit class; names that differ only in case (volt in one class, Volt in another) are different units and give the warning SCHEMA_UNIT_AMBIGUOUS instead.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 2 fail, 1 pass
 
 ## SCHEMA_HEADER_INVALID
 
@@ -1864,13 +1874,13 @@ Complete index of 273 test cases in the HED test suite.
 
 ### schema-unit-ambiguous (warning) (correction guidance) (examples)
 
-**Description**: Two unit classes list the same unit name, or unit names that differ only in case. The schema is valid, but a validator reports a warning.
+**Description**: Two unit classes list unit names that differ only in case (volt in one, Volt in the other). The schema is valid, but a validator reports a warning. Two unit classes that list the same unit name are the error SCHEMA_DUPLICATE_NODE (reason e), not this warning.
 
 **Schema**: any **Category**: schema_development
 
 **Tests**:
 
-- `schema_tests`: 2 fail, 2 pass
+- `schema_tests`: 1 fail, 2 pass
 
 ## SIDECAR_BRACES_INVALID
 
