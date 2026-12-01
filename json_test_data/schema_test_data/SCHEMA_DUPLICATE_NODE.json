@@ -116,26 +116,6 @@
             "!# start schema",
             "'''Tag'''",
             "!# end schema",
-            "'''Unit classes''' <nowiki></nowiki>",
-            "* unitClass1 <nowiki></nowiki>",
-            "** unit1 <nowiki></nowiki>",
-            "* unitClass2 <nowiki></nowiki>",
-            "** unit1 <nowiki></nowiki>",
-            "'''Unit modifiers'''",
-            "'''Value classes'''",
-            "'''Schema attributes''' <nowiki></nowiki>",
-            "* unitAttribute <nowiki></nowiki>",
-            "'''Properties''' <nowiki></nowiki>",
-            "* unitProperty <nowiki></nowiki>",
-            "'''Epilogue'''",
-            "!# end hed"
-          ],
-          [
-            "HED version=\"1.0.0\"",
-            "'''Prologue'''",
-            "!# start schema",
-            "'''Tag'''",
-            "!# end schema",
             "'''Unit classes'''",
             "'''Unit modifiers'''",
             "'''Value classes'''",
@@ -298,7 +278,7 @@
     "common_causes": [
       "Two SI unit symbols in different classes whose modified forms coincide (da + Q and d + aQ both give daQ)"
     ],
-    "explanation": "Specification 4.0.0 lets a placeholder accept a unit from any unit class (unitClass=anyUnits), so every unit string must resolve to one class. A string listed in one class and derived in another is fine: the listed unit wins. A string that two classes derive and neither lists has no winner and is a SCHEMA_DUPLICATE_NODE error. Two classes listing the same unit is already a duplicate node.",
+    "explanation": "Specification 4.0.0 lets a placeholder accept a unit from any unit class (unitClass=anyUnits), so every unit string must resolve to one class. A string listed in one class and derived in another is fine: the listed unit wins. A string that two classes derive and neither lists has no winner and is a SCHEMA_DUPLICATE_NODE error. Two classes that list the same unit name, or unit names that differ only in case, give the warning SCHEMA_UNIT_AMBIGUOUS, not this error.",
     "correction_strategy": "Rename or drop one of the units so that no modified form coincides, or list the shared form in one class",
     "correction_examples": [
       {
