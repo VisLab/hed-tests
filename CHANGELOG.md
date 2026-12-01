@@ -1,5 +1,7 @@
 # Unreleased
 
+- SCHEMA_DUPLICATE_NODE follows the case rules of hed-specification 3.1.4.3 and 3.1.4.4: attribute-duplicate-node gains a fails schema with `Item/Fruit-food` and `Property/fruit-food` (node names are unique without regard to case, reason a). attribute-duplicate-node-unit now passes `volt` beside `Volt` in one unit class (units are case-sensitive, so these are different units) and fails `volt` listed twice (reason d); its description says so. hed-python still reports `volt` beside `Volt`.
+
 - SCHEMA_ANNOTATION_INVALID schema-annotation-invalid now covers reason e (hed-specification Appendix B SCHEMA_ANNOTATION_INVALID, A.1.8): a library partnered with 8.5.0 whose External annotations section has a `nowhere:` row, a prefix in neither its Prefixes section nor the standard schema's, fails; a library External annotations row for `prov:`, a Prefixes row of the 8.5.0 standard schema only, passes, and an `annotation` attribute using it passes too. The description, explanation, common causes, correction examples and specification reference now cover five reasons.
 
 - TEMPORAL_TAG_ERROR temporal-tag-error-offset-with-no-onset gains an events fails table with an `Offset` after an `Offset` of the same anchor (`Onset` at 1.0, `Offset` at 2.0 and 3.0) and a passes table with an `Onset` between them (hed-specification 3.2.8.3); its explanation and correction examples now cover that case.
