@@ -5561,7 +5561,7 @@
             "Assigning the next free identifier twice"
         ],
         "explanation": "A hedId is the permanent identifier of a HED entity: HED_ followed by seven digits, inside the range of the schema the entity belongs to, used by one entity only, and kept unchanged in every later release.",
-        "correction_strategy": "Use HED IDs within the allocated range for your schema",
+        "correction_strategy": "Give each HED entity its own hedId: keep the identifier on one entity and assign an unused identifier to the other",
         "correction_examples": [
             {
                 "wrong": "'''NewTagA'''{hedId=HED_0015001}, '''NewTagB'''{hedId=HED_0015001}",
@@ -5570,20 +5570,18 @@
             }
         ],
         "correction_patterns": [
-            "Check HED ID range allocations",
-            "Use proper HED ID ranges for schema type",
-            "Avoid reserved or experimental ranges"
+            "Assign a unique unused hedId to each entity",
+            "Never copy an entity together with its hedId"
         ],
         "fix_instructions": [
-            "1. Check HED ID range allocation guidelines",
-            "2. Identify proper range for your schema",
-            "3. Replace out-of-range HED IDs",
-            "4. Verify all HED IDs are within allocated ranges"
+            "1. Find the entities that share a hedId",
+            "2. Keep the identifier on the entity that had it in the previous release, if any",
+            "3. Assign the other entity an unused, unretired identifier in the schema's range",
+            "4. Verify that no two entities share a hedId"
         ],
         "validation_hints": [
-            "Check HED ID range documentation",
-            "Verify HED ID is within allocated bounds",
-            "Ensure proper schema-specific ranges"
+            "Check that every hedId occurs once in the schema",
+            "Check all sections, not only the tags"
         ],
         "specification_reference": "A.1.4.7. hedId",
         "related_errors": [
@@ -5713,7 +5711,7 @@
             "Copying an entity from another schema version with a new identifier"
         ],
         "explanation": "A hedId is the permanent identifier of a HED entity: HED_ followed by seven digits, inside the range of the schema the entity belongs to, used by one entity only, and kept unchanged in every later release.",
-        "correction_strategy": "Use stable, properly formatted HED IDs according to specification",
+        "correction_strategy": "Restore the hedId that the entity has in the previous released version of the schema",
         "correction_examples": [
             {
                 "wrong": "'''Event'''{hedId=HED_0015001}",
@@ -5722,20 +5720,17 @@
             }
         ],
         "correction_patterns": [
-            "Maintain HED ID stability across versions",
-            "Use proper HED ID format",
-            "Ensure HED IDs are unique"
+            "Keep an entity's hedId unchanged across releases",
+            "Do not renumber existing entities"
         ],
         "fix_instructions": [
-            "1. Check HED ID format compliance",
-            "2. Verify HED ID stability requirements",
-            "3. Replace invalid HED IDs with proper format",
-            "4. Ensure uniqueness across schema"
+            "1. Look up the entity in the previous released version of the schema",
+            "2. Restore its hedId",
+            "3. Assign new identifiers only to new entities"
         ],
         "validation_hints": [
-            "Check HED ID format matches specification",
-            "Verify HED ID stability across versions",
-            "Ensure no duplicate HED IDs exist"
+            "Compare each entity's hedId with the previous released version",
+            "A renamed or moved entity keeps its hedId"
         ],
         "specification_reference": "A.1.4.7. hedId",
         "related_errors": [
@@ -5863,7 +5858,7 @@
             "Reusing an identifier withdrawn from a prerelease"
         ],
         "explanation": "A hedId is the permanent identifier of a HED entity: HED_ followed by seven digits, inside the range of the schema the entity belongs to, used by one entity only, and kept unchanged in every later release.",
-        "correction_strategy": "Use HED IDs within the allocated range for your schema",
+        "correction_strategy": "Do not reuse a retired identifier: assign an unused identifier that is not listed under retired_ids in library_data.json",
         "correction_examples": [
             {
                 "wrong": "'''NewTagWithNewID'''{hedId=HED_0011644}",
@@ -5872,20 +5867,17 @@
             }
         ],
         "correction_patterns": [
-            "Check HED ID range allocations",
-            "Use proper HED ID ranges for schema type",
-            "Avoid reserved or experimental ranges"
+            "Never reuse a retired hedId",
+            "Check retired_ids in library_data.json before assigning an identifier"
         ],
         "fix_instructions": [
-            "1. Check HED ID range allocation guidelines",
-            "2. Identify proper range for your schema",
-            "3. Replace out-of-range HED IDs",
-            "4. Verify all HED IDs are within allocated ranges"
+            "1. Look up the hedId under retired_ids in hed-schemas library_data.json",
+            "2. Replace it with an unused identifier in the schema's range that is not retired",
+            "3. Verify that no other entity uses the new identifier"
         ],
         "validation_hints": [
-            "Check HED ID range documentation",
-            "Verify HED ID is within allocated bounds",
-            "Ensure proper schema-specific ranges"
+            "Being inside the schema's range is not enough: the identifier must also not be retired",
+            "A retired identifier stays retired in every later version"
         ],
         "specification_reference": "A.1.4.7. hedId",
         "related_errors": [
