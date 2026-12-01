@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 272 test cases in the HED test suite.
+Complete index of 273 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -14,11 +14,12 @@ Complete index of 272 test cases in the HED test suite.
 - [PLACEHOLDER_INVALID](#placeholder-invalid) (8 tests)
 - [SCHEMA_ANNOTATION_INVALID](#schema-annotation-invalid) (1 test)
 - [SCHEMA_ATTRIBUTE_INVALID](#schema-attribute-invalid) (3 tests)
-- [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (14 tests)
+- [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (11 tests)
 - [SCHEMA_CHARACTER_INVALID](#schema-character-invalid) (6 tests)
 - [SCHEMA_DEPRECATION_ERROR](#schema-deprecation-error) (7 tests)
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (3 tests)
+- [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (4 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (23 tests)
 - [SCHEMA_LOAD_FAILED](#schema-load-failed) (46 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
@@ -791,36 +792,6 @@ Complete index of 272 test cases in the HED test suite.
 
 - `schema_tests`: 1 fail, 2 pass
 
-### attribute-invalid-hed-id-changed (correction guidance) (examples)
-
-**Description**: A schema element has a hedId that changed from its previously assigned value.
-
-**Schema**: any **Category**: schema_development
-
-**Tests**:
-
-- `schema_tests`: 1 fail, 1 pass
-
-### attribute-invalid-hed-id-invalid (correction guidance) (examples)
-
-**Description**: A schema element has a hedId with an invalid format (non-numeric or malformed).
-
-**Schema**: any **Category**: schema_development
-
-**Tests**:
-
-- `schema_tests`: 1 fail, 1 pass
-
-### attribute-invalid-hed-id-out-range (correction guidance) (examples)
-
-**Description**: A schema element has a hedId that is outside the valid allocated range for its section.
-
-**Schema**: any **Category**: schema_development
-
-**Tests**:
-
-- `schema_tests`: 1 fail, 1 pass
-
 ### attribute-invalid-in-library (correction guidance) (examples)
 
 **Description**: A schema element has an invalid inLibrary attribute (most other library errors are SCHEMA_LIBRARY_INVALID)
@@ -1106,6 +1077,50 @@ Complete index of 272 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 0 fail, 3 pass
+
+## SCHEMA_HED_ID_INVALID
+
+**File**: `json_test_data/schema_test_data/SCHEMA_HED_ID_INVALID.json`
+
+### schema-hed-id-invalid-changed (correction guidance) (examples)
+
+**Description**: A HED entity has a hedId different from the one it has in the previous released version of the schema (reason d).
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
+
+### schema-hed-id-invalid-duplicate (correction guidance) (examples)
+
+**Description**: Two HED entities of a schema have the same hedId (reason c).
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
+
+### schema-hed-id-invalid-format (correction guidance) (examples)
+
+**Description**: A hedId is not HED\_ followed by a 7-digit integer (reason a).
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
+
+### schema-hed-id-invalid-range (correction guidance) (examples)
+
+**Description**: A hedId is outside the identifier range of the schema the entity belongs to (reason b); the standard schema range is 0010000-0039999.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
 
 ## SCHEMA_LIBRARY_INVALID
 
