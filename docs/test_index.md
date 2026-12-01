@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 274 test cases in the HED test suite.
+Complete index of 272 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -17,14 +17,13 @@ Complete index of 274 test cases in the HED test suite.
 - [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (14 tests)
 - [SCHEMA_CHARACTER_INVALID](#schema-character-invalid) (6 tests)
 - [SCHEMA_DEPRECATION_ERROR](#schema-deprecation-error) (7 tests)
-- [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (4 tests)
+- [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (3 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (23 tests)
 - [SCHEMA_LOAD_FAILED](#schema-load-failed) (46 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
 - [SCHEMA_SECTION_MISSING](#schema-section-missing) (1 test)
-- [SCHEMA_UNIT_AMBIGUOUS](#schema-unit-ambiguous) (1 test)
 - [SIDECAR_BRACES_INVALID](#sidecar-braces-invalid) (6 tests)
 - [SIDECAR_INVALID](#sidecar-invalid) (6 tests)
 - [SIDECAR_KEY_MISSING](#sidecar-key-missing) (2 tests)
@@ -1066,23 +1065,13 @@ Complete index of 274 test cases in the HED test suite.
 
 ### attribute-duplicate-node-unit
 
-**Description**: Units in a unit class are compared exactly as written: units whose names differ only in case (volt and Volt) are different units and a schema may list both, but a unit class that lists the same unit name twice (volt and volt) is a duplicate (reason d).
+**Description**: A unit name appears at most once in a schema, compared exactly as written, whether in one unit class or in two (reason d). A unit class that lists volt twice, or two unit classes that both list volt (with the same conversionFactor or not), fail. Units whose names differ only in case (volt and Volt) are different units and a schema may list both, in one unit class or in two.
 
 **Schema**: any
 
 **Tests**:
 
-- `schema_tests`: 1 fail, 2 pass
-
-### attribute-duplicate-node-unit-two-classes (correction guidance) (examples)
-
-**Description**: Two unit classes list the same unit name, compared exactly as written (reason e). A unit name belongs to one unit class; names that differ only in case (volt in one class, Volt in another) are different units and give the warning SCHEMA_UNIT_AMBIGUOUS instead.
-
-**Schema**: any **Category**: schema_development
-
-**Tests**:
-
-- `schema_tests`: 2 fail, 1 pass
+- `schema_tests`: 3 fail, 4 pass
 
 ## SCHEMA_HEADER_INVALID
 
@@ -1867,20 +1856,6 @@ Complete index of 274 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 9 fail, 1 pass
-
-## SCHEMA_UNIT_AMBIGUOUS
-
-**File**: `json_test_data/schema_test_data/SCHEMA_UNIT_AMBIGUOUS.json`
-
-### schema-unit-ambiguous (warning) (correction guidance) (examples)
-
-**Description**: Two unit classes list unit names that differ only in case (volt in one, Volt in the other). The schema is valid, but a validator reports a warning. Two unit classes that list the same unit name are the error SCHEMA_DUPLICATE_NODE (reason e), not this warning.
-
-**Schema**: any **Category**: schema_development
-
-**Tests**:
-
-- `schema_tests`: 1 fail, 2 pass
 
 ## SIDECAR_BRACES_INVALID
 

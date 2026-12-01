@@ -103,9 +103,6 @@
     "attribute-duplicate-node-unit": [
         "SCHEMA_DUPLICATE_NODE"
     ],
-    "attribute-duplicate-node-unit-two-classes": [
-        "SCHEMA_DUPLICATE_NODE"
-    ],
     "attribute-duplicate-node-derived-in-two-classes": [
         "SCHEMA_DUPLICATE_NODE"
     ],
@@ -198,9 +195,6 @@
     ],
     "schema-section-missing": [
         "SCHEMA_SECTION_MISSING"
-    ],
-    "schema-unit-ambiguous": [
-        "SCHEMA_UNIT_AMBIGUOUS"
     ],
     "wiki-delimiters-invalid-comma-in-extras-row": [
         "WIKI_DELIMITERS_INVALID"
