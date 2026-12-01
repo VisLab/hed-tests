@@ -23,15 +23,6 @@
     "attribute-default-unit-invalid": [
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
-    "attribute-invalid-hed-id-changed": [
-        "SCHEMA_ATTRIBUTE_VALUE_INVALID"
-    ],
-    "attribute-invalid-hed-id-out-range": [
-        "SCHEMA_ATTRIBUTE_VALUE_INVALID"
-    ],
-    "attribute-invalid-hed-id-invalid": [
-        "SCHEMA_ATTRIBUTE_VALUE_INVALID"
-    ],
     "attribute-invalid-in-library": [
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
@@ -115,6 +106,21 @@
     "schema-header-unmerged-value-variants": [
         "SCHEMA_HEADER_INVALID"
     ],
+    "schema-hed-id-invalid-format": [
+        "SCHEMA_HED_ID_INVALID"
+    ],
+    "schema-hed-id-invalid-range": [
+        "SCHEMA_HED_ID_INVALID"
+    ],
+    "schema-hed-id-invalid-duplicate": [
+        "SCHEMA_HED_ID_INVALID"
+    ],
+    "schema-hed-id-invalid-changed": [
+        "SCHEMA_HED_ID_INVALID"
+    ],
+    "schema-hed-id-invalid-retired": [
+        "SCHEMA_HED_ID_INVALID"
+    ],
     "library-invalid-bad-name": [
         "SCHEMA_LIBRARY_INVALID"
     ],
@@ -195,9 +201,6 @@
     ],
     "schema-section-missing": [
         "SCHEMA_SECTION_MISSING"
-    ],
-    "schema-unit-ambiguous": [
-        "SCHEMA_UNIT_AMBIGUOUS"
     ],
     "wiki-delimiters-invalid-comma-in-extras-row": [
         "WIKI_DELIMITERS_INVALID"

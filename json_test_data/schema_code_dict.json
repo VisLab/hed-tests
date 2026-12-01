@@ -13,9 +13,6 @@
         "attribute-invalid-allowed-character",
         "attribute-conversion-factor-invalid",
         "attribute-default-unit-invalid",
-        "attribute-invalid-hed-id-changed",
-        "attribute-invalid-hed-id-out-range",
-        "attribute-invalid-hed-id-invalid",
         "attribute-invalid-in-library",
         "attribute-on-nonplaceholder-invalid",
         "attribute-relatedTag-invalid",
@@ -56,6 +53,13 @@
         "schema-header-unknown-attribute",
         "schema-header-unmerged-value-variants"
     ],
+    "SCHEMA_HED_ID_INVALID": [
+        "schema-hed-id-invalid-format",
+        "schema-hed-id-invalid-range",
+        "schema-hed-id-invalid-duplicate",
+        "schema-hed-id-invalid-changed",
+        "schema-hed-id-invalid-retired"
+    ],
     "SCHEMA_LIBRARY_INVALID": [
         "library-invalid-bad-name",
         "library-invalid-bad_with-standard",
@@ -90,8 +94,5 @@
     ],
     "SCHEMA_SECTION_MISSING": [
         "schema-section-missing"
-    ],
-    "SCHEMA_UNIT_AMBIGUOUS": [
-        "schema-unit-ambiguous"
     ]
 }

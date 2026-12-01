@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 273 test cases in the HED test suite.
+Complete index of 274 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -14,17 +14,17 @@ Complete index of 273 test cases in the HED test suite.
 - [PLACEHOLDER_INVALID](#placeholder-invalid) (8 tests)
 - [SCHEMA_ANNOTATION_INVALID](#schema-annotation-invalid) (1 test)
 - [SCHEMA_ATTRIBUTE_INVALID](#schema-attribute-invalid) (3 tests)
-- [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (14 tests)
+- [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (11 tests)
 - [SCHEMA_CHARACTER_INVALID](#schema-character-invalid) (6 tests)
 - [SCHEMA_DEPRECATION_ERROR](#schema-deprecation-error) (7 tests)
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (3 tests)
+- [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (23 tests)
 - [SCHEMA_LOAD_FAILED](#schema-load-failed) (46 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
 - [SCHEMA_SECTION_MISSING](#schema-section-missing) (1 test)
-- [SCHEMA_UNIT_AMBIGUOUS](#schema-unit-ambiguous) (1 test)
 - [SIDECAR_BRACES_INVALID](#sidecar-braces-invalid) (6 tests)
 - [SIDECAR_INVALID](#sidecar-invalid) (6 tests)
 - [SIDECAR_KEY_MISSING](#sidecar-key-missing) (2 tests)
@@ -764,13 +764,13 @@ Complete index of 273 test cases in the HED test suite.
 
 ### attribute-conversion-factor-invalid (correction guidance) (examples)
 
-**Description**: A schema unit has an invalid conversion factor: not a positive number, or, for a unit name listed by two unit classes, not the same in both. The last failing schema lists volt in two unit classes with conversionFactor 1 and 1000; it also gets the warning SCHEMA_UNIT_AMBIGUOUS, which this test does not check.
+**Description**: A schema unit has an invalid conversion factor: not a positive number.
 
 **Schema**: any **Category**: schema_development
 
 **Tests**:
 
-- `schema_tests`: 5 fail, 1 pass
+- `schema_tests`: 4 fail, 1 pass
 
 ### attribute-default-unit-invalid (correction guidance) (examples)
 
@@ -791,36 +791,6 @@ Complete index of 273 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 1 fail, 2 pass
-
-### attribute-invalid-hed-id-changed (correction guidance) (examples)
-
-**Description**: A schema element has a hedId that changed from its previously assigned value.
-
-**Schema**: any **Category**: schema_development
-
-**Tests**:
-
-- `schema_tests`: 1 fail, 1 pass
-
-### attribute-invalid-hed-id-invalid (correction guidance) (examples)
-
-**Description**: A schema element has a hedId with an invalid format (non-numeric or malformed).
-
-**Schema**: any **Category**: schema_development
-
-**Tests**:
-
-- `schema_tests`: 1 fail, 1 pass
-
-### attribute-invalid-hed-id-out-range (correction guidance) (examples)
-
-**Description**: A schema element has a hedId that is outside the valid allocated range for its section.
-
-**Schema**: any **Category**: schema_development
-
-**Tests**:
-
-- `schema_tests`: 1 fail, 1 pass
 
 ### attribute-invalid-in-library (correction guidance) (examples)
 
@@ -1066,13 +1036,13 @@ Complete index of 273 test cases in the HED test suite.
 
 ### attribute-duplicate-node-unit
 
-**Description**: Units in a unit class are compared exactly as written: units whose names differ only in case (volt and Volt) are different units and a schema may list both, but a unit class that lists the same unit name twice (volt and volt) is a duplicate (reason d).
+**Description**: A unit name appears at most once in a schema, compared exactly as written, whether in one unit class or in two (reason d). A unit class that lists volt twice, or two unit classes that both list volt (with the same conversionFactor or not), fail. Units whose names differ only in case (volt and Volt) are different units and a schema may list both, in one unit class or in two.
 
 **Schema**: any
 
 **Tests**:
 
-- `schema_tests`: 1 fail, 2 pass
+- `schema_tests`: 3 fail, 4 pass
 
 ## SCHEMA_HEADER_INVALID
 
@@ -1107,6 +1077,60 @@ Complete index of 273 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 0 fail, 3 pass
+
+## SCHEMA_HED_ID_INVALID
+
+**File**: `json_test_data/schema_test_data/SCHEMA_HED_ID_INVALID.json`
+
+### schema-hed-id-invalid-changed (correction guidance) (examples)
+
+**Description**: A HED entity has a hedId different from the one it has in the previous released version of the schema (reason d).
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
+
+### schema-hed-id-invalid-duplicate (correction guidance) (examples)
+
+**Description**: Two HED entities of a schema have the same hedId (reason c).
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
+
+### schema-hed-id-invalid-format (correction guidance) (examples)
+
+**Description**: A hedId is not HED\_ followed by a 7-digit integer (reason a).
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
+
+### schema-hed-id-invalid-range (correction guidance) (examples)
+
+**Description**: A hedId is outside the identifier range of the schema the entity belongs to (reason b); the standard schema range is 0010000-0039999.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
+
+### schema-hed-id-invalid-retired (correction guidance) (examples)
+
+**Description**: A HED entity has a retired hedId, one listed under retired_ids in library_data.json (reason e). HED_0011644 was the hedId of uV, removed in 8.5.0.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
 
 ## SCHEMA_LIBRARY_INVALID
 
@@ -1857,20 +1881,6 @@ Complete index of 273 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 9 fail, 1 pass
-
-## SCHEMA_UNIT_AMBIGUOUS
-
-**File**: `json_test_data/schema_test_data/SCHEMA_UNIT_AMBIGUOUS.json`
-
-### schema-unit-ambiguous (warning) (correction guidance) (examples)
-
-**Description**: Two unit classes list the same unit name, or unit names that differ only in case. The schema is valid, but a validator reports a warning.
-
-**Schema**: any **Category**: schema_development
-
-**Tests**:
-
-- `schema_tests`: 2 fail, 2 pass
 
 ## SIDECAR_BRACES_INVALID
 
