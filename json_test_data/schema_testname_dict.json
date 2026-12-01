@@ -118,6 +118,9 @@
     "schema-hed-id-invalid-changed": [
         "SCHEMA_HED_ID_INVALID"
     ],
+    "schema-hed-id-invalid-retired": [
+        "SCHEMA_HED_ID_INVALID"
+    ],
     "library-invalid-bad-name": [
         "SCHEMA_LIBRARY_INVALID"
     ],

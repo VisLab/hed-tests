@@ -1,5 +1,7 @@
 # Unreleased
 
+- SCHEMA_HED_ID_INVALID gains reason e (hed-specification Appendix B, A.1.4.7): new case schema-hed-id-invalid-retired fails a new tag with `HED_0011644`, the retired identifier of `uV` (listed under `retired_ids` in hed-schemas `library_data.json`), and passes it with an unused identifier. hed-python does not yet check retired identifiers.
+
 - New schema error SCHEMA_HED_ID_INVALID (hed-specification Appendix B, A.1.4.7): the three hedId cases move from SCHEMA_ATTRIBUTE_VALUE_INVALID (file `SCHEMA_ATTRIBUTE_VALUE_INVALID_HED_ID.json`) to `SCHEMA_HED_ID_INVALID.json` and are renamed schema-hed-id-invalid-format (reason a), schema-hed-id-invalid-range (b) and schema-hed-id-invalid-changed (d); new case schema-hed-id-invalid-duplicate (c) fails two tags with the same hedId. hed-python still reports these as SCHEMA_ATTRIBUTE_VALUE_INVALID.
 
 - A unit name appears at most once in a schema, in one unit class or in two (hed-specification 3.1.4.4; Appendix B SCHEMA_DUPLICATE_NODE d, which now also covers two unit classes). attribute-duplicate-node-unit fails `volt` listed twice in one class, and `volt` in two classes with the same `conversionFactor` and with `conversionFactor` 1 and 1000; it passes `volt` beside `Volt` in one class, `volt` and `Volt` in two classes, `v` beside `V`, and `volt` and `ohm` in two classes. The SCHEMA_UNIT_AMBIGUOUS warning is removed from the specification, and its test file with it: unit names that differ only in case are different units, in one class or in two.

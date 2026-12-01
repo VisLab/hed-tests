@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 273 test cases in the HED test suite.
+Complete index of 274 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -19,7 +19,7 @@ Complete index of 273 test cases in the HED test suite.
 - [SCHEMA_DEPRECATION_ERROR](#schema-deprecation-error) (7 tests)
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (3 tests)
-- [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (4 tests)
+- [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (23 tests)
 - [SCHEMA_LOAD_FAILED](#schema-load-failed) (46 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
@@ -1115,6 +1115,16 @@ Complete index of 273 test cases in the HED test suite.
 ### schema-hed-id-invalid-range (correction guidance) (examples)
 
 **Description**: A hedId is outside the identifier range of the schema the entity belongs to (reason b); the standard schema range is 0010000-0039999.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
+
+### schema-hed-id-invalid-retired (correction guidance) (examples)
+
+**Description**: A HED entity has a retired hedId, one listed under retired_ids in library_data.json (reason e). HED_0011644 was the hedId of uV, removed in 8.5.0.
 
 **Schema**: any **Category**: schema_development
 

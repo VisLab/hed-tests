@@ -57,7 +57,8 @@
         "schema-hed-id-invalid-format",
         "schema-hed-id-invalid-range",
         "schema-hed-id-invalid-duplicate",
-        "schema-hed-id-invalid-changed"
+        "schema-hed-id-invalid-changed",
+        "schema-hed-id-invalid-retired"
     ],
     "SCHEMA_LIBRARY_INVALID": [
         "library-invalid-bad-name",

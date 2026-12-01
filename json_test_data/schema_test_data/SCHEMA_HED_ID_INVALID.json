@@ -600,5 +600,155 @@
         ]
       }
     }
+  },
+  {
+    "error_code": "SCHEMA_HED_ID_INVALID",
+    "name": "schema-hed-id-invalid-retired",
+    "warning": false,
+    "description": "A HED entity has a retired hedId, one listed under retired_ids in library_data.json (reason e). HED_0011644 was the hedId of uV, removed in 8.5.0.",
+    "schema": "",
+    "error_category": "schema_development",
+    "common_causes": [
+      "Reusing the identifier of a removed entity",
+      "Reusing an identifier withdrawn from a prerelease"
+    ],
+    "explanation": "A hedId is the permanent identifier of a HED entity: HED_ followed by seven digits, inside the range of the schema the entity belongs to, used by one entity only, and kept unchanged in every later release.",
+    "correction_strategy": "Use HED IDs within the allocated range for your schema",
+    "correction_examples": [
+      {
+        "wrong": "'''NewTagWithNewID'''{hedId=HED_0011644}",
+        "correct": "'''NewTagWithNewID'''{hedId=HED_0015001}",
+        "explanation": "A retired identifier is never reused; take an unused one."
+      }
+    ],
+    "correction_patterns": [
+      "Check HED ID range allocations",
+      "Use proper HED ID ranges for schema type",
+      "Avoid reserved or experimental ranges"
+    ],
+    "fix_instructions": [
+      "1. Check HED ID range allocation guidelines",
+      "2. Identify proper range for your schema",
+      "3. Replace out-of-range HED IDs",
+      "4. Verify all HED IDs are within allocated ranges"
+    ],
+    "validation_hints": [
+      "Check HED ID range documentation",
+      "Verify HED ID is within allocated bounds",
+      "Ensure proper schema-specific ranges"
+    ],
+    "specification_reference": "A.1.4.7. hedId",
+    "related_errors": [
+      "SCHEMA_ATTRIBUTE_VALUE_INVALID"
+    ],
+    "definitions": [],
+    "tests": {
+      "schema_tests": {
+        "fails": [
+          [
+            "HED version=\"8.5.0\"",
+            "'''Prologue'''",
+            "!# start schema",
+            "'''NewTagWithNewID'''{hedId=HED_0011644}",
+            "'''Property'''",
+            "* Data-property",
+            "** Data-marker",
+            "*** Temporal-marker",
+            "**** Inset {reserved, topLevelTagGroup}",
+            "**** Offset {reserved, topLevelTagGroup}",
+            "**** Onset {reserved, topLevelTagGroup}",
+            "** Data-value",
+            "*** Spatiotemporal-value",
+            "**** Temporal-value",
+            "***** Delay {reserved, topLevelTagGroup}",
+            "***** Duration {reserved, topLevelTagGroup}",
+            "* Organizational-property",
+            "** Collection {reserved}",
+            "** Condition-variable {reserved}",
+            "** Control-variable {reserved}",
+            "** Def {reserved}",
+            "** Def-expand {reserved}",
+            "** Definition {reserved, topLevelTagGroup}",
+            "** Event-context {reserved, topLevelTagGroup}",
+            "** Event-stream {reserved}",
+            "** Experimental-intertrial {reserved}",
+            "** Experimental-trial {reserved}",
+            "** Indicator-variable {reserved}",
+            "** Recording {reserved}",
+            "** Task {reserved}",
+            "** Time-block {reserved}",
+            "!# end schema",
+            "'''Unit classes'''",
+            "'''Unit modifiers'''",
+            "'''Value classes'''",
+            "'''Schema attributes'''",
+            "* hedId {elementDomain}",
+            "* reserved {tagDomain, boolRange}",
+            "* topLevelTagGroup {tagDomain, boolRange}",
+            "'''Properties'''",
+            "* elementDomain",
+            "* tagDomain",
+            "* boolRange",
+            "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
+            "!# end hed"
+          ]
+        ],
+        "passes": [
+          [
+            "HED version=\"8.5.0\"",
+            "'''Prologue'''",
+            "!# start schema",
+            "'''NewTagWithNewID'''{hedId=HED_0015001}",
+            "'''Property'''",
+            "* Data-property",
+            "** Data-marker",
+            "*** Temporal-marker",
+            "**** Inset {reserved, topLevelTagGroup}",
+            "**** Offset {reserved, topLevelTagGroup}",
+            "**** Onset {reserved, topLevelTagGroup}",
+            "** Data-value",
+            "*** Spatiotemporal-value",
+            "**** Temporal-value",
+            "***** Delay {reserved, topLevelTagGroup}",
+            "***** Duration {reserved, topLevelTagGroup}",
+            "* Organizational-property",
+            "** Collection {reserved}",
+            "** Condition-variable {reserved}",
+            "** Control-variable {reserved}",
+            "** Def {reserved}",
+            "** Def-expand {reserved}",
+            "** Definition {reserved, topLevelTagGroup}",
+            "** Event-context {reserved, topLevelTagGroup}",
+            "** Event-stream {reserved}",
+            "** Experimental-intertrial {reserved}",
+            "** Experimental-trial {reserved}",
+            "** Indicator-variable {reserved}",
+            "** Recording {reserved}",
+            "** Task {reserved}",
+            "** Time-block {reserved}",
+            "!# end schema",
+            "'''Unit classes'''",
+            "'''Unit modifiers'''",
+            "'''Value classes'''",
+            "'''Schema attributes'''",
+            "* hedId {elementDomain}",
+            "* reserved {tagDomain, boolRange}",
+            "* topLevelTagGroup {tagDomain, boolRange}",
+            "'''Properties'''",
+            "* elementDomain",
+            "* tagDomain",
+            "* boolRange",
+            "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
+            "!# end hed"
+          ]
+        ]
+      }
+    }
   }
 ]
