@@ -354,8 +354,7 @@ Complete index of 272 test cases in the HED test suite.
 
 **Tests**:
 
-- `string_tests`: 2 fail, 0 pass
-- `sidecar_tests`: 1 fail, 1 pass
+- `sidecar_tests`: 3 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### definition-invalid-value-case (correction guidance) (examples)
@@ -2454,7 +2453,7 @@ Complete index of 272 test cases in the HED test suite.
 
 **Tests**:
 
-- `string_tests`: 3 fail, 2 pass
+- `string_tests`: 2 fail, 2 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 2 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass

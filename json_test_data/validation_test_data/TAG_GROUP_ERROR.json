@@ -22,9 +22,9 @@
         "correction_strategy": "Ensure required tags are properly grouped according to their attributes",
         "correction_examples": [
             {
-                "wrong": "Definition/Blech, (Red)",
-                "correct": "(Definition/Blech, (Red))",
-                "explanation": "Enclosed Definition tag in required parentheses"
+                "wrong": "Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red)",
+                "correct": "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red))",
+                "explanation": "Enclosed the Def-expand tag and its group in required parentheses"
             },
             {
                 "wrong": "Onset",
@@ -70,8 +70,7 @@
         "tests": {
             "string_tests": {
                 "fails": [
-                    "Definition/Blech, (Red)",
-                    "Def-expand/Acc/4.5 m-per-s^2, (Acceleration/4.5, Red)",
+                    "Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red)",
                     "Duration/3.0 s"
                 ],
                 "passes": [

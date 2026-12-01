@@ -1802,16 +1802,15 @@
             "Definition tag not enclosed in parentheses",
             "Definition appearing in nested groups instead of top-level",
             "Multiple definitions in the same group",
-            "Definition mixed with other content improperly",
             "Using curly braces in definitions"
         ],
-        "explanation": "Definitions must appear in their own top-level tag group containing only the Definition tag and a single inner group with the definition's content. They cannot be nested or mixed with other tags at the top level.",
+        "explanation": "A Definition tag must be in a tag group at the top level of its annotation: not bare, and not inside another group. Each item here breaks only this rule; an annotation that also holds tags other than definitions is reason k (case definition-invalid-beside-other-tags), and a definition in a plain HED string is reason k as well, so this case has no string tests.",
         "correction_strategy": "Ensure definitions are properly structured in top-level groups",
         "correction_examples": [
             {
-                "wrong": "Definition/Apple, (Blue)",
-                "correct": "(Definition/Apple, (Blue))",
-                "explanation": "Enclosed definition in required parentheses"
+                "wrong": "Definition/Apple",
+                "correct": "(Definition/Apple)",
+                "explanation": "Enclosed the Definition tag in a top-level group"
             },
             {
                 "wrong": "(Definition/Apple, (Blue)), ((Definition/Blech, (Red)))",
@@ -1856,10 +1855,7 @@
         ],
         "tests": {
             "string_tests": {
-                "fails": [
-                    "(Definition/Apple, (Blue)), ((Definition/Blech, (Red)))",
-                    "Definition/Blech, (Red)"
-                ],
+                "fails": [],
                 "passes": []
             },
             "sidecar_tests": {
@@ -1867,8 +1863,21 @@
                     {
                         "defs": {
                             "HED": {
-                                "def1": "(Definition/Apple, (Blue)), ((Definition/Blech, (Red)))",
-                                "def2": "Definition/Blech, (Red)"
+                                "def1": "((Definition/Blech, (Red)))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Blue)), ((Definition/Blech, (Red)))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "Definition/Blech"
                             }
                         }
                     }
@@ -1893,8 +1902,7 @@
                         "sidecar": {
                             "defs": {
                                 "HED": {
-                                    "def1": "(Definition/Apple, (Blue)), ((Definition/Blech, (Red)))",
-                                    "def2": "Definition/Blech, (Red)"
+                                    "def1": "(Definition/Apple, (Blue)), ((Definition/Blech, (Red)))"
                                 }
                             }
                         },
@@ -19303,9 +19311,9 @@
         "correction_strategy": "Ensure required tags are properly grouped according to their attributes",
         "correction_examples": [
             {
-                "wrong": "Definition/Blech, (Red)",
-                "correct": "(Definition/Blech, (Red))",
-                "explanation": "Enclosed Definition tag in required parentheses"
+                "wrong": "Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red)",
+                "correct": "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red))",
+                "explanation": "Enclosed the Def-expand tag and its group in required parentheses"
             },
             {
                 "wrong": "Onset",
@@ -19351,8 +19359,7 @@
         "tests": {
             "string_tests": {
                 "fails": [
-                    "Definition/Blech, (Red)",
-                    "Def-expand/Acc/4.5 m-per-s^2, (Acceleration/4.5, Red)",
+                    "Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red)",
                     "Duration/3.0 s"
                 ],
                 "passes": [
