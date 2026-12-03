@@ -1,0 +1,29 @@
+HED version="20.0.0" library="testclash" withStandard="8.5.0" unmerged="True"
+
+'''Prologue'''
+testclash 20.0.0 partners with standard schema 8.5.0. Change from 19.0.0: deletes the auxMod probe and adds the unit class auxOtherUnits with a copy of the testaux unit bigauxunit (major bump: unit modifier deleted). Probe difference vs testaux 1.0.0: bigauxunit is a unit of auxOtherUnits here and of auxUnits there (the unit class is the parent of a unit, so the ancestor paths differ).
+
+!# start schema
+
+'''Clash-tag''' <nowiki>[The constant testclash scaffold tag.]</nowiki>
+* Clash-one <nowiki>[The first scaffold child of Clash-tag.]</nowiki>
+* Clash-two <nowiki>[The second scaffold child of Clash-tag.]</nowiki>
+
+!# end schema
+
+'''Unit classes'''
+* auxOtherUnits <nowiki>{defaultUnits=bigauxunit}[A unit class of testclash that lists a unit of the testaux unit class auxUnits.]</nowiki>
+** bigauxunit <nowiki>{conversionFactor=1000.0}[A larger unit of the auxUnits unit class.]</nowiki>
+
+'''Unit modifiers'''
+
+'''Value classes'''
+
+'''Schema attributes'''
+
+'''Properties'''
+
+'''Epilogue'''
+Part of the hed-tests test schema set. See json_test_data/test_schemas/README.md for the loading convention.
+
+!# end hed

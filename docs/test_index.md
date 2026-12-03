@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 274 test cases in the HED test suite.
+Complete index of 276 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -21,7 +21,7 @@ Complete index of 274 test cases in the HED test suite.
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (3 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (23 tests)
-- [SCHEMA_LOAD_FAILED](#schema-load-failed) (46 tests)
+- [SCHEMA_LOAD_FAILED](#schema-load-failed) (48 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
 - [SCHEMA_SECTION_MISSING](#schema-section-missing) (1 test)
@@ -1420,6 +1420,16 @@ Complete index of 274 test cases in the HED test suite.
 
 - `string_tests`: 2 fail, 0 pass
 
+### aux-shared-unit-in-different-unit-class (correction guidance) (examples)
+
+**Description**: A unit shared by two library schemas must be in a unit class of the same name in each.
+
+**Schema**: testaux_1.0.0, testclash_20.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
 ### aux-unit-attribute-conflict (correction guidance) (examples)
 
 **Description**: Library schemas sharing a unit must give it identical attribute values.
@@ -1725,6 +1735,16 @@ Complete index of 274 test cases in the HED test suite.
 **Description**: Two libraries may declare the same element when the declarations are identical.
 
 **Schema**: testconflict_2.0.0, testclash_1.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### shared-element-different-hed-id-compatible (correction guidance) (examples)
+
+**Description**: Two libraries may share an element whose hedId values differ, because hedId is not compared.
+
+**Schema**: testconflict_2.0.0, testclash_21.0.0 **Category**: schema
 
 **Tests**:
 

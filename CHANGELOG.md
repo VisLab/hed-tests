@@ -1,5 +1,9 @@
 # Unreleased
 
+- SCHEMA_LOAD_FAILED, two element compatibility cases (hed-specification 3.1.2.4). aux-shared-unit-in-different-unit-class: testclash 20.0.0 lists the testaux unit `bigauxunit` in its own unit class `auxOtherUnits`, and testaux lists it in `auxUnits`; the unit class is the parent of a unit, so `["testaux_1.0.0", "testclash_20.0.0"]` fails to load. shared-element-different-hed-id-compatible: testclash 21.0.0 gives `Shared-item` a `hedId` that testconflict 2.0.0 does not have; `hedId`, like `inLibrary`, is not compared, so `["testconflict_2.0.0", "testclash_21.0.0"]` loads. New test schemas testclash 20.0.0 and 21.0.0.
+
+- A partnered library schema that has a schema element or schema attribute with the name of one of its standard schema partner cannot be loaded (hed-specification 3.1.2.4, Standard partner row; 7.4.1). The six SCHEMA_LIBRARY_INVALID reason i cases (library-invalid-duplicate-unit, -unit-class, -standard-tag, -value-class, -schema-attribute and -unit-modifier) accept SCHEMA_LOAD_FAILED as an alternative code.
+
 - SCHEMA_HED_ID_INVALID gains reason e (hed-specification Appendix B, A.1.4.7): new case schema-hed-id-invalid-retired fails a new tag with `HED_0011644`, the retired identifier of `uV` (listed under `retired_ids` in hed-schemas `library_data.json`), and passes it with an unused identifier. hed-python does not yet check retired identifiers.
 
 - New schema error SCHEMA_HED_ID_INVALID (hed-specification Appendix B, A.1.4.7): the three hedId cases move from SCHEMA_ATTRIBUTE_VALUE_INVALID (file `SCHEMA_ATTRIBUTE_VALUE_INVALID_HED_ID.json`) to `SCHEMA_HED_ID_INVALID.json` and are renamed schema-hed-id-invalid-format (reason a), schema-hed-id-invalid-range (b) and schema-hed-id-invalid-changed (d); new case schema-hed-id-invalid-duplicate (c) fails two tags with the same hedId. hed-python still reports these as SCHEMA_ATTRIBUTE_VALUE_INVALID.
