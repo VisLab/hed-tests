@@ -297,6 +297,9 @@
     "shared-element-compatible-across-libraries": [
         "SCHEMA_LOAD_FAILED"
     ],
+    "shared-element-different-hed-id-compatible": [
+        "SCHEMA_LOAD_FAILED"
+    ],
     "same-library-two-incompatible-versions": [
         "SCHEMA_LOAD_FAILED"
     ],
@@ -343,6 +346,9 @@
         "SCHEMA_LOAD_FAILED"
     ],
     "aux-unit-modifier-conflict": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "aux-shared-unit-in-different-unit-class": [
         "SCHEMA_LOAD_FAILED"
     ],
     "conflicting-libraries-in-separate-namespaces": [

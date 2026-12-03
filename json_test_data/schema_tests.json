@@ -6493,6 +6493,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "alt_codes": [
+            "SCHEMA_LOAD_FAILED"
+        ],
         "name": "library-invalid-duplicate-unit",
         "warning": false,
         "description": "A library schema defines elements that duplicate entries already in the base standard schema.",
@@ -6550,6 +6553,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "alt_codes": [
+            "SCHEMA_LOAD_FAILED"
+        ],
         "name": "library-invalid-duplicate-unit-class",
         "warning": false,
         "description": "An unmerged partnered library schema redeclares a unit class of its standard schema partner with a description or attributes instead of naming it only to add units.",
@@ -6646,6 +6652,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "alt_codes": [
+            "SCHEMA_LOAD_FAILED"
+        ],
         "name": "library-invalid-duplicate-standard-tag",
         "warning": false,
         "description": "An unmerged library schema declares a tag whose name already exists in its standard schema partner.",
@@ -6716,6 +6725,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "alt_codes": [
+            "SCHEMA_LOAD_FAILED"
+        ],
         "name": "library-invalid-duplicate-value-class",
         "warning": false,
         "description": "An unmerged partnered library schema declares a value class whose name already exists in its standard schema partner.",
@@ -6787,6 +6799,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "alt_codes": [
+            "SCHEMA_LOAD_FAILED"
+        ],
         "name": "library-invalid-duplicate-schema-attribute",
         "warning": false,
         "description": "An unmerged partnered library schema declares a schema attribute whose name already exists in its standard schema partner.",
@@ -6858,6 +6873,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "alt_codes": [
+            "SCHEMA_LOAD_FAILED"
+        ],
         "name": "library-invalid-duplicate-unit-modifier",
         "warning": false,
         "description": "An unmerged partnered library schema declares a unit modifier whose name already exists in its standard schema partner.",

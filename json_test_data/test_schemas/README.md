@@ -54,10 +54,12 @@ this folder by cache-convention file name.
   library, identical except for one controlled difference. Versions 1.0.0
   through 12.0.0 probe tag elements shared with testconflict 2.x (attribute
   value, description, ancestor path, placeholder child, rooted anchor, or a
-  shared-hierarchy variation); versions 13.0.0 and later probe auxiliary
+  shared-hierarchy variation); versions 13.0.0 through 20.0.0 probe auxiliary
   elements shared with testaux 1.0.0 (unit class, unit, unit modifier, value
-  class, or schema attribute). One conflict per version, so each load test
-  isolates a single rule.
+  class, or schema attribute; 20.0.0 lists a testaux unit in another unit
+  class); version 21.0.0 probes a `Shared-item` that differs from
+  testconflict's only in its `hedId`. One conflict per version, so each load
+  test isolates a single rule.
 - **testminimal** - a third library name with an unchanging vocabulary:
   unpartnered 1.0.0, 2.0.0 partnered with 8.4.0, and 2.1.0 partnered with
   8.5.0, for the mismatched-partner and multi-library cases.

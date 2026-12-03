@@ -288,6 +288,7 @@
         "element-conflict-ancestor-path",
         "element-conflict-placeholder-child",
         "shared-element-compatible-across-libraries",
+        "shared-element-different-hed-id-compatible",
         "same-library-two-incompatible-versions",
         "element-conflict-rooted-vs-top-level",
         "element-conflict-rooted-different-anchors",
@@ -304,6 +305,7 @@
         "aux-schema-attribute-property-conflict",
         "aux-schema-attribute-description-conflict",
         "aux-unit-modifier-conflict",
+        "aux-shared-unit-in-different-unit-class",
         "conflicting-libraries-in-separate-namespaces",
         "same-library-two-versions-in-separate-namespaces"
     ],

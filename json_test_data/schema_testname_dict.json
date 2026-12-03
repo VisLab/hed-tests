@@ -143,22 +143,28 @@
         "SCHEMA_LIBRARY_INVALID"
     ],
     "library-invalid-duplicate-unit": [
-        "SCHEMA_LIBRARY_INVALID"
+        "SCHEMA_LIBRARY_INVALID",
+        "SCHEMA_LOAD_FAILED"
     ],
     "library-invalid-duplicate-unit-class": [
-        "SCHEMA_LIBRARY_INVALID"
+        "SCHEMA_LIBRARY_INVALID",
+        "SCHEMA_LOAD_FAILED"
     ],
     "library-invalid-duplicate-standard-tag": [
-        "SCHEMA_LIBRARY_INVALID"
+        "SCHEMA_LIBRARY_INVALID",
+        "SCHEMA_LOAD_FAILED"
     ],
     "library-invalid-duplicate-value-class": [
-        "SCHEMA_LIBRARY_INVALID"
+        "SCHEMA_LIBRARY_INVALID",
+        "SCHEMA_LOAD_FAILED"
     ],
     "library-invalid-duplicate-schema-attribute": [
-        "SCHEMA_LIBRARY_INVALID"
+        "SCHEMA_LIBRARY_INVALID",
+        "SCHEMA_LOAD_FAILED"
     ],
     "library-invalid-duplicate-unit-modifier": [
-        "SCHEMA_LIBRARY_INVALID"
+        "SCHEMA_LIBRARY_INVALID",
+        "SCHEMA_LOAD_FAILED"
     ],
     "library-invalid-rooted-in-unpartnered": [
         "SCHEMA_LIBRARY_INVALID"

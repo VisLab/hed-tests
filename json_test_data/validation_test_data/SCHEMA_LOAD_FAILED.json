@@ -1139,6 +1139,39 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
+        "name": "shared-element-different-hed-id-compatible",
+        "description": "Two libraries may share an element whose hedId values differ, because hedId is not compared.",
+        "warning": false,
+        "schema": ["testconflict_2.0.0", "testclash_21.0.0"],
+        "error_category": "schema",
+        "explanation": "This combination loads. Both libraries declare the top-level tag Shared-item with the same description, the same attributes, the same position, and no placeholder child, but testclash_21.0.0 gives it a hedId and testconflict does not. Each library assigns hedId values from its own range, so a shared element necessarily has a different hedId in each library; like inLibrary, hedId is excluded from the comparison, and the load succeeds.",
+        "common_causes": [
+            "Believing that a shared element must have the same hedId in every library"
+        ],
+        "correction_strategy": "No correction needed; a shared element may have a different hedId in each library as long as everything else is identical.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testconflict_2.0.0\", \"testclash_3.0.0\"]",
+                "correct": "[\"testconflict_2.0.0\", \"testclash_21.0.0\"]",
+                "explanation": "testclash_3.0.0's shared element differs in description and cannot merge; testclash_21.0.0's differs only in hedId and can."
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "related_errors": ["SCHEMA_LIBRARY_INVALID", "SCHEMA_DUPLICATE_NODE"],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Shared-item, Clash-one",
+                    "Red"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
         "name": "same-library-two-incompatible-versions",
         "description": "Two versions of the same library cannot appear in one merge group, even when they differ only by a patch-level change such as a revised element description.",
         "warning": false,
@@ -1759,6 +1792,45 @@
                 "wrong": "[\"testaux_1.0.0\", \"testclash_19.0.0\"]",
                 "correct": "[\"testaux_1.0.0\", \"cl:testclash_19.0.0\"]",
                 "explanation": "In separate namespaces the two auxMod declarations never meet, so no compatibility check applies."
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "related_errors": ["SCHEMA_LIBRARY_INVALID", "SCHEMA_DUPLICATE_NODE"],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red",
+                    "Blue"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "aux-shared-unit-in-different-unit-class",
+        "description": "A unit shared by two library schemas must be in a unit class of the same name in each.",
+        "warning": false,
+        "schema": ["testaux_1.0.0", "testclash_20.0.0"],
+        "error_category": "schema",
+        "explanation": "The unit class of a unit is its parent, and a shared element must have the same ancestor path in each schema. testaux lists the unit bigauxunit in the unit class auxUnits, while testclash_20.0.0 lists bigauxunit, with the same attributes and description, in its own unit class auxOtherUnits. The shared unit has different parents, so the elements are incompatible and the load fails.",
+        "common_causes": [
+            "Moving a unit to another unit class in one library but not in its counterpart",
+            "Two libraries reusing a unit name for units of different quantities"
+        ],
+        "correction_strategy": "List the shared unit in the same unit class in every library, rename one of the units, or load the libraries in separate namespaces.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testaux_1.0.0\", \"testclash_20.0.0\"]",
+                "correct": "[\"testaux_1.0.0\", \"testclash_13.0.0\"]",
+                "explanation": "testclash_13.0.0 lists bigauxunit in auxUnits, as testaux does, so the shared unit is compatible."
+            },
+            {
+                "wrong": "[\"testaux_1.0.0\", \"testclash_20.0.0\"]",
+                "correct": "[\"testaux_1.0.0\", \"cl:testclash_20.0.0\"]",
+                "explanation": "In separate namespaces the two bigauxunit declarations never meet, so no compatibility check applies."
             }
         ],
         "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",

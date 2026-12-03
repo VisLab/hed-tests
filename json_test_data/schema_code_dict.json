@@ -85,6 +85,14 @@
         "library-invalid-reserved-name",
         "library-invalid-rooted-under-reserved"
     ],
+    "SCHEMA_LOAD_FAILED": [
+        "library-invalid-duplicate-unit",
+        "library-invalid-duplicate-unit-class",
+        "library-invalid-duplicate-standard-tag",
+        "library-invalid-duplicate-value-class",
+        "library-invalid-duplicate-schema-attribute",
+        "library-invalid-duplicate-unit-modifier"
+    ],
     "SCHEMA_MISSING_EXTRA": [
         "schema-missing-extra"
     ],
