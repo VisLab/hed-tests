@@ -447,6 +447,9 @@
     "tag-expression-repeated-onsets-equal-as-numbers": [
         "TAG_EXPRESSION_REPEATED"
     ],
+    "tag-expression-repeated-delay-at-delayed-time": [
+        "TAG_EXPRESSION_REPEATED"
+    ],
     "tag-expression-repeated-na-onset-row": [
         "TAG_EXPRESSION_REPEATED"
     ],

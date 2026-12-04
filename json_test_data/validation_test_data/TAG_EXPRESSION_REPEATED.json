@@ -741,6 +741,163 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "name": "tag-expression-repeated-delay-at-delayed-time",
+        "description": "A Delay group is validated at its delayed time, the time of its row plus the delay, as its inner group without the Delay tag. The inner group joins the event marker of any rows at that time, so a group that is also in one of those rows, or in another Delay group that lands at the same time, is repeated.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "semantic",
+        "common_causes": [
+            "Annotating a delayed event with a Delay group in one row and again in the row at the time it happens",
+            "Two Delay groups in different rows whose delayed times are the same",
+            "Assuming that a Delay group is checked only against the row it is written in"
+        ],
+        "explanation": "In a timeline table a group that contains Delay is validated as though it were in a row at the delayed time. What is placed there is the group without Delay: for a group whose only reserved tag is Delay, its inner group, so (Delay/2 s, (Red)) in a row at time 1.0 is validated as (Red) at time 3.0. If the table has rows at the delayed time (times that differ by no more than 1e-9 seconds are equal), the inner group is joined with their annotations and checked as one annotation. If there is no row at that time, the groups delayed to that time form an event marker of their own and are checked together. The group is moved, not copied: it takes no part in the checks of the event marker of its own row. No row is added to the table.",
+        "correction_strategy": "Describe the delayed event once: either in a Delay group or in the row at the time it happens, not both",
+        "correction_examples": [
+            {
+                "wrong": "Rows: 1.0 (Delay/2 s, (Red)); 3.0 (Red)",
+                "correct": "Rows: 1.0 (Delay/2 s, (Red)); 3.0 (Blue)",
+                "explanation": "The delayed group is checked at time 3.0 as (Red); the row at 3.0 no longer holds the same group"
+            },
+            {
+                "wrong": "Rows: 1.0 (Delay/2 s, (Red)); 2.0 (Delay/1 s, (Red))",
+                "correct": "Rows: 1.0 (Delay/2 s, (Red)); 2.0 (Delay/2 s, (Red))",
+                "explanation": "Both groups landed at time 3.0; with a different delay the second lands at 4.0 and is a separate event marker"
+            }
+        ],
+        "correction_patterns": [
+            "Compute the delayed time of every Delay group before looking for repeated expressions",
+            "Keep each group once among the rows and delayed groups of one event marker"
+        ],
+        "fix_instructions": [
+            "1. For each Delay group, add its delay to the onset of its row",
+            "2. Find the rows and the other Delay groups at that time",
+            "3. Remove the group that is repeated there, or correct the delay or the onset"
+        ],
+        "validation_hints": [
+            "(Delay/2 s, (Red)) at onset 1.0 is checked as (Red) at time 3.0",
+            "A Delay group is not checked against the other annotations of its own row",
+            "Times that differ by no more than 1e-9 seconds are the same time"
+        ],
+        "specification_reference": "3.2.8.4. Duration and Delay; 3.2.10.4. Table-level processing",
+        "related_errors": [
+            "TAG_NOT_UNIQUE",
+            "TEMPORAL_TAG_ERROR"
+        ],
+        "tests": {
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ],
+                        [
+                            "3.0",
+                            0,
+                            "(Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ],
+                        [
+                            "2.0",
+                            0,
+                            "(Delay/1 s, (Red))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ],
+                        [
+                            "3.0000000001",
+                            0,
+                            "(Red)"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ],
+                        [
+                            "5.0",
+                            0,
+                            "(Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Red), (Delay/2 s, (Red))"
+                        ],
+                        [
+                            "5.0",
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ],
+                        [
+                            "3.0",
+                            0,
+                            "(Blue)"
+                        ]
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_EXPRESSION_REPEATED",
+        "alt_codes": [],
         "name": "tag-expression-repeated-na-onset-row",
         "description": "A tag is repeated in the assembled annotation of a row whose onset is n/a.",
         "warning": false,

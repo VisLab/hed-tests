@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 278 test cases in the HED test suite.
+Complete index of 279 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -30,7 +30,7 @@ Complete index of 278 test cases in the HED test suite.
 - [SIDECAR_KEY_MISSING](#sidecar-key-missing) (2 tests)
 - [TABULAR_INVALID](#tabular-invalid) (6 tests)
 - [TAG_EMPTY](#tag-empty) (3 tests)
-- [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (11 tests)
+- [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (12 tests)
 - [TAG_EXTENDED](#tag-extended) (1 test)
 - [TAG_EXTENSION_INVALID](#tag-extension-invalid) (9 tests)
 - [TAG_GROUP_ERROR](#tag-group-error) (8 tests)
@@ -2202,6 +2202,16 @@ Complete index of 278 test cases in the HED test suite.
 
 - `sidecar_tests`: 2 fail, 2 pass
 - `combo_tests`: 1 fail, 1 pass
+
+### tag-expression-repeated-delay-at-delayed-time (correction guidance) (examples)
+
+**Description**: A Delay group is validated at its delayed time, the time of its row plus the delay, as its inner group without the Delay tag. The inner group joins the event marker of any rows at that time, so a group that is also in one of those rows, or in another Delay group that lands at the same time, is repeated.
+
+**Schema**: 8.5.0 **Category**: semantic
+
+**Tests**:
+
+- `event_tests`: 3 fail, 3 pass
 
 ### tag-expression-repeated-hed-column-reference (correction guidance) (examples)
 
