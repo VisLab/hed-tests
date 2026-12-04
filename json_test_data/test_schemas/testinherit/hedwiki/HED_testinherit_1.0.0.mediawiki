@@ -1,0 +1,31 @@
+HED version="1.0.0" library="testinherit" withStandard="8.5.0" unmerged="True"
+
+'''Prologue'''
+testinherit 1.0.0 is the inherited-attributes library of the hed-tests test schema set, partnered with standard schema 8.5.0. No released schema has a tag with the unique or topLevelTagGroup attribute that has a child other than a placeholder, so this library supplies them: Uniq-thing (unique) with child Uniq-child and sibling Uniq-thing-other, Top-thing (topLevelTagGroup) with child Top-child, and the unrelated Top-other (topLevelTagGroup). First version, so there is no change from a predecessor.
+
+!# start schema
+
+'''Inherit-item''' <nowiki>[The testinherit scaffold tag.]</nowiki>
+* Uniq-thing <nowiki>{unique}[A tag with the unique attribute that has a child.]</nowiki>
+** Uniq-child <nowiki>[A child of Uniq-thing, which inherits unique.]</nowiki>
+* Uniq-thing-other <nowiki>[A sibling of Uniq-thing whose name begins with its name. It is not unique.]</nowiki>
+* Top-thing <nowiki>{topLevelTagGroup}[A tag with the topLevelTagGroup attribute that has a child.]</nowiki>
+** Top-child <nowiki>[A child of Top-thing, which inherits topLevelTagGroup.]</nowiki>
+* Top-other <nowiki>{topLevelTagGroup}[A second tag with the topLevelTagGroup attribute, unrelated to Top-thing.]</nowiki>
+
+!# end schema
+
+'''Unit classes'''
+
+'''Unit modifiers'''
+
+'''Value classes'''
+
+'''Schema attributes'''
+
+'''Properties'''
+
+'''Epilogue'''
+Part of the hed-tests test schema set. See json_test_data/test_schemas/README.md for the loading convention.
+
+!# end hed

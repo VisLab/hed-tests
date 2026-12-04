@@ -75,6 +75,17 @@ this folder by cache-convention file name.
   `auxMod` to modify; it is used by the ELEMENT_DEPRECATED case
   `element-deprecated-unit`, because no released standard schema has a
   deprecated unit or unit modifier that an annotation can use.
+- **testinherit** - the inherited-attributes library. Version 1.0.0,
+  partnered with 8.5.0, has under its scaffold tag `Inherit-item` the
+  tag `Uniq-thing` (`unique`) with child `Uniq-child` and the sibling
+  `Uniq-thing-other`, whose name begins with the name of the unique tag,
+  and the tags `Top-thing` (`topLevelTagGroup`) with child `Top-child`
+  and `Top-other` (`topLevelTagGroup`). It is used by the TAG_NOT_UNIQUE
+  case `tag-not-unique-descendant` and the TAG_GROUP_ERROR cases
+  `tag-group-error-inherited-not-top-level` and
+  `tag-group-error-multiple-top-level-tags-inherited`, because no
+  released schema has a `unique` or `topLevelTagGroup` tag with a child
+  other than a placeholder.
 
 Each version's prologue states its role and the semver level of its change
 from the predecessor.

@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<HED version="1.0.0" library="testinherit" withStandard="8.5.0" unmerged="True">
+   <prologue>testinherit 1.0.0 is the inherited-attributes library of the hed-tests test schema set, partnered with standard schema 8.5.0. No released schema has a tag with the unique or topLevelTagGroup attribute that has a child other than a placeholder, so this library supplies them: Uniq-thing (unique) with child Uniq-child and sibling Uniq-thing-other, Top-thing (topLevelTagGroup) with child Top-child, and the unrelated Top-other (topLevelTagGroup). First version, so there is no change from a predecessor.</prologue>
+   <schema>
+      <node>
+         <name>Inherit-item</name>
+         <description>The testinherit scaffold tag.</description>
+         <node>
+            <name>Uniq-thing</name>
+            <description>A tag with the unique attribute that has a child.</description>
+            <attribute>
+               <name>unique</name>
+            </attribute>
+            <node>
+               <name>Uniq-child</name>
+               <description>A child of Uniq-thing, which inherits unique.</description>
+            </node>
+         </node>
+         <node>
+            <name>Uniq-thing-other</name>
+            <description>A sibling of Uniq-thing whose name begins with its name. It is not unique.</description>
+         </node>
+         <node>
+            <name>Top-thing</name>
+            <description>A tag with the topLevelTagGroup attribute that has a child.</description>
+            <attribute>
+               <name>topLevelTagGroup</name>
+            </attribute>
+            <node>
+               <name>Top-child</name>
+               <description>A child of Top-thing, which inherits topLevelTagGroup.</description>
+            </node>
+         </node>
+         <node>
+            <name>Top-other</name>
+            <description>A second tag with the topLevelTagGroup attribute, unrelated to Top-thing.</description>
+            <attribute>
+               <name>topLevelTagGroup</name>
+            </attribute>
+         </node>
+      </node>
+   </schema>
+   <unitClassDefinitions/>
+   <unitModifierDefinitions/>
+   <valueClassDefinitions/>
+   <schemaAttributeDefinitions/>
+   <propertyDefinitions/>
+   <epilogue>Part of the hed-tests test schema set. See json_test_data/test_schemas/README.md for the loading convention.</epilogue>
+   <schemaSources/>
+   <schemaPrefixes/>
+   <externalAnnotations/>
+</HED>
