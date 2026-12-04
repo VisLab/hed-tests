@@ -447,6 +447,9 @@
     "tag-expression-repeated-onsets-equal-as-numbers": [
         "TAG_EXPRESSION_REPEATED"
     ],
+    "tag-expression-repeated-delay-at-delayed-time": [
+        "TAG_EXPRESSION_REPEATED"
+    ],
     "tag-expression-repeated-na-onset-row": [
         "TAG_EXPRESSION_REPEATED"
     ],
@@ -526,6 +529,12 @@
     "tag-group-error-event-context-braces": [
         "TAG_GROUP_ERROR",
         "SIDECAR_BRACES_INVALID"
+    ],
+    "tag-group-error-event-context-def-expand": [
+        "TAG_GROUP_ERROR"
+    ],
+    "tag-group-error-event-context-no-timeline": [
+        "TAG_GROUP_ERROR"
     ],
     "tag-invalid-in-schema": [
         "TAG_INVALID",

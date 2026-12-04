@@ -16464,6 +16464,163 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "name": "tag-expression-repeated-delay-at-delayed-time",
+        "description": "A Delay group is validated at its delayed time, the time of its row plus the delay, as its inner group without the Delay tag. The inner group joins the event marker of any rows at that time, so a group that is also in one of those rows, or in another Delay group that lands at the same time, is repeated.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "semantic",
+        "common_causes": [
+            "Annotating a delayed event with a Delay group in one row and again in the row at the time it happens",
+            "Two Delay groups in different rows whose delayed times are the same",
+            "Assuming that a Delay group is checked only against the row it is written in"
+        ],
+        "explanation": "In a timeline table a group that contains Delay is validated as though it were in a row at the delayed time. What is placed there is the group without Delay: for a group whose only reserved tag is Delay, its inner group, so (Delay/2 s, (Red)) in a row at time 1.0 is validated as (Red) at time 3.0. If the table has rows at the delayed time (times that differ by no more than 1e-9 seconds are equal), the inner group is joined with their annotations and checked as one annotation. If there is no row at that time, the groups delayed to that time form an event marker of their own and are checked together. The group is moved, not copied: it takes no part in the checks of the event marker of its own row. No row is added to the table.",
+        "correction_strategy": "Describe the delayed event once: either in a Delay group or in the row at the time it happens, not both",
+        "correction_examples": [
+            {
+                "wrong": "Rows: 1.0 (Delay/2 s, (Red)); 3.0 (Red)",
+                "correct": "Rows: 1.0 (Delay/2 s, (Red)); 3.0 (Blue)",
+                "explanation": "The delayed group is checked at time 3.0 as (Red); the row at 3.0 no longer holds the same group"
+            },
+            {
+                "wrong": "Rows: 1.0 (Delay/2 s, (Red)); 2.0 (Delay/1 s, (Red))",
+                "correct": "Rows: 1.0 (Delay/2 s, (Red)); 2.0 (Delay/2 s, (Red))",
+                "explanation": "Both groups landed at time 3.0; with a different delay the second lands at 4.0 and is a separate event marker"
+            }
+        ],
+        "correction_patterns": [
+            "Compute the delayed time of every Delay group before looking for repeated expressions",
+            "Keep each group once among the rows and delayed groups of one event marker"
+        ],
+        "fix_instructions": [
+            "1. For each Delay group, add its delay to the onset of its row",
+            "2. Find the rows and the other Delay groups at that time",
+            "3. Remove the group that is repeated there, or correct the delay or the onset"
+        ],
+        "validation_hints": [
+            "(Delay/2 s, (Red)) at onset 1.0 is checked as (Red) at time 3.0",
+            "A Delay group is not checked against the other annotations of its own row",
+            "Times that differ by no more than 1e-9 seconds are the same time"
+        ],
+        "specification_reference": "3.2.8.4. Duration and Delay; 3.2.10.4. Table-level processing",
+        "related_errors": [
+            "TAG_NOT_UNIQUE",
+            "TEMPORAL_TAG_ERROR"
+        ],
+        "tests": {
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ],
+                        [
+                            "3.0",
+                            0,
+                            "(Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ],
+                        [
+                            "2.0",
+                            0,
+                            "(Delay/1 s, (Red))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ],
+                        [
+                            "3.0000000001",
+                            0,
+                            "(Red)"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ],
+                        [
+                            "5.0",
+                            0,
+                            "(Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Red), (Delay/2 s, (Red))"
+                        ],
+                        [
+                            "5.0",
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ],
+                        [
+                            "3.0",
+                            0,
+                            "(Blue)"
+                        ]
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_EXPRESSION_REPEATED",
+        "alt_codes": [],
         "name": "tag-expression-repeated-na-onset-row",
         "description": "A tag is repeated in the assembled annotation of a row whose onset is n/a.",
         "warning": false,
@@ -20731,6 +20888,325 @@
                                 "face",
                                 "x",
                                 "Green"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_GROUP_ERROR",
+        "alt_codes": [],
+        "name": "tag-group-error-event-context-def-expand",
+        "description": "An `Event-context` group contains a `Def-expand` group at any level (Appendix B TAG_GROUP_ERROR f). A tool that generates an `Event-context` entry replaces each `Def-expand` group of the process by its `Def` tag.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Copying an Onset or Duration group that uses Def-expand into an Event-context entry without replacing it by Def",
+            "Hand-written Event-context groups"
+        ],
+        "explanation": "An Event-context entry refers to a definition by its Def tag only. A Def-expand group anywhere in an Event-context group is an error; the equivalent Def tag is valid.",
+        "correction_strategy": "Replace each Def-expand group in the Event-context group by its Def tag",
+        "correction_examples": [
+            {
+                "wrong": "(Event-context, ((Def-expand/MyColor, (Label/Pie))))",
+                "correct": "(Event-context, ((Def/MyColor)))",
+                "explanation": "The Def-expand group is replaced by its Def tag"
+            }
+        ],
+        "correction_patterns": [
+            "Write Def/name in Event-context entries, never (Def-expand/name, (...))",
+            "Let tools generate Event-context groups rather than writing them by hand"
+        ],
+        "fix_instructions": [
+            "1. Find every Def-expand group inside the Event-context group, at any level",
+            "2. Replace each by the Def tag of the same name and value"
+        ],
+        "validation_hints": [
+            "The check applies at every level of the Event-context group, not only its top level",
+            "Def-expand outside an Event-context group is not affected",
+            "Entries may carry their start as (Label/Initiation-time, Time-value/x)"
+        ],
+        "specification_reference": "3.2.8.5. The Event-context tag; Appendix B TAG_GROUP_ERROR f",
+        "related_errors": [
+            "TAG_GROUP_ERROR",
+            "DEF_EXPAND_INVALID"
+        ],
+        "definitions": [
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "(Event-context, ((Def-expand/MyColor, (Label/Pie))))",
+                    "(Event-context, (Red, ((Def-expand/MyColor, (Label/Pie)), (Label/Initiation-time, Time-value/1.0 s))))"
+                ],
+                "passes": [
+                    "(Event-context, ((Def/MyColor)))",
+                    "(Event-context, ((Def/MyColor, (Label/Initiation-time, Time-value/1.0 s)), ((Red), (Label/Initiation-time, Time-value/2.5 s))))"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "code1": "(Event-context, ((Def-expand/MyColor, (Label/Pie))))"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "code1": "(Event-context, (Red, ((Def-expand/MyColor, (Label/Pie)), (Label/Initiation-time, Time-value/1.0 s))))"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "code1": "(Event-context, ((Def/MyColor)))",
+                                "code2": "(Event-context, ((Def/MyColor, (Label/Initiation-time, Time-value/1.0 s)), ((Red), (Label/Initiation-time, Time-value/2.5 s))))"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Event-context, ((Def-expand/MyColor, (Label/Pie))))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Event-context, (Red, ((Def-expand/MyColor, (Label/Pie)), (Label/Initiation-time, Time-value/1.0 s))))"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Event-context, ((Def/MyColor)))"
+                        ],
+                        [
+                            5.5,
+                            0,
+                            "(Event-context, ((Def/MyColor, (Label/Initiation-time, Time-value/1.0 s)), ((Red), (Label/Initiation-time, Time-value/2.5 s))))"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "code1": "(Event-context, ((Def-expand/MyColor, (Label/Pie))))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "code1",
+                                "Red"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "code1": "(Event-context, ((Def/MyColor)))",
+                                    "code2": "(Event-context, ((Def/MyColor, (Label/Initiation-time, Time-value/1.0 s)), ((Red), (Label/Initiation-time, Time-value/2.5 s))))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "code1",
+                                "Red"
+                            ],
+                            [
+                                5.5,
+                                0,
+                                "code2",
+                                "Blue"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_GROUP_ERROR",
+        "alt_codes": [],
+        "name": "tag-group-error-event-context-no-timeline",
+        "description": "An `Event-context` tag appears in an annotation for a table without an `onset` or equivalent column (Appendix B TAG_GROUP_ERROR g). `Event-context` is timeline-only (`requiresTimeline` in reserved_tags.json); the same group passes in a table with an `onset` column.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "context",
+        "common_causes": [
+            "Event-context written in a descriptor table such as participants.tsv",
+            "Copying generated annotations into a table without an onset column"
+        ],
+        "explanation": "An Event-context group lists the event processes ongoing at an event marker, which only a timeline table has. In a table without an onset column there is no timeline, so an Event-context group is an error.",
+        "correction_strategy": "Remove the Event-context group from the descriptor table",
+        "correction_examples": [
+            {
+                "wrong": "Table without onset: (Event-context, ((Red)))",
+                "correct": "Table without onset: Red",
+                "explanation": "The Event-context group is removed"
+            }
+        ],
+        "correction_patterns": [
+            "Use Event-context only in timeline tables",
+            "Let tools generate Event-context groups at analysis time"
+        ],
+        "fix_instructions": [
+            "1. Check whether the table has an onset column",
+            "2. If it does not, remove every Event-context group"
+        ],
+        "validation_hints": [
+            "Reported with the row's code from reserved_tags.json, TAG_GROUP_ERROR, not TEMPORAL_TAG_ERROR",
+            "String and sidecar tests alone have no table and are not affected"
+        ],
+        "specification_reference": "3.2.8. Reserved tags (Event-context row, Timeline only); 3.2.8.5. The Event-context tag; Appendix B TAG_GROUP_ERROR g",
+        "related_errors": [
+            "TAG_GROUP_ERROR",
+            "TEMPORAL_TAG_ERROR"
+        ],
+        "definitions": [
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "Blue, (Event-context, ((Red)))"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Blue, (Event-context, ((Red)))"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "code1": "(Event-context, ((Def/MyColor)))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                0,
+                                "code1",
+                                "Red"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "code1": "(Event-context, ((Def/MyColor)))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "code1",
+                                "Red"
                             ]
                         ]
                     }

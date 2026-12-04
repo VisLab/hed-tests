@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 276 test cases in the HED test suite.
+Complete index of 279 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -30,10 +30,10 @@ Complete index of 276 test cases in the HED test suite.
 - [SIDECAR_KEY_MISSING](#sidecar-key-missing) (2 tests)
 - [TABULAR_INVALID](#tabular-invalid) (6 tests)
 - [TAG_EMPTY](#tag-empty) (3 tests)
-- [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (11 tests)
+- [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (12 tests)
 - [TAG_EXTENDED](#tag-extended) (1 test)
 - [TAG_EXTENSION_INVALID](#tag-extension-invalid) (9 tests)
-- [TAG_GROUP_ERROR](#tag-group-error) (6 tests)
+- [TAG_GROUP_ERROR](#tag-group-error) (8 tests)
 - [TAG_INVALID](#tag-invalid) (4 tests)
 - [TAG_NAMESPACE_PREFIX_INVALID](#tag-namespace-prefix-invalid) (4 tests)
 - [TAG_NOT_UNIQUE](#tag-not-unique) (1 test)
@@ -2203,6 +2203,16 @@ Complete index of 276 test cases in the HED test suite.
 - `sidecar_tests`: 2 fail, 2 pass
 - `combo_tests`: 1 fail, 1 pass
 
+### tag-expression-repeated-delay-at-delayed-time (correction guidance) (examples)
+
+**Description**: A Delay group is validated at its delayed time, the time of its row plus the delay, as its inner group without the Delay tag. The inner group joins the event marker of any rows at that time, so a group that is also in one of those rows, or in another Delay group that lands at the same time, is repeated.
+
+**Schema**: 8.5.0 **Category**: semantic
+
+**Tests**:
+
+- `event_tests`: 3 fail, 3 pass
+
 ### tag-expression-repeated-hed-column-reference (correction guidance) (examples)
 
 **Description**: A sidecar annotation repeats a tag once its \{HED} reference is removed. Under rule 10 of the sidecar curly-brace rules, a \{HED} reference is always removed when the sidecar is checked, as it is in a row whose HED cell is n/a or blank, so (Red, \{HED}), (Red) is invalid as a sidecar on its own: removing the reference leaves (Red), (Red). The combo item fails on a row whose HED cell is n/a. (Red, \{HED}), (Blue) passes.
@@ -2487,6 +2497,30 @@ Complete index of 276 test cases in the HED test suite.
 
 - `string_tests`: 2 fail, 3 pass
 - `sidecar_tests`: 1 fail, 1 pass
+- `event_tests`: 1 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
+
+### tag-group-error-event-context-def-expand (correction guidance) (examples)
+
+**Description**: An `Event-context` group contains a `Def-expand` group at any level (Appendix B TAG_GROUP_ERROR f). A tool that generates an `Event-context` entry replaces each `Def-expand` group of the process by its `Def` tag.
+
+**Schema**: 8.5.0 **Category**: structure
+
+**Tests**:
+
+- `string_tests`: 2 fail, 2 pass
+- `sidecar_tests`: 2 fail, 1 pass
+- `event_tests`: 2 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
+
+### tag-group-error-event-context-no-timeline (correction guidance) (examples)
+
+**Description**: An `Event-context` tag appears in an annotation for a table without an `onset` or equivalent column (Appendix B TAG_GROUP_ERROR g). `Event-context` is timeline-only (`requiresTimeline` in reserved_tags.json); the same group passes in a table with an `onset` column.
+
+**Schema**: 8.5.0 **Category**: context
+
+**Tests**:
+
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
