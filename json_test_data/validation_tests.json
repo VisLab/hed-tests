@@ -20739,6 +20739,325 @@
         }
     },
     {
+        "error_code": "TAG_GROUP_ERROR",
+        "alt_codes": [],
+        "name": "tag-group-error-event-context-def-expand",
+        "description": "An `Event-context` group contains a `Def-expand` group at any level (Appendix B TAG_GROUP_ERROR f). A tool that generates an `Event-context` entry replaces each `Def-expand` group of the process by its `Def` tag.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Copying an Onset or Duration group that uses Def-expand into an Event-context entry without replacing it by Def",
+            "Hand-written Event-context groups"
+        ],
+        "explanation": "An Event-context entry refers to a definition by its Def tag only. A Def-expand group anywhere in an Event-context group is an error; the equivalent Def tag is valid.",
+        "correction_strategy": "Replace each Def-expand group in the Event-context group by its Def tag",
+        "correction_examples": [
+            {
+                "wrong": "(Event-context, ((Def-expand/MyColor, (Label/Pie))))",
+                "correct": "(Event-context, ((Def/MyColor)))",
+                "explanation": "The Def-expand group is replaced by its Def tag"
+            }
+        ],
+        "correction_patterns": [
+            "Write Def/name in Event-context entries, never (Def-expand/name, (...))",
+            "Let tools generate Event-context groups rather than writing them by hand"
+        ],
+        "fix_instructions": [
+            "1. Find every Def-expand group inside the Event-context group, at any level",
+            "2. Replace each by the Def tag of the same name and value"
+        ],
+        "validation_hints": [
+            "The check applies at every level of the Event-context group, not only its top level",
+            "Def-expand outside an Event-context group is not affected",
+            "Entries may carry their start as (Label/Initiation-time, Time-value/x)"
+        ],
+        "specification_reference": "3.2.8.5. The Event-context tag; Appendix B TAG_GROUP_ERROR f",
+        "related_errors": [
+            "TAG_GROUP_ERROR",
+            "DEF_EXPAND_INVALID"
+        ],
+        "definitions": [
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "(Event-context, ((Def-expand/MyColor, (Label/Pie))))",
+                    "(Event-context, (Red, ((Def-expand/MyColor, (Label/Pie)), (Label/Initiation-time, Time-value/1.0 s))))"
+                ],
+                "passes": [
+                    "(Event-context, ((Def/MyColor)))",
+                    "(Event-context, ((Def/MyColor, (Label/Initiation-time, Time-value/1.0 s)), ((Red), (Label/Initiation-time, Time-value/2.5 s))))"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "code1": "(Event-context, ((Def-expand/MyColor, (Label/Pie))))"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "code1": "(Event-context, (Red, ((Def-expand/MyColor, (Label/Pie)), (Label/Initiation-time, Time-value/1.0 s))))"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "code1": "(Event-context, ((Def/MyColor)))",
+                                "code2": "(Event-context, ((Def/MyColor, (Label/Initiation-time, Time-value/1.0 s)), ((Red), (Label/Initiation-time, Time-value/2.5 s))))"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Event-context, ((Def-expand/MyColor, (Label/Pie))))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Event-context, (Red, ((Def-expand/MyColor, (Label/Pie)), (Label/Initiation-time, Time-value/1.0 s))))"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Event-context, ((Def/MyColor)))"
+                        ],
+                        [
+                            5.5,
+                            0,
+                            "(Event-context, ((Def/MyColor, (Label/Initiation-time, Time-value/1.0 s)), ((Red), (Label/Initiation-time, Time-value/2.5 s))))"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "code1": "(Event-context, ((Def-expand/MyColor, (Label/Pie))))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "code1",
+                                "Red"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "code1": "(Event-context, ((Def/MyColor)))",
+                                    "code2": "(Event-context, ((Def/MyColor, (Label/Initiation-time, Time-value/1.0 s)), ((Red), (Label/Initiation-time, Time-value/2.5 s))))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "code1",
+                                "Red"
+                            ],
+                            [
+                                5.5,
+                                0,
+                                "code2",
+                                "Blue"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_GROUP_ERROR",
+        "alt_codes": [],
+        "name": "tag-group-error-event-context-no-timeline",
+        "description": "An `Event-context` tag appears in an annotation for a table without an `onset` or equivalent column (Appendix B TAG_GROUP_ERROR g). `Event-context` is timeline-only (`requiresTimeline` in reserved_tags.json); the same group passes in a table with an `onset` column.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "context",
+        "common_causes": [
+            "Event-context written in a descriptor table such as participants.tsv",
+            "Copying generated annotations into a table without an onset column"
+        ],
+        "explanation": "An Event-context group lists the event processes ongoing at an event marker, which only a timeline table has. In a table without an onset column there is no timeline, so an Event-context group is an error.",
+        "correction_strategy": "Remove the Event-context group from the descriptor table",
+        "correction_examples": [
+            {
+                "wrong": "Table without onset: (Event-context, ((Red)))",
+                "correct": "Table without onset: Red",
+                "explanation": "The Event-context group is removed"
+            }
+        ],
+        "correction_patterns": [
+            "Use Event-context only in timeline tables",
+            "Let tools generate Event-context groups at analysis time"
+        ],
+        "fix_instructions": [
+            "1. Check whether the table has an onset column",
+            "2. If it does not, remove every Event-context group"
+        ],
+        "validation_hints": [
+            "Reported with the row's code from reserved_tags.json, TAG_GROUP_ERROR, not TEMPORAL_TAG_ERROR",
+            "String and sidecar tests alone have no table and are not affected"
+        ],
+        "specification_reference": "3.2.8. Reserved tags (Event-context row, Timeline only); 3.2.8.5. The Event-context tag; Appendix B TAG_GROUP_ERROR g",
+        "related_errors": [
+            "TAG_GROUP_ERROR",
+            "TEMPORAL_TAG_ERROR"
+        ],
+        "definitions": [
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "Blue, (Event-context, ((Red)))"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Blue, (Event-context, ((Red)))"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "code1": "(Event-context, ((Def/MyColor)))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                0,
+                                "code1",
+                                "Red"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "code1": "(Event-context, ((Def/MyColor)))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "code1",
+                                "Red"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
         "error_code": "TAG_INVALID",
         "alt_codes": [
             "PLACEHOLDER_INVALID"

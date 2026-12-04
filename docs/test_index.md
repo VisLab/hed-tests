@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 276 test cases in the HED test suite.
+Complete index of 278 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -33,7 +33,7 @@ Complete index of 276 test cases in the HED test suite.
 - [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (11 tests)
 - [TAG_EXTENDED](#tag-extended) (1 test)
 - [TAG_EXTENSION_INVALID](#tag-extension-invalid) (9 tests)
-- [TAG_GROUP_ERROR](#tag-group-error) (6 tests)
+- [TAG_GROUP_ERROR](#tag-group-error) (8 tests)
 - [TAG_INVALID](#tag-invalid) (4 tests)
 - [TAG_NAMESPACE_PREFIX_INVALID](#tag-namespace-prefix-invalid) (4 tests)
 - [TAG_NOT_UNIQUE](#tag-not-unique) (1 test)
@@ -2487,6 +2487,30 @@ Complete index of 276 test cases in the HED test suite.
 
 - `string_tests`: 2 fail, 3 pass
 - `sidecar_tests`: 1 fail, 1 pass
+- `event_tests`: 1 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
+
+### tag-group-error-event-context-def-expand (correction guidance) (examples)
+
+**Description**: An `Event-context` group contains a `Def-expand` group at any level (Appendix B TAG_GROUP_ERROR f). A tool that generates an `Event-context` entry replaces each `Def-expand` group of the process by its `Def` tag.
+
+**Schema**: 8.5.0 **Category**: structure
+
+**Tests**:
+
+- `string_tests`: 2 fail, 2 pass
+- `sidecar_tests`: 2 fail, 1 pass
+- `event_tests`: 2 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
+
+### tag-group-error-event-context-no-timeline (correction guidance) (examples)
+
+**Description**: An `Event-context` tag appears in an annotation for a table without an `onset` or equivalent column (Appendix B TAG_GROUP_ERROR g). `Event-context` is timeline-only (`requiresTimeline` in reserved_tags.json); the same group passes in a table with an `onset` column.
+
+**Schema**: 8.5.0 **Category**: context
+
+**Tests**:
+
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 

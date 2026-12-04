@@ -527,6 +527,12 @@
         "TAG_GROUP_ERROR",
         "SIDECAR_BRACES_INVALID"
     ],
+    "tag-group-error-event-context-def-expand": [
+        "TAG_GROUP_ERROR"
+    ],
+    "tag-group-error-event-context-no-timeline": [
+        "TAG_GROUP_ERROR"
+    ],
     "tag-invalid-in-schema": [
         "TAG_INVALID",
         "PLACEHOLDER_INVALID"
