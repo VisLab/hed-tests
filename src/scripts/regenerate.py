@@ -34,6 +34,7 @@ DERIVED_PATHS = [
     "json_test_data/test_schemas/testaux/hedxml_unmerged",
     "json_test_data/test_schemas/testclash/hedxml_unmerged",
     "json_test_data/test_schemas/testconflict/hedxml_unmerged",
+    "json_test_data/test_schemas/testinherit/hedxml_unmerged",
     "json_test_data/test_schemas/testminimal/hedxml_unmerged",
     "json_test_data/test_schemas/manifest.json",
     "json_test_data/validation_tests.json",
