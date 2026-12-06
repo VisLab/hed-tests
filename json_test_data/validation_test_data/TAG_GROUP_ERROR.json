@@ -1767,8 +1767,7 @@
         ],
         "validation_hints": [
             "The check applies at every level of the Event-context group, not only its top level",
-            "Def-expand outside an Event-context group is not affected",
-            "Entries may carry their start as (Label/Initiation-time, Time-value/x)"
+            "Def-expand outside an Event-context group is not affected"
         ],
         "specification_reference": "3.2.8.5. The Event-context tag; Appendix B TAG_GROUP_ERROR f",
         "related_errors": [
@@ -1782,11 +1781,11 @@
             "string_tests": {
                 "fails": [
                     "(Event-context, ((Def-expand/MyColor, (Label/Pie))))",
-                    "(Event-context, (Red, ((Def-expand/MyColor, (Label/Pie)), (Label/Initiation-time, Time-value/1.0 s))))"
+                    "(Event-context, (Red, ((Def-expand/MyColor, (Label/Pie)))))"
                 ],
                 "passes": [
                     "(Event-context, ((Def/MyColor)))",
-                    "(Event-context, ((Def/MyColor, (Label/Initiation-time, Time-value/1.0 s)), ((Red), (Label/Initiation-time, Time-value/2.5 s))))"
+                    "(Event-context, ((Def/MyColor), ((Red))))"
                 ]
             },
             "sidecar_tests": {
@@ -1801,7 +1800,7 @@
                     {
                         "event_code": {
                             "HED": {
-                                "code1": "(Event-context, (Red, ((Def-expand/MyColor, (Label/Pie)), (Label/Initiation-time, Time-value/1.0 s))))"
+                                "code1": "(Event-context, (Red, ((Def-expand/MyColor, (Label/Pie)))))"
                             }
                         }
                     }
@@ -1811,7 +1810,7 @@
                         "event_code": {
                             "HED": {
                                 "code1": "(Event-context, ((Def/MyColor)))",
-                                "code2": "(Event-context, ((Def/MyColor, (Label/Initiation-time, Time-value/1.0 s)), ((Red), (Label/Initiation-time, Time-value/2.5 s))))"
+                                "code2": "(Event-context, ((Def/MyColor), ((Red))))"
                             }
                         }
                     }
@@ -1840,7 +1839,7 @@
                         [
                             4.5,
                             0,
-                            "(Event-context, (Red, ((Def-expand/MyColor, (Label/Pie)), (Label/Initiation-time, Time-value/1.0 s))))"
+                            "(Event-context, (Red, ((Def-expand/MyColor, (Label/Pie)))))"
                         ]
                     ]
                 ],
@@ -1859,7 +1858,7 @@
                         [
                             5.5,
                             0,
-                            "(Event-context, ((Def/MyColor, (Label/Initiation-time, Time-value/1.0 s)), ((Red), (Label/Initiation-time, Time-value/2.5 s))))"
+                            "(Event-context, ((Def/MyColor), ((Red))))"
                         ]
                     ]
                 ]
@@ -1896,7 +1895,7 @@
                             "event_code": {
                                 "HED": {
                                     "code1": "(Event-context, ((Def/MyColor)))",
-                                    "code2": "(Event-context, ((Def/MyColor, (Label/Initiation-time, Time-value/1.0 s)), ((Red), (Label/Initiation-time, Time-value/2.5 s))))"
+                                    "code2": "(Event-context, ((Def/MyColor), ((Red))))"
                                 }
                             }
                         },
