@@ -19940,6 +19940,158 @@
     },
     {
         "error_code": "TAG_GROUP_ERROR",
+        "alt_codes": [],
+        "name": "tag-group-error-inherited-not-top-level",
+        "description": "A descendant of a tag with the `topLevelTagGroup` attribute is not in a top-level tag group (Appendix B TAG_GROUP_ERROR a, b). The attribute is inherited (3.2.7.2): with `Top-thing` a `topLevelTagGroup` tag of the test library testinherit, its child `Top-child` must be in an unnested group too.",
+        "warning": false,
+        "schema": [
+            "testinherit_1.0.0"
+        ],
+        "error_category": "structure",
+        "common_causes": [
+            "Writing a child of a top-level tag outside any group",
+            "Extra parentheses around a group that holds a child of a top-level tag",
+            "Assuming that only the tag that carries topLevelTagGroup in the schema must be in a top-level group"
+        ],
+        "explanation": "The 'topLevelTagGroup' schema attribute is inherited: a tag has it when its schema node or an ancestor of that node has it. Such a tag must be directly inside a group that is itself not inside another group.",
+        "correction_strategy": "Put the tag directly inside an unnested tag group",
+        "correction_examples": [
+            {
+                "wrong": "Red, Top-child",
+                "correct": "(Top-child, Red)",
+                "explanation": "The descendant of a top-level tag is put in a top-level group"
+            },
+            {
+                "wrong": "((Top-child, Red))",
+                "correct": "(Top-child, Red)",
+                "explanation": "The extra parentheses are removed, so the group is at the top level"
+            }
+        ],
+        "correction_patterns": [
+            "Enclose a tag that inherits topLevelTagGroup in parentheses at the top level",
+            "Remove parentheses that nest its group inside another group"
+        ],
+        "fix_instructions": [
+            "1. Find the tags whose schema node, or an ancestor of it, has the topLevelTagGroup attribute",
+            "2. Check that each is directly inside a group",
+            "3. Check that the group is not inside another group"
+        ],
+        "validation_hints": [
+            "Look up the attribute on the ancestors of the tag, not only on the tag itself",
+            "The tag and its descendant may be in two separate top-level groups of one annotation"
+        ],
+        "specification_reference": "3.2.7.2. Tag group attributes; Appendix B TAG_GROUP_ERROR a, b",
+        "related_errors": [
+            "TAG_GROUP_ERROR"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red, Top-child",
+                    "((Top-child, Red))"
+                ],
+                "passes": [
+                    "(Top-child, Red)",
+                    "(Top-thing, Red), (Top-child, Blue)"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Red, Top-child"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "((Top-child, Red))"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Top-child, Red)"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Top-thing, Red), (Top-child, Blue)"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Red, Top-child"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "((Top-child, Red))"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Top-child, Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Top-thing, Red), (Top-child, Blue)"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "TAG_GROUP_ERROR",
         "alt_codes": [
             "TEMPORAL_TAG_ERROR"
         ],
@@ -20544,6 +20696,225 @@
                                 0,
                                 "ball",
                                 "Green, Def/MyColor"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_GROUP_ERROR",
+        "alt_codes": [],
+        "name": "tag-group-error-multiple-top-level-tags-inherited",
+        "description": "A top-level tag group has more than one tag with the `topLevelTagGroup` attribute, including inherited (Appendix B TAG_GROUP_ERROR c). A tag and its descendant count as two tags (3.2.7.2): with `Top-thing` and `Top-other` `topLevelTagGroup` tags of the test library testinherit and `Top-child` a child of `Top-thing`, `(Top-thing, Top-child)` and `(Top-thing, Top-other)` fail. None of these tags is a reserved tag, so no reserved tag rule applies.",
+        "warning": false,
+        "schema": [
+            "testinherit_1.0.0"
+        ],
+        "error_category": "cardinality",
+        "common_causes": [
+            "Putting two tags that each need their own top-level group into one group",
+            "Adding a child of a top-level tag beside its parent to make the annotation more specific",
+            "Assuming that the limit of one applies only to the reserved tags such as Onset and Definition"
+        ],
+        "explanation": "A top-level tag group may hold only one tag that has the 'topLevelTagGroup' attribute, whether the tag carries the attribute itself or inherits it from an ancestor. A tag and its descendant are two tags. The only exception is a Delay tag beside Onset, Offset, Inset or Duration.",
+        "correction_strategy": "Give each tag that has topLevelTagGroup its own top-level group",
+        "correction_examples": [
+            {
+                "wrong": "(Top-thing, Top-child)",
+                "correct": "(Top-child, Red)",
+                "explanation": "One of the two is kept; the more specific descendant already implies its parent"
+            },
+            {
+                "wrong": "(Top-thing, Top-other)",
+                "correct": "(Top-thing, Red), (Top-other, Blue)",
+                "explanation": "Each top-level tag is put in its own top-level group"
+            }
+        ],
+        "correction_patterns": [
+            "Split a group that holds two top-level tags into two top-level groups",
+            "Keep the more specific of a top-level tag and its descendant"
+        ],
+        "fix_instructions": [
+            "1. In each top-level group, list the tags whose schema node, or an ancestor of it, has topLevelTagGroup",
+            "2. If there is more than one, move each to its own top-level group or remove the redundant one"
+        ],
+        "validation_hints": [
+            "Count only the tags directly inside the top-level group",
+            "The rule applies to every schema, not only to the reserved tags of the standard schema"
+        ],
+        "specification_reference": "3.2.7.2. Tag group attributes; Appendix B TAG_GROUP_ERROR c",
+        "related_errors": [
+            "TAG_GROUP_ERROR"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "(Top-thing, Top-child)",
+                    "(Top-thing, Top-other)",
+                    "(Top-child, Top-other, Red)"
+                ],
+                "passes": [
+                    "(Top-thing, (Red, Blue))",
+                    "(Top-thing, Red), (Top-other, Blue)"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Top-thing, Top-child)"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Top-thing, Top-other)"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Top-child, Top-other, Red)"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Top-thing, (Red, Blue))"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Top-thing, Red), (Top-other, Blue)"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Top-thing, Top-child)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Top-thing, Top-other)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Top-child, Top-other, Red)"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Top-thing, (Red, Blue))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Top-thing, Red), (Top-other, Blue)"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "(Top-thing, Top-child)"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "(Top-thing, Red)"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "(Top-child, Blue)"
                             ]
                         ]
                     }
@@ -22889,6 +23260,281 @@
                                 0,
                                 "ball",
                                 "(Event-context, (Red, Blue))"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_NOT_UNIQUE",
+        "alt_codes": [],
+        "name": "tag-not-unique-descendant",
+        "description": "A tag with the `unique` attribute and its descendants together appear more than once in an event-level HED string (Appendix B TAG_NOT_UNIQUE a). The attribute is inherited: with `Uniq-thing` unique in the test library testinherit, `Uniq-thing, Uniq-child` and a repeated `Uniq-child` fail, while the sibling `Uniq-thing-other`, whose name only begins with the name of the unique tag, is not unique.",
+        "warning": false,
+        "schema": [
+            "testinherit_1.0.0"
+        ],
+        "error_category": "semantic",
+        "common_causes": [
+            "Using a unique tag and one of its child tags in the same event",
+            "Repeating a child of a unique tag in different tag groups",
+            "Assuming that only the tag that carries the unique attribute in the schema is limited to one occurrence"
+        ],
+        "explanation": "The 'unique' schema attribute is inherited, so every descendant of a unique tag is unique too, and the tag and its descendants are counted together: an event-level annotation may hold one of them, once. A tag that is beside the unique tag in the schema is not affected, even if its name begins with the same letters.",
+        "correction_strategy": "Keep one occurrence of the unique tag or of one of its descendants in the event",
+        "correction_examples": [
+            {
+                "wrong": "Uniq-thing, Uniq-child",
+                "correct": "Uniq-child",
+                "explanation": "The more specific descendant is kept; it already implies its unique parent"
+            },
+            {
+                "wrong": "Uniq-child, (Uniq-child, Red)",
+                "correct": "(Uniq-child, Red)",
+                "explanation": "The second occurrence of the unique descendant is removed"
+            }
+        ],
+        "correction_patterns": [
+            "Keep the most specific of a unique tag and its descendants",
+            "Remove a repeated occurrence, at any level of grouping"
+        ],
+        "fix_instructions": [
+            "1. Find the tags of the event whose schema node, or an ancestor of it, has the unique attribute",
+            "2. Group them by the topmost ancestor that has the attribute",
+            "3. Keep one tag of each group and remove the others"
+        ],
+        "validation_hints": [
+            "Compare schema paths, not names: Uniq-thing-other is not below Uniq-thing",
+            "A repeated descendant is one error, not one for the descendant and one for its unique ancestor",
+            "In a timeline table, check the joined annotation of all rows at the same onset time"
+        ],
+        "specification_reference": "3.2.10.3. Event-level processing; Appendix B TAG_NOT_UNIQUE a",
+        "related_errors": [
+            "TAG_EXPRESSION_REPEATED"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Uniq-thing, (Uniq-thing, Red)",
+                    "Uniq-thing, Uniq-child",
+                    "Uniq-child, (Uniq-child, Red)"
+                ],
+                "passes": [
+                    "Uniq-child, Red",
+                    "Uniq-thing, Uniq-thing-other",
+                    "Uniq-thing-other, (Uniq-thing-other, Red)"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Uniq-thing, (Uniq-thing, Red)"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Uniq-thing, Uniq-child"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Uniq-child, (Uniq-child, Red)"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Uniq-child, Red"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Uniq-thing, Uniq-thing-other"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Uniq-thing-other, (Uniq-thing-other, Red)"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Uniq-thing, (Uniq-thing, Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Uniq-thing, Uniq-child"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Uniq-child, (Uniq-child, Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "Uniq-thing"
+                        ],
+                        [
+                            "1.00",
+                            0,
+                            "Uniq-child"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Uniq-child, Red"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Uniq-thing, Uniq-thing-other"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Uniq-thing-other, (Uniq-thing-other, Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "Uniq-thing"
+                        ],
+                        [
+                            "2.0",
+                            0,
+                            "Uniq-child"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Uniq-thing, Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Uniq-child"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Uniq-thing, Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Uniq-thing-other"
                             ]
                         ]
                     }

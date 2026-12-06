@@ -514,6 +514,9 @@
         "TAG_GROUP_ERROR",
         "TEMPORAL_TAG_ERROR"
     ],
+    "tag-group-error-inherited-not-top-level": [
+        "TAG_GROUP_ERROR"
+    ],
     "tag-group-error-deferred-in-splice": [
         "TAG_GROUP_ERROR",
         "TEMPORAL_TAG_ERROR"
@@ -521,6 +524,9 @@
     "multiple-top-level-tags-in-same-group": [
         "TAG_GROUP_ERROR",
         "TEMPORAL_TAG_ERROR"
+    ],
+    "tag-group-error-multiple-top-level-tags-inherited": [
+        "TAG_GROUP_ERROR"
     ],
     "tag-group-error-event-context-contents": [
         "TAG_GROUP_ERROR",
@@ -562,6 +568,9 @@
         "TAG_NAMESPACE_PREFIX_INVALID"
     ],
     "tag-not-unique": [
+        "TAG_NOT_UNIQUE"
+    ],
+    "tag-not-unique-descendant": [
         "TAG_NOT_UNIQUE"
     ],
     "tag-requires-child-missing": [

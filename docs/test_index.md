@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 279 test cases in the HED test suite.
+Complete index of 282 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -33,10 +33,10 @@ Complete index of 279 test cases in the HED test suite.
 - [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (12 tests)
 - [TAG_EXTENDED](#tag-extended) (1 test)
 - [TAG_EXTENSION_INVALID](#tag-extension-invalid) (9 tests)
-- [TAG_GROUP_ERROR](#tag-group-error) (8 tests)
+- [TAG_GROUP_ERROR](#tag-group-error) (10 tests)
 - [TAG_INVALID](#tag-invalid) (4 tests)
 - [TAG_NAMESPACE_PREFIX_INVALID](#tag-namespace-prefix-invalid) (4 tests)
-- [TAG_NOT_UNIQUE](#tag-not-unique) (1 test)
+- [TAG_NOT_UNIQUE](#tag-not-unique) (2 tests)
 - [TAG_REQUIRES_CHILD](#tag-requires-child) (2 tests)
 - [TEMPORAL_TAG_ERROR](#temporal-tag-error) (31 tests)
 - [UNITS_INVALID](#units-invalid) (8 tests)
@@ -2524,6 +2524,18 @@ Complete index of 279 test cases in the HED test suite.
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
+### tag-group-error-inherited-not-top-level (correction guidance) (examples)
+
+**Description**: A descendant of a tag with the `topLevelTagGroup` attribute is not in a top-level tag group (Appendix B TAG_GROUP_ERROR a, b). The attribute is inherited (3.2.7.2): with `Top-thing` a `topLevelTagGroup` tag of the test library testinherit, its child `Top-child` must be in an unnested group too.
+
+**Schema**: testinherit_1.0.0 **Category**: structure
+
+**Tests**:
+
+- `string_tests`: 2 fail, 2 pass
+- `sidecar_tests`: 2 fail, 2 pass
+- `event_tests`: 2 fail, 2 pass
+
 ### tag-group-error-missing (correction guidance) (examples)
 
 **Description**: A tag has tagGroup or topLevelTagGroup attribute, but is not enclosed in parentheses.
@@ -2535,6 +2547,19 @@ Complete index of 279 test cases in the HED test suite.
 - `string_tests`: 2 fail, 2 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 2 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
+
+### tag-group-error-multiple-top-level-tags-inherited (correction guidance) (examples)
+
+**Description**: A top-level tag group has more than one tag with the `topLevelTagGroup` attribute, including inherited (Appendix B TAG_GROUP_ERROR c). A tag and its descendant count as two tags (3.2.7.2): with `Top-thing` and `Top-other` `topLevelTagGroup` tags of the test library testinherit and `Top-child` a child of `Top-thing`, `(Top-thing, Top-child)` and `(Top-thing, Top-other)` fail. None of these tags is a reserved tag, so no reserved tag rule applies.
+
+**Schema**: testinherit_1.0.0 **Category**: cardinality
+
+**Tests**:
+
+- `string_tests`: 3 fail, 2 pass
+- `sidecar_tests`: 3 fail, 2 pass
+- `event_tests`: 3 fail, 2 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### tag-group-error-not-top-level (correction guidance) (examples)
@@ -2674,6 +2699,19 @@ Complete index of 279 test cases in the HED test suite.
 - `string_tests`: 1 fail, 1 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 2 fail, 2 pass
+- `combo_tests`: 1 fail, 1 pass
+
+### tag-not-unique-descendant (correction guidance) (examples)
+
+**Description**: A tag with the `unique` attribute and its descendants together appear more than once in an event-level HED string (Appendix B TAG_NOT_UNIQUE a). The attribute is inherited: with `Uniq-thing` unique in the test library testinherit, `Uniq-thing, Uniq-child` and a repeated `Uniq-child` fail, while the sibling `Uniq-thing-other`, whose name only begins with the name of the unique tag, is not unique.
+
+**Schema**: testinherit_1.0.0 **Category**: semantic
+
+**Tests**:
+
+- `string_tests`: 3 fail, 3 pass
+- `sidecar_tests`: 3 fail, 3 pass
+- `event_tests`: 4 fail, 4 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ## TAG_REQUIRES_CHILD

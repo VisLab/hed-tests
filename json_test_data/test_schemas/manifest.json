@@ -100,6 +100,13 @@
                 }
             }
         },
+        "testinherit": {
+            "versions": {
+                "1.0.0": {
+                    "withStandard": "8.5.0"
+                }
+            }
+        },
         "testminimal": {
             "versions": {
                 "1.0.0": {

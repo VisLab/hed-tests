@@ -165,8 +165,10 @@
         "definition-invalid-content-has-delay-or-duration-in-8-1-0",
         "tag-group-error-missing",
         "tag-group-error-not-top-level",
+        "tag-group-error-inherited-not-top-level",
         "tag-group-error-deferred-in-splice",
         "multiple-top-level-tags-in-same-group",
+        "tag-group-error-multiple-top-level-tags-inherited",
         "tag-group-error-event-context-contents",
         "tag-group-error-event-context-braces",
         "tag-group-error-event-context-def-expand",
@@ -372,7 +374,8 @@
         "tag-with-namespace-has-no-schema"
     ],
     "TAG_NOT_UNIQUE": [
-        "tag-not-unique"
+        "tag-not-unique",
+        "tag-not-unique-descendant"
     ],
     "TAG_REQUIRES_CHILD": [
         "tag-requires-child-missing",
