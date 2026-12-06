@@ -362,7 +362,8 @@
         "tag-expression-repeated-namespace-case",
         "tag-expression-repeated-hed-column-reference",
         "tag-expression-repeated-reference-removed",
-        "tag-expression-repeated-curly-brace-substitution"
+        "tag-expression-repeated-curly-brace-substitution",
+        "temporal-tag-error-duplicated-onset-or-offset-delay"
     ],
     "TAG_EXTENDED": [
         "tag-extended-extension"

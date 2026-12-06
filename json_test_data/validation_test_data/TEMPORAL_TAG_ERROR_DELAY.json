@@ -1559,7 +1559,8 @@
     {
         "error_code": "TEMPORAL_TAG_ERROR",
         "alt_codes": [
-            "TAG_GROUP_ERROR"
+            "TAG_GROUP_ERROR",
+            "TAG_EXPRESSION_REPEATED"
         ],
         "name": "temporal-tag-error-duplicated-onset-or-offset-delay",
         "description": "An Onset or an Offset with a given Def or Def-expand anchor occurs at the same time (the time of its row plus any Delay) as another Onset or Offset that uses the same anchor.",

@@ -681,7 +681,8 @@
     ],
     "temporal-tag-error-duplicated-onset-or-offset-delay": [
         "TEMPORAL_TAG_ERROR",
-        "TAG_GROUP_ERROR"
+        "TAG_GROUP_ERROR",
+        "TAG_EXPRESSION_REPEATED"
     ],
     "temporal-tag-error-inset-outside-its-event-delay": [
         "TEMPORAL_TAG_ERROR",
