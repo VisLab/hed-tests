@@ -154,6 +154,7 @@
         "definition-invalid-identical-in-one-string",
         "definition-invalid-name-case",
         "definition-invalid-value-case",
+        "definition-invalid-in-column-entry",
         "def-expand-has-extras",
         "tag-group-error-missing"
     ],

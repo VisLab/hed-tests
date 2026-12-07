@@ -1,12 +1,12 @@
 # HED test suite index
 
-Complete index of 282 test cases in the HED test suite.
+Complete index of 283 test cases in the HED test suite.
 
 ## Quick navigation
 
 - [CHARACTER_INVALID](#character-invalid) (9 tests)
 - [COMMA_MISSING](#comma-missing) (2 tests)
-- [DEFINITION_INVALID](#definition-invalid) (17 tests)
+- [DEFINITION_INVALID](#definition-invalid) (18 tests)
 - [DEF_EXPAND_INVALID](#def-expand-invalid) (7 tests)
 - [DEF_INVALID](#def-invalid) (4 tests)
 - [ELEMENT_DEPRECATED](#element-deprecated) (2 tests)
@@ -257,6 +257,17 @@ Complete index of 282 test cases in the HED test suite.
 
 - `sidecar_tests`: 1 fail, 6 pass
 - `combo_tests`: 1 fail, 6 pass
+
+### definition-invalid-in-column-entry (correction guidance) (examples)
+
+**Description**: A definition is in the sidecar entry of a column that the table has.
+
+**Schema**: 8.5.0 **Category**: context
+
+**Tests**:
+
+- `sidecar_tests`: 0 fail, 3 pass
+- `combo_tests`: 3 fail, 3 pass
 
 ### definition-invalid-in-value-entry (correction guidance) (examples)
 

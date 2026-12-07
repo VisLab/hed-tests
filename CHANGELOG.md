@@ -1,5 +1,7 @@
 # Unreleased
 
+- DEFINITION_INVALID, a definition in the sidecar entry of a column that the table has (hed-specification 3.2.8.1, Appendix B DEFINITION_INVALID). New case definition-invalid-in-column-entry: `{"trial": {"HED": {"go": "(Definition/MyDef, (Red))"}}}` with a `trial` column fails as a combo test whether a row has `go` or not, and so does the single-string entry `{"trial": {"HED": "(Definition/MyDef/#, (Label/#))"}}`. The same sidecars pass alone and with a table that has no `trial` column, and a dummy entry passes as a dictionary of annotations or as a single HED string (`{"my_defs": {"HED": "(Definition/MyDef, (Red))"}}`).
+
 - New optional field `reason_letters` in the test case format (`src/schemas/test_schema.json`, user guide): the letters of the reasons that hed-specification Appendix B lists for the `error_code` of a case and that its failing tests cover, for example `["a", "k"]`. No case has the field yet, and validators do not use it.
 
 - TEMPORAL_TAG_ERROR temporal-tag-error-duplicated-onset-or-offset-delay accepts TAG_EXPRESSION_REPEATED as an alternative code (hed-specification 3.2.8.4, Appendix B TAG_EXPRESSION_REPEATED a and TEMPORAL_TAG_ERROR i). `(Def/MyColor, Onset, Delay/2 s)` in a row at onset 0.0 is validated as `(Def/MyColor, Onset)` at time 2.0, where a row holds `(Def/MyColor, Onset)`: the event marker at 2.0 repeats the group, and two `Onset` groups with the same anchor occur at the same time. A validator may report either.
