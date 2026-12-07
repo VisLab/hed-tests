@@ -30,6 +30,17 @@
         },
         "default": []
       },
+      "reason_letters": {
+        "type": "array",
+        "description": "Letters of the reasons listed for error_code in Appendix B of the HED specification that the failing tests of this case cover. Reasons of alt_codes are not listed. Omitted when the case has not been mapped to reasons.",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z]$"
+        },
+        "minItems": 1,
+        "uniqueItems": true,
+        "examples": [["c"], ["a", "k"]]
+      },
       "name": {
         "type": "string",
         "description": "Unique identifier for this test case (kebab-case preferred, but flexible)",
