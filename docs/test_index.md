@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 283 test cases in the HED test suite.
+Complete index of 284 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -30,7 +30,7 @@ Complete index of 283 test cases in the HED test suite.
 - [SIDECAR_KEY_MISSING](#sidecar-key-missing) (2 tests)
 - [TABULAR_INVALID](#tabular-invalid) (6 tests)
 - [TAG_EMPTY](#tag-empty) (3 tests)
-- [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (12 tests)
+- [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (13 tests)
 - [TAG_EXTENDED](#tag-extended) (1 test)
 - [TAG_EXTENSION_INVALID](#tag-extension-invalid) (9 tests)
 - [TAG_GROUP_ERROR](#tag-group-error) (10 tests)
@@ -2290,6 +2290,17 @@ Complete index of 283 test cases in the HED test suite.
 - `sidecar_tests`: 2 fail, 1 pass
 - `event_tests`: 2 fail, 1 pass
 - `combo_tests`: 2 fail, 1 pass
+
+### tag-expression-repeated-unfilled-placeholder (correction guidance) (examples)
+
+**Description**: A tag with an unfilled # placeholder is never counted as repeating another tag when a sidecar is checked. Under rule 10 of the sidecar curly-brace rules, the template of a referenced value column is substituted with its # unfilled, so (Label/#, \{b}) with the value column b annotated Label/# gives (Label/#, Label/#). The two placeholders are filled from different columns: a row with left and right gives (Label/left, Label/right), which has no repeat, so the sidecar is valid. The same holds for a group that holds such a tag. A row whose two values are equal is a repeat and fails when it is assembled, and a repeat of tags without a placeholder beside the placeholders is still an error in the sidecar.
+
+**Schema**: 8.5.0 **Category**: semantic
+
+**Tests**:
+
+- `sidecar_tests`: 2 fail, 2 pass
+- `combo_tests`: 2 fail, 2 pass
 
 ### tag-expression-repeated-value-case (correction guidance) (examples)
 

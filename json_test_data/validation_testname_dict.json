@@ -474,6 +474,9 @@
     "tag-expression-repeated-curly-brace-substitution": [
         "TAG_EXPRESSION_REPEATED"
     ],
+    "tag-expression-repeated-unfilled-placeholder": [
+        "TAG_EXPRESSION_REPEATED"
+    ],
     "tag-extended-extension": [
         "TAG_EXTENDED"
     ],
