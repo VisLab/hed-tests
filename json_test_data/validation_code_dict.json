@@ -364,6 +364,7 @@
         "tag-expression-repeated-hed-column-reference",
         "tag-expression-repeated-reference-removed",
         "tag-expression-repeated-curly-brace-substitution",
+        "tag-expression-repeated-unfilled-placeholder",
         "temporal-tag-error-duplicated-onset-or-offset-delay"
     ],
     "TAG_EXTENDED": [

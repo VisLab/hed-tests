@@ -18069,6 +18069,197 @@
         }
     },
     {
+        "error_code": "TAG_EXPRESSION_REPEATED",
+        "alt_codes": [],
+        "name": "tag-expression-repeated-unfilled-placeholder",
+        "description": "A tag with an unfilled # placeholder is never counted as repeating another tag when a sidecar is checked. Under rule 10 of the sidecar curly-brace rules, the template of a referenced value column is substituted with its # unfilled, so (Label/#, {b}) with the value column b annotated Label/# gives (Label/#, Label/#). The two placeholders are filled from different columns: a row with left and right gives (Label/left, Label/right), which has no repeat, so the sidecar is valid. The same holds for a group that holds such a tag. A row whose two values are equal is a repeat and fails when it is assembled, and a repeat of tags without a placeholder beside the placeholders is still an error in the sidecar.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "semantic",
+        "common_causes": [
+            "A validator comparing two tags with unfilled placeholders as equal tags",
+            "Two columns of a row holding the same value for the same tag"
+        ],
+        "explanation": "The value of an unfilled # is not known until a row is assembled, so two tags that are both written Label/# are not the same tag expression: they are equal only in a row that gives both the same value. The sidecar check therefore does not count them as a repeat, and the check is made on each assembled row instead.",
+        "correction_strategy": "Do not report the sidecar; for a row whose two values are equal, change the annotation so the two columns do not give the same tag in the same group",
+        "correction_examples": [
+            {
+                "wrong": "a -> \"(Label/#, {b})\" and b -> \"Label/#\" with a row a=left, b=left",
+                "correct": "a -> \"(Label/#, {b})\" and b -> \"Label/#\" with a row a=left, b=right",
+                "explanation": "The assembled row is (Label/left, Label/right), which has no repeat"
+            },
+            {
+                "wrong": "a -> \"(Label/#, {b})\" and b -> \"Label/#\" with a row a=left, b=left",
+                "correct": "a -> \"(Label/#, {b})\" and b -> \"ID/#\" with a row a=left, b=left",
+                "explanation": "The two columns give different tags, so equal values do not repeat"
+            }
+        ],
+        "correction_patterns": [
+            "Compare tags with placeholders only after the placeholders are filled"
+        ],
+        "fix_instructions": [
+            "1. Find the row that the error names and the two columns that give the same tag",
+            "2. Check whether the two columns can hold the same value",
+            "3. If they can, annotate the two columns with different tags or put them in different groups"
+        ],
+        "validation_hints": [
+            "The sidecar passes items are valid on the sidecar alone",
+            "The sidecar fails items have a repeat of tags without a placeholder, which is reported whatever the rows hold"
+        ],
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
+        "related_errors": [
+            "SIDECAR_BRACES_INVALID",
+            "PLACEHOLDER_INVALID"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": "(Label/#, Red, Red)"
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": "(Label/#, {b}), (Blue), (Blue)"
+                        },
+                        "b": {
+                            "HED": "Label/#"
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": "(Label/#, {b})"
+                        },
+                        "b": {
+                            "HED": "Label/#"
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": "(Label/#, Red), {b}"
+                        },
+                        "b": {
+                            "HED": "(Label/#, Red)"
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "a": {
+                                "HED": "(Label/#, {b})"
+                            },
+                            "b": {
+                                "HED": "Label/#"
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "a",
+                                "b"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "left",
+                                "left"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "a": {
+                                "HED": "(Label/#, Red), {b}"
+                            },
+                            "b": {
+                                "HED": "(Label/#, Red)"
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "a",
+                                "b"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "left",
+                                "left"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "a": {
+                                "HED": "(Label/#, {b})"
+                            },
+                            "b": {
+                                "HED": "Label/#"
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "a",
+                                "b"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "left",
+                                "right"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "a": {
+                                "HED": "(Label/#, Red), {b}"
+                            },
+                            "b": {
+                                "HED": "(Label/#, Red)"
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "a",
+                                "b"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "left",
+                                "right"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
         "error_code": "TAG_EXTENDED",
         "alt_codes": [],
         "name": "tag-extended-extension",
