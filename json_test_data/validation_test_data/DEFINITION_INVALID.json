@@ -2518,5 +2518,211 @@
                 ]
             }
         }
+    },
+    {
+        "error_code": "DEFINITION_INVALID",
+        "alt_codes": [],
+        "name": "definition-invalid-in-column-entry",
+        "description": "A definition is in the sidecar entry of a column that the table has.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "context",
+        "common_causes": [
+            "Putting definitions under a sidecar key that is also a column of the events file",
+            "Adding a column to the events file whose name is the key of the definitions entry"
+        ],
+        "explanation": "A definition in a sidecar goes in a dummy entry: its key is not a column name, and its HED value, a dictionary of annotations or a single HED string, holds only definitions. An entry whose key is a column of the table is a categorical or value entry, and may not contain a definition, even when definitions are all it holds. The sidecar by itself is valid, because only the table tells which keys are column names; the error is reported when the table is validated with the sidecar, whether or not a row uses the entry.",
+        "correction_strategy": "Move the definitions to an entry whose key is not a column of the table",
+        "correction_examples": [
+            {
+                "wrong": "trial -> {\"HED\": {\"go\": \"(Definition/MyDef, (Red))\"}} with a trial column in the events file",
+                "correct": "my_defs -> {\"HED\": {\"def1\": \"(Definition/MyDef, (Red))\"}} and trial -> {\"HED\": {\"go\": \"Sensory-event, Def/MyDef\"}}",
+                "explanation": "The definition is in an entry whose key is not a column, and the column's annotation uses it with Def"
+            }
+        ],
+        "correction_patterns": [
+            "Keep definitions in an entry whose key is not a column name"
+        ],
+        "fix_instructions": [
+            "1. Compare the sidecar keys that hold definitions with the column names of the table",
+            "2. Rename the key, or move its definitions to an entry whose key is not a column name",
+            "3. Annotate the column's values with Def tags"
+        ],
+        "validation_hints": [
+            "The same sidecar is valid alone and with a table that does not have the column",
+            "A dummy entry may be a dictionary of annotations or a single HED string"
+        ],
+        "specification_reference": "3.2.8.1. Definition placement requirements",
+        "related_errors": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": [
+                    {
+                        "trial": {
+                            "HED": {
+                                "go": "(Definition/MyDef, (Red))"
+                            }
+                        }
+                    },
+                    {
+                        "trial": {
+                            "HED": "(Definition/MyDef/#, (Label/#))"
+                        }
+                    },
+                    {
+                        "my_defs": {
+                            "HED": "(Definition/MyDef, (Red))"
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "trial": {
+                                "HED": {
+                                    "go": "(Definition/MyDef, (Red))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "trial"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "go"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "trial": {
+                                "HED": {
+                                    "go": "(Definition/MyDef, (Red))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "trial"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "n/a"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "trial": {
+                                "HED": "(Definition/MyDef/#, (Label/#))"
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "trial"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                5
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "my_defs": {
+                                "HED": {
+                                    "def1": "(Definition/MyDef, (Red))"
+                                }
+                            },
+                            "trial": {
+                                "HED": {
+                                    "go": "Sensory-event, Def/MyDef"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "trial"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "go"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "my_defs": {
+                                "HED": "(Definition/MyDef, (Red))"
+                            },
+                            "trial": {
+                                "HED": {
+                                    "go": "Sensory-event, Def/MyDef"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "trial"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "go"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "trial": {
+                                "HED": {
+                                    "go": "(Definition/MyDef, (Red))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "Def/MyDef"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
     }
 ]

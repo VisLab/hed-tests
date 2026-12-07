@@ -117,6 +117,9 @@
     "definition-invalid-value-case": [
         "DEFINITION_INVALID"
     ],
+    "definition-invalid-in-column-entry": [
+        "DEFINITION_INVALID"
+    ],
     "def-expand-invalid-name-not-definition": [
         "DEF_EXPAND_INVALID"
     ],
