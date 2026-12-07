@@ -313,6 +313,14 @@ Alternative error codes that might be reported for this condition. Useful when m
 
 **Example**: `["PLACEHOLDER_INVALID"]`
 
+#### reason_letters
+
+**Type**: `array[string]`
+
+Letters of the reasons that Appendix B of the HED specification lists for the `error_code` of the case and that the failing tests of the case cover. Each item is one lowercase letter, and a letter appears at most once. A case may cover several reasons, and several cases may cover one reason. Reasons of the `alt_codes` are not listed. A case that has not been mapped to reasons omits the field. Validators do not report reason letters, so the field takes no part in deciding whether a test passes.
+
+**Example**: `["a", "k"]`
+
 #### warning
 
 **Type**: `boolean` (default: `false`)
