@@ -448,7 +448,8 @@
         "TAG_EXPRESSION_REPEATED"
     ],
     "tags-with-duplicated-onsets-across-multiple-rows": [
-        "TAG_EXPRESSION_REPEATED"
+        "TAG_EXPRESSION_REPEATED",
+        "TEMPORAL_TAG_ERROR"
     ],
     "tag-expression-repeated-onsets-equal-as-numbers": [
         "TAG_EXPRESSION_REPEATED"
