@@ -7229,6 +7229,162 @@
         }
     },
     {
+        "error_code": "ELEMENT_DEPRECATED",
+        "alt_codes": [],
+        "name": "element-deprecated-unit-standard-schema",
+        "description": "A deprecated unit of the standard schema is still valid in an annotation and gives a warning. Standard schema 8.5.0 has two: degree Celsius in temperatureUnits, the one unit name that contains a blank, and $ in currencyUnits. The unit is everything after the first blank of the value, so Temperature/3 degree Celsius has the value 3 and the unit degree Celsius. The deprecated unitPrefix attribute of $ has no effect, so $ is written after its value like any other unit.",
+        "warning": true,
+        "schema": "8.5.0",
+        "error_category": "semantic",
+        "common_causes": [
+            "Writing degree Celsius with a blank instead of degree-Celsius or oC",
+            "Writing a currency amount with the symbol $ instead of the unit name dollars"
+        ],
+        "explanation": "A unit with the deprecatedFrom attribute is still accepted, so the annotation is valid, but a validator warns for each use. degree Celsius is deprecated because unit names may not contain blanks; degree-Celsius and oC replace it. $ is deprecated together with the unitPrefix attribute; dollars replaces it.",
+        "correction_strategy": "Replace the deprecated unit with the unit that the schema lists in its place; the value does not change",
+        "correction_examples": [
+            {
+                "wrong": "Temperature/3 degree Celsius",
+                "correct": "Temperature/3 degree-Celsius",
+                "explanation": "degree-Celsius is the same unit written without a blank"
+            },
+            {
+                "wrong": "Quantity/50 $",
+                "correct": "Quantity/50 dollars",
+                "explanation": "The unit name dollars replaces the deprecated symbol"
+            }
+        ],
+        "correction_patterns": [
+            "Replace degree Celsius with degree-Celsius or oC",
+            "Replace $ with dollars"
+        ],
+        "fix_instructions": [
+            "1. Find the unit the warning names",
+            "2. Replace it with the unit that is not deprecated",
+            "3. Keep the value and the single blank before the unit"
+        ],
+        "validation_hints": [
+            "A deprecated unit is a warning, not an error",
+            "Temperature/3 degrees Celsius is an error: degree Celsius has no plural"
+        ],
+        "specification_reference": "3.1.4.4. Unit classes and units",
+        "related_errors": [
+            "UNITS_INVALID"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Temperature/3 degree Celsius",
+                    "Quantity/3 degree Celsius",
+                    "Quantity/50 $"
+                ],
+                "passes": [
+                    "Temperature/3 degree-Celsius",
+                    "Temperature/3 oC",
+                    "Quantity/50 dollars"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "temp": {
+                            "HED": {
+                                "warm": "Temperature/3 degree Celsius"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "temp": {
+                            "HED": {
+                                "warm": "Temperature/3 degree-Celsius"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Temperature/3 degree Celsius"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Temperature/3 oC"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "temp": {
+                                "HED": {
+                                    "warm": "Temperature/3 degree Celsius"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "temp"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "warm"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "temp": {
+                                "HED": {
+                                    "warm": "Temperature/3 degree-Celsius"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "temp"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "warm"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
         "error_code": "PARENTHESES_MISMATCH",
         "alt_codes": [],
         "name": "parentheses-mismatch-unmatched-parentheses",

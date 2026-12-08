@@ -264,7 +264,8 @@
     ],
     "ELEMENT_DEPRECATED": [
         "tag-deprecated",
-        "element-deprecated-unit"
+        "element-deprecated-unit",
+        "element-deprecated-unit-standard-schema"
     ],
     "SCHEMA_LOAD_FAILED": [
         "different-standard-schemas-in-same-merge-group",
