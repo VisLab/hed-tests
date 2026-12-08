@@ -167,6 +167,9 @@
     "element-deprecated-unit": [
         "ELEMENT_DEPRECATED"
     ],
+    "element-deprecated-unit-standard-schema": [
+        "ELEMENT_DEPRECATED"
+    ],
     "parentheses-mismatch-unmatched-parentheses": [
         "PARENTHESES_MISMATCH"
     ],

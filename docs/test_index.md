@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 285 test cases in the HED test suite.
+Complete index of 286 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -9,7 +9,7 @@ Complete index of 285 test cases in the HED test suite.
 - [DEFINITION_INVALID](#definition-invalid) (18 tests)
 - [DEF_EXPAND_INVALID](#def-expand-invalid) (7 tests)
 - [DEF_INVALID](#def-invalid) (4 tests)
-- [ELEMENT_DEPRECATED](#element-deprecated) (2 tests)
+- [ELEMENT_DEPRECATED](#element-deprecated) (3 tests)
 - [PARENTHESES_MISMATCH](#parentheses-mismatch) (4 tests)
 - [PLACEHOLDER_INVALID](#placeholder-invalid) (8 tests)
 - [SCHEMA_ANNOTATION_INVALID](#schema-annotation-invalid) (1 test)
@@ -557,6 +557,19 @@ Complete index of 285 test cases in the HED test suite.
 - `sidecar_tests`: 2 fail, 1 pass
 - `event_tests`: 2 fail, 1 pass
 - `combo_tests`: 2 fail, 1 pass
+
+### element-deprecated-unit-standard-schema (warning) (correction guidance) (examples)
+
+**Description**: A deprecated unit of the standard schema is still valid in an annotation and gives a warning. Standard schema 8.5.0 has two: degree Celsius in temperatureUnits, the one unit name that contains a blank, and $ in currencyUnits. The unit is everything after the first blank of the value, so Temperature/3 degree Celsius has the value 3 and the unit degree Celsius. The deprecated unitPrefix attribute of $ has no effect, so \$ is written after its value like any other unit.
+
+**Schema**: 8.5.0 **Category**: semantic
+
+**Tests**:
+
+- `string_tests`: 3 fail, 3 pass
+- `sidecar_tests`: 1 fail, 1 pass
+- `event_tests`: 1 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
 
 ### tag-deprecated (warning) (correction guidance) (examples)
 
