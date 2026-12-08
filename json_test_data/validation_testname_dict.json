@@ -732,6 +732,10 @@
         "VALUE_INVALID",
         "DEF_INVALID"
     ],
+    "units-invalid-unit-before-value": [
+        "UNITS_INVALID",
+        "VALUE_INVALID"
+    ],
     "value-invalid-#-substitution": [
         "VALUE_INVALID",
         "CHARACTER_INVALID",
