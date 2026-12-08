@@ -205,6 +205,7 @@
     "TEMPORAL_TAG_ERROR": [
         "definition-invalid-content-has-top-level-tag",
         "definition-invalid-content-has-delay-or-duration-in-8-1-0",
+        "tags-with-duplicated-onsets-across-multiple-rows",
         "tag-group-error-missing",
         "tag-group-error-not-top-level",
         "tag-group-error-deferred-in-splice",

@@ -1,5 +1,7 @@
 # Unreleased
 
+- TAG_EXPRESSION_REPEATED tags-with-duplicated-onsets-across-multiple-rows accepts TEMPORAL_TAG_ERROR as an alternative code (hed-specification Appendix B, TAG_EXPRESSION_REPEATED a and TEMPORAL_TAG_ERROR i). Two rows with the same onset that each hold `(Onset, Def/MyColor)` repeat the group, and two `Onset` groups with the same anchor occur at the same time. A validator may report either, as temporal-tag-error-duplicated-onset-or-offset-delay already allows for a group placed by a `Delay`.
+
 - ELEMENT_DEPRECATED, the deprecated units of the standard schema (hed-specification 3.1.4.4, A.1.1). New warning case element-deprecated-unit-standard-schema with schema `8.5.0`: `Temperature/3 degree Celsius`, `Quantity/3 degree Celsius` and `Quantity/50 $` are valid and give the warning; `Temperature/3 degree-Celsius`, `Temperature/3 oC` and `Quantity/50 dollars` give none. `degree Celsius` is the one unit name with a blank; the unit is everything after the first blank of the value.
 
 - UNITS_INVALID, a unit written before its value (hed-specification 3.1.4.4, 3.2.4). New case units-invalid-unit-before-value: the deprecated `unitPrefix` attribute has no effect on validation, so `Quantity/$ 50` and `Quantity/dollars 50` fail (the value is `$`, the unit `50`), while `Quantity/50 dollars` and `Quantity/50 $` pass, the last with the warning ELEMENT_DEPRECATED. VALUE_INVALID is accepted as an alternative code, for a validator that checks the value before the unit.
