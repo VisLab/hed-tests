@@ -32260,6 +32260,203 @@
         }
     },
     {
+        "error_code": "UNITS_INVALID",
+        "alt_codes": [
+            "VALUE_INVALID"
+        ],
+        "name": "units-invalid-unit-before-value",
+        "description": "A unit is always written after its value. The deprecated unitPrefix attribute, which once marked a unit written before its value, has no effect on validation, so Quantity/$ 50 is not the value 50 with the unit $: it is the value $ with the unit 50, which is an error. The unit $ itself is deprecated but still a unit of currencyUnits, so Quantity/50 $ is valid with a deprecation warning, and Quantity/50 dollars is valid. A validator that checks the value before the unit reports VALUE_INVALID, since $ is not a number.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "validation",
+        "common_causes": [
+            "Writing a currency symbol before the amount, as in $ 50",
+            "Relying on the deprecated unitPrefix attribute to place a unit before its value"
+        ],
+        "explanation": "A value with units is the number, one blank, and the unit, in that order. The part before the blank is checked as the value and the part after it as the unit, whatever attributes the unit has. In Quantity/$ 50 the part after the blank, 50, is not a unit, and the part before it, $, is not a number.",
+        "correction_strategy": "Write the unit after the value, and prefer the unit name to the deprecated symbol",
+        "correction_examples": [
+            {
+                "wrong": "Quantity/$ 50",
+                "correct": "Quantity/50 dollars",
+                "explanation": "The unit name follows the number after one blank"
+            },
+            {
+                "wrong": "Quantity/dollars 50",
+                "correct": "Quantity/50 dollars",
+                "explanation": "No unit may be written before its value"
+            }
+        ],
+        "correction_patterns": [
+            "Move the unit after the value, separated by one blank",
+            "Replace the deprecated $ with dollars"
+        ],
+        "fix_instructions": [
+            "1. Find the value and the unit on either side of the blank",
+            "2. Put the number first and the unit second",
+            "3. Use the unit name dollars instead of the deprecated symbol $"
+        ],
+        "validation_hints": [
+            "Quantity/50 $ passes these tests because only errors are checked; it gives the warning ELEMENT_DEPRECATED",
+            "Only Quantity of standard schema 8.5.0 takes a unit of currencyUnits"
+        ],
+        "specification_reference": "3.2.4. Tags that take values",
+        "related_errors": [
+            "VALUE_INVALID",
+            "ELEMENT_DEPRECATED"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Quantity/$ 50",
+                    "Quantity/dollars 50"
+                ],
+                "passes": [
+                    "Quantity/50 dollars",
+                    "Quantity/50 $"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "amount": {
+                            "HED": {
+                                "big": "Quantity/$ 50"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "amount": {
+                            "HED": {
+                                "big": "Quantity/50 dollars"
+                            }
+                        }
+                    },
+                    {
+                        "amount": {
+                            "HED": {
+                                "big": "Quantity/50 $"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Quantity/$ 50"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Quantity/50 dollars"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Quantity/50 $"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "amount": {
+                                "HED": {
+                                    "big": "Quantity/$ 50"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "amount"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "big"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "amount": {
+                                "HED": {
+                                    "big": "Quantity/50 dollars"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "amount"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "big"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "amount": {
+                                "HED": {
+                                    "big": "Quantity/50 $"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "amount"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "big"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
         "error_code": "VALUE_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID",

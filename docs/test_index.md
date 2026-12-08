@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 284 test cases in the HED test suite.
+Complete index of 285 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -39,7 +39,7 @@ Complete index of 284 test cases in the HED test suite.
 - [TAG_NOT_UNIQUE](#tag-not-unique) (2 tests)
 - [TAG_REQUIRES_CHILD](#tag-requires-child) (2 tests)
 - [TEMPORAL_TAG_ERROR](#temporal-tag-error) (31 tests)
-- [UNITS_INVALID](#units-invalid) (8 tests)
+- [UNITS_INVALID](#units-invalid) (9 tests)
 - [VALUE_INVALID](#value-invalid) (7 tests)
 - [WIKI_DELIMITERS_INVALID](#wiki-delimiters-invalid) (2 tests)
 
@@ -3227,6 +3227,19 @@ Complete index of 284 test cases in the HED test suite.
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
+
+### units-invalid-unit-before-value (correction guidance) (examples)
+
+**Description**: A unit is always written after its value. The deprecated unitPrefix attribute, which once marked a unit written before its value, has no effect on validation, so Quantity/$ 50 is not the value 50 with the unit $: it is the value $ with the unit 50, which is an error. The unit $ itself is deprecated but still a unit of currencyUnits, so Quantity/50 $ is valid with a deprecation warning, and Quantity/50 dollars is valid. A validator that checks the value before the unit reports VALUE_INVALID, since $ is not a number.
+
+**Schema**: 8.5.0 **Category**: validation
+
+**Tests**:
+
+- `string_tests`: 2 fail, 2 pass
+- `sidecar_tests`: 1 fail, 2 pass
+- `event_tests`: 1 fail, 2 pass
+- `combo_tests`: 1 fail, 2 pass
 
 ## VALUE_INVALID
 
