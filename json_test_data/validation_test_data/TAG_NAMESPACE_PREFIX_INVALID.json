@@ -68,7 +68,7 @@
                         "event_code": {
                             "HED": {
                                 "face": "sc1:Object-one, Red",
-                                "ball": "(Def/MyColor, Onset)(Def/Acc/3.5)"
+                                "ball": "(Def/MyColor, Onset), (Def/Acc/3.5)"
                             }
                         }
                     }
@@ -105,7 +105,7 @@
                             "event_code": {
                                 "HED": {
                                     "face": "sc1:Object-one, Red",
-                                    "ball": "(Def/MyColor, Onset)(Def/Acc/3.5)"
+                                    "ball": "(Def/MyColor, Onset), (Def/Acc/3.5)"
                                 }
                             }
                         },

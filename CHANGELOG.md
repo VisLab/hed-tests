@@ -1,5 +1,7 @@
 # Unreleased
 
+- TAG_NAMESPACE_PREFIX_INVALID tag-namespace_prefix-invalid-characters, the failing sidecars have only the prefix defect. Beside `sc1:Object-one, Red` the sidecar test and the combo test also held `(Def/MyColor, Onset)(Def/Acc/3.5)`, which has no comma between its groups (COMMA_MISSING). The comma is added.
+
 - SIDECAR_BRACES_INVALID sidecar-braces-appear-as-value-rather-than-tag, the failing sidecars have only the brace defect. In one sidecar test and in the combo test the value column `response_time` was annotated `Orange`, which has no `#` (PLACEHOLDER_INVALID), beside the `Label/{response_time}` under test. The combo test now annotates it `Label/#`; the sidecar test is removed, because with that change it is the same as the other failing sidecar test.
 
 - TAG_GROUP_ERROR tag-group-error-not-top-level and multiple-top-level-tags-in-same-group, the failing sidecars have only the group defect. Beside the annotation with the misplaced `Onset` group, each of the three also held `Acceleration/banana`, a value that is not a number (VALUE_INVALID), so a validator could pass the test without checking the group. It is replaced by the valid `Acceleration/5 m-per-s^2`.
