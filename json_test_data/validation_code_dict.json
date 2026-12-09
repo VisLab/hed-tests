@@ -18,6 +18,7 @@
         "sidecar-braces-appear-as-value-rather-than-tag",
         "sidecar-braces-column-name-with-period",
         "tag-extension-invalid-bad-node-name",
+        "tag-has-extra-whitespace",
         "value-invalid-#-substitution",
         "value-invalid-incompatible-value-class",
         "value-invalid-blank-missing-before-units",

@@ -556,7 +556,8 @@
         "TAG_INVALID"
     ],
     "tag-has-extra-whitespace": [
-        "TAG_INVALID"
+        "TAG_INVALID",
+        "CHARACTER_INVALID"
     ],
     "tag-blank-next-to-slash-in-value": [
         "TAG_INVALID"

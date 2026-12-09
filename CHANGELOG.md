@@ -1,5 +1,7 @@
 # Unreleased
 
+- TAG_INVALID tag-has-extra-whitespace accepts CHARACTER_INVALID as an alternative code. A blank inside a tag name, as in `Sensory- event` and `Sensory -event`, is TAG_INVALID (hed-specification 3.2.2; Appendix B, TAG_INVALID); a validator that checks the characters of a tag before it looks the tag up in the schema may report the blank as CHARACTER_INVALID instead.
+
 - TAG_INVALID tag-invalid-in-schema, one defect in each example. `Label #` held two errors, a blank inside the tag and a `#` where no placeholder is allowed, and the validators reported it under different codes (PLACEHOLDER_INVALID, or CHARACTER_INVALID with TAG_INVALID); it is replaced by `Sensoryevent`, a misspelled schema tag, in the string, sidecar and event tests. `Property/Sensory-event`, which is TAG_EXTENSION_INVALID (tag-extension-invalid-duplicate covers it), is replaced by `ReallyInvalid/Extension` in the event and combo tests. The case no longer accepts PLACEHOLDER_INVALID as an alternative code, and its correction example and common cause about a placeholder are removed.
 
 - TAG_EXPRESSION_REPEATED tags-with-duplicated-onsets-across-multiple-rows accepts TEMPORAL_TAG_ERROR as an alternative code (hed-specification Appendix B, TAG_EXPRESSION_REPEATED a and TEMPORAL_TAG_ERROR i). Two rows with the same onset that each hold `(Onset, Def/MyColor)` repeat the group, and two `Onset` groups with the same anchor occur at the same time. A validator may report either, as temporal-tag-error-duplicated-onset-or-offset-delay already allows for a group placed by a `Delay`.
