@@ -1,5 +1,9 @@
 # Unreleased
 
+- PARENTHESES_MISMATCH parentheses-mismatch-incorrect-nesting, one defect in its second example. `)(Def/MyColor)), (Blue, (Yellow)), (Red))` began with `)(`, which is also a missing comma between two groups (COMMA_MISSING a), and one validator reported both. It is replaced by `), (Def/MyColor)), (Blue, (Yellow)), (Red))` in the string, sidecar, event and combo tests.
+
+- PARENTHESES_MISMATCH parentheses-mismatch-unmatched-parentheses, two new failing strings: `(Green` and `Red, (Green`, which end inside a group whose opening parenthesis is directly before the last tag.
+
 - PLACEHOLDER_INVALID placeholder-invalid-misplaced, one defect in each example. In the sidecar test `Def/Acc/#2` is replaced by `Def/Acc/#`: the `2` after the `#` is a second defect, which one validator also reported as DEF_INVALID. In the combo test the sidecar annotations `Acceleration/banana` and `Def/Acc/apple3, Blue` are bad values with no `#` in them (VALUE_INVALID, DEF_INVALID); they are replaced by `Acceleration/4.5 m-per-s^2` and `Def/Acc/4.5, Blue`, so the test fails only for the `#` in the `HED` column of the events. The case no longer accepts VALUE_INVALID as an alternative code.
 
 - TAG_REQUIRES_CHILD tag-requires-child-missing accepts DEF_INVALID as an alternative code. `Def, Red` and `(Blue, Def)` have a `Def` tag with no value, which is TAG_REQUIRES_CHILD (hed-specification Appendix B, TAG_REQUIRES_CHILD a); a validator that looks up the definition name first may report that no definition matches (DEF_INVALID a).

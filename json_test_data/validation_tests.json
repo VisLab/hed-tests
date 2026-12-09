@@ -7451,7 +7451,9 @@
                 "fails": [
                     "(Def/MyColor, (Blue, (Yellow)), Red))",
                     "((Red, ((Blue, Green), Yellow))",
-                    "((Red, ((Blue), Green)), (Yellow)"
+                    "((Red, ((Blue), Green)), (Yellow)",
+                    "(Green",
+                    "Red, (Green"
                 ],
                 "passes": [
                     "(Def/Acc/5.3, (Red))"
@@ -7648,7 +7650,7 @@
             "string_tests": {
                 "fails": [
                     "(Def/MyColor)), (Blue, (Yellow)), (Red)",
-                    ")(Def/MyColor)), (Blue, (Yellow)), (Red))"
+                    "), (Def/MyColor)), (Blue, (Yellow)), (Red))"
                 ],
                 "passes": [
                     "(Def/Acc/5.3, (Red))",
@@ -7661,7 +7663,7 @@
                         "event_code": {
                             "HED": {
                                 "face": "(Def/MyColor)), (Blue, (Yellow)), (Red)",
-                                "ball": ")(Def/MyColor)), (Blue, (Yellow)), (Red))"
+                                "ball": "), (Def/MyColor)), (Blue, (Yellow)), (Red))"
                             }
                         }
                     }
@@ -7693,7 +7695,7 @@
                         [
                             5.5,
                             0,
-                            ")(Def/MyColor)), (Blue, (Yellow)), (Red))"
+                            "), (Def/MyColor)), (Blue, (Yellow)), (Red))"
                         ]
                     ]
                 ],
@@ -7724,7 +7726,7 @@
                             "event_code": {
                                 "HED": {
                                     "face": "(Def/MyColor)), (Blue, (Yellow)), (Red)",
-                                    "ball": ")(Def/MyColor)), (Blue, (Yellow)), (Red))"
+                                    "ball": "), (Def/MyColor)), (Blue, (Yellow)), (Red))"
                                 }
                             }
                         },
