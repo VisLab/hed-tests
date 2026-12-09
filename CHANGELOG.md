@@ -1,5 +1,9 @@
 # Unreleased
 
+- TAG_EMPTY tag-empty-begin-end-comma has a fourth failing string, `Event,`: one tag followed by a comma, the shortest example of a HED string that ends with a comma.
+
+- TAG_INVALID tag-has-leading-trailing-or-consecutive-slashes, the first row of the failing events test is `/Event` instead of `/Event,`. The trailing comma was a second defect (TAG_EMPTY) in a test about slashes.
+
 - TAG_NAMESPACE_PREFIX_INVALID tag-namespace_prefix-invalid-characters, the failing sidecars have only the prefix defect. Beside `sc1:Object-one, Red` the sidecar test and the combo test also held `(Def/MyColor, Onset)(Def/Acc/3.5)`, which has no comma between its groups (COMMA_MISSING). The comma is added.
 
 - SIDECAR_BRACES_INVALID sidecar-braces-appear-as-value-rather-than-tag, the failing sidecars have only the brace defect. In one sidecar test and in the combo test the value column `response_time` was annotated `Orange`, which has no `#` (PLACEHOLDER_INVALID), beside the `Label/{response_time}` under test. The combo test now annotates it `Label/#`; the sidecar test is removed, because with that change it is the same as the other failing sidecar test.

@@ -649,7 +649,7 @@
                 "fails": [
                     [
                         [ "onset", "duration", "HED"],
-                        [ 4.5, 0, "/Event,"],
+                        [ 4.5, 0, "/Event"],
                         [5.5, 0, "Body-part/Head-part//Brain"],
                         [6.5, 0, "Event/Sensory-event/"],
                         [ 7.2, 0, "/ /Def/Acc/4.5/"]

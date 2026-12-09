@@ -15709,7 +15709,8 @@
                 "fails": [
                     ",  Blue,Def/Acc/3.2 m-per-s^2",
                     "(Blue, Green),Yellow,",
-                    ",,(Blue, Green),Yellow,"
+                    ",,(Blue, Green),Yellow,",
+                    "Event,"
                 ],
                 "passes": [
                     "(Red, Blue), Green"
@@ -22846,7 +22847,7 @@
                         [
                             4.5,
                             0,
-                            "/Event,"
+                            "/Event"
                         ],
                         [
                             5.5,
