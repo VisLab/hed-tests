@@ -1,5 +1,7 @@
 # Unreleased
 
+- VALUE_INVALID value-invalid-blank-missing-before-units, the combo test has the defect the case is about. Its sidecar annotations were `Acceleration/banana`, a value that is not a number, and `Def/Acc/apple3, Blue`, a `Def` value that is not a number, which a validator may report as DEF_INVALID. They are replaced by `Acceleration/5m-per-s^2` and the valid `Def/MyColor, Blue`.
+
 - TEMPORAL_TAG_ERROR temporal-tag-error-tag-appears-where-not-allowed-delay, the second combo test fails only for the missing `onset` column. Its sidecar annotations `(Delay/5.0 s, Def/MyColor, Duration)` and `(Delay/5.0 s, Def/MyColor, Delay/4.2)` were invalid without any table (a `Duration` with no value in a malformed group, and two `Delay` tags in one group), so the test did not depend on the table. They are replaced by `(Delay/5.0 s, (Red))` and `(Delay/5.0 s, Duration/3 s, (Blue))`, which are valid for a table with an `onset` column.
 
 - DEFINITION_INVALID definition-invalid-inner-group-defs, a new failing sidecar that holds only `(Definition/Blech, (Red, Def/MyColor))`, where `MyColor` is a valid definition (hed-specification Appendix B, DEFINITION_INVALID c). The other failing sidecars also hold a nested `Definition`, so a validator could pass them without checking the `Def`; one reported the `Def` as DEF_INVALID, which the case does not accept.
