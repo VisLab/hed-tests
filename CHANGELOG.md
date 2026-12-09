@@ -1,5 +1,7 @@
 # Unreleased
 
+- DEFINITION_INVALID definition-invalid-inner-group-defs, a new failing sidecar that holds only `(Definition/Blech, (Red, Def/MyColor))`, where `MyColor` is a valid definition (hed-specification Appendix B, DEFINITION_INVALID c). The other failing sidecars also hold a nested `Definition`, so a validator could pass them without checking the `Def`; one reported the `Def` as DEF_INVALID, which the case does not accept.
+
 - PARENTHESES_MISMATCH parentheses-mismatch-incorrect-nesting, one defect in its second example. `)(Def/MyColor)), (Blue, (Yellow)), (Red))` began with `)(`, which is also a missing comma between two groups (COMMA_MISSING a), and one validator reported both. It is replaced by `), (Def/MyColor)), (Blue, (Yellow)), (Red))` in the string, sidecar, event and combo tests.
 
 - PARENTHESES_MISMATCH parentheses-mismatch-unmatched-parentheses, two new failing strings: `(Green` and `Red, (Green`, which end inside a group whose opening parenthesis is directly before the last tag.

@@ -288,7 +288,7 @@ Complete index of 286 test cases in the HED test suite.
 
 **Tests**:
 
-- `sidecar_tests`: 1 fail, 0 pass
+- `sidecar_tests`: 2 fail, 0 pass
 - `event_tests`: 0 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 

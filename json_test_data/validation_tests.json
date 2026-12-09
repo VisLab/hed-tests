@@ -2156,6 +2156,13 @@
                                 "def2": "(Definition/Blech, (Red, Def/Apple))"
                             }
                         }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def2": "(Definition/Blech, (Red, Def/MyColor))"
+                            }
+                        }
                     }
                 ],
                 "passes": []
