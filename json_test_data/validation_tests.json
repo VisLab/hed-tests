@@ -30805,8 +30805,8 @@
                         "sidecar": {
                             "event_code": {
                                 "HED": {
-                                    "face": "(Delay/5.0 s, Def/MyColor, Duration)",
-                                    "ball": "(Delay/5.0 s, Def/MyColor, Delay/4.2)"
+                                    "face": "(Delay/5.0 s, (Red))",
+                                    "ball": "(Delay/5.0 s, Duration/3 s, (Blue))"
                                 }
                             }
                         },
