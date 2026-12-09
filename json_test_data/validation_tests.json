@@ -8124,9 +8124,7 @@
     },
     {
         "error_code": "PLACEHOLDER_INVALID",
-        "alt_codes": [
-            "VALUE_INVALID"
-        ],
+        "alt_codes": [],
         "name": "placeholder-invalid-misplaced",
         "description": "A `#` appears in a place that it should not (such as in the `HED` column of an event file outside a definition).",
         "warning": false,
@@ -8204,7 +8202,7 @@
                         "event_code": {
                             "HED": {
                                 "face": "Label/#",
-                                "ball": "Def/Acc/#2"
+                                "ball": "Def/Acc/#"
                             }
                         }
                     }
@@ -8257,8 +8255,8 @@
                         "sidecar": {
                             "event_code": {
                                 "HED": {
-                                    "face": "Acceleration/banana",
-                                    "ball": "Def/Acc/apple3, Blue"
+                                    "face": "Acceleration/4.5 m-per-s^2",
+                                    "ball": "Def/Acc/4.5, Blue"
                                 }
                             }
                         },

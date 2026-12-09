@@ -186,8 +186,7 @@
         "COMMA_MISSING"
     ],
     "placeholder-invalid-misplaced": [
-        "PLACEHOLDER_INVALID",
-        "VALUE_INVALID"
+        "PLACEHOLDER_INVALID"
     ],
     "placeholder-invalid-#-in-categorical-column": [
         "PLACEHOLDER_INVALID"

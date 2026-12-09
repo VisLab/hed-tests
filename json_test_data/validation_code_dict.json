@@ -77,7 +77,6 @@
         "def-invalid-bad-placeholder-value",
         "def-invalid-bad-value-from-value-column",
         "parentheses-mismatch-in-value-column",
-        "placeholder-invalid-misplaced",
         "placeholder-invalid-json-#-misplaced",
         "placeholder-invalid-in-value-column",
         "placeholder-invalid-not-whole-value",
