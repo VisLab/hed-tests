@@ -12283,19 +12283,7 @@
                             }
                         },
                         "response_time": {
-                            "Description": "Has description but no HED",
-                            "HED": "Orange"
-                        }
-                    },
-                    {
-                        "event_code": {
-                            "HED": {
-                                "face": "(Red, Blue), (Green, (Yellow))",
-                                "ball": "Label/{response_time}, Black"
-                            }
-                        },
-                        "response_time": {
-                            "Description": "Has description but no HED",
+                            "Description": "Has description with HED",
                             "HED": "Label/#"
                         }
                     }
@@ -12331,7 +12319,7 @@
                             },
                             "response_time": {
                                 "Description": "Has description with HED",
-                                "HED": "Orange"
+                                "HED": "Label/#"
                             }
                         },
                         "events": [
