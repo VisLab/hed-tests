@@ -2156,6 +2156,13 @@
                                 "def2": "(Definition/Blech, (Red, Def/Apple))"
                             }
                         }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def2": "(Definition/Blech, (Red, Def/MyColor))"
+                            }
+                        }
                     }
                 ],
                 "passes": []
@@ -7451,7 +7458,9 @@
                 "fails": [
                     "(Def/MyColor, (Blue, (Yellow)), Red))",
                     "((Red, ((Blue, Green), Yellow))",
-                    "((Red, ((Blue), Green)), (Yellow)"
+                    "((Red, ((Blue), Green)), (Yellow)",
+                    "(Green",
+                    "Red, (Green"
                 ],
                 "passes": [
                     "(Def/Acc/5.3, (Red))"
@@ -7648,7 +7657,7 @@
             "string_tests": {
                 "fails": [
                     "(Def/MyColor)), (Blue, (Yellow)), (Red)",
-                    ")(Def/MyColor)), (Blue, (Yellow)), (Red))"
+                    "), (Def/MyColor)), (Blue, (Yellow)), (Red))"
                 ],
                 "passes": [
                     "(Def/Acc/5.3, (Red))",
@@ -7661,7 +7670,7 @@
                         "event_code": {
                             "HED": {
                                 "face": "(Def/MyColor)), (Blue, (Yellow)), (Red)",
-                                "ball": ")(Def/MyColor)), (Blue, (Yellow)), (Red))"
+                                "ball": "), (Def/MyColor)), (Blue, (Yellow)), (Red))"
                             }
                         }
                     }
@@ -7693,7 +7702,7 @@
                         [
                             5.5,
                             0,
-                            ")(Def/MyColor)), (Blue, (Yellow)), (Red))"
+                            "), (Def/MyColor)), (Blue, (Yellow)), (Red))"
                         ]
                     ]
                 ],
@@ -7724,7 +7733,7 @@
                             "event_code": {
                                 "HED": {
                                     "face": "(Def/MyColor)), (Blue, (Yellow)), (Red)",
-                                    "ball": ")(Def/MyColor)), (Blue, (Yellow)), (Red))"
+                                    "ball": "), (Def/MyColor)), (Blue, (Yellow)), (Red))"
                                 }
                             }
                         },
@@ -8124,9 +8133,7 @@
     },
     {
         "error_code": "PLACEHOLDER_INVALID",
-        "alt_codes": [
-            "VALUE_INVALID"
-        ],
+        "alt_codes": [],
         "name": "placeholder-invalid-misplaced",
         "description": "A `#` appears in a place that it should not (such as in the `HED` column of an event file outside a definition).",
         "warning": false,
@@ -8204,7 +8211,7 @@
                         "event_code": {
                             "HED": {
                                 "face": "Label/#",
-                                "ball": "Def/Acc/#2"
+                                "ball": "Def/Acc/#"
                             }
                         }
                     }
@@ -8257,8 +8264,8 @@
                         "sidecar": {
                             "event_code": {
                                 "HED": {
-                                    "face": "Acceleration/banana",
-                                    "ball": "Def/Acc/apple3, Blue"
+                                    "face": "Acceleration/4.5 m-per-s^2",
+                                    "ball": "Def/Acc/4.5, Blue"
                                 }
                             }
                         },
@@ -30798,8 +30805,8 @@
                         "sidecar": {
                             "event_code": {
                                 "HED": {
-                                    "face": "(Delay/5.0 s, Def/MyColor, Duration)",
-                                    "ball": "(Delay/5.0 s, Def/MyColor, Delay/4.2)"
+                                    "face": "(Delay/5.0 s, (Red))",
+                                    "ball": "(Delay/5.0 s, Duration/3 s, (Blue))"
                                 }
                             }
                         },
