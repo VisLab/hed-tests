@@ -1,5 +1,7 @@
 # Unreleased
 
+- TAG_GROUP_ERROR tag-group-error-not-top-level and multiple-top-level-tags-in-same-group, the failing sidecars have only the group defect. Beside the annotation with the misplaced `Onset` group, each of the three also held `Acceleration/banana`, a value that is not a number (VALUE_INVALID), so a validator could pass the test without checking the group. It is replaced by the valid `Acceleration/5 m-per-s^2`.
+
 - VALUE_INVALID value-invalid-blank-missing-before-units, the combo test has the defect the case is about. Its sidecar annotations were `Acceleration/banana`, a value that is not a number, and `Def/Acc/apple3, Blue`, a `Def` value that is not a number, which a validator may report as DEF_INVALID. They are replaced by `Acceleration/5m-per-s^2` and the valid `Def/MyColor, Blue`.
 
 - TEMPORAL_TAG_ERROR temporal-tag-error-tag-appears-where-not-allowed-delay, the second combo test fails only for the missing `onset` column. Its sidecar annotations `(Delay/5.0 s, Def/MyColor, Duration)` and `(Delay/5.0 s, Def/MyColor, Delay/4.2)` were invalid without any table (a `Duration` with no value in a malformed group, and two `Delay` tags in one group), so the test did not depend on the table. They are replaced by `(Delay/5.0 s, (Red))` and `(Delay/5.0 s, Duration/3 s, (Blue))`, which are valid for a table with an `onset` column.
