@@ -1,7 +1,7 @@
 [
     {
         "error_code": "TAG_INVALID",
-        "alt_codes": ["PLACEHOLDER_INVALID"],
+        "alt_codes": [],
         "name": "tag-invalid-in-schema",
         "description": "The tag is not valid in the schema it is associated with.",
         "warning": false,
@@ -11,7 +11,6 @@
             "Misspelling tag names",
             "Using tags that don't exist in the specified schema version",
             "Creating extensions without proper parent tags",
-            "Using placeholder (#) in wrong context",
             "Including extra whitespace or incorrect formatting"
         ],
         "explanation": "HED tags must exist in the specified schema or be valid extensions of existing tags. Invalid tags often result from spelling errors or using outdated tag names. A new term under a schema tag that does not allow extensions (Sensory-event/Baloney) is a TAG_EXTENSION_INVALID error, not TAG_INVALID.",
@@ -21,11 +20,6 @@
                 "wrong": "ReallyInvalid/Extension",
                 "correct": "Item/Object/Man-made-object/Device",
                 "explanation": "Replaced non-existent tag with valid schema tag"
-            },
-            {
-                "wrong": "Label #",
-                "correct": "Label/SomeLabel",
-                "explanation": "Replaced invalid placeholder usage with proper tag value"
             },
             {
                 "wrong": "Visul-presentation",
@@ -59,7 +53,7 @@
         "tests": {
             "string_tests": {
                 "fails": [
-                    "Label #",
+                    "Sensoryevent",
                     "ReallyInvalid/Extension",
                     "ReallyInvalid"
                 ],
@@ -72,7 +66,7 @@
                     {
                         "event_code": {
                             "HED": {
-                                "face": "Label #",
+                                "face": "Sensoryevent",
                                 "ball": "ReallyInvalid/Extension",
                                 "square": "ReallyInvalid"
                             }
@@ -93,8 +87,8 @@
                 "fails": [
                     [
                         ["onset", "duration", "HED"],
-                        [ 4.5, 0, "Label #"],
-                        [ 5.5, 0, "Property/Sensory-event"]
+                        [ 4.5, 0, "Sensoryevent"],
+                        [ 5.5, 0, "ReallyInvalid/Extension"]
                     ]
                 ],
                 "passes": [
@@ -111,7 +105,7 @@
                             "event_code": {
                                 "HED": {
                                     "face": "ReallyInvalid",
-                                    "ball": "Property/Sensory-event"
+                                    "ball": "ReallyInvalid/Extension"
                                 }
                             }
                         },
@@ -146,7 +140,9 @@
     },
     {
         "error_code": "TAG_INVALID",
-        "alt_codes": [],
+        "alt_codes": [
+            "CHARACTER_INVALID"
+        ],
         "name": "tag-has-extra-whitespace",
         "description": "A HED tag has extra internal whitespace, including directly before or after a slash of the tag path or the slash that begins a value. Blanks inside a value, such as the two in Description/This is  text, are judged by the value class and are not this error.",
         "warning": false,

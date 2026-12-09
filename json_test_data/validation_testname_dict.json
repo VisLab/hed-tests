@@ -553,11 +553,11 @@
         "TAG_GROUP_ERROR"
     ],
     "tag-invalid-in-schema": [
-        "TAG_INVALID",
-        "PLACEHOLDER_INVALID"
+        "TAG_INVALID"
     ],
     "tag-has-extra-whitespace": [
-        "TAG_INVALID"
+        "TAG_INVALID",
+        "CHARACTER_INVALID"
     ],
     "tag-blank-next-to-slash-in-value": [
         "TAG_INVALID"
@@ -584,7 +584,8 @@
         "TAG_NOT_UNIQUE"
     ],
     "tag-requires-child-missing": [
-        "TAG_REQUIRES_CHILD"
+        "TAG_REQUIRES_CHILD",
+        "DEF_INVALID"
     ],
     "tag-requires-child-reserved-value-in-8-2-0": [
         "TAG_REQUIRES_CHILD",

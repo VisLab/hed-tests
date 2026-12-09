@@ -18,6 +18,7 @@
         "sidecar-braces-appear-as-value-rather-than-tag",
         "sidecar-braces-column-name-with-period",
         "tag-extension-invalid-bad-node-name",
+        "tag-has-extra-whitespace",
         "value-invalid-#-substitution",
         "value-invalid-incompatible-value-class",
         "value-invalid-blank-missing-before-units",
@@ -129,8 +130,7 @@
         "placeholder-invalid-units-after-extension",
         "placeholder-invalid-not-whole-value",
         "tag-extension-invalid-bad-node-name",
-        "tag-extension-invalid-reserved-tag-placeholder",
-        "tag-invalid-in-schema"
+        "tag-extension-invalid-reserved-tag-placeholder"
     ],
     "COMMA_MISSING": [
         "character-invalid-structural-in-text-value",
@@ -251,6 +251,7 @@
         "def-invalid-bad-placeholder-value",
         "def-invalid-bad-value-from-value-column",
         "sidecar-braces-invalid-spot",
+        "tag-requires-child-missing",
         "units-invalid-def-value-units",
         "value-invalid-#-substitution"
     ],
