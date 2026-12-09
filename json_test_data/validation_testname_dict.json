@@ -584,7 +584,8 @@
         "TAG_NOT_UNIQUE"
     ],
     "tag-requires-child-missing": [
-        "TAG_REQUIRES_CHILD"
+        "TAG_REQUIRES_CHILD",
+        "DEF_INVALID"
     ],
     "tag-requires-child-reserved-value-in-8-2-0": [
         "TAG_REQUIRES_CHILD",

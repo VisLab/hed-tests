@@ -24092,7 +24092,9 @@
     },
     {
         "error_code": "TAG_REQUIRES_CHILD",
-        "alt_codes": [],
+        "alt_codes": [
+            "DEF_INVALID"
+        ],
         "name": "tag-requires-child-missing",
         "description": "A tag has the requireChild schema attribute but does not have a child.",
         "warning": false,

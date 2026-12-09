@@ -251,6 +251,7 @@
         "def-invalid-bad-placeholder-value",
         "def-invalid-bad-value-from-value-column",
         "sidecar-braces-invalid-spot",
+        "tag-requires-child-missing",
         "units-invalid-def-value-units",
         "value-invalid-#-substitution"
     ],
