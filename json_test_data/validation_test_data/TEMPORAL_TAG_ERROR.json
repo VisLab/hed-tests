@@ -3978,5 +3978,151 @@
                 "passes": []
             }
         }
+    },
+    {
+        "error_code": "TEMPORAL_TAG_ERROR",
+        "alt_codes": [],
+        "name": "temporal-tag-error-negative-value",
+        "description": "A Duration or Delay tag has a negative value (reason p). The limit applies to the number as written, with or without a unit; zero is allowed.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "temporal",
+        "common_causes": [
+            "Writing a negative Delay to mean that something happened before the time of the row",
+            "Computing a Duration as an end time minus a start time with the two swapped",
+            "Carrying a negative sentinel value such as -1 into a Duration or Delay"
+        ],
+        "explanation": "The value of Duration and Delay is a length of time and must not be negative; zero is allowed. The number is compared as it is written, before any unit conversion, so Duration/-0.5 ms is an error as much as Duration/-3 s. The limits are the minValue of the Delay and Duration entries of reserved_tags.json.",
+        "correction_strategy": "Give Duration and Delay a value of zero or more; to describe something earlier than the time of a row, annotate it in a row of its own",
+        "correction_examples": [
+            {
+                "wrong": "(Duration/-3 s, (Red))",
+                "correct": "(Duration/3 s, (Red))",
+                "explanation": "A duration is a length of time and is not negative"
+            },
+            {
+                "wrong": "(Delay/-2 s, (Red))",
+                "correct": "(Delay/2 s, (Red))",
+                "explanation": "A delay is measured forward from the time of the row"
+            }
+        ],
+        "specification_reference": "3.2.8.4. Delay and Duration; Appendix B TEMPORAL_TAG_ERROR p; Appendix A.3 (minValue and maxValue)",
+        "related_errors": [
+            "VALUE_INVALID",
+            "UNITS_INVALID"
+        ],
+        "definitions": [
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "(Duration/-3 s, (Red))",
+                    "(Duration/-3, (Red))",
+                    "(Duration/-0.5 ms, (Red))"
+                ],
+                "passes": [
+                    "(Duration/0 s, (Red))",
+                    "(Duration/0, (Red))",
+                    "(Duration/3 s, (Red))"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Duration/-3 s, (Red))"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Delay/-2 s, (Blue))"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Duration/0 s, (Red))",
+                                "ball": "(Delay/0 s, (Blue))"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Delay/-2 s, (Red))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Duration/-3 s, (Red))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Delay/-1, (Blue))"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Delay/0 s, (Red))"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(Duration/0 s, (Blue))"
+                        ],
+                        [
+                            5.5,
+                            0,
+                            "(Delay/2 s, Duration/3 s, (Green))"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
     }
 ]

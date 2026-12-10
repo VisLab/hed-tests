@@ -17,6 +17,9 @@
     "attribute-invalid-allowed-character": [
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
+    "attribute-boolean-with-value": [
+        "SCHEMA_ATTRIBUTE_VALUE_INVALID"
+    ],
     "attribute-conversion-factor-invalid": [
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],

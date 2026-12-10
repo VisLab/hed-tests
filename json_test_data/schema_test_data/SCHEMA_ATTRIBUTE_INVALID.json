@@ -437,7 +437,7 @@
                 "explanation": "Removed valueClass from non-placeholder tag"
             },
             {
-                "wrong": "* Tag {takesValue=true}",
+                "wrong": "* Tag {takesValue}",
                 "correct": "* Tag",
                 "explanation": "Removed takesValue from non-placeholder tag"
             }
