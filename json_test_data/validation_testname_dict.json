@@ -661,6 +661,9 @@
     "temporal-tag-error-no-conversion-factor-in-8-0-0": [
         "TEMPORAL_TAG_ERROR"
     ],
+    "temporal-tag-error-negative-value": [
+        "TEMPORAL_TAG_ERROR"
+    ],
     "temporal-tag-error-not-tag-group-delay": [
         "TEMPORAL_TAG_ERROR",
         "TAG_GROUP_ERROR"

@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 287 test cases in the HED test suite.
+Complete index of 288 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -38,7 +38,7 @@ Complete index of 287 test cases in the HED test suite.
 - [TAG_NAMESPACE_PREFIX_INVALID](#tag-namespace-prefix-invalid) (4 tests)
 - [TAG_NOT_UNIQUE](#tag-not-unique) (2 tests)
 - [TAG_REQUIRES_CHILD](#tag-requires-child) (2 tests)
-- [TEMPORAL_TAG_ERROR](#temporal-tag-error) (31 tests)
+- [TEMPORAL_TAG_ERROR](#temporal-tag-error) (32 tests)
 - [UNITS_INVALID](#units-invalid) (9 tests)
 - [VALUE_INVALID](#value-invalid) (7 tests)
 - [WIKI_DELIMITERS_INVALID](#wiki-delimiters-invalid) (2 tests)
@@ -2971,6 +2971,18 @@ Complete index of 287 test cases in the HED test suite.
 
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
+
+### temporal-tag-error-negative-value (correction guidance) (examples)
+
+**Description**: A Duration or Delay tag has a negative value (reason p). The limit applies to the number as written, with or without a unit; zero is allowed.
+
+**Schema**: 8.5.0 **Category**: temporal
+
+**Tests**:
+
+- `string_tests`: 3 fail, 3 pass
+- `sidecar_tests`: 2 fail, 1 pass
+- `event_tests`: 3 fail, 1 pass
 
 ### temporal-tag-error-nested-group (correction guidance) (examples)
 
