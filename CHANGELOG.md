@@ -1,5 +1,11 @@
 # Unreleased
 
+- SCHEMA_LIBRARY_INVALID library-invalid-merged-rooted-not-under-anchor, the failing schema has the `'''Event'''` node that its `rooted=Event` names, with `'''Rooted-tag'''` still at the top level beside it. Without it the rooted node also named a tag that is not in the schema, a second defect. The case gains a second failing schema, in which `Rooted-tag` with `rooted=Event` is under `Event/Sensory-event`: a descendant of its anchor, but not a direct child.
+
+- SCHEMA_LIBRARY_INVALID library-invalid-rooted-present (`rooted` in a schema whose header lacks `library` or `withStandard`) loses its first failing schema. Its header had both attributes, so it did not show that defect; it was a merged library with `'''Event''' {rooted=Event}` and empty sections, which is a rooted node that is not under its anchor (covered by library-invalid-merged-rooted-not-under-anchor) in a schema missing its whole standard part.
+
+- SCHEMA_LIBRARY_INVALID library-invalid-rooted-in-unpartnered, the failing schema defines the `rooted` attribute it uses (`* rooted {tagDomain}` and the property `tagDomain`). An unpartnered schema has no partner to supply its attributes, so `rooted` was also an undefined attribute (SCHEMA_ATTRIBUTE_INVALID a), a second defect.
+
 - attribute-on-nonplaceholder-invalid (`takesValue`, `unitClass` or `valueClass` on a schema node that is not a `#` placeholder) expects SCHEMA_ATTRIBUTE_INVALID instead of SCHEMA_ATTRIBUTE_VALUE_INVALID, as the specification lists it (Appendix B, SCHEMA_ATTRIBUTE_INVALID c and its table of invalid usage locations). The case moves from `SCHEMA_ATTRIBUTE_VALUE_INVALID_NON_PLACEHOLDER_HAS_CLASS.json`, which is removed, to `SCHEMA_ATTRIBUTE_INVALID.json`. Its three failing schemas are now partnered with standard schema 8.5.0, like its passing schema, so that the attributes are defined; as unpartnered schemas with an empty attribute section they also used an undefined attribute (SCHEMA_ATTRIBUTE_INVALID a).
 
 - TAG_EMPTY tag-empty-begin-end-comma has a fourth failing string, `Event,`: one tag followed by a comma, the shortest example of a HED string that ends with a comma.

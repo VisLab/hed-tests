@@ -1278,7 +1278,7 @@ Complete index of 286 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 1 fail, 1 pass
+- `schema_tests`: 2 fail, 1 pass
 
 ### library-invalid-properties-in-unmerged (correction guidance) (examples)
 
@@ -1368,7 +1368,7 @@ Complete index of 286 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 2 fail, 1 pass
+- `schema_tests`: 1 fail, 1 pass
 
 ### library-invalid-rooted-under-reserved (correction guidance) (examples)
 
