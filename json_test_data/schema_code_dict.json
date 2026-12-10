@@ -6,6 +6,7 @@
         "attribute-invalid-unknown",
         "attribute-invalid-any-units-not-empty",
         "attribute-invalid-on-property",
+        "attribute-on-nonplaceholder-invalid",
         "attribute-relatedTag-invalid",
         "attribute-suggestedTag-invalid"
     ],
@@ -14,7 +15,6 @@
         "attribute-conversion-factor-invalid",
         "attribute-default-unit-invalid",
         "attribute-invalid-in-library",
-        "attribute-on-nonplaceholder-invalid",
         "attribute-relatedTag-invalid",
         "attribute-suggestedTag-invalid",
         "attribute-invalid-unit-class",

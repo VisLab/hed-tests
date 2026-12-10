@@ -11,6 +11,9 @@
     "attribute-invalid-on-property": [
         "SCHEMA_ATTRIBUTE_INVALID"
     ],
+    "attribute-on-nonplaceholder-invalid": [
+        "SCHEMA_ATTRIBUTE_INVALID"
+    ],
     "attribute-invalid-allowed-character": [
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
@@ -24,9 +27,6 @@
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
     "attribute-invalid-in-library": [
-        "SCHEMA_ATTRIBUTE_VALUE_INVALID"
-    ],
-    "attribute-on-nonplaceholder-invalid": [
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
     "attribute-relatedTag-invalid": [

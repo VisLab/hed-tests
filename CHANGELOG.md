@@ -1,5 +1,7 @@
 # Unreleased
 
+- attribute-on-nonplaceholder-invalid (`takesValue`, `unitClass` or `valueClass` on a schema node that is not a `#` placeholder) expects SCHEMA_ATTRIBUTE_INVALID instead of SCHEMA_ATTRIBUTE_VALUE_INVALID, as the specification lists it (Appendix B, SCHEMA_ATTRIBUTE_INVALID c and its table of invalid usage locations). The case moves from `SCHEMA_ATTRIBUTE_VALUE_INVALID_NON_PLACEHOLDER_HAS_CLASS.json`, which is removed, to `SCHEMA_ATTRIBUTE_INVALID.json`. Its three failing schemas are now partnered with standard schema 8.5.0, like its passing schema, so that the attributes are defined; as unpartnered schemas with an empty attribute section they also used an undefined attribute (SCHEMA_ATTRIBUTE_INVALID a).
+
 - TAG_EMPTY tag-empty-begin-end-comma has a fourth failing string, `Event,`: one tag followed by a comma, the shortest example of a HED string that ends with a comma.
 
 - TAG_INVALID tag-has-leading-trailing-or-consecutive-slashes, the first row of the failing events test is `/Event` instead of `/Event,`. The trailing comma was a second defect (TAG_EMPTY) in a test about slashes.
