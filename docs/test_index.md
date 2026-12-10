@@ -1938,7 +1938,7 @@ Complete index of 286 test cases in the HED test suite.
 
 **Tests**:
 
-- `sidecar_tests`: 2 fail, 1 pass
+- `sidecar_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### sidecar-braces-circular-reference (correction guidance) (examples)
@@ -2171,7 +2171,7 @@ Complete index of 286 test cases in the HED test suite.
 
 **Tests**:
 
-- `string_tests`: 3 fail, 1 pass
+- `string_tests`: 4 fail, 1 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass

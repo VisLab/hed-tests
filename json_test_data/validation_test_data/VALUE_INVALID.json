@@ -471,8 +471,8 @@
                         "sidecar": {
                             "event_code": {
                                 "HED": {
-                                    "face": "Acceleration/banana",
-                                    "ball": "Def/Acc/apple3, Blue"
+                                    "face": "Acceleration/5m-per-s^2",
+                                    "ball": "Def/MyColor, Blue"
                                 }
                             }
                         },
