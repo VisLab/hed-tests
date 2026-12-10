@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 286 test cases in the HED test suite.
+Complete index of 287 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -14,7 +14,7 @@ Complete index of 286 test cases in the HED test suite.
 - [PLACEHOLDER_INVALID](#placeholder-invalid) (8 tests)
 - [SCHEMA_ANNOTATION_INVALID](#schema-annotation-invalid) (1 test)
 - [SCHEMA_ATTRIBUTE_INVALID](#schema-attribute-invalid) (4 tests)
-- [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (10 tests)
+- [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (11 tests)
 - [SCHEMA_CHARACTER_INVALID](#schema-character-invalid) (6 tests)
 - [SCHEMA_DEPRECATION_ERROR](#schema-deprecation-error) (7 tests)
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
@@ -794,7 +794,17 @@ Complete index of 286 test cases in the HED test suite.
 
 ## SCHEMA_ATTRIBUTE_VALUE_INVALID
 
-**File**: `json_test_data/schema_test_data/SCHEMA_ATTRIBUTE_VALUE_INVALID_CONVERSION_FACTOR.json`
+**File**: `json_test_data/schema_test_data/SCHEMA_ATTRIBUTE_VALUE_INVALID_BOOLEAN.json`
+
+### attribute-boolean-with-value (correction guidance) (examples)
+
+**Description**: A schema attribute that has the boolRange property is written with a value.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 4 fail, 1 pass
 
 ### attribute-conversion-factor-invalid (correction guidance) (examples)
 

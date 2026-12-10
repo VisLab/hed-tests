@@ -1,5 +1,7 @@
 # Unreleased
 
+- New case attribute-boolean-with-value for SCHEMA_ATTRIBUTE_VALUE_INVALID (specification Appendix B, reason b; 3.1.4.7 rule 11), in the new file `SCHEMA_ATTRIBUTE_VALUE_INVALID_BOOLEAN.json`: a schema attribute that has the `boolRange` property is written with a value. Four failing schemas (`takesValue=true`, `takesValue=True`, `takesValue=false` on a placeholder, and `extensionAllowed=true` on a tag) and one passing schema with the names alone. The correction example of attribute-on-nonplaceholder-invalid, which wrote `* Tag {takesValue=true}`, now writes `* Tag {takesValue}`.
+
 - SCHEMA_LIBRARY_INVALID library-invalid-merged-rooted-not-under-anchor, the failing schema has the `'''Event'''` node that its `rooted=Event` names, with `'''Rooted-tag'''` still at the top level beside it. Without it the rooted node also named a tag that is not in the schema, a second defect. The case gains a second failing schema, in which `Rooted-tag` with `rooted=Event` is under `Event/Sensory-event`: a descendant of its anchor, but not a direct child.
 
 - SCHEMA_LIBRARY_INVALID library-invalid-rooted-present (`rooted` in a schema whose header lacks `library` or `withStandard`) loses its first failing schema. Its header had both attributes, so it did not show that defect; it was a merged library with `'''Event''' {rooted=Event}` and empty sections, which is a rooted node that is not under its anchor (covered by library-invalid-merged-rooted-not-under-anchor) in a schema missing its whole standard part.

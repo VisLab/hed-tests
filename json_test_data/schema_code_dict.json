@@ -12,6 +12,7 @@
     ],
     "SCHEMA_ATTRIBUTE_VALUE_INVALID": [
         "attribute-invalid-allowed-character",
+        "attribute-boolean-with-value",
         "attribute-conversion-factor-invalid",
         "attribute-default-unit-invalid",
         "attribute-invalid-in-library",
