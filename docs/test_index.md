@@ -13,8 +13,8 @@ Complete index of 286 test cases in the HED test suite.
 - [PARENTHESES_MISMATCH](#parentheses-mismatch) (4 tests)
 - [PLACEHOLDER_INVALID](#placeholder-invalid) (8 tests)
 - [SCHEMA_ANNOTATION_INVALID](#schema-annotation-invalid) (1 test)
-- [SCHEMA_ATTRIBUTE_INVALID](#schema-attribute-invalid) (3 tests)
-- [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (11 tests)
+- [SCHEMA_ATTRIBUTE_INVALID](#schema-attribute-invalid) (4 tests)
+- [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (10 tests)
 - [SCHEMA_CHARACTER_INVALID](#schema-character-invalid) (6 tests)
 - [SCHEMA_DEPRECATION_ERROR](#schema-deprecation-error) (7 tests)
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
@@ -782,6 +782,16 @@ Complete index of 286 test cases in the HED test suite.
 
 - `schema_tests`: 3 fail, 1 pass
 
+### attribute-on-nonplaceholder-invalid (correction guidance) (examples)
+
+**Description**: A non placeholder tag has takes value, unit class, or value class
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 3 fail, 1 pass
+
 ## SCHEMA_ATTRIBUTE_VALUE_INVALID
 
 **File**: `json_test_data/schema_test_data/SCHEMA_ATTRIBUTE_VALUE_INVALID_CONVERSION_FACTOR.json`
@@ -865,16 +875,6 @@ Complete index of 286 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 1 fail, 1 pass
-
-### attribute-on-nonplaceholder-invalid (correction guidance) (examples)
-
-**Description**: A non placeholder tag has takes value, unit class, or value class
-
-**Schema**: any **Category**: schema_development
-
-**Tests**:
-
-- `schema_tests`: 3 fail, 1 pass
 
 ### attribute-relatedTag-invalid (correction guidance) (examples)
 
