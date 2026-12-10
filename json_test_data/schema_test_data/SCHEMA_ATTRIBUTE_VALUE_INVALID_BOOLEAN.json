@@ -1,145 +1,145 @@
 [
-  {
-    "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
-    "name": "attribute-boolean-with-value",
-    "warning": false,
-    "description": "A schema attribute that has the boolRange property is written with a value.",
-    "schema": "",
-    "error_category": "schema_development",
-    "common_causes": [
-      "Writing a boolean attribute as name=true or name=True instead of its name alone",
-      "Writing name=false to turn an attribute off instead of leaving it out",
-      "Treating boolean attributes like the name=value attributes beside them"
-    ],
-    "explanation": "A schema attribute that has the boolRange property is true when it is present and false when it is absent. In the .mediawiki, .xml and TSV formats it is written as its name alone. Tools read it as true whatever is written after it, so takesValue=false does not turn the attribute off.",
-    "correction_strategy": "Write a boolean attribute as its name alone, or leave it out",
-    "correction_examples": [
-      {
-        "wrong": "* # {takesValue=true}",
-        "correct": "* # {takesValue}",
-        "explanation": "Removed the value: the name alone means true"
-      },
-      {
-        "wrong": "'''My-tag''' {extensionAllowed=false}",
-        "correct": "'''My-tag'''",
-        "explanation": "Removed the attribute: a boolean attribute is false when it is absent"
-      }
-    ],
-    "correction_patterns": [
-      "Remove =true or =True after a boolean attribute",
-      "Remove a boolean attribute written with =false"
-    ],
-    "fix_instructions": [
-      "1. Find the attributes of the schema that have the boolRange property",
-      "2. Find each use of one of them that is followed by = and a value",
-      "3. Keep the name alone if the attribute should be true; remove it if it should be false",
-      "4. Rerun schema validation"
-    ],
-    "validation_hints": [
-      "An attribute has the boolRange property if its definition in the Schema attributes section lists boolRange",
-      "The JSON format writes the JSON value true for a boolean attribute; that is not this error"
-    ],
-    "specification_reference": "3.1.4.7. Schema attributes",
-    "related_errors": [
-      "SCHEMA_ATTRIBUTE_INVALID"
-    ],
-    "definitions": [],
-    "tests": {
-      "schema_tests": {
-        "fails": [
-          [
-            "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
-            "'''Prologue'''",
-            "!# start schema",
-            "'''Tag-with-value'''",
-            "* # {takesValue=true}",
-            "!# end schema",
-            "'''Unit classes'''",
-            "'''Unit modifiers'''",
-            "'''Value classes'''",
-            "'''Schema attributes'''",
-            "'''Properties'''",
-            "'''Epilogue'''",
-            "'''Sources'''",
-            "'''Prefixes'''",
-            "'''External annotations'''",
-            "!# end hed"
-          ],
-          [
-            "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
-            "'''Prologue'''",
-            "!# start schema",
-            "'''Tag-with-value'''",
-            "* # {takesValue=True}",
-            "!# end schema",
-            "'''Unit classes'''",
-            "'''Unit modifiers'''",
-            "'''Value classes'''",
-            "'''Schema attributes'''",
-            "'''Properties'''",
-            "'''Epilogue'''",
-            "'''Sources'''",
-            "'''Prefixes'''",
-            "'''External annotations'''",
-            "!# end hed"
-          ],
-          [
-            "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
-            "'''Prologue'''",
-            "!# start schema",
-            "'''Tag-with-value'''",
-            "* # {takesValue=false}",
-            "!# end schema",
-            "'''Unit classes'''",
-            "'''Unit modifiers'''",
-            "'''Value classes'''",
-            "'''Schema attributes'''",
-            "'''Properties'''",
-            "'''Epilogue'''",
-            "'''Sources'''",
-            "'''Prefixes'''",
-            "'''External annotations'''",
-            "!# end hed"
-          ],
-          [
-            "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
-            "'''Prologue'''",
-            "!# start schema",
-            "'''Tag-with-value''' {extensionAllowed=true}",
-            "!# end schema",
-            "'''Unit classes'''",
-            "'''Unit modifiers'''",
-            "'''Value classes'''",
-            "'''Schema attributes'''",
-            "'''Properties'''",
-            "'''Epilogue'''",
-            "'''Sources'''",
-            "'''Prefixes'''",
-            "'''External annotations'''",
-            "!# end hed"
-          ]
+    {
+        "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "name": "attribute-boolean-with-value",
+        "warning": false,
+        "description": "A schema attribute that has the boolRange property is written with a value.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Writing a boolean attribute as name=true or name=True instead of its name alone",
+            "Writing name=false to turn an attribute off instead of leaving it out",
+            "Treating boolean attributes like the name=value attributes beside them"
         ],
-        "passes": [
-          [
-            "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
-            "'''Prologue'''",
-            "!# start schema",
-            "'''Tag-with-value''' {extensionAllowed}",
-            "* # {takesValue}",
-            "!# end schema",
-            "'''Unit classes'''",
-            "'''Unit modifiers'''",
-            "'''Value classes'''",
-            "'''Schema attributes'''",
-            "'''Properties'''",
-            "'''Epilogue'''",
-            "'''Sources'''",
-            "'''Prefixes'''",
-            "'''External annotations'''",
-            "!# end hed"
-          ]
-        ]
-      }
+        "explanation": "A schema attribute that has the boolRange property is true when it is present and false when it is absent. In the .mediawiki, .xml and TSV formats it is written as its name alone. Tools read it as true whatever is written after it, so takesValue=false does not turn the attribute off.",
+        "correction_strategy": "Write a boolean attribute as its name alone, or leave it out",
+        "correction_examples": [
+            {
+                "wrong": "* # {takesValue=true}",
+                "correct": "* # {takesValue}",
+                "explanation": "Removed the value: the name alone means true"
+            },
+            {
+                "wrong": "'''My-tag''' {extensionAllowed=false}",
+                "correct": "'''My-tag'''",
+                "explanation": "Removed the attribute: a boolean attribute is false when it is absent"
+            }
+        ],
+        "correction_patterns": [
+            "Remove =true or =True after a boolean attribute",
+            "Remove a boolean attribute written with =false"
+        ],
+        "fix_instructions": [
+            "1. Find the attributes of the schema that have the boolRange property",
+            "2. Find each use of one of them that is followed by = and a value",
+            "3. Keep the name alone if the attribute should be true; remove it if it should be false",
+            "4. Rerun schema validation"
+        ],
+        "validation_hints": [
+            "An attribute has the boolRange property if its definition in the Schema attributes section lists boolRange",
+            "The JSON format writes the JSON value true for a boolean attribute; that is not this error"
+        ],
+        "specification_reference": "3.1.4.7. Schema attributes",
+        "related_errors": [
+            "SCHEMA_ATTRIBUTE_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-with-value'''",
+                        "* # {takesValue=true}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-with-value'''",
+                        "* # {takesValue=True}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-with-value'''",
+                        "* # {takesValue=false}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-with-value''' {extensionAllowed=true}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-with-value''' {extensionAllowed}",
+                        "* # {takesValue}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
     }
-  }
 ]
