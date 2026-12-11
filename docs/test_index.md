@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 288 test cases in the HED test suite.
+Complete index of 289 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -29,7 +29,7 @@ Complete index of 288 test cases in the HED test suite.
 - [SIDECAR_INVALID](#sidecar-invalid) (6 tests)
 - [SIDECAR_KEY_MISSING](#sidecar-key-missing) (2 tests)
 - [TABULAR_INVALID](#tabular-invalid) (6 tests)
-- [TAG_EMPTY](#tag-empty) (3 tests)
+- [TAG_EMPTY](#tag-empty) (4 tests)
 - [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (13 tests)
 - [TAG_EXTENDED](#tag-extended) (1 test)
 - [TAG_EXTENSION_INVALID](#tag-extension-invalid) (9 tests)
@@ -2208,6 +2208,19 @@ Complete index of 288 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 5 fail, 1 pass
+- `sidecar_tests`: 1 fail, 1 pass
+- `event_tests`: 1 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
+
+### tag-empty-namespace-prefix-without-tag (correction guidance) (examples)
+
+**Description**: A namespace prefix is not followed by a tag.
+
+**Schema**: ts:8.5.0 **Category**: syntax
+
+**Tests**:
+
+- `string_tests`: 3 fail, 2 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
