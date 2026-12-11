@@ -354,7 +354,8 @@
     "TAG_EMPTY": [
         "tag-empty-extra-commas-or-parentheses",
         "tag-empty-begin-end-comma",
-        "tag-empty-empty-parentheses"
+        "tag-empty-empty-parentheses",
+        "tag-empty-namespace-prefix-without-tag"
     ],
     "TAG_EXPRESSION_REPEATED": [
         "tag-expression-repeated-same-level",

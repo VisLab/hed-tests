@@ -640,5 +640,187 @@
                 ]
             }
         }
+    },
+    {
+        "error_code": "TAG_EMPTY",
+        "alt_codes": [],
+        "name": "tag-empty-namespace-prefix-without-tag",
+        "description": "A namespace prefix is not followed by a tag.",
+        "warning": false,
+        "schema": ["ts:8.5.0"],
+        "error_category": "syntax",
+        "common_causes": [
+            "A namespace prefix typed before a tag that was later deleted",
+            "A template or script that writes the prefix even when the tag value is missing"
+        ],
+        "explanation": "A namespace prefix such as ts: only says which schema the following tag comes from. With nothing after it before the next comma, parenthesis, or the end of the string, there is no tag, so the prefix is an empty tag.",
+        "correction_strategy": "Write the intended tag after the prefix, or remove the prefix",
+        "correction_examples": [
+            {
+                "wrong": "ts:Red, ts:",
+                "correct": "ts:Red, ts:Blue",
+                "explanation": "Added the missing tag after the prefix"
+            },
+            {
+                "wrong": "(ts:Red, (ts:))",
+                "correct": "(ts:Red)",
+                "explanation": "Removed the group that held only a prefix"
+            }
+        ],
+        "correction_patterns": [
+            "Every namespace prefix is immediately followed by a tag"
+        ],
+        "fix_instructions": [
+            "1. Find each namespace prefix (letters followed by a colon)",
+            "2. Check that a tag follows it before the next comma, parenthesis, or the end of the string",
+            "3. Add the intended tag or remove the prefix"
+        ],
+        "validation_hints": [
+            "Look for a colon followed by a comma, a closing parenthesis, or the end of the string"
+        ],
+        "specification_reference": "3.2.7.3. Empty tags and groups",
+        "related_errors": ["TAG_EMPTY", "TAG_NAMESPACE_PREFIX_INVALID"],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "ts:Red, ts:",
+                    "(ts:Red, (ts:))",
+                    "ts:"
+                ],
+                "passes": [
+                    "ts:Red, (ts:Blue)",
+                    "(ts:Red, (ts:Blue))"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "ts:Red, ts:",
+                                "ball": "(ts:Red, (ts:))"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "ts:Red, (ts:Blue)",
+                                "ball": "(ts:Red, (ts:Blue))"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "ts:Red, ts:"
+                        ],
+                        [
+                            5.5,
+                            0,
+                            "(ts:Red, (ts:))"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "ts:Red, (ts:Blue)"
+                        ],
+                        [
+                            5.5,
+                            0,
+                            "(ts:Red, (ts:Blue))"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "ts:Red, ts:",
+                                    "ball": "ts:Green"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "ts:Blue"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "(ts:Red, (ts:))"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "ts:Red, (ts:Blue)",
+                                    "ball": "ts:Green"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "ts:Blue"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "(ts:Red, (ts:Blue))"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
     }
 ]

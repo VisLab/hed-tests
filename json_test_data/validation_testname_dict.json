@@ -440,6 +440,9 @@
     "tag-empty-empty-parentheses": [
         "TAG_EMPTY"
     ],
+    "tag-empty-namespace-prefix-without-tag": [
+        "TAG_EMPTY"
+    ],
     "tag-expression-repeated-same-level": [
         "TAG_EXPRESSION_REPEATED"
     ],
