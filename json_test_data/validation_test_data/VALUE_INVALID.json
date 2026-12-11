@@ -6,6 +6,7 @@
             "DEF_INVALID",
             "TAG_INVALID"
         ],
+        "reason_letters": ["a", "d"],
         "name": "value-invalid-#-substitution",
         "description": "The value substituted for a placeholder (`#`) is not valid.",
         "warning": false,
@@ -174,6 +175,7 @@
         "alt_codes": [
             "CHARACTER_INVALID"
         ],
+        "reason_letters": ["a"],
         "name": "value-invalid-incompatible-value-class",
         "description": "A tag placeholder value is incompatible with the specified value class.",
         "warning": false,
@@ -357,6 +359,7 @@
             "TAG_INVALID",
             "UNITS_INVALID"
         ],
+        "reason_letters": ["c"],
         "name": "value-invalid-blank-missing-before-units",
         "description": "The units are not separated from the value by a single blank.",
         "warning": false,
@@ -538,8 +541,9 @@
         "alt_codes": [
             "UNITS_INVALID"
         ],
+        "reason_letters": ["c"],
         "name": "value-invalid-multiple-blanks-before-units",
-        "description": "More than one blank separates a value from its units. This is VALUE_INVALID (d), which a validator MAY report as UNITS_INVALID; it is not TAG_INVALID.",
+        "description": "More than one blank separates a value from its units. This is VALUE_INVALID, which a validator MAY report as UNITS_INVALID; it is not TAG_INVALID.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "validation",
@@ -556,7 +560,7 @@
                 "explanation": "Removed the second blank between the value and the unit"
             }
         ],
-        "specification_reference": "3.2.4. Tags that take values; Appendix B VALUE_INVALID d",
+        "specification_reference": "3.2.4. Tags that take values; Appendix B VALUE_INVALID",
         "related_errors": ["UNITS_INVALID", "TAG_INVALID"],
         "definitions": [],
         "tests": {
@@ -575,6 +579,7 @@
         "alt_codes": [
             "UNITS_INVALID"
         ],
+        "reason_letters": ["a"],
         "name": "invalid-character-numeric-class",
         "description": "An invalid character was used in an 8.3.0 or greater style numeric value class.",
         "warning": false,
@@ -686,6 +691,7 @@
             "TAG_INVALID",
             "UNITS_INVALID"
         ],
+        "reason_letters": ["d"],
         "name": "bad-value-in-curly-column",
         "description": "A column referenced in curly braces has an invalid value in a row whose selected template does not substitute it.",
         "warning": false,
@@ -863,6 +869,7 @@
         "alt_codes": [
             "CHARACTER_INVALID"
         ],
+        "reason_letters": ["a"],
         "name": "value-invalid-date-time-format",
         "description": "A dateTimeClass value does not have the BIDS Datetime format (RFC 3339 with an optional offset), or its date does not exist in the Gregorian calendar.",
         "warning": false,

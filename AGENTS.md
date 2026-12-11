@@ -15,6 +15,7 @@ Run from the repo root with the virtual environment active (see `.status/local-e
 - Markdown format check: `python -m mdformat --check --wrap no --number docs/ README.md AGENTS.md CHANGELOG.md` (the same flags the pre-commit hook, CI, and `regenerate.py` use; without them the check flags correctly formatted files)
 - Validate test data: `python src/scripts/validate_test_structure.py` (all test directories; pass a directory or `--file <path>` to narrow)
 - Consolidate tests: `python src/scripts/consolidate_tests.py`
+- Check reason letters: `python src/scripts/check_reason_letters.py` (reads Appendix B of the HED specification from GitHub `main`; `--appendix <path>` reads a local copy; exits 1 if a case lists a letter Appendix B does not list for its code, 2 if Appendix B cannot be read)
 - Coverage report: `python src/scripts/check_coverage.py` (add `--markdown docs/test_coverage.md` to write the committed report)
 - Regenerate every derived file: `python src/scripts/regenerate.py` (`--check` also fails if any differs from the git index)
 - Install the pre-commit hook once per clone: `pre-commit install`; run it by hand with `pre-commit run --all-files`

@@ -217,7 +217,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### definition-invalid-content-has-delay-or-duration-in-8-1-0 (correction guidance) (examples)
 
-**Description**: Delay and Duration may not appear in a definition's contents (reason d). The rule holds in every standard schema version; 8.1.0 is not special, and this case pins it there because the 8.1.0 schema does not mark Delay and Duration reserved.
+**Description**: Delay and Duration may not appear in a definition's contents. The rule holds in every standard schema version; 8.1.0 is not special, and this case pins it there because the 8.1.0 schema does not mark Delay and Duration reserved.
 
 **Schema**: 8.1.0 **Category**: content
 
@@ -227,7 +227,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### definition-invalid-content-has-top-level-tag (correction guidance) (examples)
 
-**Description**: A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context; reason d) or a tag with the required or unique attribute (reason j).
+**Description**: A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context) or a tag with the required or unique attribute.
 
 **Schema**: 8.5.0 **Category**: content
 
@@ -349,7 +349,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### definition-invalid-second-part-not-placeholder (correction guidance) (examples)
 
-**Description**: The value of a Definition tag has a part after the name other than a single # (reason l): Definition/NewDef/3 and Definition/NewDef/Extra fail. Definition/NewDef/#/# fails too, as reason f (three # in the definition) or l.
+**Description**: The value of a Definition tag has a part after the name other than a single #: Definition/NewDef/3 and Definition/NewDef/Extra fail. Definition/NewDef/#/# fails too, as a value part other than a single #.
 
 **Schema**: 8.5.0 **Category**: syntax
 
@@ -1070,7 +1070,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### attribute-duplicate-node-unit
 
-**Description**: A unit name appears at most once in a schema, compared exactly as written, whether in one unit class or in two (reason d). A unit class that lists volt twice, or two unit classes that both list volt (with the same conversionFactor or not), fail. Units whose names differ only in case (volt and Volt) are different units and a schema may list both, in one unit class or in two.
+**Description**: A unit name appears at most once in a schema, compared exactly as written, whether in one unit class or in two. A unit class that lists volt twice, or two unit classes that both list volt (with the same conversionFactor or not), fail. Units whose names differ only in case (volt and Volt) are different units and a schema may list both, in one unit class or in two.
 
 **Schema**: any
 
@@ -1118,7 +1118,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### schema-hed-id-invalid-changed (correction guidance) (examples)
 
-**Description**: A HED entity has a hedId different from the one it has in the previous released version of the schema (reason d).
+**Description**: A HED entity has a hedId different from the one it has in the previous released version of the schema.
 
 **Schema**: any **Category**: schema_development
 
@@ -1128,7 +1128,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### schema-hed-id-invalid-duplicate (correction guidance) (examples)
 
-**Description**: Two HED entities of a schema have the same hedId (reason c).
+**Description**: Two HED entities of a schema have the same hedId.
 
 **Schema**: any **Category**: schema_development
 
@@ -1138,7 +1138,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### schema-hed-id-invalid-format (correction guidance) (examples)
 
-**Description**: A hedId is not HED\_ followed by a 7-digit integer (reason a).
+**Description**: A hedId is not HED\_ followed by a 7-digit integer.
 
 **Schema**: any **Category**: schema_development
 
@@ -1148,7 +1148,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### schema-hed-id-invalid-range (correction guidance) (examples)
 
-**Description**: A hedId is outside the identifier range of the schema the entity belongs to (reason b); the standard schema range is 0010000-0039999.
+**Description**: A hedId is outside the identifier range of the schema the entity belongs to; the standard schema range is 0010000-0039999.
 
 **Schema**: any **Category**: schema_development
 
@@ -1158,7 +1158,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### schema-hed-id-invalid-retired (correction guidance) (examples)
 
-**Description**: A HED entity has a retired hedId, one listed under retired_ids in library_data.json (reason e). HED_0011644 was the hedId of uV, removed in 8.5.0.
+**Description**: A HED entity has a retired hedId, one listed under retired_ids in library_data.json. HED_0011644 was the hedId of uV, removed in 8.5.0.
 
 **Schema**: any **Category**: schema_development
 
@@ -2044,7 +2044,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### sidecar-invalid-key-whitespace (correction guidance) (examples)
 
-**Description**: A top-level sidecar key begins or ends with whitespace (reason d). A trailing blank, a leading blank, and a trailing tab fail, on categorical and value entries, on a padded key beside its unpadded twin, and on a padded key whose entry has no HED. A sidecar key trial with a padded entry for a header column trial fails. Unpadded keys pass, including a key with an internal blank and a key that ends with a no-break space (U+00A0), which is not whitespace for this rule.
+**Description**: A top-level sidecar key begins or ends with whitespace. A trailing blank, a leading blank, and a trailing tab fail, on categorical and value entries, on a padded key beside its unpadded twin, and on a padded key whose entry has no HED. A sidecar key trial with a padded entry for a header column trial fails. Unpadded keys pass, including a key with an internal blank and a key that ends with a no-break space (U+00A0), which is not whitespace for this rule.
 
 **Schema**: 8.5.0 **Category**: structure
 
@@ -2066,7 +2066,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### sidecar-invalid-value-key-whitespace (correction guidance) (examples)
 
-**Description**: In a categorical entry, a column value listed as a key under HED begins or ends with whitespace (reason e). A trailing blank, a leading blank, and a trailing tab on a key under HED fail, and a combo whose sidecar has the padded key go fails even though the table holds go. Unpadded keys pass, including a key with an internal blank, a key ending with a no-break space (U+00A0, not whitespace for the rule), and a padded key in a BIDS Levels dictionary of the same entry, which is not checked.
+**Description**: In a categorical entry, a column value listed as a key under HED begins or ends with whitespace. A trailing blank, a leading blank, and a trailing tab on a key under HED fail, and a combo whose sidecar has the padded key go fails even though the table holds go. Unpadded keys pass, including a key with an internal blank, a key ending with a no-break space (U+00A0, not whitespace for the rule), and a padded key in a BIDS Levels dictionary of the same entry, which is not checked.
 
 **Schema**: 8.5.0 **Category**: structure
 
@@ -2106,7 +2106,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tabular-invalid-blank-column-name (correction guidance) (examples)
 
-**Description**: A column name in the first line of a tabular file is blank, the empty string (reason c). A first line that ends with a tab has a blank last name, a first line that is only a tab has two blank names, a blank name between two others fails, and two blank names are reported under (c) for each blank name, not as a repeated name under (a). A header naming trial for a sidecar entry trial fails when the header also has a blank column. The same tables without the blank column pass. An empty first line is a single blank column name, so a file whose first line is empty fails under this reason (its later lines also have two cells against one, reason f); two empty first lines put the HED header on line 3 (and three put it on line 4), where a validator that looks only at line 1 or 2 does not see it and may skip the file as having no HED; the items check the error code only, so a validator that reports the empty lines under reason e without looking for HED also passes them; the one-column items break only reasons c and e, not the cell count (f); one combo item has an empty first line and no HED column, so only its sidecar makes it a table that carries HED and must be validated; either way the error is TABULAR_INVALID.
+**Description**: A column name in the first line of a tabular file is blank, the empty string. A first line that ends with a tab has a blank last name, a first line that is only a tab has two blank names, a blank name between two others fails, and two blank names are reported as blank names, one for each, not as a repeated name. A header naming trial for a sidecar entry trial fails when the header also has a blank column. The same tables without the blank column pass. An empty first line is a single blank column name, so a file whose first line is empty fails under this reason (its later lines also have two cells against one); two empty first lines put the HED header on line 3 (and three put it on line 4), where a validator that looks only at line 1 or 2 does not see it and may skip the file as having no HED; the items check the error code only, so a validator that reports the empty lines as empty lines without looking for HED also passes them; the one-column items break only the blank column name and empty line rules, not the cell count rule; one combo item has an empty first line and no HED column, so only its sidecar makes it a table that carries HED and must be validated; either way the error is TABULAR_INVALID.
 
 **Schema**: 8.5.0 **Category**: structure
 
@@ -2117,7 +2117,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tabular-invalid-cell-count (correction guidance) (examples)
 
-**Description**: A line other than the first of a tabular file has a different number of tab-separated cells than the first line (reason f). In a two-column table, a row one cell short, a first data row one cell long, a later row one cell long, a line of only a blank (one cell), and a line of only tabs with three cells fail; in a combined sidecar and table test a short row fails. A line of only tabs with as many cells as the first line is a row of missing values and passes, and so does a blank-only line in a table with one column and no HED annotations (a whitespace value that is not annotated). An empty line is reported as an empty line (reason e) only, not under this error.
+**Description**: A line other than the first of a tabular file has a different number of tab-separated cells than the first line. In a two-column table, a row one cell short, a first data row one cell long, a later row one cell long, a line of only a blank (one cell), and a line of only tabs with three cells fail; in a combined sidecar and table test a short row fails. A line of only tabs with as many cells as the first line is a row of missing values and passes, and so does a blank-only line in a table with one column and no HED annotations (a whitespace value that is not annotated). An empty line is reported as an empty line only, not under this error.
 
 **Schema**: 8.5.0 **Category**: structure
 
@@ -2128,7 +2128,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tabular-invalid-column-name-whitespace (correction guidance) (examples)
 
-**Description**: A column name in the first line of a tabular file begins or ends with whitespace (reason b). A trailing or leading blank fails, on the HED column or on any other column, a padded name that is also repeated is reported under (b), trial beside a padded trial is one padded name rather than a repeat, and a name made only of a blank is padded and fails under (b), not as a blank name (c). A header naming trial for a sidecar entry trial fails when the header cell is padded. The same tables with unpadded names pass, including a name with an internal blank and a name that ends with a no-break space (U+00A0), which is not whitespace for this rule.
+**Description**: A column name in the first line of a tabular file begins or ends with whitespace. A trailing or leading blank fails, on the HED column or on any other column, a padded name that is also repeated is reported as a padded name, trial beside a padded trial is one padded name rather than a repeat, and a name made only of a blank is padded and fails as a padded name, not as a blank name. A header naming trial for a sidecar entry trial fails when the header cell is padded. The same tables with unpadded names pass, including a name with an internal blank and a name that ends with a no-break space (U+00A0), which is not whitespace for this rule.
 
 **Schema**: 8.5.0 **Category**: structure
 
@@ -2139,7 +2139,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tabular-invalid-duplicate-column-name (correction guidance) (examples)
 
-**Description**: A column name appears more than once in the first line (the column names) of a tabular file (reason a). The error does not depend on whether the repeated column is annotated: a repeated HED column, a repeated column with no annotation, a name repeated three times, and a repeated column that a sidecar annotates all fail. Distinct names pass, including a name that is a prefix of another (trial and trial_type). Names are compared exactly as written: a double quote is an ordinary character, so trial and "trial" are two names, and 1 and 1.0 are two names, not one number.
+**Description**: A column name appears more than once in the first line (the column names) of a tabular file. The error does not depend on whether the repeated column is annotated: a repeated HED column, a repeated column with no annotation, a name repeated three times, and a repeated column that a sidecar annotates all fail. Distinct names pass, including a name that is a prefix of another (trial and trial_type). Names are compared exactly as written: a double quote is an ordinary character, so trial and "trial" are two names, and 1 and 1.0 are two names, not one number.
 
 **Schema**: 8.5.0 **Category**: structure
 
@@ -2150,7 +2150,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tabular-invalid-empty-line (correction guidance) (examples)
 
-**Description**: A line other than the first of a tabular file is empty, with no characters before its line terminator (reason e). An empty line between two rows fails, and so does an empty last line, which two line endings at the end of the file make; a single line ending at the end of the file is not an empty line. An empty line is reported as an empty line only, not also as a wrong cell count (reason f), and an empty first line is a blank column name (reason c), not this error. The same tables without the empty line pass.
+**Description**: A line other than the first of a tabular file is empty, with no characters before its line terminator. An empty line between two rows fails, and so does an empty last line, which two line endings at the end of the file make; a single line ending at the end of the file is not an empty line. An empty line is reported as an empty line only, not also as a wrong cell count, and an empty first line is a blank column name, not this error. The same tables without the empty line pass.
 
 **Schema**: 8.5.0 **Category**: structure
 
@@ -2161,7 +2161,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tabular-invalid-value-whitespace (correction guidance) (examples)
 
-**Description**: A value in a column with categorical or value HED annotations begins or ends with whitespace (reason d). In a categorical column, go with a trailing or leading blank, a value made only of a blank, and n/a with a trailing blank fail; in a value column, 30 with a trailing or leading blank fails. The same tables pass with go, 30, n/a, and an empty cell, and also with a HED column cell that has blanks around its tag, a categorical value ending with a no-break space (U+00A0, not whitespace for the rule; it only lacks an annotation, a warning), and a padded value in a column with no HED annotation. In a table with one annotated column, a line of only a blank is such a value (reason d), not a wrong cell count (reason f).
+**Description**: A value in a column with categorical or value HED annotations begins or ends with whitespace. In a categorical column, go with a trailing or leading blank, a value made only of a blank, and n/a with a trailing blank fail; in a value column, 30 with a trailing or leading blank fails. The same tables pass with go, 30, n/a, and an empty cell, and also with a HED column cell that has blanks around its tag, a categorical value ending with a no-break space (U+00A0, not whitespace for the rule; it only lacks an annotation, a warning), and a padded value in a column with no HED annotation. In a table with one annotated column, a line of only a blank is such a value, not a wrong cell count.
 
 **Schema**: 8.5.0 **Category**: structure
 
@@ -2524,7 +2524,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-group-error-deferred-in-splice (correction guidance) (examples)
 
-**Description**: A tag with the topLevelTagGroup does not appear at a HED tag group at the top level in an assembled HED annotation.
+**Description**: A tag with the topLevelTagGroup attribute is not enclosed in parentheses, or is nested, in the assembled HED annotation.
 
 **Schema**: 8.5.0 **Category**: structure
 
@@ -2532,7 +2532,7 @@ Complete index of 289 test cases in the HED test suite.
 
 - `sidecar_tests`: 2 fail, 3 pass
 - `event_tests`: 1 fail, 1 pass
-- `combo_tests`: 2 fail, 3 pass
+- `combo_tests`: 1 fail, 3 pass
 
 ### tag-group-error-event-context-braces (correction guidance) (examples)
 
@@ -2560,7 +2560,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-group-error-event-context-def-expand (correction guidance) (examples)
 
-**Description**: An `Event-context` group contains a `Def-expand` group at any level (Appendix B TAG_GROUP_ERROR f). A tool that generates an `Event-context` entry replaces each `Def-expand` group of the process by its `Def` tag.
+**Description**: An `Event-context` group contains a `Def-expand` group at any level (Appendix B TAG_GROUP_ERROR). A tool that generates an `Event-context` entry replaces each `Def-expand` group of the process by its `Def` tag.
 
 **Schema**: 8.5.0 **Category**: structure
 
@@ -2573,7 +2573,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-group-error-event-context-no-timeline (correction guidance) (examples)
 
-**Description**: An `Event-context` tag appears in an annotation for a table without an `onset` or equivalent column (Appendix B TAG_GROUP_ERROR g). `Event-context` is timeline-only (`requiresTimeline` in reserved_tags.json); the same group passes in a table with an `onset` column.
+**Description**: An `Event-context` tag appears in an annotation for a table without an `onset` or equivalent column (Appendix B TAG_GROUP_ERROR). `Event-context` is timeline-only (`requiresTimeline` in reserved_tags.json); the same group passes in a table with an `onset` column.
 
 **Schema**: 8.5.0 **Category**: context
 
@@ -2584,7 +2584,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-group-error-inherited-not-top-level (correction guidance) (examples)
 
-**Description**: A descendant of a tag with the `topLevelTagGroup` attribute is not in a top-level tag group (Appendix B TAG_GROUP_ERROR a, b). The attribute is inherited (3.2.7.2): with `Top-thing` a `topLevelTagGroup` tag of the test library testinherit, its child `Top-child` must be in an unnested group too.
+**Description**: A descendant of a tag with the `topLevelTagGroup` attribute is not in a top-level tag group (Appendix B TAG_GROUP_ERROR). The attribute is inherited (3.2.7.2): with `Top-thing` a `topLevelTagGroup` tag of the test library testinherit, its child `Top-child` must be in an unnested group too.
 
 **Schema**: testinherit_1.0.0 **Category**: structure
 
@@ -2609,7 +2609,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-group-error-multiple-top-level-tags-inherited (correction guidance) (examples)
 
-**Description**: A top-level tag group has more than one tag with the `topLevelTagGroup` attribute, including inherited (Appendix B TAG_GROUP_ERROR c). A tag and its descendant count as two tags (3.2.7.2): with `Top-thing` and `Top-other` `topLevelTagGroup` tags of the test library testinherit and `Top-child` a child of `Top-thing`, `(Top-thing, Top-child)` and `(Top-thing, Top-other)` fail. None of these tags is a reserved tag, so no reserved tag rule applies.
+**Description**: A top-level tag group has more than one tag with the `topLevelTagGroup` attribute, including inherited (Appendix B TAG_GROUP_ERROR). A tag and its descendant count as two tags (3.2.7.2): with `Top-thing` and `Top-other` `topLevelTagGroup` tags of the test library testinherit and `Top-child` a child of `Top-thing`, `(Top-thing, Top-child)` and `(Top-thing, Top-other)` fail. None of these tags is a reserved tag, so no reserved tag rule applies.
 
 **Schema**: testinherit_1.0.0 **Category**: cardinality
 
@@ -2761,7 +2761,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-not-unique-descendant (correction guidance) (examples)
 
-**Description**: A tag with the `unique` attribute and its descendants together appear more than once in an event-level HED string (Appendix B TAG_NOT_UNIQUE a). The attribute is inherited: with `Uniq-thing` unique in the test library testinherit, `Uniq-thing, Uniq-child` and a repeated `Uniq-child` fail, while the sibling `Uniq-thing-other`, whose name only begins with the name of the unique tag, is not unique.
+**Description**: A tag with the `unique` attribute and its descendants together appear more than once in an event-level HED string (Appendix B TAG_NOT_UNIQUE). The attribute is inherited: with `Uniq-thing` unique in the test library testinherit, `Uniq-thing, Uniq-child` and a repeated `Uniq-child` fail, while the sibling `Uniq-thing-other`, whose name only begins with the name of the unique tag, is not unique.
 
 **Schema**: testinherit_1.0.0 **Category**: semantic
 
@@ -2791,7 +2791,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-requires-child-reserved-value-in-8-2-0 (correction guidance) (examples)
 
-**Description**: Under standard schema 8.2.0, Delay and Duration lack the requireChild attribute but still require a value, because requireValue is true for them in reserved_tags.json (reason b): (Delay, (Red)) and (Duration, (Red)) fail. The same strings fail under 8.0.0 and 8.1.0 for the same reason (pinned for 8.1.0 in temporal-tag-error-rules-apply-in-8-1-0).
+**Description**: Under standard schema 8.2.0, Delay and Duration lack the requireChild attribute but still require a value, because requireValue is true for them in reserved_tags.json: (Delay, (Red)) and (Duration, (Red)) fail. The same strings fail under 8.0.0 and 8.1.0 for the same reason (pinned for 8.1.0 in temporal-tag-error-rules-apply-in-8-1-0).
 
 **Schema**: 8.2.0 **Category**: structure
 
@@ -2829,7 +2829,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### temporal-tag-error-delay-not-convertible (correction guidance) (examples)
 
-**Description**: In a timeline table (a table with an onset column), a Delay tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the delayed onset cannot be placed on the timeline. Delay is never allowed in a descriptor table (cause k), so it can never carry a non-convertible unit. Appendix B TEMPORAL_TAG_ERROR cause n. Implemented in hed-python PR #1399; hed-javascript issue #860.
+**Description**: In a timeline table (a table with an onset column), a Delay tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the delayed onset cannot be placed on the timeline. Delay is never allowed in a descriptor table, so it can never carry a non-convertible unit. Appendix B TEMPORAL_TAG_ERROR. Implemented in hed-python PR #1399; hed-javascript issue #860.
 
 **Schema**: 8.5.0 **Category**: temporal
 
@@ -2886,7 +2886,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### temporal-tag-error-duration-not-convertible (correction guidance) (examples)
 
-**Description**: In a timeline table (a table with an onset column), a Duration tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the end time cannot be placed on the timeline. The same Duration is valid in a descriptor table such as participants.tsv, where there is no timeline to map it onto. Appendix B TEMPORAL_TAG_ERROR cause n.
+**Description**: In a timeline table (a table with an onset column), a Duration tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the end time cannot be placed on the timeline. The same Duration is valid in a descriptor table such as participants.tsv, where there is no timeline to map it onto. Appendix B TEMPORAL_TAG_ERROR.
 
 **Schema**: 8.5.0 **Category**: temporal
 
@@ -2987,7 +2987,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### temporal-tag-error-negative-value (correction guidance) (examples)
 
-**Description**: A Duration or Delay tag has a negative value (reason p). The limit applies to the number as written, with or without a unit; zero is allowed.
+**Description**: A Duration or Delay tag has a negative value. The limit applies to the number as written, with or without a unit; zero is allowed.
 
 **Schema**: 8.5.0 **Category**: temporal
 
@@ -3023,7 +3023,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### temporal-tag-error-no-conversion-factor-in-8-0-0 (correction guidance) (examples)
 
-**Description**: Standard schema 8.0.0 gives no time unit a conversionFactor. In a timeline table a Delay or Duration value in the default unit, given or omitted and written as s, second, or seconds, is taken as is, so (Duration/3 s, (Red)), (Duration/3, (Red)) and (Duration/3 second, (Red)) pass; a modified form or any other unit cannot be placed on the timeline, so (Duration/300 ms, (Red)) and (Duration/2 minute, (Red)) fail (cause n). The same Duration passes in a descriptor table.
+**Description**: Standard schema 8.0.0 gives no time unit a conversionFactor. In a timeline table a Delay or Duration value in the default unit, given or omitted and written as s, second, or seconds, is taken as is, so (Duration/3 s, (Red)), (Duration/3, (Red)) and (Duration/3 second, (Red)) pass; a modified form or any other unit cannot be placed on the timeline, so (Duration/300 ms, (Red)) and (Duration/2 minute, (Red)) fail. The same Duration passes in a descriptor table.
 
 **Schema**: 8.0.0 **Category**: temporal
 
@@ -3052,7 +3052,7 @@ Complete index of 289 test cases in the HED test suite.
 **Tests**:
 
 - `sidecar_tests`: 1 fail, 1 pass
-- `event_tests`: 5 fail, 2 pass
+- `event_tests`: 2 fail, 2 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### temporal-tag-error-offset-has-groups (correction guidance) (examples)
@@ -3184,7 +3184,7 @@ Complete index of 289 test cases in the HED test suite.
 
 **Tests**:
 
-- `string_tests`: 4 fail, 7 pass
+- `string_tests`: 3 fail, 7 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 
@@ -3367,7 +3367,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### value-invalid-multiple-blanks-before-units (correction guidance) (examples)
 
-**Description**: More than one blank separates a value from its units. This is VALUE_INVALID (d), which a validator MAY report as UNITS_INVALID; it is not TAG_INVALID.
+**Description**: More than one blank separates a value from its units. This is VALUE_INVALID, which a validator MAY report as UNITS_INVALID; it is not TAG_INVALID.
 
 **Schema**: 8.5.0 **Category**: validation
 

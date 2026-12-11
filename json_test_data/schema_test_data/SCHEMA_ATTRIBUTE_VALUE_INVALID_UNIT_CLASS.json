@@ -1,6 +1,7 @@
 [
   {
     "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+    "reason_letters": ["a"],
     "name": "attribute-invalid-unit-class",
     "warning": false,
     "description": "A schema unit class issue, saying there is an unknown one.",
@@ -92,6 +93,7 @@
   },
   {
     "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+    "reason_letters": ["a"],
     "name": "attribute-invalid-multiple-unit-classes",
     "warning": false,
     "description": "A placeholder (#) lists more than one unit class in its unitClass attribute.",
@@ -176,6 +178,7 @@
   },
   {
     "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+    "reason_letters": ["a"],
     "name": "attribute-invalid-unit-class-without-numeric-value-class",
     "warning": false,
     "description": "A placeholder (#) has a unitClass attribute but its valueClass is not numericClass, or it has no valueClass.",

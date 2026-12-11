@@ -1,6 +1,7 @@
 [
     {
         "error_code": "SCHEMA_RESERVED_INVALID",
+        "reason_letters": ["a"],
         "name": "schema-reserved-invalid-missing-or-unmarked",
         "warning": false,
         "description": "A standard schema must define every reserved tag with the attributes the reserved-tag rules rely on.",
@@ -35,7 +36,7 @@
                 "explanation": "Def and Def-expand need reserved too."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_RESERVED_INVALID (a); 3.2.8. Reserved tags",
+        "specification_reference": "Appendix B. SCHEMA_RESERVED_INVALID; 3.2.8. Reserved tags",
         "related_errors": [
             "SCHEMA_LOAD_FAILED"
         ],
@@ -1519,6 +1520,7 @@
     },
     {
         "error_code": "SCHEMA_RESERVED_INVALID",
+        "reason_letters": ["b"],
         "name": "schema-reserved-invalid-child-node",
         "warning": false,
         "description": "A reserved tag in a standard schema cannot have a child node other than #.",
@@ -1537,7 +1539,7 @@
                 "explanation": "Only # may be a child of a reserved tag."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_RESERVED_INVALID (b); 3.2.8. Reserved tags",
+        "specification_reference": "Appendix B. SCHEMA_RESERVED_INVALID; 3.2.8. Reserved tags",
         "related_errors": [
             "TAG_EXTENSION_INVALID"
         ],

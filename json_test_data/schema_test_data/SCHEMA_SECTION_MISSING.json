@@ -1,6 +1,7 @@
 [
     {
         "error_code": "SCHEMA_SECTION_MISSING",
+        "reason_letters": ["a"],
         "name": "schema-section-missing",
         "warning": false,
         "description": "A required schema section is missing from the schema file.",

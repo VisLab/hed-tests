@@ -1,6 +1,7 @@
 [
   {
     "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+    "reason_letters": ["a"],
     "name": "attribute-invalid-value-class",
     "warning": false,
     "description": "A schema value class issue, saying there is an unknown one.",

@@ -2,6 +2,7 @@
     {
         "error_code": "ELEMENT_DEPRECATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-deprecated",
         "description": "A tag is deprecated",
         "warning": true,
@@ -197,6 +198,7 @@
     {
         "error_code": "ELEMENT_DEPRECATED",
         "alt_codes": [],
+        "reason_letters": ["b"],
         "name": "element-deprecated-unit",
         "description": "A unit or unit modifier is deprecated.",
         "warning": true,
@@ -444,6 +446,7 @@
     {
         "error_code": "ELEMENT_DEPRECATED",
         "alt_codes": [],
+        "reason_letters": ["b"],
         "name": "element-deprecated-unit-standard-schema",
         "description": "A deprecated unit of the standard schema is still valid in an annotation and gives a warning. Standard schema 8.5.0 has two: degree Celsius in temperatureUnits, the one unit name that contains a blank, and $ in currencyUnits. The unit is everything after the first blank of the value, so Temperature/3 degree Celsius has the value 3 and the unit degree Celsius. The deprecated unitPrefix attribute of $ has no effect, so $ is written after its value like any other unit.",
         "warning": true,

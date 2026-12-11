@@ -2,6 +2,7 @@
     {
         "error_code": "COMMA_MISSING",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "comma-missing-tag-groups",
         "description": "Two tag groups are not separated by commas: (A, B)(C, D).",
         "warning": false,
@@ -196,6 +197,7 @@
     {
         "error_code": "COMMA_MISSING",
         "alt_codes": [],
+        "reason_letters": ["b"],
         "name": "comma-missing-tag-and-group",
         "description": "A tag and a tag group are not separated by commas: A(B,D).",
         "warning": false,

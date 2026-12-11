@@ -2,6 +2,7 @@
     {
         "error_code": "TAG_NOT_UNIQUE",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-not-unique",
         "description": "A tag with unique attribute appears more than once in an event-level HED string.",
         "warning": false,
@@ -226,8 +227,9 @@
     {
         "error_code": "TAG_NOT_UNIQUE",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-not-unique-descendant",
-        "description": "A tag with the `unique` attribute and its descendants together appear more than once in an event-level HED string (Appendix B TAG_NOT_UNIQUE a). The attribute is inherited: with `Uniq-thing` unique in the test library testinherit, `Uniq-thing, Uniq-child` and a repeated `Uniq-child` fail, while the sibling `Uniq-thing-other`, whose name only begins with the name of the unique tag, is not unique.",
+        "description": "A tag with the `unique` attribute and its descendants together appear more than once in an event-level HED string (Appendix B TAG_NOT_UNIQUE). The attribute is inherited: with `Uniq-thing` unique in the test library testinherit, `Uniq-thing, Uniq-child` and a repeated `Uniq-child` fail, while the sibling `Uniq-thing-other`, whose name only begins with the name of the unique tag, is not unique.",
         "warning": false,
         "schema": [
             "testinherit_1.0.0"
@@ -266,7 +268,7 @@
             "A repeated descendant is one error, not one for the descendant and one for its unique ancestor",
             "In a timeline table, check the joined annotation of all rows at the same onset time"
         ],
-        "specification_reference": "3.2.10.3. Event-level processing; Appendix B TAG_NOT_UNIQUE a",
+        "specification_reference": "3.2.10.3. Event-level processing; Appendix B TAG_NOT_UNIQUE",
         "related_errors": [
             "TAG_EXPRESSION_REPEATED"
         ],

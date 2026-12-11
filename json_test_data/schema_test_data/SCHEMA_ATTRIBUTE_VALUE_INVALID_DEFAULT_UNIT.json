@@ -1,6 +1,7 @@
 [
   {
     "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+    "reason_letters": ["a"],
     "name": "attribute-default-unit-invalid",
     "warning": false,
     "description": "A schema unit class has an invalid default value",

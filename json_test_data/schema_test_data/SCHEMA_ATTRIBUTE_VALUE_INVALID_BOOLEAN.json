@@ -1,6 +1,7 @@
 [
     {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "reason_letters": ["b"],
         "name": "attribute-boolean-with-value",
         "warning": false,
         "description": "A schema attribute that has the boolRange property is written with a value.",

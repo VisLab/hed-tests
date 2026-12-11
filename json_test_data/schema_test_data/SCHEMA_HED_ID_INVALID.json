@@ -1,9 +1,10 @@
 [
   {
     "error_code": "SCHEMA_HED_ID_INVALID",
+    "reason_letters": ["a"],
     "name": "schema-hed-id-invalid-format",
     "warning": false,
-    "description": "A hedId is not HED_ followed by a 7-digit integer (reason a).",
+    "description": "A hedId is not HED_ followed by a 7-digit integer.",
     "schema": "",
     "error_category": "schema_development",
     "common_causes": [
@@ -151,9 +152,10 @@
   },
   {
     "error_code": "SCHEMA_HED_ID_INVALID",
+    "reason_letters": ["b"],
     "name": "schema-hed-id-invalid-range",
     "warning": false,
-    "description": "A hedId is outside the identifier range of the schema the entity belongs to (reason b); the standard schema range is 0010000-0039999.",
+    "description": "A hedId is outside the identifier range of the schema the entity belongs to; the standard schema range is 0010000-0039999.",
     "schema": "",
     "error_category": "schema_development",
     "common_causes": [
@@ -301,9 +303,10 @@
   },
   {
     "error_code": "SCHEMA_HED_ID_INVALID",
+    "reason_letters": ["c"],
     "name": "schema-hed-id-invalid-duplicate",
     "warning": false,
-    "description": "Two HED entities of a schema have the same hedId (reason c).",
+    "description": "Two HED entities of a schema have the same hedId.",
     "schema": "",
     "error_category": "schema_development",
     "common_causes": [
@@ -451,9 +454,10 @@
   },
   {
     "error_code": "SCHEMA_HED_ID_INVALID",
+    "reason_letters": ["d"],
     "name": "schema-hed-id-invalid-changed",
     "warning": false,
-    "description": "A HED entity has a hedId different from the one it has in the previous released version of the schema (reason d).",
+    "description": "A HED entity has a hedId different from the one it has in the previous released version of the schema.",
     "schema": "",
     "error_category": "schema_development",
     "common_causes": [
@@ -598,9 +602,10 @@
   },
   {
     "error_code": "SCHEMA_HED_ID_INVALID",
+    "reason_letters": ["e"],
     "name": "schema-hed-id-invalid-retired",
     "warning": false,
-    "description": "A HED entity has a retired hedId, one listed under retired_ids in library_data.json (reason e). HED_0011644 was the hedId of uV, removed in 8.5.0.",
+    "description": "A HED entity has a retired hedId, one listed under retired_ids in library_data.json. HED_0011644 was the hedId of uV, removed in 8.5.0.",
     "schema": "",
     "error_category": "schema_development",
     "common_causes": [

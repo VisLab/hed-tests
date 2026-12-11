@@ -1,6 +1,7 @@
 [
   {
     "error_code": "SCHEMA_DEPRECATION_ERROR",
+    "reason_letters": ["a"],
     "name": "schema-deprecated-attribute-invalid",
     "warning": false,
     "description": "A schema attribute issue, saying there is an unhandled deprecated attribute.",
@@ -114,6 +115,7 @@
   },
   {
     "error_code": "SCHEMA_DEPRECATION_ERROR",
+    "reason_letters": ["c", "e"],
     "name": "schema-deprecated-invalid-child",
     "warning": false,
     "description": "A schema deprecation issue, saying there is an invalid child of a deprecated node",
@@ -186,6 +188,7 @@
   },
     {
     "error_code": "SCHEMA_DEPRECATION_ERROR",
+    "reason_letters": ["g"],
     "name": "schema-deprecated-default-unit",
     "warning": false,
     "description": "A schema deprecation issue, deprecated default units",
@@ -264,6 +267,7 @@
   },
   {
     "error_code": "SCHEMA_DEPRECATION_ERROR",
+    "reason_letters": ["f"],
     "name": "schema-deprecated-unit-class",
     "warning": false,
     "description": "A schema deprecation issue, deprecated value or unit class",
@@ -322,6 +326,7 @@
   },
     {
     "error_code": "SCHEMA_DEPRECATION_ERROR",
+    "reason_letters": ["f"],
     "name": "schema-deprecated-value-class",
     "warning": false,
     "description": "A schema deprecation issue, deprecated value or unit class",
@@ -378,6 +383,7 @@
   },
   {
     "error_code": "SCHEMA_DEPRECATION_ERROR",
+    "reason_letters": ["b"],
     "name": "schema-deprecated-invalid-suggested-related-tag",
     "warning": false,
     "description": "A schema deprecation issue, saying a related or suggested tag points to a deprecated tag",
@@ -514,6 +520,7 @@
   },
   {
     "error_code": "SCHEMA_DEPRECATION_ERROR",
+    "reason_letters": ["d"],
     "name": "schema-deprecated-attribute-used-by-element",
     "warning": false,
     "description": "A schema deprecation issue: an element uses a deprecated schema attribute",

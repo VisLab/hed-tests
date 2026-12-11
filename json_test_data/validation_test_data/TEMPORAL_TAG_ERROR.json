@@ -4,6 +4,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["a"],
         "name": "temporal-tag-error-not-tag-group",
         "description": "An Onset or Offset tag does not appear in a tag group.",
         "warning": false,
@@ -222,6 +223,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["b"],
         "name": "temporal-tag-error-nested-group",
         "description": "An Onset or Offset tag appears in a nested tag group (not a top-level tag group).",
         "warning": false,
@@ -398,6 +400,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["c"],
         "name": "temporal-tag-error-wrong-number-of-defs",
         "description": "An Onset or Offset tag is not grouped with exactly one Def-expand tag group or a Def tag.",
         "warning": false,
@@ -599,6 +602,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["d"],
         "name": "temporal-tag-error-onset-has-more-groups",
         "description": "An Onset group has more than one additional tag group.",
         "warning": false,
@@ -795,6 +799,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["e"],
         "name": "temporal-tag-error-offset-has-groups",
         "description": "An Offset appears with one or more tags or additional tag groups.",
         "warning": false,
@@ -1035,6 +1040,7 @@
     {
         "error_code": "TEMPORAL_TAG_ERROR",
         "alt_codes": [],
+        "reason_letters": ["f", "g"],
         "name": "temporal-tag-error-offset-with-no-onset",
         "description": "An Offset tag associated with a given definition appears after a previous Offset tag without the appearance of an intervening Onset of the same name.",
         "warning": false,
@@ -1278,6 +1284,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["h"],
         "name": "temporal-tag-error-extra tags",
         "description": "An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.",
         "warning": false,
@@ -1466,6 +1473,7 @@
     {
         "error_code": "TEMPORAL_TAG_ERROR",
         "alt_codes": [],
+        "reason_letters": ["i"],
         "name": "temporal-tag-error-duplicated-onset-or-offset",
         "description": "An Onset, Offset or Inset with a given Def or Def-expand anchor occurs at the same time as another Onset, Offset or Inset that uses the same anchor, in one row or in two rows with the same onset.",
         "warning": false,
@@ -1733,6 +1741,7 @@
     {
         "error_code": "TEMPORAL_TAG_ERROR",
         "alt_codes": [],
+        "reason_letters": ["j"],
         "name": "temporal-tag-error-inset-outside-its-event",
         "description": "An Inset tag is not grouped with a Def or Def-expand of an ongoing Onset.",
         "warning": false,
@@ -1803,17 +1812,7 @@
                         [
                             4.5,
                             0,
-                            "(Inset, (Red))"
-                        ],
-                        [
-                            6.5,
-                            0,
-                            "Red, (Def/MyColor, Offset)"
-                        ],
-                        [
-                            5.5,
-                            0,
-                            "(Def/MyColor, Offset)"
+                            "(Def/MyColor, Inset)"
                         ]
                     ],
                     [
@@ -1951,6 +1950,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["d", "h"],
         "name": "temporal-tag-error-inset-group-has-extras",
         "description": "An Inset group has more than one inner group, or tags other than its anchor and an optional Delay that are not in a tag group.",
         "warning": false,
@@ -2212,6 +2212,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["l"],
         "name": "temporal-tag-error-duration-group",
         "description": "A Duration or Delay has extra tags or groups, or a Duration is missing its required group. The group rules are checked on the assembled row (rule 9 of the sidecar curly-brace rules): the value template (Duration/# s, {stim_desc}) is valid when the annotations of stim_desc supply the group, and a row whose stim_desc is n/a fails; (Duration/# s, {HED}) is valid in the sidecar, and a row whose HED cell is Red (no group) fails.",
         "warning": false,
@@ -2502,8 +2503,9 @@
     {
         "error_code": "TEMPORAL_TAG_ERROR",
         "alt_codes": [],
+        "reason_letters": ["n"],
         "name": "temporal-tag-error-delay-not-convertible",
-        "description": "In a timeline table (a table with an onset column), a Delay tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the delayed onset cannot be placed on the timeline. Delay is never allowed in a descriptor table (cause k), so it can never carry a non-convertible unit. Appendix B TEMPORAL_TAG_ERROR cause n. Implemented in hed-python PR #1399; hed-javascript issue #860.",
+        "description": "In a timeline table (a table with an onset column), a Delay tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the delayed onset cannot be placed on the timeline. Delay is never allowed in a descriptor table, so it can never carry a non-convertible unit. Appendix B TEMPORAL_TAG_ERROR. Implemented in hed-python PR #1399; hed-javascript issue #860.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
@@ -2542,7 +2544,7 @@
             "Report on the row that holds the Delay; validate the rest of the file normally",
             "The unit itself is valid, so UNITS_INVALID is not the right code"
         ],
-        "specification_reference": "Appendix B, TEMPORAL_TAG_ERROR cause n; 3.2.8.4 Duration and Delay",
+        "specification_reference": "Appendix B, TEMPORAL_TAG_ERROR; 3.2.8.4 Duration and Delay",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "UNITS_INVALID"
@@ -2710,8 +2712,9 @@
     {
         "error_code": "TEMPORAL_TAG_ERROR",
         "alt_codes": [],
+        "reason_letters": ["n"],
         "name": "temporal-tag-error-duration-not-convertible",
-        "description": "In a timeline table (a table with an onset column), a Duration tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the end time cannot be placed on the timeline. The same Duration is valid in a descriptor table such as participants.tsv, where there is no timeline to map it onto. Appendix B TEMPORAL_TAG_ERROR cause n.",
+        "description": "In a timeline table (a table with an onset column), a Duration tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the end time cannot be placed on the timeline. The same Duration is valid in a descriptor table such as participants.tsv, where there is no timeline to map it onto. Appendix B TEMPORAL_TAG_ERROR.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
@@ -2753,7 +2756,7 @@
             "The unit itself is valid, so UNITS_INVALID is not the right code",
             "A group pairing a convertible Delay with a non-convertible Duration is still an error"
         ],
-        "specification_reference": "Appendix B, TEMPORAL_TAG_ERROR cause n; 3.2.8.4 Duration and Delay",
+        "specification_reference": "Appendix B, TEMPORAL_TAG_ERROR; 3.2.8.4 Duration and Delay",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "UNITS_INVALID"
@@ -2964,6 +2967,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["k"],
         "name": "temporal-tag-error-tag-appears-where-not-allowed",
         "description": "A temporal tag appears appears in a tsv with no onset column",
         "warning": false,
@@ -3181,6 +3185,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["o"],
         "name": "na-in-onset column",
         "description": "n/a is in the onset column.",
         "warning": false,
@@ -3377,6 +3382,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["b"],
         "name": "temporal-tag-error-delay-with-anchored-marker",
         "description": "A `Delay` tag may appear in an `Onset`, `Offset`, or `Inset` group, delaying that marker; the marker tag must stay at the top level of the group, not inside the delayed inner group.",
         "warning": false,
@@ -3611,6 +3617,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["l"],
         "name": "temporal-tag-error-duration-with-top-level-def",
         "description": "A Duration group may not have a Def tag or a Def-expand group at its top level (rule 2: Duration has no anchor); one may appear inside the inner group. A Def-expand group stands where its Def tag would and is never counted as the inner group.",
         "warning": false,
@@ -3639,7 +3646,7 @@
                 "explanation": "The Def-expand group goes inside the inner group"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (rule 2, table column Anchor); 3.2.8.2. Def and Def-expand tags; Appendix B TEMPORAL_TAG_ERROR l",
+        "specification_reference": "3.2.8. Reserved tags (rule 2, table column Anchor); 3.2.8.2. Def and Def-expand tags; Appendix B TEMPORAL_TAG_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -3708,6 +3715,7 @@
             "TAG_GROUP_ERROR",
             "TAG_REQUIRES_CHILD"
         ],
+        "reason_letters": ["a", "b", "k"],
         "name": "temporal-tag-error-rules-apply-in-8-1-0",
         "description": "The reserved-tag rules for Delay and Duration apply in every standard schema version, including 8.1.0, whose schema gives these tags none of the reserved, topLevelTagGroup, or requireChild attributes: a nested or ungrouped Delay or Duration, one without a value, and a Delay in a descriptor table all fail; (Delay/2 s, (Blue)) and (Onset, Def/MyColor, Delay/3 s) in a timeline table pass.",
         "warning": false,
@@ -3737,7 +3745,7 @@
                 "explanation": "Duration needs a time value"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (table rows Delay and Duration; rules 1, 3 and 4); Appendix B TEMPORAL_TAG_ERROR a, b, k; Appendix B TAG_REQUIRES_CHILD b; Appendix B.3. Differences for earlier schema versions",
+        "specification_reference": "3.2.8. Reserved tags (table rows Delay and Duration; rules 1, 3 and 4); Appendix B TEMPORAL_TAG_ERROR; Appendix B TAG_REQUIRES_CHILD; Appendix B.3. Differences for earlier schema versions",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -3863,8 +3871,9 @@
     {
         "error_code": "TEMPORAL_TAG_ERROR",
         "alt_codes": [],
+        "reason_letters": ["n"],
         "name": "temporal-tag-error-no-conversion-factor-in-8-0-0",
-        "description": "Standard schema 8.0.0 gives no time unit a conversionFactor. In a timeline table a Delay or Duration value in the default unit, given or omitted and written as s, second, or seconds, is taken as is, so (Duration/3 s, (Red)), (Duration/3, (Red)) and (Duration/3 second, (Red)) pass; a modified form or any other unit cannot be placed on the timeline, so (Duration/300 ms, (Red)) and (Duration/2 minute, (Red)) fail (cause n). The same Duration passes in a descriptor table.",
+        "description": "Standard schema 8.0.0 gives no time unit a conversionFactor. In a timeline table a Delay or Duration value in the default unit, given or omitted and written as s, second, or seconds, is taken as is, so (Duration/3 s, (Red)), (Duration/3, (Red)) and (Duration/3 second, (Red)) pass; a modified form or any other unit cannot be placed on the timeline, so (Duration/300 ms, (Red)) and (Duration/2 minute, (Red)) fail. The same Duration passes in a descriptor table.",
         "warning": false,
         "schema": "8.0.0",
         "error_category": "temporal",
@@ -3886,7 +3895,7 @@
                 "explanation": "Later schemas give minute a conversionFactor"
             }
         ],
-        "specification_reference": "3.2.8.4 Duration and Delay; Appendix B TEMPORAL_TAG_ERROR n; Appendix B.3. Differences for earlier schema versions",
+        "specification_reference": "3.2.8.4 Duration and Delay; Appendix B TEMPORAL_TAG_ERROR; Appendix B.3. Differences for earlier schema versions",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "UNITS_INVALID"
@@ -3982,8 +3991,9 @@
     {
         "error_code": "TEMPORAL_TAG_ERROR",
         "alt_codes": [],
+        "reason_letters": ["p"],
         "name": "temporal-tag-error-negative-value",
-        "description": "A Duration or Delay tag has a negative value (reason p). The limit applies to the number as written, with or without a unit; zero is allowed.",
+        "description": "A Duration or Delay tag has a negative value. The limit applies to the number as written, with or without a unit; zero is allowed.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
@@ -4006,7 +4016,7 @@
                 "explanation": "A delay is measured forward from the time of the row"
             }
         ],
-        "specification_reference": "3.2.8.4. Delay and Duration; Appendix B TEMPORAL_TAG_ERROR p; Appendix A.3 (minValue and maxValue)",
+        "specification_reference": "3.2.8.4. Delay and Duration; Appendix B TEMPORAL_TAG_ERROR; Appendix A.3 (minValue and maxValue)",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"

@@ -1,6 +1,7 @@
 [
     {
         "error_code": "SCHEMA_ATTRIBUTE_INVALID",
+        "reason_letters": ["a", "b"],
         "name": "attribute-invalid-unknown",
         "warning": false,
         "description": "A schema attribute issue, saying there is an unknown one.",
@@ -128,6 +129,7 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_INVALID",
+        "reason_letters": ["d"],
         "name": "attribute-invalid-any-units-not-empty",
         "warning": false,
         "description": "The pseudo unit class anyUnits lists a unit or has defaultUnits.",
@@ -264,6 +266,7 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_INVALID",
+        "reason_letters": ["b"],
         "name": "attribute-invalid-on-property",
         "warning": false,
         "description": "A schema property carries a schema attribute other than hedId.",
@@ -416,6 +419,7 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_INVALID",
+        "reason_letters": ["b"],
         "name": "attribute-on-nonplaceholder-invalid",
         "warning": false,
         "description": "A non placeholder tag has takes value, unit class, or value class",

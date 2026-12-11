@@ -1,6 +1,7 @@
 [
   {
     "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+    "reason_letters": ["a"],
     "name": "attribute-invalid-allowed-character",
     "warning": false,
     "description": "A schema value class has an invalid allowedCharacter attribute value",

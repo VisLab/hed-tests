@@ -1,6 +1,7 @@
 [
     {
         "error_code": "WIKI_DELIMITERS_INVALID",
+        "reason_letters": ["e"],
         "name": "wiki-delimiters-invalid-comma-in-extras-row",
         "warning": false,
         "description": "A comma in a value other than description splits a Sources, Prefixes, or External annotations row into a piece that is not a name=value pair. The description value, the last pair, may contain commas.",

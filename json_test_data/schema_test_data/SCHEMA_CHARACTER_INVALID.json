@@ -1,6 +1,7 @@
 [
   {
     "error_code": "SCHEMA_CHARACTER_INVALID",
+    "reason_letters": ["d"],
     "name": "schema-character-invalid-prologue",
     "warning": false,
     "description": "Invalid character in prologue or epilogue.",
@@ -313,6 +314,7 @@
   },
   {
     "error_code": "SCHEMA_CHARACTER_INVALID",
+    "reason_letters": ["a"],
     "name": "schema-character-invalid-tag",
     "warning": false,
     "description": "Invalid character in a tag term.",
@@ -476,6 +478,7 @@
   },
   {
     "error_code": "SCHEMA_CHARACTER_INVALID",
+    "reason_letters": ["b"],
     "name": "schema-character-invalid-other-term",
     "warning": false,
     "description": "Invalid character in a non-tag schema element name (unit, unit class, modifier, value class, attribute, or property).",
@@ -842,6 +845,7 @@
   },
     {
     "error_code": "SCHEMA_CHARACTER_INVALID",
+    "reason_letters": ["a"],
     "name": "schema-character-invalid-utf8-other-term",
     "warning": false,
     "description": "UTF8 characters (valid) in term.",
@@ -1005,6 +1009,7 @@
   },
   {
     "error_code": "SCHEMA_CHARACTER_INVALID",
+    "reason_letters": ["b"],
     "name": "schema-character-allowed-character-unit",
     "warning": false,
     "description": "Allowed character properly works on units.",
@@ -1180,6 +1185,7 @@
   },
   {
     "error_code": "SCHEMA_CHARACTER_INVALID",
+    "reason_letters": ["e"],
     "name": "schema-character-invalid-description",
     "warning": false,
     "description": "Description does not contain banned characters.",

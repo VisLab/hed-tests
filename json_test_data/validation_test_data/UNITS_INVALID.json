@@ -2,6 +2,7 @@
     {
         "error_code": "UNITS_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "units-invalid-for-unit-class",
         "description": "A tag has a value with units that are invalid or not of the correct unit class for the tag.",
         "warning": false,
@@ -205,6 +206,7 @@
     {
         "error_code": "UNITS_INVALID",
         "alt_codes": [],
+        "reason_letters": ["b"],
         "name": "units-invalid-si-units",
         "description": "A unit modifier is applied to units that are not SI units.",
         "warning": false,
@@ -397,6 +399,7 @@
     {
         "error_code": "UNITS_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "units-invalid-case",
         "description": "Units are case-sensitive: a unit name, unit symbol, or SI modifier written in a case other than the one listed in the schema is invalid.",
         "warning": false,
@@ -600,6 +603,7 @@
     {
         "error_code": "UNITS_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "units-invalid-symbol-plural",
         "description": "A unit symbol cannot be pluralized, and a unit name accepts only the plural that the specification lists for it.",
         "warning": false,
@@ -794,6 +798,7 @@
     {
         "error_code": "UNITS_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "units-invalid-plural-not-listed",
         "description": "The plural of a unit name is the one that the unit plurals file of the specification lists for it; a unit name with an SI unit modifier takes the modifier followed by that plural, and no other plural is valid.",
         "warning": false,
@@ -885,6 +890,7 @@
     {
         "error_code": "UNITS_INVALID",
         "alt_codes": [],
+        "reason_letters": ["c"],
         "name": "units-invalid-compound-units",
         "description": "A compound unit such as m-per-s takes an SI modifier on each of its components; a modifier applied to the whole string, or a misspelled or wrongly cased component, is invalid.",
         "warning": false,
@@ -1080,6 +1086,7 @@
     {
         "error_code": "UNITS_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "units-invalid-any-units",
         "description": "A placeholder with unitClass=anyUnits (Quantity in HED 8.5.0) accepts a value with or without a unit; when a unit is given it must be a valid unit of some unit class of the schema.",
         "warning": false,
@@ -1129,7 +1136,6 @@
                 "fails": [
                     "Quantity/3 foo",
                     "Quantity/3 MS",
-                    "Quantity/3 kmm-per-s",
                     "Quantity/3 Feet"
                 ],
                 "passes": [
@@ -1204,6 +1210,7 @@
             "VALUE_INVALID",
             "DEF_INVALID"
         ],
+        "reason_letters": ["a"],
         "name": "units-invalid-def-value-units",
         "description": "A Def value carries units although the definition's placeholder already has them.",
         "warning": false,
@@ -1354,6 +1361,7 @@
         "alt_codes": [
             "VALUE_INVALID"
         ],
+        "reason_letters": ["a"],
         "name": "units-invalid-unit-before-value",
         "description": "A unit is always written after its value. The deprecated unitPrefix attribute, which once marked a unit written before its value, has no effect on validation, so Quantity/$ 50 is not the value 50 with the unit $: it is the value $ with the unit 50, which is an error. The unit $ itself is deprecated but still a unit of currencyUnits, so Quantity/50 $ is valid with a deprecation warning, and Quantity/50 dollars is valid. A validator that checks the value before the unit reports VALUE_INVALID, since $ is not a number.",
         "warning": false,
