@@ -188,6 +188,18 @@ python src/scripts/check_coverage.py
 python src/scripts/check_coverage.py --markdown docs/test_coverage.md
 ```
 
+### Check reason letters
+
+Checks the optional `reason_letters` field of every test case against Appendix B of the HED specification, which it reads from hed-specification `main` on GitHub (`--appendix <path>` reads a local copy instead). It exits 1 if a case lists a letter that Appendix B does not list for its error code, or lists its letters out of order, and exits 2 if Appendix B cannot be read, for example without a network. It also lists, without failing, the reasons that no case covers and the cases with failing tests that have no `reason_letters`.
+
+```bash
+# Check against Appendix B on GitHub main
+python src/scripts/check_reason_letters.py
+
+# Check against a local copy of Appendix_B.md
+python src/scripts/check_reason_letters.py --appendix path/to/Appendix_B.md
+```
+
 ### Generate test index
 
 `generate_test_index.py` regenerates `docs/test_index.md`, the searchable index of every test case organized by error code. The index is generated - edit tests, not the index.
@@ -1380,6 +1392,10 @@ Brief summary of changes.
 ## Related issues
 Closes #123
 ```
+
+### Before a release
+
+Run `python src/scripts/check_reason_letters.py` and fix every `ERROR` line it prints, which means a case lists a letter that Appendix B no longer lists for its error code. CI does not run this check, because it reads Appendix B from hed-specification `main` and would fail whenever that file changes, so it is part of the release routine. The lists of uncovered reasons and of cases without `reason_letters` are for information only.
 
 ### Best practices
 

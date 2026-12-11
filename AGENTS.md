@@ -48,6 +48,7 @@ CI (`.github/workflows/ci.yaml`) runs the structure validators, `regenerate.py -
 - Cases use standard schema `8.5.0` and test libraries partnered with it (inline schemas: `withStandard="8.5.0"`). An earlier standard schema only when the case is about a difference between versions; then its name ends in the version (`-8-0-0`, `-in-8-1-0`, `-before-8-5-0`, or `-early-schema`) and its description says why. `validate_test_structure.py` fails a validation case that breaks this. Do not copy a neighbor's older schema.
 - `docs/test_index.md` and `docs/test_coverage.md` are generated (by `generate_test_index.py` and `check_coverage.py --markdown docs/test_coverage.md`); regenerate and run mdformat on them rather than hand-editing. `regenerate.py` does both in the right order.
 - CHANGELOG.md tracks differences between formal GitHub releases and is used when making releases. Keep it; never fold it into notes or restructure it.
+- Before making a release, run `python src/scripts/check_reason_letters.py` and fix every `ERROR` line (a letter that Appendix B no longer lists for its code). CI does not run it, because it reads Appendix B from hed-specification `main` and would fail when that file changes. The lists of uncovered reasons and of cases without `reason_letters` are for information only.
 
 ## Git flow
 
