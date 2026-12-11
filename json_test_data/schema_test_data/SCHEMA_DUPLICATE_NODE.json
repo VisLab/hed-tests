@@ -1,6 +1,7 @@
 [
   {
     "error_code": "SCHEMA_DUPLICATE_NODE",
+    "reason_letters": ["a", "d", "e"],
     "name": "attribute-duplicate-node",
     "warning": false,
     "description": "A schema attribute issue, saying there is a duplicate node, where node names are compared without regard to case.",
@@ -188,9 +189,10 @@
   },
   {
     "error_code": "SCHEMA_DUPLICATE_NODE",
+    "reason_letters": ["d"],
     "name": "attribute-duplicate-node-unit",
     "warning": false,
-    "description": "A unit name appears at most once in a schema, compared exactly as written, whether in one unit class or in two (reason d). A unit class that lists volt twice, or two unit classes that both list volt (with the same conversionFactor or not), fail. Units whose names differ only in case (volt and Volt) are different units and a schema may list both, in one unit class or in two.",
+    "description": "A unit name appears at most once in a schema, compared exactly as written, whether in one unit class or in two. A unit class that lists volt twice, or two unit classes that both list volt (with the same conversionFactor or not), fail. Units whose names differ only in case (volt and Volt) are different units and a schema may list both, in one unit class or in two.",
     "schema": "",
     "definitions": [],
     "tests": {
@@ -374,6 +376,7 @@
   },
   {
     "error_code": "SCHEMA_DUPLICATE_NODE",
+    "reason_letters": ["c"],
     "name": "attribute-duplicate-node-derived-in-two-classes",
     "warning": false,
     "description": "A unit string is derived by two unit classes (SI modifier applied to a unit of each) and listed by neither, so it would be ambiguous on a placeholder that accepts any unit.",
@@ -382,7 +385,7 @@
     "common_causes": [
       "Two SI unit symbols in different classes whose modified forms coincide (da + Q and d + aQ both give daQ)"
     ],
-    "explanation": "Specification 4.0.0 lets a placeholder accept a unit from any unit class (unitClass=anyUnits), so every unit string must resolve to one class. A string listed in one class and derived in another is fine: the listed unit wins. A string that two classes derive and neither lists has no winner and is a SCHEMA_DUPLICATE_NODE error. Two classes that list the same unit name are reason d of this code; unit names that differ only in case are different units.",
+    "explanation": "Specification 4.0.0 lets a placeholder accept a unit from any unit class (unitClass=anyUnits), so every unit string must resolve to one class. A string listed in one class and derived in another is fine: the listed unit wins. A string that two classes derive and neither lists has no winner and is a SCHEMA_DUPLICATE_NODE error. Two classes that list the same unit name are also an error of this code; unit names that differ only in case are different units.",
     "correction_strategy": "Rename or drop one of the units so that no modified form coincides, or list the shared form in one class",
     "correction_examples": [
       {

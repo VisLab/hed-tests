@@ -5,6 +5,7 @@
             "TAG_GROUP_ERROR",
             "TAG_INVALID"
         ],
+        "reason_letters": ["a"],
         "name": "definition-invalid-tag-group",
         "description": "A Definition tag does not appear in a tag group at the top level in an annotation.",
         "warning": false,
@@ -16,7 +17,7 @@
             "Multiple definitions in the same group",
             "Using curly braces in definitions"
         ],
-        "explanation": "A Definition tag must be in a tag group at the top level of its annotation: not bare, and not inside another group. Each item here breaks only this rule; an annotation that also holds tags other than definitions is reason k (case definition-invalid-beside-other-tags), and a definition in a plain HED string is reason k as well, so this case has no string tests.",
+        "explanation": "A Definition tag must be in a tag group at the top level of its annotation: not bare, and not inside another group. Each item here breaks only this rule; an annotation that also holds tags other than definitions is a definition in an unexpected place (case definition-invalid-beside-other-tags), and so is a definition in a plain HED string, so this case has no string tests.",
         "correction_strategy": "Ensure definitions are properly structured in top-level groups",
         "correction_examples": [
             {
@@ -164,6 +165,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["b"],
         "name": "definition-invalid-multiple-definition-tags",
         "description": "A definition's enclosing tag group contains more than a `Definition` tag and an inner group.",
         "warning": false,
@@ -304,6 +306,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["c"],
         "name": "definition-invalid-inner-group-defs",
         "description": "A definition's inner tag group contains `Definition`, `Def` or `Def-expand` tags.",
         "warning": false,
@@ -451,6 +454,7 @@
     {
         "error_code": "DEFINITION_INVALID",
         "alt_codes": [],
+        "reason_letters": ["e"],
         "name": "definition-invalid-bad-number-of-placeholders",
         "description": "A definition that includes a placeholder (`#`) does not have exactly two `#` characters.",
         "warning": false,
@@ -595,6 +599,7 @@
             "TAG_INVALID",
             "PLACEHOLDER_INVALID"
         ],
+        "reason_letters": ["f"],
         "name": "definition-invalid-placeholder-incorrect-of-positions",
         "description": "A definition has placeholders (`#`) in incorrect positions.",
         "warning": false,
@@ -660,7 +665,7 @@
                     {
                         "defs": {
                             "HED": {
-                                "def1": "(Definition/Apple, (Label/#))",
+                                "def1": "(Definition/Apple/#, (Label/#x))",
                                 "def2": "(Definition/Blech/#, (Red, #))"
                             }
                         }
@@ -687,7 +692,7 @@
                         "sidecar": {
                             "defs": {
                                 "HED": {
-                                    "def1": "(Definition/Apple, (Label/#))",
+                                    "def1": "(Definition/Apple/#, (Label/#x))",
                                     "def2": "(Definition/Blech/#, (Red, #))"
                                 }
                             }
@@ -701,7 +706,7 @@
                             [
                                 4.5,
                                 0,
-                                "Def/Apple, Def/Blech/might"
+                                "Def/Apple/3, Def/Blech/4"
                             ]
                         ]
                     }
@@ -739,6 +744,7 @@
             "TAG_INVALID",
             "PLACEHOLDER_INVALID"
         ],
+        "reason_letters": ["g"],
         "name": "definition-invalid-placeholder-conflict",
         "description": "Definitions of the same name appear with and without a `#`.",
         "warning": false,
@@ -804,8 +810,8 @@
                     {
                         "defs": {
                             "HED": {
-                                "def1": "(Definition/Apple, (Label/#))",
-                                "def2": "(Definition/Apple/#, (Red, #))"
+                                "def1": "(Definition/Apple, (Red))",
+                                "def2": "(Definition/Apple/#, (Label/#))"
                             }
                         }
                     }
@@ -831,8 +837,8 @@
                         "sidecar": {
                             "defs": {
                                 "HED": {
-                                    "def1": "(Definition/Apple, (Label/#))",
-                                    "def2": "(Definition/Apple/#, (Red, #))"
+                                    "def1": "(Definition/Apple, (Red))",
+                                    "def2": "(Definition/Apple/#, (Label/#))"
                                 }
                             }
                         },
@@ -880,6 +886,7 @@
     {
         "error_code": "DEFINITION_INVALID",
         "alt_codes": [],
+        "reason_letters": ["h"],
         "name": "definition-invalid-multiple-definitions",
         "description": "Definitions with the same name have different contents.",
         "warning": false,
@@ -941,8 +948,8 @@
                     {
                         "defs": {
                             "HED": {
-                                "def1": "(Definition/Apple/#, (Label/#, Description/#))",
-                                "def2": "(Definition/Apple/#, (Label/#))",
+                                "def1": "(Definition/Apple/#, (Label/#))",
+                                "def2": "(Definition/Apple/#, (Description/#))",
                                 "def3": "(Definition/MyColor, (Blue))"
                             }
                         }
@@ -970,8 +977,8 @@
                         "sidecar": {
                             "defs": {
                                 "HED": {
-                                    "def1": "(Definition/Apple/#, (Label/#, Description/#))",
-                                    "def2": "(Definition/Apple/#, (Label/#))",
+                                    "def1": "(Definition/Apple/#, (Label/#))",
+                                    "def2": "(Definition/Apple/#, (Description/#))",
                                     "def3": "(Definition/MyColor, (Blue))"
                                 }
                             }
@@ -985,7 +992,7 @@
                             [
                                 4.5,
                                 0,
-                                "Def/Apple/3, Def/Blech/might"
+                                "Def/Apple/3"
                             ],
                             [
                                 5.0,
@@ -1029,8 +1036,9 @@
             "TEMPORAL_TAG_ERROR",
             "DEF_INVALID"
         ],
+        "reason_letters": ["c", "i"],
         "name": "definition-invalid-content-has-top-level-tag",
-        "description": "A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context; reason d) or a tag with the required or unique attribute (reason j).",
+        "description": "A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context) or a tag with the required or unique attribute.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "content",
@@ -1086,7 +1094,7 @@
             "Keep definition content generic and reusable",
             "Verify appropriate definition content"
         ],
-        "specification_reference": "3.2.8.1. The Definition tag; Appendix B DEFINITION_INVALID d and j",
+        "specification_reference": "3.2.8.1. The Definition tag; Appendix B DEFINITION_INVALID",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "TAG_INVALID",
@@ -1226,6 +1234,7 @@
         "alt_codes": [
             "TAG_INVALID"
         ],
+        "reason_letters": ["j"],
         "name": "definition-not-allowed-here",
         "description": "A definition appears in an unexpected place such as an events file or sidecar.",
         "warning": false,
@@ -1397,6 +1406,7 @@
     {
         "error_code": "DEFINITION_INVALID",
         "alt_codes": [],
+        "reason_letters": ["h"],
         "name": "definition-invalid-duplicate-definitions-differ",
         "description": "A definition name may be defined more than once only when every definition of it is identical; the same name with different contents is an error.",
         "warning": false,
@@ -1527,8 +1537,9 @@
             "CHARACTER_INVALID",
             "PLACEHOLDER_INVALID"
         ],
+        "reason_letters": ["k"],
         "name": "definition-invalid-second-part-not-placeholder",
-        "description": "The value of a Definition tag has a part after the name other than a single # (reason l): Definition/NewDef/3 and Definition/NewDef/Extra fail. Definition/NewDef/#/# fails too, as reason f (three # in the definition) or l.",
+        "description": "The value of a Definition tag has a part after the name other than a single #: Definition/NewDef/3 and Definition/NewDef/Extra fail. Definition/NewDef/#/# fails too, as a value part other than a single #.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "syntax",
@@ -1556,7 +1567,7 @@
                 "explanation": "Only one # follows the name"
             }
         ],
-        "specification_reference": "3.2.8.1. The Definition tag; 3.2.8. Reserved tags (value forms table); Appendix B DEFINITION_INVALID f and l",
+        "specification_reference": "3.2.8.1. The Definition tag; 3.2.8. Reserved tags (value forms table); Appendix B DEFINITION_INVALID",
         "related_errors": [
             "DEFINITION_INVALID",
             "PLACEHOLDER_INVALID",
@@ -1575,14 +1586,14 @@
                     {
                         "defs": {
                             "HED": {
-                                "def1": "(Definition/NewDef/3, (Label/#))"
+                                "def1": "(Definition/NewDef/3, (Red))"
                             }
                         }
                     },
                     {
                         "defs": {
                             "HED": {
-                                "def1": "(Definition/NewDef/#/#, (Label/#))"
+                                "def1": "(Definition/NewDef/#/#, (Red))"
                             }
                         }
                     },
@@ -1661,8 +1672,9 @@
     {
         "error_code": "DEFINITION_INVALID",
         "alt_codes": ["TAG_GROUP_ERROR", "TEMPORAL_TAG_ERROR"],
+        "reason_letters": ["c"],
         "name": "definition-invalid-content-has-delay-or-duration-in-8-1-0",
-        "description": "Delay and Duration may not appear in a definition's contents (reason d). The rule holds in every standard schema version; 8.1.0 is not special, and this case pins it there because the 8.1.0 schema does not mark Delay and Duration reserved.",
+        "description": "Delay and Duration may not appear in a definition's contents. The rule holds in every standard schema version; 8.1.0 is not special, and this case pins it there because the 8.1.0 schema does not mark Delay and Duration reserved.",
         "warning": false,
         "schema": "8.1.0",
         "error_category": "content",
@@ -1679,7 +1691,7 @@
                 "explanation": "Write the Duration where the definition is used"
             }
         ],
-        "specification_reference": "3.2.8.1. The Definition tag; 3.2.8. Reserved tags; Appendix B DEFINITION_INVALID d; Appendix B.3. Differences for earlier schema versions",
+        "specification_reference": "3.2.8.1. The Definition tag; 3.2.8. Reserved tags; Appendix B DEFINITION_INVALID; Appendix B.3. Differences for earlier schema versions",
         "related_errors": [
             "DEFINITION_INVALID",
             "TEMPORAL_TAG_ERROR"
@@ -1732,6 +1744,7 @@
         "alt_codes": [
             "PLACEHOLDER_INVALID"
         ],
+        "reason_letters": ["j"],
         "name": "definition-invalid-in-value-entry",
         "description": "A sidecar value entry contains a definition.",
         "warning": false,
@@ -1853,6 +1866,7 @@
     {
         "error_code": "DEFINITION_INVALID",
         "alt_codes": [],
+        "reason_letters": ["j"],
         "name": "definition-invalid-beside-other-tags",
         "description": "A sidecar categorical annotation contains a definition and a tag that is not a definition.",
         "warning": false,
@@ -1975,6 +1989,7 @@
     {
         "error_code": "DEFINITION_INVALID",
         "alt_codes": [],
+        "reason_letters": ["h"],
         "name": "definition-invalid-identical-in-one-string",
         "description": "Identical definitions of one name in the same HED string are one definition, not a repeated expression; the same name with different contents in one string is an error.",
         "warning": false,
@@ -2245,6 +2260,7 @@
     {
         "error_code": "DEFINITION_INVALID",
         "alt_codes": [],
+        "reason_letters": ["h"],
         "name": "definition-invalid-name-case",
         "description": "Definition names are matched without regard to case, so names that differ only in case name the same definition and must have identical contents.",
         "warning": false,
@@ -2387,6 +2403,7 @@
     {
         "error_code": "DEFINITION_INVALID",
         "alt_codes": [],
+        "reason_letters": ["h"],
         "name": "definition-invalid-value-case",
         "description": "Tags in definition contents are compared without regard to case but values with case, so definitions of one name that differ in the case of a value are different definitions.",
         "warning": false,
@@ -2529,6 +2546,7 @@
     {
         "error_code": "DEFINITION_INVALID",
         "alt_codes": [],
+        "reason_letters": ["j"],
         "name": "definition-invalid-in-column-entry",
         "description": "A definition is in the sidecar entry of a column that the table has.",
         "warning": false,

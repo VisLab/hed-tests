@@ -1,6 +1,7 @@
 [
     {
         "error_code": "SCHEMA_MISSING_EXTRA",
+        "reason_letters": ["a"],
         "name": "schema-missing-extra",
         "warning": true,
         "description": "An extras section (Sources, Prefixes, or External annotations) has a row with an empty column value.",

@@ -1,6 +1,7 @@
 [
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["a"],
         "name": "library-invalid-bad-name",
         "warning": false,
         "description": "A schema library issue, indicating the name is invalid.",
@@ -53,7 +54,7 @@
             "Ensure rooted elements match standard schema",
             "Validate library-specific attribute usage"
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (a); 7.4.1. General design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.1. General design rules",
         "related_errors": [
             "SCHEMA_HEADER_INVALID",
             "SCHEMA_ATTRIBUTE_INVALID"
@@ -134,11 +135,12 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["b"],
         "name": "library-invalid-bad_with-standard",
         "warning": false,
         "description": "A schema library issue, the with-standard attribute is present without the library attribute.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (b); 3.1.2.1. Partnered vs unpartnered",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 3.1.2.1. Partnered vs unpartnered",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -199,11 +201,12 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["c"],
         "name": "library-invalid-bad_with-standard-version",
         "warning": false,
         "description": "A schema library issue, indicating it references a version of the standard that can't be found.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (c); 3.1.2.1. Partnered vs unpartnered",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 3.1.2.1. Partnered vs unpartnered",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -258,11 +261,12 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["d"],
         "name": "library-invalid-rooted-present",
         "warning": false,
         "description": "A schema library issue, indicating the rooted property appears in a file it shouldn't.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (d); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -308,11 +312,12 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["e"],
         "name": "library-invalid-rooted-not-top-level",
         "warning": false,
         "description": "A schema library issue, indicating a node is being rooted that is not a top level node.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (e); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -360,11 +365,12 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["f"],
         "name": "library-invalid-rooted-not-in-base",
         "warning": false,
         "description": "A schema library issue, rooted tag does not exist.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (f); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -429,11 +435,12 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["g"],
         "name": "library-invalid-inlibrary-in-unmerged",
         "warning": false,
         "description": "A schema library issue, indicating the InLibrary attribute appears when it shouldn't.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (g); 3.1.2.2. Merged vs unmerged",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 3.1.2.2. Merged vs unmerged",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -483,11 +490,12 @@
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
         "alt_codes": ["SCHEMA_LOAD_FAILED"],
+        "reason_letters": ["i"],
         "name": "library-invalid-duplicate-unit",
         "warning": false,
         "description": "A library schema defines elements that duplicate entries already in the base standard schema.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (i); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -541,6 +549,7 @@
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
         "alt_codes": ["SCHEMA_LOAD_FAILED"],
+        "reason_letters": ["i"],
         "name": "library-invalid-duplicate-unit-class",
         "warning": false,
         "description": "An unmerged partnered library schema redeclares a unit class of its standard schema partner with a description or attributes instead of naming it only to add units.",
@@ -564,7 +573,7 @@
                 "explanation": "defaultUnits belongs to the partner's declaration of timeUnits; the library adds units only."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (i); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "related_errors": [
             "SCHEMA_DUPLICATE_NODE"
         ],
@@ -638,11 +647,12 @@
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
         "alt_codes": ["SCHEMA_LOAD_FAILED"],
+        "reason_letters": ["i"],
         "name": "library-invalid-duplicate-standard-tag",
         "warning": false,
         "description": "An unmerged library schema declares a tag whose name already exists in its standard schema partner.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (i); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -709,6 +719,7 @@
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
         "alt_codes": ["SCHEMA_LOAD_FAILED"],
+        "reason_letters": ["i"],
         "name": "library-invalid-duplicate-value-class",
         "warning": false,
         "description": "An unmerged partnered library schema declares a value class whose name already exists in its standard schema partner.",
@@ -727,7 +738,7 @@
                 "explanation": "nameClass duplicates a standard schema value class; a new name that does not exist in the partner is merged directly."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (i); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "related_errors": ["SCHEMA_LOAD_FAILED", "SCHEMA_DUPLICATE_NODE"],
         "definitions": [],
         "tests": {
@@ -778,6 +789,7 @@
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
         "alt_codes": ["SCHEMA_LOAD_FAILED"],
+        "reason_letters": ["i"],
         "name": "library-invalid-duplicate-schema-attribute",
         "warning": false,
         "description": "An unmerged partnered library schema declares a schema attribute whose name already exists in its standard schema partner.",
@@ -796,7 +808,7 @@
                 "explanation": "suggestedTag duplicates a standard schema attribute; a new attribute name that does not exist in the partner is merged directly."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (i); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "related_errors": ["SCHEMA_LOAD_FAILED", "SCHEMA_DUPLICATE_NODE"],
         "definitions": [],
         "tests": {
@@ -847,6 +859,7 @@
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
         "alt_codes": ["SCHEMA_LOAD_FAILED"],
+        "reason_letters": ["i"],
         "name": "library-invalid-duplicate-unit-modifier",
         "warning": false,
         "description": "An unmerged partnered library schema declares a unit modifier whose name already exists in its standard schema partner.",
@@ -865,7 +878,7 @@
                 "explanation": "deca duplicates a standard schema unit modifier; a new modifier name that does not exist in the partner is merged directly."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (i); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "related_errors": ["SCHEMA_LOAD_FAILED", "SCHEMA_DUPLICATE_NODE"],
         "definitions": [],
         "tests": {
@@ -915,6 +928,7 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["d"],
         "name": "library-invalid-rooted-in-unpartnered",
         "warning": false,
         "description": "The rooted attribute appears in an unpartnered library schema, whose header has no withStandard attribute.",
@@ -933,7 +947,7 @@
                 "explanation": "With a withStandard partner in the header the rooted attribute has a standard schema to anchor into."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (d); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "related_errors": ["SCHEMA_LOAD_FAILED", "SCHEMA_ATTRIBUTE_INVALID"],
         "definitions": [],
         "tests": {
@@ -997,7 +1011,7 @@
                 "explanation": "Only partnered libraries inherit properties from a standard schema partner; unpartnered libraries must define their own."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (j); 7.4.2. Unpartnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.2. Unpartnered design rules",
         "related_errors": ["SCHEMA_LOAD_FAILED"],
         "definitions": [],
         "tests": {
@@ -1031,6 +1045,7 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["j"],
         "name": "library-invalid-properties-in-unmerged",
         "warning": false,
         "description": "An unmerged partnered library schema has a non-empty Properties section.",
@@ -1049,7 +1064,7 @@
                 "explanation": "The unmerged partnered form leaves the section empty; the properties come from the standard schema partner."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (j); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "related_errors": ["SCHEMA_LOAD_FAILED"],
         "definitions": [],
         "tests": {
@@ -1098,6 +1113,7 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["e"],
         "name": "library-invalid-merged-rooted-not-under-anchor",
         "warning": false,
         "description": "In a merged library schema, a node with rooted=XXX must be a direct child of XXX.",
@@ -1116,7 +1132,7 @@
                 "explanation": "In merged form the rooted node has already been moved under its anchor, so it must appear as a direct child of Event."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (e); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "related_errors": ["SCHEMA_LOAD_FAILED", "SCHEMA_ATTRIBUTE_INVALID"],
         "definitions": [],
         "tests": {
@@ -1233,6 +1249,7 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["k"],
         "name": "library-invalid-merged-properties-mismatch",
         "warning": false,
         "description": "A merged partnered library schema's Properties section must be identical to that of its standard schema partner.",
@@ -1251,7 +1268,7 @@
                 "explanation": "The merged form must reproduce the partner's property descriptions exactly."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (k); 7.3.3. Merged vs unmerged",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.3. Merged vs unmerged",
         "related_errors": ["SCHEMA_LOAD_FAILED"],
         "definitions": [],
         "tests": {
@@ -1333,6 +1350,7 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["l"],
         "name": "library-invalid-reserved-in-unmerged",
         "warning": false,
         "description": "The reserved attribute cannot be used in an unmerged partnered library schema.",
@@ -1351,7 +1369,7 @@
                 "explanation": "A partnered library node cannot be reserved; drop the attribute or move the tag to the standard schema."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (l); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "related_errors": ["SCHEMA_LOAD_FAILED", "SCHEMA_ATTRIBUTE_INVALID"],
         "definitions": [],
         "tests": {
@@ -1399,6 +1417,7 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["l"],
         "name": "library-invalid-reserved-in-unpartnered",
         "warning": false,
         "description": "An unpartnered library schema cannot use the reserved attribute on its own tags.",
@@ -1417,7 +1436,7 @@
                 "explanation": "Library tags are never reserved; only the standard schema's reserved tags are."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (l); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "related_errors": [
             "SCHEMA_ATTRIBUTE_INVALID"
         ],
@@ -1468,6 +1487,7 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["l"],
         "name": "library-invalid-reserved-in-merged-library-node",
         "warning": false,
         "description": "In a merged partnered library schema, a library node (one with inLibrary) cannot carry the reserved attribute.",
@@ -1486,7 +1506,7 @@
                 "explanation": "In a merged file, reserved may appear only on the partner's elements, those without inLibrary."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (l); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "related_errors": [
             "SCHEMA_ATTRIBUTE_INVALID"
         ],
@@ -1572,6 +1592,7 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["m"],
         "name": "library-invalid-reserved-name",
         "warning": false,
         "description": "A library schema cannot define a tag whose name is a reserved tag of a standard schema, such as Onset.",
@@ -1581,7 +1602,7 @@
             "Reusing a familiar name such as Onset, Duration, or Task for a library concept",
             "Copying a reserved tag from the standard schema into an unpartnered library so that it is available without a partner"
         ],
-        "explanation": "The reserved tags (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context and the ten organizational tags such as Task and Event-stream) have meanings and validation rules fixed by the specification. A library schema must not define a tag with one of these names, at any level of its hierarchy, even without the reserved attribute: annotations would otherwise contain a tag that looks reserved but is not. For an unmerged partnered library the same tag is also a duplicate of its partner (reason i); this case uses an unpartnered library, where only this rule applies. The passing companion gives the library tag a name of its own.",
+        "explanation": "The reserved tags (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context and the ten organizational tags such as Task and Event-stream) have meanings and validation rules fixed by the specification. A library schema must not define a tag with one of these names, at any level of its hierarchy, even without the reserved attribute: annotations would otherwise contain a tag that looks reserved but is not. For an unmerged partnered library the same tag is also a duplicate of its partner; this case uses an unpartnered library, where only this rule applies. The passing companion gives the library tag a name of its own.",
         "correction_strategy": "Rename the library tag so that its name is not a reserved tag name. If the library needs the reserved tag itself, partner the library with a standard schema and use the partner's tag.",
         "correction_examples": [
             {
@@ -1595,7 +1616,7 @@
                 "explanation": "The rule applies to every tag the library defines, not only top-level ones."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (m); 3.2.8. Reserved tags",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 3.2.8. Reserved tags",
         "related_errors": [
             "SCHEMA_DUPLICATE_NODE"
         ],
@@ -1675,6 +1696,7 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": ["n"],
         "name": "library-invalid-rooted-under-reserved",
         "warning": false,
         "description": "A partnered library schema cannot use rooted to place a node under a reserved tag such as Onset.",
@@ -1698,7 +1720,7 @@
                 "explanation": "Event-context is reserved even though it takes no value; root the node under an ordinary tag."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (n); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "related_errors": [
             "SCHEMA_ATTRIBUTE_VALUE_INVALID"
         ],

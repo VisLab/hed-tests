@@ -2,6 +2,7 @@
     {
         "error_code": "TAG_NAMESPACE_PREFIX_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-namespace_prefix-invalid-characters",
         "description": "A tag prefix has invalid characters.",
         "warning": false,
@@ -141,6 +142,7 @@
     {
         "error_code": "TAG_NAMESPACE_PREFIX_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-namespace_prefix-with-colon-values",
         "description": "A tag prefix has invalid characters.",
         "warning": false,
@@ -333,6 +335,7 @@
     {
         "error_code": "TAG_NAMESPACE_PREFIX_INVALID",
         "alt_codes": [],
+        "reason_letters": ["b"],
         "name": "tag-with-namespace-has-no-schema",
         "description": "A tag starting with name: does not have an associated schema.",
         "warning": false,

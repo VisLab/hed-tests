@@ -2,6 +2,7 @@
     {
         "error_code": "CHARACTER_INVALID",
         "alt_codes": ["TAG_INVALID", "UNITS_INVALID", "VALUE_INVALID"],
+        "reason_letters": ["a", "b"],
         "name": "character-invalid-non-printing-appears",
         "description": "The HED string contains a UTF-8 character.",
         "warning": false,
@@ -152,6 +153,7 @@
     {
         "error_code": "CHARACTER_INVALID",
         "alt_codes": ["TAG_INVALID", "UNITS_INVALID", "VALUE_INVALID"],
+        "reason_letters": ["b"],
         "name": "curly-braces-not-in-sidecar",
         "description": "The curly brace notation is used outside a sidecar.",
         "warning": false,
@@ -239,6 +241,7 @@
     {
         "error_code": "CHARACTER_INVALID",
         "alt_codes": ["TAG_INVALID", "VALUE_INVALID", "TAG_EXTENSION_INVALID"],
+        "reason_letters": ["a"],
         "name": "invalid-character-name-value-class",
         "description": "An invalid character was used in an 8.3.0 or greater style name value class.",
         "warning": false,
@@ -365,6 +368,7 @@
     {
         "error_code": "CHARACTER_INVALID",
         "alt_codes": ["TAG_INVALID", "VALUE_INVALID"],
+        "reason_letters": ["a"],
         "name": "invalid-character-name-value-class-early-schema",
         "description": "An invalid character was as a value in a placeholder or as a tag extension.",
         "warning": false,
@@ -478,6 +482,7 @@
             "COMMA_MISSING",
             "TAG_INVALID"
         ],
+        "reason_letters": ["a"],
         "name": "character-invalid-structural-in-text-value",
         "description": "From HED 8.5.0 a textClass value may not contain a parenthesis, the number sign, or the tilde, the characters that change the structure of the HED string the value is substituted into.",
         "warning": false,
@@ -658,6 +663,7 @@
     {
         "error_code": "CHARACTER_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "character-invalid-double-quote",
         "description": "A HED string contains a double quote, which no HED string may contain whatever the value class. In a tabular file a double quote is an ordinary character, so a HED cell written wholly in quotes (\"Red\") keeps its quotes and fails.",
         "warning": false,
@@ -668,7 +674,7 @@
             "Pasting text that uses straight double quotes",
             "Assuming a text value may contain any printable character"
         ],
-        "explanation": "The double quote is one of the characters no HED string may contain anywhere (Appendix B CHARACTER_INVALID a), together with square brackets, the tilde, and the control characters. It is excluded before any value class applies, so a Description value is rejected under every schema version even though textClass allows most punctuation. The single quote (apostrophe) is not forbidden at the string level; whether a value may contain one is up to its value class: textClass allows it, nameClass does not.",
+        "explanation": "The double quote is one of the characters no HED string may contain anywhere (Appendix B CHARACTER_INVALID), together with square brackets, the tilde, and the control characters. It is excluded before any value class applies, so a Description value is rejected under every schema version even though textClass allows most punctuation. The single quote (apostrophe) is not forbidden at the string level; whether a value may contain one is up to its value class: textClass allows it, nameClass does not.",
         "correction_strategy": "Remove the double quotes; in a text value a single quote may replace them, in a name or label value no quote is allowed",
         "correction_examples": [
             {
@@ -838,6 +844,7 @@
     {
         "error_code": "CHARACTER_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "character-invalid-nonascii-boundary",
         "description": "The nonascii character set starts at code 160 (U+00A0): the C1 control characters 128-159 are forbidden everywhere, and 160 and above are allowed wherever nonascii is.",
         "warning": false,
@@ -848,7 +855,7 @@
             "A validator that treats every character above 127 as non-ASCII and so admits the C1 controls",
             "A validator that starts nonascii at 128 or rejects characters by a printable test instead of the code ranges"
         ],
-        "explanation": "The specification's nonascii set is utf-8 codes 160 and above, and no HED string may contain the control characters 0-31 or 127-159 (Appendix B CHARACTER_INVALID a). The two ranges meet at U+009F and U+00A0: U+009F is a C1 control and is invalid in every value, while U+00A0 (no-break space) is the first nonascii character and is valid wherever nonascii is, including a nameClass value under standard schema 8.5.0, whose nameClass declaration lists nonascii.",
+        "explanation": "The specification's nonascii set is utf-8 codes 160 and above, and no HED string may contain the control characters 0-31 or 127-159 (Appendix B CHARACTER_INVALID). The two ranges meet at U+009F and U+00A0: U+009F is a C1 control and is invalid in every value, while U+00A0 (no-break space) is the first nonascii character and is valid wherever nonascii is, including a nameClass value under standard schema 8.5.0, whose nameClass declaration lists nonascii.",
         "correction_strategy": "Replace the control character with the intended character, or remove it",
         "correction_examples": [
             {
@@ -1002,6 +1009,7 @@
     {
         "error_code": "CHARACTER_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a", "b"],
         "name": "character-invalid-text-value-before-8-5-0",
         "description": "Under standard schemas 8.3.0 and 8.4.0 a textClass value uses the text character set: printable or non-ASCII characters except comma, square brackets, and curly braces, with the double quote and tilde excluded from every HED string. Under 8.0.0 to 8.2.0 the same applies without the non-ASCII characters, which those schemas exclude from every HED string.",
         "warning": false,

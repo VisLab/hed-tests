@@ -1,6 +1,7 @@
 [
   {
     "error_code": "SCHEMA_HEADER_INVALID",
+    "reason_letters": ["a", "b"],
     "name": "schema-header-malformed-attribute",
     "warning": false,
     "description": "A schema header contains a malformed or unknown attribute.",
@@ -92,6 +93,7 @@
   },
   {
     "error_code": "SCHEMA_HEADER_INVALID",
+    "reason_letters": ["b"],
     "name": "schema-header-unknown-attribute",
     "warning": false,
     "description": "An unknown attribute was found in the schema header.",

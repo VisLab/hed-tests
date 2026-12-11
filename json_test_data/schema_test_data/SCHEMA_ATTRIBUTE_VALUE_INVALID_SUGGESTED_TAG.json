@@ -2,6 +2,7 @@
   {
     "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
     "alt_codes": ["SCHEMA_ATTRIBUTE_INVALID"],
+    "reason_letters": ["a"],
     "name": "attribute-suggestedTag-invalid",
     "warning": false,
     "description": "A suggested tag points to an unknown tag",

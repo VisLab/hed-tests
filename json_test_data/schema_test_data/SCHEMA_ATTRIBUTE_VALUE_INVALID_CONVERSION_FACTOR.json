@@ -1,6 +1,7 @@
 [
   {
     "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+    "reason_letters": ["a"],
     "name": "attribute-conversion-factor-invalid",
     "warning": false,
     "description": "A schema unit has an invalid conversion factor: not a positive number.",
@@ -45,7 +46,7 @@
       "Test unit conversion calculations",
       "Ensure scientific notation is properly formatted"
     ],
-    "specification_reference": "3.1.2.4. Unit classes and conversion factors; 3.1.4.4. Unit classes and units; Appendix B SCHEMA_ATTRIBUTE_VALUE_INVALID (a)",
+    "specification_reference": "3.1.2.4. Unit classes and conversion factors; 3.1.4.4. Unit classes and units; Appendix B SCHEMA_ATTRIBUTE_VALUE_INVALID",
     "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "SCHEMA_ATTRIBUTE_VALUE_INVALID", "UNITS_INVALID"],
     "definitions": [],
     "tests": {
@@ -159,6 +160,7 @@
   },
   {
     "error_code": "WIKI_DELIMITERS_INVALID",
+    "reason_letters": ["d"],
     "name": "attribute-conversion-format",
     "warning": false,
     "description": "A schema unit has an invalid conversion factor due to bad formatting",

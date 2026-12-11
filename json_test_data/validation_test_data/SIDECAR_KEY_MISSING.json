@@ -2,6 +2,7 @@
     {
         "error_code": "SIDECAR_KEY_MISSING",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "sidecar-key-missing",
         "description": "A value in a categorical column does not have an expected entry in a sidecar.",
         "warning": true,
@@ -168,6 +169,7 @@
     {
         "error_code": "SIDECAR_KEY_MISSING",
         "alt_codes": [],
+        "reason_letters": ["b"],
         "name": "sidecar-refers-to-missing-tsv-hed-column",
         "description": "(Warning) A sidecar uses a {HED} column which does not appear in the corresponding tsv file.",
         "warning": true,

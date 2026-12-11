@@ -2,6 +2,7 @@
     {
         "error_code": "PARENTHESES_MISMATCH",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "parentheses-mismatch-unmatched-parentheses",
         "description": "A HED string does not have the same number of open and closed parentheses.",
         "warning": false,
@@ -207,6 +208,7 @@
     {
         "error_code": "PARENTHESES_MISMATCH",
         "alt_codes": [],
+        "reason_letters": ["a", "b"],
         "name": "parentheses-mismatch-incorrect-nesting",
         "description": "The open and closed parentheses are not correctly nested in the HED string.",
         "warning": false,
@@ -408,6 +410,7 @@
             "CHARACTER_INVALID",
             "VALUE_INVALID"
         ],
+        "reason_letters": ["a"],
         "name": "parentheses-mismatch-in-value-column",
         "description": "A value in a sidecar-annotated value column contains an unmatched parenthesis, so the HED string obtained by substituting the value for the # is unbalanced.",
         "warning": false,
@@ -487,7 +490,7 @@
                             [
                                 4.5,
                                 0,
-                                "a)"
+                                "a("
                             ],
                             [
                                 5.0,
@@ -531,6 +534,7 @@
         "alt_codes": [
             "COMMA_MISSING"
         ],
+        "reason_letters": ["b"],
         "name": "parentheses-mismatch-equal-count-wrong-order",
         "description": "A HED string has as many open as closed parentheses, but a closing parenthesis comes before its opening one.",
         "warning": false,

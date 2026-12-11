@@ -4,6 +4,7 @@
         "alt_codes": [
             "DEF_INVALID"
         ],
+        "reason_letters": ["a"],
         "name": "tag-requires-child-missing",
         "description": "A tag has the requireChild schema attribute but does not have a child.",
         "warning": false,
@@ -206,8 +207,9 @@
         "alt_codes": [
             "TEMPORAL_TAG_ERROR"
         ],
+        "reason_letters": ["b"],
         "name": "tag-requires-child-reserved-value-in-8-2-0",
-        "description": "Under standard schema 8.2.0, Delay and Duration lack the requireChild attribute but still require a value, because requireValue is true for them in reserved_tags.json (reason b): (Delay, (Red)) and (Duration, (Red)) fail. The same strings fail under 8.0.0 and 8.1.0 for the same reason (pinned for 8.1.0 in temporal-tag-error-rules-apply-in-8-1-0).",
+        "description": "Under standard schema 8.2.0, Delay and Duration lack the requireChild attribute but still require a value, because requireValue is true for them in reserved_tags.json: (Delay, (Red)) and (Duration, (Red)) fail. The same strings fail under 8.0.0 and 8.1.0 for the same reason (pinned for 8.1.0 in temporal-tag-error-rules-apply-in-8-1-0).",
         "warning": false,
         "schema": "8.2.0",
         "error_category": "structure",
@@ -229,7 +231,7 @@
                 "explanation": "Added the delay"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (table column Value); Appendix A.6 (requireValue); Appendix B TAG_REQUIRES_CHILD b; Appendix B.3. Differences for earlier schema versions",
+        "specification_reference": "3.2.8. Reserved tags (table column Value); Appendix A.6 (requireValue); Appendix B TAG_REQUIRES_CHILD; Appendix B.3. Differences for earlier schema versions",
         "related_errors": [
             "TAG_REQUIRES_CHILD",
             "TEMPORAL_TAG_ERROR"

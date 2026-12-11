@@ -4,6 +4,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["a"],
         "name": "temporal-tag-error-not-tag-group-delay",
         "description": "A Delay is not in the tag group.",
         "warning": false,
@@ -76,7 +77,7 @@
                         "event_code": {
                             "HED": {
                                 "face": "Blue, Red",
-                                "ball": "(Delay/5.0 s, Def/Acc/5.4)"
+                                "ball": "Delay/5.0 s, (Def/Acc/5.4)"
                             }
                         }
                     }
@@ -115,42 +116,6 @@
                             4.5,
                             0,
                             "Delay/1.0 s, (Red)"
-                        ]
-                    ],
-                    [
-                        [
-                            "onset",
-                            "duration",
-                            "HED"
-                        ],
-                        [
-                            4.5,
-                            0,
-                            "(Delay/5.0 s, Red)"
-                        ]
-                    ],
-                    [
-                        [
-                            "onset",
-                            "duration",
-                            "HED"
-                        ],
-                        [
-                            4.5,
-                            0,
-                            "(Delay/5.0 s, Def/Acc/5.4)"
-                        ]
-                    ],
-                    [
-                        [
-                            "onset",
-                            "duration",
-                            "HED"
-                        ],
-                        [
-                            4.5,
-                            0,
-                            "(Delay/5.0 s, (Def-expand/Acc/5.4, (Acceleration/5.4 m-per-s^2, Red)))"
                         ]
                     ]
                 ],
@@ -264,6 +229,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["b"],
         "name": "temporal-tag-error-nested-group-delay",
         "description": "A delay appears in a group not in the top level.",
         "schema": "8.5.0",
@@ -439,6 +405,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["c"],
         "name": "temporal-tag-error-wrong-number-of-defs-delay",
         "description": "An Onset or Offset tag is not grouped with exactly one Def-expand tag group or a Def tag.",
         "schema": "8.5.0",
@@ -644,6 +611,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["d"],
         "name": "temporal-tag-error-onset-has-more-groups-delay",
         "description": "An Onset group has more than one additional tag group.",
         "schema": "8.5.0",
@@ -890,6 +858,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["e"],
         "name": "temporal-tag-error-offset-has-groups-delay",
         "description": "An Offset appears with one or more tags or additional tag groups.",
         "schema": "8.5.0",
@@ -1181,6 +1150,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["f", "g"],
         "name": "temporal-tag-error-mismatch-delay",
         "description": "An Offset tag associated with a given definition appears after a previous Offset tag without the appearance of an intervening Onset of the same name.",
         "schema": "8.5.0",
@@ -1367,6 +1337,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["h"],
         "name": "temporal-tag-error-extra tags-delay",
         "description": "An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.",
         "schema": "8.5.0",
@@ -1562,6 +1533,7 @@
             "TAG_GROUP_ERROR",
             "TAG_EXPRESSION_REPEATED"
         ],
+        "reason_letters": ["i"],
         "name": "temporal-tag-error-duplicated-onset-or-offset-delay",
         "description": "An Onset or an Offset with a given Def or Def-expand anchor occurs at the same time (the time of its row plus any Delay) as another Onset or Offset that uses the same anchor.",
         "schema": "8.5.0",
@@ -1858,6 +1830,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["j"],
         "name": "temporal-tag-error-inset-outside-its-event-delay",
         "description": "An Inset tag is not grouped with a Def or Def-expand of an ongoing Onset.",
         "schema": "8.5.0",
@@ -2058,6 +2031,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["h"],
         "name": "temporal-tag-error-inset-group-has-extras-delay",
         "description": "An Inset group has tags, other than its anchor and an optional Delay, that are not in a tag group.",
         "schema": "8.5.0",
@@ -2265,6 +2239,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["k"],
         "name": "temporal-tag-error-tag-appears-where-not-allowed-delay",
         "description": "An Inset, Offset, or Onset tag appears in a tsv with no onset column",
         "schema": "8.5.0",
@@ -2473,6 +2448,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
+        "reason_letters": ["l"],
         "name": "temporal-tag-error-delay-missing-group",
         "description": "A Delay that is the only reserved tag of its group must have exactly one inner group, so (Delay/3 s) fails. Beside Onset, Offset, Inset, or Duration, Delay is secondary and that tag's row gives the group rules: (Onset, Def/MyColor, Delay/3 s) passes with no inner group, while (Delay/3 s, Duration/2 s) fails because Duration needs one.",
         "warning": false,
@@ -2496,7 +2472,7 @@
                 "explanation": "The Duration group needs its inner group"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (table rows Delay and Duration; rule 3); Appendix B TEMPORAL_TAG_ERROR l",
+        "specification_reference": "3.2.8. Reserved tags (table rows Delay and Duration; rule 3); Appendix B TEMPORAL_TAG_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR"

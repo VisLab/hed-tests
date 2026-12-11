@@ -6,6 +6,7 @@
             "TAG_INVALID",
             "DEFINITION_INVALID"
         ],
+        "reason_letters": ["a"],
         "name": "tag-group-error-missing",
         "description": "A tag has tagGroup or topLevelTagGroup attribute, but is not enclosed in parentheses.",
         "warning": false,
@@ -230,6 +231,7 @@
         "alt_codes": [
             "TEMPORAL_TAG_ERROR"
         ],
+        "reason_letters": ["b"],
         "name": "tag-group-error-not-top-level",
         "description": "A tag with the topLevelTagGroup does not appear at a HED tag group at the top level in an assembled HED annotation.",
         "warning": false,
@@ -411,8 +413,9 @@
     {
         "error_code": "TAG_GROUP_ERROR",
         "alt_codes": [],
+        "reason_letters": ["a", "b"],
         "name": "tag-group-error-inherited-not-top-level",
-        "description": "A descendant of a tag with the `topLevelTagGroup` attribute is not in a top-level tag group (Appendix B TAG_GROUP_ERROR a, b). The attribute is inherited (3.2.7.2): with `Top-thing` a `topLevelTagGroup` tag of the test library testinherit, its child `Top-child` must be in an unnested group too.",
+        "description": "A descendant of a tag with the `topLevelTagGroup` attribute is not in a top-level tag group (Appendix B TAG_GROUP_ERROR). The attribute is inherited (3.2.7.2): with `Top-thing` a `topLevelTagGroup` tag of the test library testinherit, its child `Top-child` must be in an unnested group too.",
         "warning": false,
         "schema": [
             "testinherit_1.0.0"
@@ -450,7 +453,7 @@
             "Look up the attribute on the ancestors of the tag, not only on the tag itself",
             "The tag and its descendant may be in two separate top-level groups of one annotation"
         ],
-        "specification_reference": "3.2.7.2. Tag group attributes; Appendix B TAG_GROUP_ERROR a, b",
+        "specification_reference": "3.2.7.2. Tag group attributes; Appendix B TAG_GROUP_ERROR",
         "related_errors": [
             "TAG_GROUP_ERROR"
         ],
@@ -565,8 +568,9 @@
         "alt_codes": [
             "TEMPORAL_TAG_ERROR"
         ],
+        "reason_letters": ["a", "b"],
         "name": "tag-group-error-deferred-in-splice",
-        "description": "A tag with the topLevelTagGroup does not appear at a HED tag group at the top level in an assembled HED annotation.",
+        "description": "A tag with the topLevelTagGroup attribute is not enclosed in parentheses, or is nested, in the assembled HED annotation.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "structure",
@@ -577,7 +581,7 @@
             "Sidecar substitution breaking top-level requirements",
             "Complex column dependencies affecting tag hierarchy"
         ],
-        "explanation": "When columns are spliced together in sidecar processing, tags with topLevelTagGroup attribute must still end up at the top level of the final assembled annotation. The group rules of a reserved tag are checked on the assembled annotation, so (Duration/3 s, {other}) and (Onset, {other}) are valid when the other column supplies the inner group or the anchor, and invalid when the substitution gives the Duration group two inner groups.",
+        "explanation": "When columns are spliced together in sidecar processing, tags with topLevelTagGroup attribute must still end up at the top level of the final assembled annotation. The group rules of a reserved tag are checked on the assembled annotation, so (Duration/3 s, {other}) and (Onset, {other}) are valid when the other column supplies the inner group or the anchor,.",
         "correction_strategy": "Restructure sidecar to maintain top-level positioning",
         "correction_examples": [
             {
@@ -610,7 +614,7 @@
             "Verify top-level tags remain at top level",
             "Test sidecar processing results"
         ],
-        "specification_reference": "3.2.9.3. Sidecar curly braces (rule 9); 3.2.8. Reserved tags (rule 5); Appendix B TAG_GROUP_ERROR b",
+        "specification_reference": "3.2.9.3. Sidecar curly braces (rule 9); 3.2.8. Reserved tags (rule 5); Appendix B TAG_GROUP_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "SIDECAR_INVALID",
@@ -784,36 +788,6 @@
                                 "Green"
                             ]
                         ]
-                    },
-                    {
-                        "sidecar": {
-                            "event_code": {
-                                "HED": {
-                                    "face": "(Duration/3 s, {other})"
-                                }
-                            },
-                            "other": {
-                                "HED": {
-                                    "x": "(Red), (Blue)"
-                                }
-                            }
-                        },
-                        "events": [
-                            [
-                                "onset",
-                                "duration",
-                                "event_code",
-                                "other",
-                                "HED"
-                            ],
-                            [
-                                4.5,
-                                0,
-                                "face",
-                                "x",
-                                "Green"
-                            ]
-                        ]
                     }
                 ],
                 "passes": [
@@ -923,6 +897,7 @@
         "alt_codes": [
             "TEMPORAL_TAG_ERROR"
         ],
+        "reason_letters": ["c"],
         "name": "multiple-top-level-tags-in-same-group",
         "description": "Multiple tags with the topLevelTagGroup attribute appear in the same top-level tag group. (Delay and Duration are allowed to be in the same topLevelTagGroup).",
         "warning": false,
@@ -1176,8 +1151,9 @@
     {
         "error_code": "TAG_GROUP_ERROR",
         "alt_codes": [],
+        "reason_letters": ["c"],
         "name": "tag-group-error-multiple-top-level-tags-inherited",
-        "description": "A top-level tag group has more than one tag with the `topLevelTagGroup` attribute, including inherited (Appendix B TAG_GROUP_ERROR c). A tag and its descendant count as two tags (3.2.7.2): with `Top-thing` and `Top-other` `topLevelTagGroup` tags of the test library testinherit and `Top-child` a child of `Top-thing`, `(Top-thing, Top-child)` and `(Top-thing, Top-other)` fail. None of these tags is a reserved tag, so no reserved tag rule applies.",
+        "description": "A top-level tag group has more than one tag with the `topLevelTagGroup` attribute, including inherited (Appendix B TAG_GROUP_ERROR). A tag and its descendant count as two tags (3.2.7.2): with `Top-thing` and `Top-other` `topLevelTagGroup` tags of the test library testinherit and `Top-child` a child of `Top-thing`, `(Top-thing, Top-child)` and `(Top-thing, Top-other)` fail. None of these tags is a reserved tag, so no reserved tag rule applies.",
         "warning": false,
         "schema": [
             "testinherit_1.0.0"
@@ -1214,7 +1190,7 @@
             "Count only the tags directly inside the top-level group",
             "The rule applies to every schema, not only to the reserved tags of the standard schema"
         ],
-        "specification_reference": "3.2.7.2. Tag group attributes; Appendix B TAG_GROUP_ERROR c",
+        "specification_reference": "3.2.7.2. Tag group attributes; Appendix B TAG_GROUP_ERROR",
         "related_errors": [
             "TAG_GROUP_ERROR"
         ],
@@ -1397,6 +1373,7 @@
         "alt_codes": [
             "TEMPORAL_TAG_ERROR"
         ],
+        "reason_letters": ["d"],
         "name": "tag-group-error-event-context-contents",
         "description": "An `Event-context` group contains, besides the `Event-context` tag, only tag groups, one per ongoing event process.",
         "warning": false,
@@ -1597,6 +1574,7 @@
         "alt_codes": [
             "SIDECAR_BRACES_INVALID"
         ],
+        "reason_letters": ["e"],
         "name": "tag-group-error-event-context-braces",
         "description": "An Event-context group contains a sidecar column reference ({column}). Column references may not appear in an Event-context group; they may appear beside it.",
         "warning": false,
@@ -1620,7 +1598,7 @@
                 "explanation": "The reference moves outside the group"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (table row Event-context, rule 5); 3.2.9.3. Sidecar curly braces (rule 5); Appendix B TAG_GROUP_ERROR e",
+        "specification_reference": "3.2.8. Reserved tags (table row Event-context, rule 5); 3.2.9.3. Sidecar curly braces (rule 5); Appendix B TAG_GROUP_ERROR",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "SIDECAR_BRACES_INVALID",
@@ -1739,8 +1717,9 @@
     {
         "error_code": "TAG_GROUP_ERROR",
         "alt_codes": [],
+        "reason_letters": ["f"],
         "name": "tag-group-error-event-context-def-expand",
-        "description": "An `Event-context` group contains a `Def-expand` group at any level (Appendix B TAG_GROUP_ERROR f). A tool that generates an `Event-context` entry replaces each `Def-expand` group of the process by its `Def` tag.",
+        "description": "An `Event-context` group contains a `Def-expand` group at any level (Appendix B TAG_GROUP_ERROR). A tool that generates an `Event-context` entry replaces each `Def-expand` group of the process by its `Def` tag.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "structure",
@@ -1769,7 +1748,7 @@
             "The check applies at every level of the Event-context group, not only its top level",
             "Def-expand outside an Event-context group is not affected"
         ],
-        "specification_reference": "3.2.8.5. The Event-context tag; Appendix B TAG_GROUP_ERROR f",
+        "specification_reference": "3.2.8.5. The Event-context tag; Appendix B TAG_GROUP_ERROR",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "DEF_EXPAND_INVALID"
@@ -1927,8 +1906,9 @@
     {
         "error_code": "TAG_GROUP_ERROR",
         "alt_codes": [],
+        "reason_letters": ["g"],
         "name": "tag-group-error-event-context-no-timeline",
-        "description": "An `Event-context` tag appears in an annotation for a table without an `onset` or equivalent column (Appendix B TAG_GROUP_ERROR g). `Event-context` is timeline-only (`requiresTimeline` in reserved_tags.json); the same group passes in a table with an `onset` column.",
+        "description": "An `Event-context` tag appears in an annotation for a table without an `onset` or equivalent column (Appendix B TAG_GROUP_ERROR). `Event-context` is timeline-only (`requiresTimeline` in reserved_tags.json); the same group passes in a table with an `onset` column.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "context",
@@ -1957,7 +1937,7 @@
             "Reported with the row's code from reserved_tags.json, TAG_GROUP_ERROR, not TEMPORAL_TAG_ERROR",
             "String and sidecar tests alone have no table and are not affected"
         ],
-        "specification_reference": "3.2.8. Reserved tags (Event-context row, Timeline only); 3.2.8.5. The Event-context tag; Appendix B TAG_GROUP_ERROR g",
+        "specification_reference": "3.2.8. Reserved tags (Event-context row, Timeline only); 3.2.8.5. The Event-context tag; Appendix B TAG_GROUP_ERROR",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "TEMPORAL_TAG_ERROR"

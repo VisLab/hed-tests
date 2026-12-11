@@ -15,6 +15,7 @@ Run from the repo root with the virtual environment active (see `.status/local-e
 - Markdown format check: `python -m mdformat --check --wrap no --number docs/ README.md AGENTS.md CHANGELOG.md` (the same flags the pre-commit hook, CI, and `regenerate.py` use; without them the check flags correctly formatted files)
 - Validate test data: `python src/scripts/validate_test_structure.py` (all test directories; pass a directory or `--file <path>` to narrow)
 - Consolidate tests: `python src/scripts/consolidate_tests.py`
+- Check reason letters: `python src/scripts/check_reason_letters.py` (reads Appendix B of the HED specification from GitHub `main`; `--appendix <path>` reads a local copy; exits 1 if a case lists a letter Appendix B does not list for its code, 2 if Appendix B cannot be read)
 - Coverage report: `python src/scripts/check_coverage.py` (add `--markdown docs/test_coverage.md` to write the committed report)
 - Regenerate every derived file: `python src/scripts/regenerate.py` (`--check` also fails if any differs from the git index)
 - Install the pre-commit hook once per clone: `pre-commit install`; run it by hand with `pre-commit run --all-files`
@@ -47,6 +48,7 @@ CI (`.github/workflows/ci.yaml`) runs the structure validators, `regenerate.py -
 - Cases use standard schema `8.5.0` and test libraries partnered with it (inline schemas: `withStandard="8.5.0"`). An earlier standard schema only when the case is about a difference between versions; then its name ends in the version (`-8-0-0`, `-in-8-1-0`, `-before-8-5-0`, or `-early-schema`) and its description says why. `validate_test_structure.py` fails a validation case that breaks this. Do not copy a neighbor's older schema.
 - `docs/test_index.md` and `docs/test_coverage.md` are generated (by `generate_test_index.py` and `check_coverage.py --markdown docs/test_coverage.md`); regenerate and run mdformat on them rather than hand-editing. `regenerate.py` does both in the right order.
 - CHANGELOG.md tracks differences between formal GitHub releases and is used when making releases. Keep it; never fold it into notes or restructure it.
+- Before making a release, run `python src/scripts/check_reason_letters.py` and fix every `ERROR` line (a letter that Appendix B no longer lists for its code). CI does not run it, because it reads Appendix B from hed-specification `main` and would fail when that file changes. The lists of uncovered reasons and of cases without `reason_letters` are for information only.
 
 ## Git flow
 

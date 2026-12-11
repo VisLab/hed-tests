@@ -2,6 +2,7 @@
     {
         "error_code": "DEF_EXPAND_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "def-expand-invalid-name-not-definition",
         "description": "A `Def-expand` tag's name does not correspond to a definition.",
         "warning": false,
@@ -205,6 +206,7 @@
         "alt_codes": [
             "VALUE_INVALID"
         ],
+        "reason_letters": ["b"],
         "name": "def-expand-invalid-missing-placeholder",
         "description": "A `Def-expand` is missing an expected placeholder value or has an unexpected placeholder value.",
         "warning": false,
@@ -271,7 +273,7 @@
                         "event_code": {
                             "HED": {
                                 "face": "(Def-expand/Acc, (Acceleration, Red))",
-                                "ball": "(Def-expand/Acc/4.5, (Acceleration, Red))"
+                                "ball": "(Def-expand/MyColor/Blue, (Label/Pie))"
                             }
                         }
                     }
@@ -302,7 +304,7 @@
                         [
                             5.5,
                             0,
-                            "(Def-expand/Acc/4.5, (Acceleration, Red))"
+                            "(Def-expand/MyColor/Blue, (Label/Pie))"
                         ]
                     ]
                 ],
@@ -328,7 +330,7 @@
                             "event_code": {
                                 "HED": {
                                     "face": "(Def-expand/Acc, (Acceleration, Red))",
-                                    "ball": "(Def-expand/Acc/4.5, (Acceleration, Red))"
+                                    "ball": "(Def-expand/MyColor/Blue, (Label/Pie))"
                                 }
                             }
                         },
@@ -398,6 +400,7 @@
             "VALUE_INVALID",
             "UNITS_INVALID"
         ],
+        "reason_letters": ["c"],
         "name": "def-expand-invalid-bad-placeholder-value-or-units",
         "description": "A `Def-expand` has an incorrect type of placeholder value.",
         "warning": false,
@@ -616,6 +619,7 @@
     {
         "error_code": "DEF_EXPAND_INVALID",
         "alt_codes": [],
+        "reason_letters": ["d"],
         "name": "def-expand-invalid-tags-not-in-definition",
         "description": "The tags within a Def-expand do not match the corresponding definition.",
         "warning": false,
@@ -828,6 +832,7 @@
     {
         "error_code": "DEF_EXPAND_INVALID",
         "alt_codes": [],
+        "reason_letters": ["e"],
         "name": "def-expand-missing-inner-group",
         "description": "A Def-expand is missing its inner group containing the definition.",
         "warning": false,
@@ -1023,6 +1028,7 @@
         "alt_codes": [
             "DEFINITION_INVALID"
         ],
+        "reason_letters": ["f"],
         "name": "def-expand-has-extras",
         "description": "A Def-expand has extra tags or groups.",
         "warning": false,
@@ -1222,6 +1228,7 @@
     {
         "error_code": "DEF_EXPAND_INVALID",
         "alt_codes": [],
+        "reason_letters": ["d"],
         "name": "def-expand-tags-in-any-order",
         "description": "The tags and groups within a Def-expand may appear in any order; only their content and nesting must match the definition.",
         "warning": false,

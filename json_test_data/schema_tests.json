@@ -1,6 +1,13 @@
 [
     {
         "error_code": "SCHEMA_ANNOTATION_INVALID",
+        "reason_letters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+        ],
         "name": "schema-annotation-invalid",
         "warning": true,
         "description": "An annotation attribute value does not follow the prefix:id value grammar or cites a source that has no row in the Sources section, or an External annotations row has a prefix that is not a Prefixes row.",
@@ -15,7 +22,7 @@
             "The value of skos:exactMatch or skos:closeMatch was written as a bare identifier or a URL instead of in prefix notation",
             "An External annotations row was added for a prefix that was never added to the Prefixes section"
         ],
-        "explanation": "The value of an annotation attribute has the form 'prefix:id value': 'prefix:id' names a row of the External annotations section, whose 'prefix' is a row of the Prefixes section, and 'value' is that property's value. A link from a schema element to a term in an external ontology is written with a SKOS mapping property whose value is the external term in prefix notation, as in 'skos:exactMatch ncit:C25499' for the same concept or 'skos:closeMatch ncit:C25499' for one close enough to be used interchangeably in most applications; the prefix of that term must also be a row of the Prefixes section, while the term itself is not checked. A 'dc:source' value must name a row of the Sources section: the text either begins with a row's 'source' name or contains a URL that begins with a row's 'link' (compared without the scheme and without a trailing slash), and any other text such as 'Adapted from' is free. Five situations are flagged: (a) the prefix of the value is not a Prefixes row; (b) the 'prefix:id' is not an External annotations row, which is where a bare external term falls; (c) a 'dc:source' value names no Sources row; (d) the value of a mapping property has the form 'prefix:term' but its prefix is not a Prefixes row, or a mapping property's value is not in prefix notation at all; (e) a row of the External annotations section has a 'prefix' that is not a Prefixes row. Every one of these is a warning and the schema still loads. The rows of a partnered library's standard schema count as the library's own, so a library partnered with the standard schema may use the standard's prefixes, external annotations, and sources without repeating them. The rules apply to standard schemas with versions 8.5.0 or later and to library schemas partnered with them; earlier schemas wrote bare external terms and are not checked.",
+        "explanation": "The value of an annotation attribute has the form 'prefix:id value': 'prefix:id' names a row of the External annotations section, whose 'prefix' is a row of the Prefixes section, and 'value' is that property's value. A link from a schema element to a term in an external ontology is written with a SKOS mapping property whose value is the external term in prefix notation, as in 'skos:exactMatch ncit:C25499' for the same concept or 'skos:closeMatch ncit:C25499' for one close enough to be used interchangeably in most applications; the prefix of that term must also be a row of the Prefixes section, while the term itself is not checked. A 'dc:source' value must name a row of the Sources section: the text either begins with a row's 'source' name or contains a URL that begins with a row's 'link' (compared without the scheme and without a trailing slash), and any other text such as 'Adapted from' is free. Five situations are flagged: the prefix of the value is not a Prefixes row; the 'prefix:id' is not an External annotations row, which is where a bare external term falls; a 'dc:source' value names no Sources row; the value of a mapping property has the form 'prefix:term' but its prefix is not a Prefixes row, or a mapping property's value is not in prefix notation at all; a row of the External annotations section has a 'prefix' that is not a Prefixes row. Every one of these is a warning and the schema still loads. The rows of a partnered library's standard schema count as the library's own, so a library partnered with the standard schema may use the standard's prefixes, external annotations, and sources without repeating them. The rules apply to standard schemas with versions 8.5.0 or later and to library schemas partnered with them; earlier schemas wrote bare external terms and are not checked.",
         "correction_strategy": "Write every annotation value as 'prefix:id value' with the prefix in the Prefixes section and the 'prefix:id' in the External annotations section, link an external term with skos:exactMatch or skos:closeMatch followed by the term in prefix notation, and make every dc:source value begin with a Sources row name or contain a URL under a Sources row link",
         "correction_examples": [
             {
@@ -756,6 +763,10 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_INVALID",
+        "reason_letters": [
+            "a",
+            "b"
+        ],
         "name": "attribute-invalid-unknown",
         "warning": false,
         "description": "A schema attribute issue, saying there is an unknown one.",
@@ -883,6 +894,9 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_INVALID",
+        "reason_letters": [
+            "d"
+        ],
         "name": "attribute-invalid-any-units-not-empty",
         "warning": false,
         "description": "The pseudo unit class anyUnits lists a unit or has defaultUnits.",
@@ -1019,6 +1033,9 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_INVALID",
+        "reason_letters": [
+            "b"
+        ],
         "name": "attribute-invalid-on-property",
         "warning": false,
         "description": "A schema property carries a schema attribute other than hedId.",
@@ -1171,6 +1188,9 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_INVALID",
+        "reason_letters": [
+            "b"
+        ],
         "name": "attribute-on-nonplaceholder-invalid",
         "warning": false,
         "description": "A non placeholder tag has takes value, unit class, or value class",
@@ -1300,6 +1320,9 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "attribute-invalid-allowed-character",
         "warning": false,
         "description": "A schema value class has an invalid allowedCharacter attribute value",
@@ -1405,6 +1428,9 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "reason_letters": [
+            "b"
+        ],
         "name": "attribute-boolean-with-value",
         "warning": false,
         "description": "A schema attribute that has the boolRange property is written with a value.",
@@ -1548,6 +1574,9 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "attribute-conversion-factor-invalid",
         "warning": false,
         "description": "A schema unit has an invalid conversion factor: not a positive number.",
@@ -1592,7 +1621,7 @@
             "Test unit conversion calculations",
             "Ensure scientific notation is properly formatted"
         ],
-        "specification_reference": "3.1.2.4. Unit classes and conversion factors; 3.1.4.4. Unit classes and units; Appendix B SCHEMA_ATTRIBUTE_VALUE_INVALID (a)",
+        "specification_reference": "3.1.2.4. Unit classes and conversion factors; 3.1.4.4. Unit classes and units; Appendix B SCHEMA_ATTRIBUTE_VALUE_INVALID",
         "related_errors": [
             "SCHEMA_ATTRIBUTE_INVALID",
             "SCHEMA_ATTRIBUTE_VALUE_INVALID",
@@ -1710,6 +1739,9 @@
     },
     {
         "error_code": "WIKI_DELIMITERS_INVALID",
+        "reason_letters": [
+            "d"
+        ],
         "name": "attribute-conversion-format",
         "warning": false,
         "description": "A schema unit has an invalid conversion factor due to bad formatting",
@@ -1789,6 +1821,9 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "attribute-default-unit-invalid",
         "warning": false,
         "description": "A schema unit class has an invalid default value",
@@ -1883,6 +1918,9 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "attribute-invalid-in-library",
         "warning": false,
         "description": "A schema element has an invalid inLibrary attribute (most other library errors are SCHEMA_LIBRARY_INVALID)",
@@ -1974,6 +2012,9 @@
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
         "alt_codes": [
             "SCHEMA_ATTRIBUTE_INVALID"
+        ],
+        "reason_letters": [
+            "a"
         ],
         "name": "attribute-relatedTag-invalid",
         "warning": false,
@@ -2095,6 +2136,9 @@
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
         "alt_codes": [
             "SCHEMA_ATTRIBUTE_INVALID"
+        ],
+        "reason_letters": [
+            "a"
         ],
         "name": "attribute-suggestedTag-invalid",
         "warning": false,
@@ -2231,6 +2275,9 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "attribute-invalid-unit-class",
         "warning": false,
         "description": "A schema unit class issue, saying there is an unknown one.",
@@ -2322,6 +2369,9 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "attribute-invalid-multiple-unit-classes",
         "warning": false,
         "description": "A placeholder (#) lists more than one unit class in its unitClass attribute.",
@@ -2406,6 +2456,9 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "attribute-invalid-unit-class-without-numeric-value-class",
         "warning": false,
         "description": "A placeholder (#) has a unitClass attribute but its valueClass is not numericClass, or it has no valueClass.",
@@ -2513,6 +2566,9 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "attribute-invalid-value-class",
         "warning": false,
         "description": "A schema value class issue, saying there is an unknown one.",
@@ -2604,6 +2660,9 @@
     },
     {
         "error_code": "SCHEMA_CHARACTER_INVALID",
+        "reason_letters": [
+            "d"
+        ],
         "name": "schema-character-invalid-prologue",
         "warning": false,
         "description": "Invalid character in prologue or epilogue.",
@@ -2919,6 +2978,9 @@
     },
     {
         "error_code": "SCHEMA_CHARACTER_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "schema-character-invalid-tag",
         "warning": false,
         "description": "Invalid character in a tag term.",
@@ -3082,6 +3144,9 @@
     },
     {
         "error_code": "SCHEMA_CHARACTER_INVALID",
+        "reason_letters": [
+            "b"
+        ],
         "name": "schema-character-invalid-other-term",
         "warning": false,
         "description": "Invalid character in a non-tag schema element name (unit, unit class, modifier, value class, attribute, or property).",
@@ -3448,6 +3513,9 @@
     },
     {
         "error_code": "SCHEMA_CHARACTER_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "schema-character-invalid-utf8-other-term",
         "warning": false,
         "description": "UTF8 characters (valid) in term.",
@@ -3611,6 +3679,9 @@
     },
     {
         "error_code": "SCHEMA_CHARACTER_INVALID",
+        "reason_letters": [
+            "b"
+        ],
         "name": "schema-character-allowed-character-unit",
         "warning": false,
         "description": "Allowed character properly works on units.",
@@ -3786,6 +3857,9 @@
     },
     {
         "error_code": "SCHEMA_CHARACTER_INVALID",
+        "reason_letters": [
+            "e"
+        ],
         "name": "schema-character-invalid-description",
         "warning": false,
         "description": "Description does not contain banned characters.",
@@ -3952,6 +4026,9 @@
     },
     {
         "error_code": "SCHEMA_DEPRECATION_ERROR",
+        "reason_letters": [
+            "a"
+        ],
         "name": "schema-deprecated-attribute-invalid",
         "warning": false,
         "description": "A schema attribute issue, saying there is an unhandled deprecated attribute.",
@@ -4068,6 +4145,10 @@
     },
     {
         "error_code": "SCHEMA_DEPRECATION_ERROR",
+        "reason_letters": [
+            "c",
+            "e"
+        ],
         "name": "schema-deprecated-invalid-child",
         "warning": false,
         "description": "A schema deprecation issue, saying there is an invalid child of a deprecated node",
@@ -4140,6 +4221,9 @@
     },
     {
         "error_code": "SCHEMA_DEPRECATION_ERROR",
+        "reason_letters": [
+            "g"
+        ],
         "name": "schema-deprecated-default-unit",
         "warning": false,
         "description": "A schema deprecation issue, deprecated default units",
@@ -4218,6 +4302,9 @@
     },
     {
         "error_code": "SCHEMA_DEPRECATION_ERROR",
+        "reason_letters": [
+            "f"
+        ],
         "name": "schema-deprecated-unit-class",
         "warning": false,
         "description": "A schema deprecation issue, deprecated value or unit class",
@@ -4276,6 +4363,9 @@
     },
     {
         "error_code": "SCHEMA_DEPRECATION_ERROR",
+        "reason_letters": [
+            "f"
+        ],
         "name": "schema-deprecated-value-class",
         "warning": false,
         "description": "A schema deprecation issue, deprecated value or unit class",
@@ -4332,6 +4422,9 @@
     },
     {
         "error_code": "SCHEMA_DEPRECATION_ERROR",
+        "reason_letters": [
+            "b"
+        ],
         "name": "schema-deprecated-invalid-suggested-related-tag",
         "warning": false,
         "description": "A schema deprecation issue, saying a related or suggested tag points to a deprecated tag",
@@ -4468,6 +4561,9 @@
     },
     {
         "error_code": "SCHEMA_DEPRECATION_ERROR",
+        "reason_letters": [
+            "d"
+        ],
         "name": "schema-deprecated-attribute-used-by-element",
         "warning": false,
         "description": "A schema deprecation issue: an element uses a deprecated schema attribute",
@@ -4676,6 +4772,11 @@
     },
     {
         "error_code": "SCHEMA_DUPLICATE_NODE",
+        "reason_letters": [
+            "a",
+            "d",
+            "e"
+        ],
         "name": "attribute-duplicate-node",
         "warning": false,
         "description": "A schema attribute issue, saying there is a duplicate node, where node names are compared without regard to case.",
@@ -4863,9 +4964,12 @@
     },
     {
         "error_code": "SCHEMA_DUPLICATE_NODE",
+        "reason_letters": [
+            "d"
+        ],
         "name": "attribute-duplicate-node-unit",
         "warning": false,
-        "description": "A unit name appears at most once in a schema, compared exactly as written, whether in one unit class or in two (reason d). A unit class that lists volt twice, or two unit classes that both list volt (with the same conversionFactor or not), fail. Units whose names differ only in case (volt and Volt) are different units and a schema may list both, in one unit class or in two.",
+        "description": "A unit name appears at most once in a schema, compared exactly as written, whether in one unit class or in two. A unit class that lists volt twice, or two unit classes that both list volt (with the same conversionFactor or not), fail. Units whose names differ only in case (volt and Volt) are different units and a schema may list both, in one unit class or in two.",
         "schema": "",
         "definitions": [],
         "tests": {
@@ -5049,6 +5153,9 @@
     },
     {
         "error_code": "SCHEMA_DUPLICATE_NODE",
+        "reason_letters": [
+            "c"
+        ],
         "name": "attribute-duplicate-node-derived-in-two-classes",
         "warning": false,
         "description": "A unit string is derived by two unit classes (SI modifier applied to a unit of each) and listed by neither, so it would be ambiguous on a placeholder that accepts any unit.",
@@ -5057,7 +5164,7 @@
         "common_causes": [
             "Two SI unit symbols in different classes whose modified forms coincide (da + Q and d + aQ both give daQ)"
         ],
-        "explanation": "Specification 4.0.0 lets a placeholder accept a unit from any unit class (unitClass=anyUnits), so every unit string must resolve to one class. A string listed in one class and derived in another is fine: the listed unit wins. A string that two classes derive and neither lists has no winner and is a SCHEMA_DUPLICATE_NODE error. Two classes that list the same unit name are reason d of this code; unit names that differ only in case are different units.",
+        "explanation": "Specification 4.0.0 lets a placeholder accept a unit from any unit class (unitClass=anyUnits), so every unit string must resolve to one class. A string listed in one class and derived in another is fine: the listed unit wins. A string that two classes derive and neither lists has no winner and is a SCHEMA_DUPLICATE_NODE error. Two classes that list the same unit name are also an error of this code; unit names that differ only in case are different units.",
         "correction_strategy": "Rename or drop one of the units so that no modified form coincides, or list the shared form in one class",
         "correction_examples": [
             {
@@ -5162,6 +5269,10 @@
     },
     {
         "error_code": "SCHEMA_HEADER_INVALID",
+        "reason_letters": [
+            "a",
+            "b"
+        ],
         "name": "schema-header-malformed-attribute",
         "warning": false,
         "description": "A schema header contains a malformed or unknown attribute.",
@@ -5256,6 +5367,9 @@
     },
     {
         "error_code": "SCHEMA_HEADER_INVALID",
+        "reason_letters": [
+            "b"
+        ],
         "name": "schema-header-unknown-attribute",
         "warning": false,
         "description": "An unknown attribute was found in the schema header.",
@@ -5403,9 +5517,12 @@
     },
     {
         "error_code": "SCHEMA_HED_ID_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "schema-hed-id-invalid-format",
         "warning": false,
-        "description": "A hedId is not HED_ followed by a 7-digit integer (reason a).",
+        "description": "A hedId is not HED_ followed by a 7-digit integer.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
@@ -5553,9 +5670,12 @@
     },
     {
         "error_code": "SCHEMA_HED_ID_INVALID",
+        "reason_letters": [
+            "b"
+        ],
         "name": "schema-hed-id-invalid-range",
         "warning": false,
-        "description": "A hedId is outside the identifier range of the schema the entity belongs to (reason b); the standard schema range is 0010000-0039999.",
+        "description": "A hedId is outside the identifier range of the schema the entity belongs to; the standard schema range is 0010000-0039999.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
@@ -5703,9 +5823,12 @@
     },
     {
         "error_code": "SCHEMA_HED_ID_INVALID",
+        "reason_letters": [
+            "c"
+        ],
         "name": "schema-hed-id-invalid-duplicate",
         "warning": false,
-        "description": "Two HED entities of a schema have the same hedId (reason c).",
+        "description": "Two HED entities of a schema have the same hedId.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
@@ -5853,9 +5976,12 @@
     },
     {
         "error_code": "SCHEMA_HED_ID_INVALID",
+        "reason_letters": [
+            "d"
+        ],
         "name": "schema-hed-id-invalid-changed",
         "warning": false,
-        "description": "A HED entity has a hedId different from the one it has in the previous released version of the schema (reason d).",
+        "description": "A HED entity has a hedId different from the one it has in the previous released version of the schema.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
@@ -6000,9 +6126,12 @@
     },
     {
         "error_code": "SCHEMA_HED_ID_INVALID",
+        "reason_letters": [
+            "e"
+        ],
         "name": "schema-hed-id-invalid-retired",
         "warning": false,
-        "description": "A HED entity has a retired hedId, one listed under retired_ids in library_data.json (reason e). HED_0011644 was the hedId of uV, removed in 8.5.0.",
+        "description": "A HED entity has a retired hedId, one listed under retired_ids in library_data.json. HED_0011644 was the hedId of uV, removed in 8.5.0.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
@@ -6147,6 +6276,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "library-invalid-bad-name",
         "warning": false,
         "description": "A schema library issue, indicating the name is invalid.",
@@ -6199,7 +6331,7 @@
             "Ensure rooted elements match standard schema",
             "Validate library-specific attribute usage"
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (a); 7.4.1. General design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.1. General design rules",
         "related_errors": [
             "SCHEMA_HEADER_INVALID",
             "SCHEMA_ATTRIBUTE_INVALID"
@@ -6280,11 +6412,14 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "b"
+        ],
         "name": "library-invalid-bad_with-standard",
         "warning": false,
         "description": "A schema library issue, the with-standard attribute is present without the library attribute.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (b); 3.1.2.1. Partnered vs unpartnered",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 3.1.2.1. Partnered vs unpartnered",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -6345,11 +6480,14 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "c"
+        ],
         "name": "library-invalid-bad_with-standard-version",
         "warning": false,
         "description": "A schema library issue, indicating it references a version of the standard that can't be found.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (c); 3.1.2.1. Partnered vs unpartnered",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 3.1.2.1. Partnered vs unpartnered",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -6404,11 +6542,14 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "d"
+        ],
         "name": "library-invalid-rooted-present",
         "warning": false,
         "description": "A schema library issue, indicating the rooted property appears in a file it shouldn't.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (d); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -6454,11 +6595,14 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "e"
+        ],
         "name": "library-invalid-rooted-not-top-level",
         "warning": false,
         "description": "A schema library issue, indicating a node is being rooted that is not a top level node.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (e); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -6506,11 +6650,14 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "f"
+        ],
         "name": "library-invalid-rooted-not-in-base",
         "warning": false,
         "description": "A schema library issue, rooted tag does not exist.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (f); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -6575,11 +6722,14 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "g"
+        ],
         "name": "library-invalid-inlibrary-in-unmerged",
         "warning": false,
         "description": "A schema library issue, indicating the InLibrary attribute appears when it shouldn't.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (g); 3.1.2.2. Merged vs unmerged",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 3.1.2.2. Merged vs unmerged",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -6631,11 +6781,14 @@
         "alt_codes": [
             "SCHEMA_LOAD_FAILED"
         ],
+        "reason_letters": [
+            "i"
+        ],
         "name": "library-invalid-duplicate-unit",
         "warning": false,
         "description": "A library schema defines elements that duplicate entries already in the base standard schema.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (i); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -6691,6 +6844,9 @@
         "alt_codes": [
             "SCHEMA_LOAD_FAILED"
         ],
+        "reason_letters": [
+            "i"
+        ],
         "name": "library-invalid-duplicate-unit-class",
         "warning": false,
         "description": "An unmerged partnered library schema redeclares a unit class of its standard schema partner with a description or attributes instead of naming it only to add units.",
@@ -6714,7 +6870,7 @@
                 "explanation": "defaultUnits belongs to the partner's declaration of timeUnits; the library adds units only."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (i); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "related_errors": [
             "SCHEMA_DUPLICATE_NODE"
         ],
@@ -6790,11 +6946,14 @@
         "alt_codes": [
             "SCHEMA_LOAD_FAILED"
         ],
+        "reason_letters": [
+            "i"
+        ],
         "name": "library-invalid-duplicate-standard-tag",
         "warning": false,
         "description": "An unmerged library schema declares a tag whose name already exists in its standard schema partner.",
         "schema": "",
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (i); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -6863,6 +7022,9 @@
         "alt_codes": [
             "SCHEMA_LOAD_FAILED"
         ],
+        "reason_letters": [
+            "i"
+        ],
         "name": "library-invalid-duplicate-value-class",
         "warning": false,
         "description": "An unmerged partnered library schema declares a value class whose name already exists in its standard schema partner.",
@@ -6881,7 +7043,7 @@
                 "explanation": "nameClass duplicates a standard schema value class; a new name that does not exist in the partner is merged directly."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (i); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "related_errors": [
             "SCHEMA_LOAD_FAILED",
             "SCHEMA_DUPLICATE_NODE"
@@ -6937,6 +7099,9 @@
         "alt_codes": [
             "SCHEMA_LOAD_FAILED"
         ],
+        "reason_letters": [
+            "i"
+        ],
         "name": "library-invalid-duplicate-schema-attribute",
         "warning": false,
         "description": "An unmerged partnered library schema declares a schema attribute whose name already exists in its standard schema partner.",
@@ -6955,7 +7120,7 @@
                 "explanation": "suggestedTag duplicates a standard schema attribute; a new attribute name that does not exist in the partner is merged directly."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (i); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "related_errors": [
             "SCHEMA_LOAD_FAILED",
             "SCHEMA_DUPLICATE_NODE"
@@ -7011,6 +7176,9 @@
         "alt_codes": [
             "SCHEMA_LOAD_FAILED"
         ],
+        "reason_letters": [
+            "i"
+        ],
         "name": "library-invalid-duplicate-unit-modifier",
         "warning": false,
         "description": "An unmerged partnered library schema declares a unit modifier whose name already exists in its standard schema partner.",
@@ -7029,7 +7197,7 @@
                 "explanation": "deca duplicates a standard schema unit modifier; a new modifier name that does not exist in the partner is merged directly."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (i); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "related_errors": [
             "SCHEMA_LOAD_FAILED",
             "SCHEMA_DUPLICATE_NODE"
@@ -7082,6 +7250,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "d"
+        ],
         "name": "library-invalid-rooted-in-unpartnered",
         "warning": false,
         "description": "The rooted attribute appears in an unpartnered library schema, whose header has no withStandard attribute.",
@@ -7100,7 +7271,7 @@
                 "explanation": "With a withStandard partner in the header the rooted attribute has a standard schema to anchor into."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (d); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "related_errors": [
             "SCHEMA_LOAD_FAILED",
             "SCHEMA_ATTRIBUTE_INVALID"
@@ -7167,7 +7338,7 @@
                 "explanation": "Only partnered libraries inherit properties from a standard schema partner; unpartnered libraries must define their own."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (j); 7.4.2. Unpartnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.2. Unpartnered design rules",
         "related_errors": [
             "SCHEMA_LOAD_FAILED"
         ],
@@ -7203,6 +7374,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "j"
+        ],
         "name": "library-invalid-properties-in-unmerged",
         "warning": false,
         "description": "An unmerged partnered library schema has a non-empty Properties section.",
@@ -7221,7 +7395,7 @@
                 "explanation": "The unmerged partnered form leaves the section empty; the properties come from the standard schema partner."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (j); 7.4.3. Partnered design rules",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.4.3. Partnered design rules",
         "related_errors": [
             "SCHEMA_LOAD_FAILED"
         ],
@@ -7272,6 +7446,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "e"
+        ],
         "name": "library-invalid-merged-rooted-not-under-anchor",
         "warning": false,
         "description": "In a merged library schema, a node with rooted=XXX must be a direct child of XXX.",
@@ -7290,7 +7467,7 @@
                 "explanation": "In merged form the rooted node has already been moved under its anchor, so it must appear as a direct child of Event."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (e); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "related_errors": [
             "SCHEMA_LOAD_FAILED",
             "SCHEMA_ATTRIBUTE_INVALID"
@@ -7410,6 +7587,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "k"
+        ],
         "name": "library-invalid-merged-properties-mismatch",
         "warning": false,
         "description": "A merged partnered library schema's Properties section must be identical to that of its standard schema partner.",
@@ -7428,7 +7608,7 @@
                 "explanation": "The merged form must reproduce the partner's property descriptions exactly."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (k); 7.3.3. Merged vs unmerged",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.3. Merged vs unmerged",
         "related_errors": [
             "SCHEMA_LOAD_FAILED"
         ],
@@ -7512,6 +7692,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "l"
+        ],
         "name": "library-invalid-reserved-in-unmerged",
         "warning": false,
         "description": "The reserved attribute cannot be used in an unmerged partnered library schema.",
@@ -7530,7 +7713,7 @@
                 "explanation": "A partnered library node cannot be reserved; drop the attribute or move the tag to the standard schema."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (l); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "related_errors": [
             "SCHEMA_LOAD_FAILED",
             "SCHEMA_ATTRIBUTE_INVALID"
@@ -7581,6 +7764,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "l"
+        ],
         "name": "library-invalid-reserved-in-unpartnered",
         "warning": false,
         "description": "An unpartnered library schema cannot use the reserved attribute on its own tags.",
@@ -7599,7 +7785,7 @@
                 "explanation": "Library tags are never reserved; only the standard schema's reserved tags are."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (l); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "related_errors": [
             "SCHEMA_ATTRIBUTE_INVALID"
         ],
@@ -7650,6 +7836,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "l"
+        ],
         "name": "library-invalid-reserved-in-merged-library-node",
         "warning": false,
         "description": "In a merged partnered library schema, a library node (one with inLibrary) cannot carry the reserved attribute.",
@@ -7668,7 +7857,7 @@
                 "explanation": "In a merged file, reserved may appear only on the partner's elements, those without inLibrary."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (l); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "related_errors": [
             "SCHEMA_ATTRIBUTE_INVALID"
         ],
@@ -7754,6 +7943,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "m"
+        ],
         "name": "library-invalid-reserved-name",
         "warning": false,
         "description": "A library schema cannot define a tag whose name is a reserved tag of a standard schema, such as Onset.",
@@ -7763,7 +7955,7 @@
             "Reusing a familiar name such as Onset, Duration, or Task for a library concept",
             "Copying a reserved tag from the standard schema into an unpartnered library so that it is available without a partner"
         ],
-        "explanation": "The reserved tags (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context and the ten organizational tags such as Task and Event-stream) have meanings and validation rules fixed by the specification. A library schema must not define a tag with one of these names, at any level of its hierarchy, even without the reserved attribute: annotations would otherwise contain a tag that looks reserved but is not. For an unmerged partnered library the same tag is also a duplicate of its partner (reason i); this case uses an unpartnered library, where only this rule applies. The passing companion gives the library tag a name of its own.",
+        "explanation": "The reserved tags (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context and the ten organizational tags such as Task and Event-stream) have meanings and validation rules fixed by the specification. A library schema must not define a tag with one of these names, at any level of its hierarchy, even without the reserved attribute: annotations would otherwise contain a tag that looks reserved but is not. For an unmerged partnered library the same tag is also a duplicate of its partner; this case uses an unpartnered library, where only this rule applies. The passing companion gives the library tag a name of its own.",
         "correction_strategy": "Rename the library tag so that its name is not a reserved tag name. If the library needs the reserved tag itself, partner the library with a standard schema and use the partner's tag.",
         "correction_examples": [
             {
@@ -7777,7 +7969,7 @@
                 "explanation": "The rule applies to every tag the library defines, not only top-level ones."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (m); 3.2.8. Reserved tags",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 3.2.8. Reserved tags",
         "related_errors": [
             "SCHEMA_DUPLICATE_NODE"
         ],
@@ -7857,6 +8049,9 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "n"
+        ],
         "name": "library-invalid-rooted-under-reserved",
         "warning": false,
         "description": "A partnered library schema cannot use rooted to place a node under a reserved tag such as Onset.",
@@ -7880,7 +8075,7 @@
                 "explanation": "Event-context is reserved even though it takes no value; root the node under an ordinary tag."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID (n); 7.3.4. Partnered attributes",
+        "specification_reference": "Appendix B. SCHEMA_LIBRARY_INVALID; 7.3.4. Partnered attributes",
         "related_errors": [
             "SCHEMA_ATTRIBUTE_VALUE_INVALID"
         ],
@@ -7947,6 +8142,9 @@
     },
     {
         "error_code": "SCHEMA_MISSING_EXTRA",
+        "reason_letters": [
+            "a"
+        ],
         "name": "schema-missing-extra",
         "warning": true,
         "description": "An extras section (Sources, Prefixes, or External annotations) has a row with an empty column value.",
@@ -8571,6 +8769,9 @@
     },
     {
         "error_code": "SCHEMA_RESERVED_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "schema-reserved-invalid-missing-or-unmarked",
         "warning": false,
         "description": "A standard schema must define every reserved tag with the attributes the reserved-tag rules rely on.",
@@ -8605,7 +8806,7 @@
                 "explanation": "Def and Def-expand need reserved too."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_RESERVED_INVALID (a); 3.2.8. Reserved tags",
+        "specification_reference": "Appendix B. SCHEMA_RESERVED_INVALID; 3.2.8. Reserved tags",
         "related_errors": [
             "SCHEMA_LOAD_FAILED"
         ],
@@ -10089,6 +10290,9 @@
     },
     {
         "error_code": "SCHEMA_RESERVED_INVALID",
+        "reason_letters": [
+            "b"
+        ],
         "name": "schema-reserved-invalid-child-node",
         "warning": false,
         "description": "A reserved tag in a standard schema cannot have a child node other than #.",
@@ -10107,7 +10311,7 @@
                 "explanation": "Only # may be a child of a reserved tag."
             }
         ],
-        "specification_reference": "Appendix B. SCHEMA_RESERVED_INVALID (b); 3.2.8. Reserved tags",
+        "specification_reference": "Appendix B. SCHEMA_RESERVED_INVALID; 3.2.8. Reserved tags",
         "related_errors": [
             "TAG_EXTENSION_INVALID"
         ],
@@ -10712,6 +10916,9 @@
     },
     {
         "error_code": "SCHEMA_SECTION_MISSING",
+        "reason_letters": [
+            "a"
+        ],
         "name": "schema-section-missing",
         "warning": false,
         "description": "A required schema section is missing from the schema file.",
@@ -10909,6 +11116,9 @@
     },
     {
         "error_code": "WIKI_DELIMITERS_INVALID",
+        "reason_letters": [
+            "e"
+        ],
         "name": "wiki-delimiters-invalid-comma-in-extras-row",
         "warning": false,
         "description": "A comma in a value other than description splits a Sources, Prefixes, or External annotations row into a piece that is not a name=value pair. The description value, the last pair, may contain commas.",

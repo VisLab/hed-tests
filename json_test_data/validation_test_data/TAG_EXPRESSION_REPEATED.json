@@ -2,6 +2,7 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-expression-repeated-same-level",
         "description": "A tag is repeated in the same tag group or level.",
         "warning": false,
@@ -263,6 +264,7 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tags-duplicated-across-multiple-rows",
         "description": "Tags are repeated because two rows have the same onset value.",
         "warning": false,
@@ -460,6 +462,7 @@
         "alt_codes": [
             "TEMPORAL_TAG_ERROR"
         ],
+        "reason_letters": ["a"],
         "name": "tags-with-duplicated-onsets-across-multiple-rows",
         "description": "Tags are repeated because two rows have the same onset value.",
         "warning": false,
@@ -655,6 +658,7 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-expression-repeated-onsets-equal-as-numbers",
         "description": "Two rows whose onsets are written differently but are equal as numbers (1.0 and 1.00) form one event marker, so a tag in both rows is repeated. The onsets are JSON strings so that the two rows carry different text for the same number.",
         "warning": false,
@@ -743,6 +747,7 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-expression-repeated-delay-at-delayed-time",
         "description": "A Delay group is validated at its delayed time, the time of its row plus the delay, as its inner group without the Delay tag. The inner group joins the event marker of any rows at that time, so a group that is also in one of those rows, or in another Delay group that lands at the same time, is repeated.",
         "warning": false,
@@ -900,6 +905,7 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-expression-repeated-na-onset-row",
         "description": "A tag is repeated in the assembled annotation of a row whose onset is n/a.",
         "warning": false,
@@ -1236,6 +1242,7 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-expression-repeated-column-name-with-period",
         "description": "A curly-brace reference to a column whose name has a period is substituted, and the result repeats a tag.",
         "warning": false,
@@ -1349,6 +1356,7 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-expression-repeated-value-case",
         "description": "Tags that differ only in the case of a node name, tag extension or definition name are repeated; tags whose values differ in case are not.",
         "warning": false,
@@ -1582,6 +1590,7 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-expression-repeated-namespace-case",
         "description": "Tags that differ only in the case of their namespace prefix are repeated.",
         "warning": false,
@@ -1646,6 +1655,7 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-expression-repeated-hed-column-reference",
         "description": "A sidecar annotation repeats a tag once its {HED} reference is removed. Under rule 10 of the sidecar curly-brace rules, a {HED} reference is always removed when the sidecar is checked, as it is in a row whose HED cell is n/a or blank, so (Red, {HED}), (Red) is invalid as a sidecar on its own: removing the reference leaves (Red), (Red). The combo item fails on a row whose HED cell is n/a. (Red, {HED}), (Blue) passes.",
         "warning": false,
@@ -1771,6 +1781,7 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-expression-repeated-reference-removed",
         "description": "A sidecar annotation repeats a tag once a curly-brace reference to another column is removed. Under rule 10 of the sidecar curly-brace rules, the annotation is also checked with all its references removed, as in a row whose referenced cell is n/a or blank (rule 3), so (Red, {color}), (Red) is invalid as a sidecar on its own even though no annotation of color is Red, and so is (Red, {rt}), (Red) for a value column rt. The combo items fail on rows whose color cell is n/a or blank (the empty string) and whose rt cell is n/a.",
         "warning": false,
@@ -1942,6 +1953,7 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-expression-repeated-curly-brace-substitution",
         "description": "A sidecar annotation repeats a tag when the annotation of a column it references is substituted. Under rule 10 of the sidecar curly-brace rules, each annotation of each referenced column is substituted, one referenced column at a time with every other reference removed, whether or not a table uses that value. So (Red, {color}) is invalid if an annotation of color is Red, and (Red, {color}), (Blue, {shade}) is invalid for the same color with shade removed. A repeat that needs two referenced columns filled at once, such as ({color}, {shade}) when both give Red, is required only when a row is assembled; the combo fails item pins it, and no sidecar item depends on whether a validator reports it in the sidecar.",
         "warning": false,
@@ -2142,6 +2154,7 @@
     {
         "error_code": "TAG_EXPRESSION_REPEATED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-expression-repeated-unfilled-placeholder",
         "description": "A tag with an unfilled # placeholder is never counted as repeating another tag when a sidecar is checked. Under rule 10 of the sidecar curly-brace rules, the template of a referenced value column is substituted with its # unfilled, so (Label/#, {b}) with the value column b annotated Label/# gives (Label/#, Label/#). The two placeholders are filled from different columns: a row with left and right gives (Label/left, Label/right), which has no repeat, so the sidecar is valid. The same holds for a group that holds such a tag. A row whose two values are equal is a repeat and fails when it is assembled, and a repeat of tags without a placeholder beside the placeholders is still an error in the sidecar.",
         "warning": false,

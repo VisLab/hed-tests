@@ -2,6 +2,7 @@
     {
         "error_code": "TAG_EXTENDED",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "tag-extended-extension",
         "description": "A tag represents an extension from the schema.",
         "warning": true,

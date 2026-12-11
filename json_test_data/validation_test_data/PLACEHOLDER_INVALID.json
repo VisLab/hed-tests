@@ -2,6 +2,7 @@
     {
         "error_code": "PLACEHOLDER_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a"],
         "name": "placeholder-invalid-misplaced",
         "description": "A `#` appears in a place that it should not (such as in the `HED` column of an event file outside a definition).",
         "warning": false,
@@ -197,6 +198,7 @@
     {
         "error_code": "PLACEHOLDER_INVALID",
         "alt_codes": [],
+        "reason_letters": ["b"],
         "name": "placeholder-invalid-#-in-categorical-column",
         "description": "A JSON sidecar has a placeholder (`#`) in the HED dictionary for a categorical column.",
         "warning": false,
@@ -354,6 +356,7 @@
     {
         "error_code": "PLACEHOLDER_INVALID",
         "alt_codes": [],
+        "reason_letters": ["c", "e"],
         "name": "placeholder-invalid-json-value-column",
         "description": "A JSON sidecar does not have exactly one placeholder (`#`) in each HED string representing a value column.",
         "warning": false,
@@ -532,6 +535,7 @@
             "TAG_EXTENSION_INVALID",
             "VALUE_INVALID"
         ],
+        "reason_letters": ["d"],
         "name": "placeholder-invalid-json-#-misplaced",
         "description": "A placeholder (`#`) is used in JSON sidecar or definition, but its parent in the schema does not have a placeholder child.",
         "warning": false,
@@ -694,6 +698,7 @@
             "CHARACTER_INVALID",
             "VALUE_INVALID"
         ],
+        "reason_letters": ["f"],
         "name": "placeholder-invalid-in-value-column",
         "description": "A value in a sidecar-annotated value column contains a # character, so the HED string obtained by substituting the value for the # of the annotation still holds a placeholder.",
         "warning": false,
@@ -816,6 +821,7 @@
         "alt_codes": [
             "TAG_EXTENSION_INVALID"
         ],
+        "reason_letters": ["d"],
         "name": "placeholder-invalid-after-extension",
         "description": "A placeholder (`#`) follows a user extension term (Item/Blech/#) or stands in for one (Item/#). The # cannot be an extension, so this is PLACEHOLDER_INVALID in every context, events file or sidecar. A validator that checks extensionAllowed or the term itself first may report TAG_EXTENSION_INVALID instead.",
         "warning": false,
@@ -840,7 +846,7 @@
                 "explanation": "Item takes no value; Parameter-value does"
             }
         ],
-        "specification_reference": "3.2.5. Tag extensions (rule 5); Appendix B PLACEHOLDER_INVALID d",
+        "specification_reference": "3.2.5. Tag extensions (rule 5); Appendix B PLACEHOLDER_INVALID",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "TAG_EXTENSION_INVALID",
@@ -986,6 +992,7 @@
         "alt_codes": [
             "TAG_EXTENSION_INVALID"
         ],
+        "reason_letters": ["d"],
         "name": "placeholder-invalid-units-after-extension",
         "description": "A placeholder with units (`# g`) follows a user extension term (Item/Blech/# g) or stands in for one (Item/# g). Units do not give an extension a value, so this is the same error as a bare # after an extension. A validator that reads `# g` as one extension term may report TAG_EXTENSION_INVALID instead.",
         "warning": false,
@@ -1010,7 +1017,7 @@
                 "explanation": "Item takes no value; Weight does"
             }
         ],
-        "specification_reference": "3.2.5. Tag extensions (rule 5); Appendix B PLACEHOLDER_INVALID d",
+        "specification_reference": "3.2.5. Tag extensions (rule 5); Appendix B PLACEHOLDER_INVALID",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "TAG_EXTENSION_INVALID",
@@ -1139,6 +1146,7 @@
             "VALUE_INVALID",
             "CHARACTER_INVALID"
         ],
+        "reason_letters": ["f"],
         "name": "placeholder-invalid-not-whole-value",
         "description": "In a sidecar value entry the placeholder (#) is not the whole value directly after a slash.",
         "warning": false,

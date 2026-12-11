@@ -2,6 +2,7 @@
     {
         "error_code": "DEF_INVALID",
         "alt_codes": [],
+        "reason_letters": ["a", "b"],
         "name": "def-invalid-name",
         "description": "A `Def` tag's name does not correspond to a definition.",
         "warning": false,
@@ -145,6 +146,7 @@
     {
         "error_code": "DEF_INVALID",
         "alt_codes": [],
+        "reason_letters": ["b"],
         "name": "def-invalid-missing-placeholder",
         "description": "A `Def` tag is missing an expected placeholder value or has an unexpected placeholder value.",
         "warning": false,
@@ -288,6 +290,7 @@
     {
         "error_code": "DEF_INVALID",
         "alt_codes": ["VALUE_INVALID", "UNITS_INVALID"],
+        "reason_letters": ["c"],
         "name": "def-invalid-bad-placeholder-value",
         "description": "A `Def` has a placeholder value of incorrect format or units for definition.",
         "warning": false,
@@ -441,6 +444,7 @@
     {
         "error_code": "DEF_INVALID",
         "alt_codes": ["VALUE_INVALID", "UNITS_INVALID"],
+        "reason_letters": ["c"],
         "name": "def-invalid-bad-value-from-value-column",
         "description": "A value column annotated with `Def/Name/#` has a value that is invalid for the definition's placeholder.",
         "warning": false,

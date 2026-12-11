@@ -100,6 +100,18 @@ python src/scripts/check_coverage.py --markdown report.md
 
 For current test statistics, run this script rather than trusting any count written in documentation.
 
+### check_reason_letters.py
+
+Checks the optional `reason_letters` field of every test case against Appendix B of the HED specification, which it reads from hed-specification `main` on GitHub (`--appendix <path>` reads a local copy instead). It exits 1 if a case lists a letter that Appendix B does not list for its error code, or lists its letters out of order, and exits 2 if Appendix B cannot be read, for example without a network. It also lists, without failing, the reasons that no case covers and the cases with failing tests that have no `reason_letters`.
+
+```bash
+# Check against Appendix B on GitHub main
+python src/scripts/check_reason_letters.py
+
+# Check against a local copy of Appendix_B.md
+python src/scripts/check_reason_letters.py --appendix path/to/Appendix_B.md
+```
+
 ### generate_test_index.py
 
 Regenerates `docs/test_index.md`, the searchable index of every test case organized by error code:
@@ -169,6 +181,10 @@ This re-copies the vendored XML from the local hed-schemas clone, records the so
 - hed-python pins this repository as the git submodule `spec_tests/hed-tests` and runs every case in `spec_tests/test_errors.py`; it bumps the pin once its own implementation passes the new cases, and lists any case it cannot yet pass in that file's `skip_tests` with the reason.
 - hed-javascript pins a commit of this repository; do not expect it to pass new cases until its issue for the rule is closed.
 - A new rule therefore lands in this order: specification text, test case here, validator implementation, pin bump. Record which validators have caught up in the pull request description.
+
+### Before a release
+
+Run `python src/scripts/check_reason_letters.py` and fix every `ERROR` line it prints, which means a case lists a letter that Appendix B no longer lists for its error code. CI does not run this check, because it reads Appendix B from hed-specification `main` and would fail whenever that file changes, so it is part of the release routine. The lists of uncovered reasons and of cases without `reason_letters` are for information only.
 
 ## Related repositories
 
