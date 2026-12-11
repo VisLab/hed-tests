@@ -568,7 +568,7 @@
         "alt_codes": [
             "TEMPORAL_TAG_ERROR"
         ],
-        "reason_letters": ["b"],
+        "reason_letters": ["a", "b"],
         "name": "tag-group-error-deferred-in-splice",
         "description": "A tag with the topLevelTagGroup attribute is not enclosed in parentheses, or is nested, in the assembled HED annotation.",
         "warning": false,

@@ -21249,6 +21249,7 @@
             "TEMPORAL_TAG_ERROR"
         ],
         "reason_letters": [
+            "a",
             "b"
         ],
         "name": "tag-group-error-deferred-in-splice",
@@ -30368,7 +30369,8 @@
             "TAG_GROUP_ERROR"
         ],
         "reason_letters": [
-            "f"
+            "f",
+            "g"
         ],
         "name": "temporal-tag-error-mismatch-delay",
         "description": "An Offset tag associated with a given definition appears after a previous Offset tag without the appearance of an intervening Onset of the same name.",

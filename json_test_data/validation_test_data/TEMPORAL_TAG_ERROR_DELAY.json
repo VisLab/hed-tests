@@ -1150,7 +1150,7 @@
         "alt_codes": [
             "TAG_GROUP_ERROR"
         ],
-        "reason_letters": ["f"],
+        "reason_letters": ["f", "g"],
         "name": "temporal-tag-error-mismatch-delay",
         "description": "An Offset tag associated with a given definition appears after a previous Offset tag without the appearance of an intervening Onset of the same name.",
         "schema": "8.5.0",

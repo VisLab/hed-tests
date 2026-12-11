@@ -14,8 +14,9 @@ It reports, without failing:
 - each reason of Appendix B that no case covers,
 - each case that has failing tests but no ``reason_letters``.
 
-Exit code 2 means Appendix B could not be read (for example no network), so a
-network failure is not mistaken for a stale letter.
+Exit code 2 means Appendix B or the test data directories could not be read
+(for example no network), so such a failure is not mistaken for a stale letter
+or for a successful check.
 
 Usage:
     python src/scripts/check_reason_letters.py
@@ -117,10 +118,17 @@ def load_cases(test_data_dir):
     Returns:
         list: One dict per case with keys "file", "name", "error_code",
             "reason_letters" (None when absent) and "has_failing_tests".
+
+    Raises:
+        OSError: If the directory or one of its test subdirectories is missing,
+            so that a wrong path cannot pass as an empty, successful check.
     """
     cases = []
     for directory in TEST_DIRS:
-        for path in sorted((Path(test_data_dir) / directory).glob("*.json")):
+        folder = Path(test_data_dir) / directory
+        if not folder.is_dir():
+            raise OSError(f"test data directory not found: {folder}")
+        for path in sorted(folder.glob("*.json")):
             with open(path, encoding="utf-8") as handle:
                 data = json.load(handle)
             for case in data:
@@ -186,7 +194,7 @@ def main(argv=None):
 
     Returns:
         int: 0 if every letter is valid, 1 if a case is wrong, 2 if Appendix B
-            could not be read.
+            or the test data could not be read.
     """
     parser = argparse.ArgumentParser(description="Check test case reason letters against Appendix B")
     parser.add_argument("--appendix", type=Path, help="Appendix_B.md to read instead of fetching it from GitHub")
@@ -208,7 +216,11 @@ def main(argv=None):
         return 2
 
     appendix = parse_appendix(text)
-    cases = load_cases(args.test_data_dir)
+    try:
+        cases = load_cases(args.test_data_dir)
+    except OSError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     result = check_cases(cases, appendix)
 
     print(f"Appendix B: {len(appendix)} codes, {sum(len(r) for r in appendix.values())} reasons; {len(cases)} cases")

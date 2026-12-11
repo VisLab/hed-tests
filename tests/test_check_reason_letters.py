@@ -192,6 +192,16 @@ class TestLoadCasesAndMain(unittest.TestCase):
         code = self.run_main("--appendix", str(self.appendix_path), "--test-data-dir", str(self.data))
         self.assertEqual(code, 1)
 
+    def test_missing_test_data_directory(self):
+        """A missing validation or schema directory gives exit code 2, not an empty success."""
+        (self.data / "schema_test_data").rmdir()
+        with self.assertRaises(OSError):
+            load_cases(self.data)
+        code = self.run_main("--appendix", str(self.appendix_path), "--test-data-dir", str(self.data))
+        self.assertEqual(code, 2)
+        code = self.run_main("--appendix", str(self.appendix_path), "--test-data-dir", str(Path(self.tmp.name) / "nowhere"))
+        self.assertEqual(code, 2)
+
     def test_main_unreadable_appendix(self):
         """A missing appendix file gives exit code 2."""
         code = self.run_main("--appendix", str(Path(self.tmp.name) / "none.md"), "--test-data-dir", str(self.data))
