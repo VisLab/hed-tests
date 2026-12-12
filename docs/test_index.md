@@ -149,7 +149,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### invalid-character-name-value-class-early-schema (correction guidance) (examples)
 
-**Description**: An invalid character was as a value in a placeholder or as a tag extension.
+**Description**: An invalid character was used in a value that replaces a placeholder.
 
 **Schema**: 8.2.0 **Category**: validation
 

@@ -513,14 +513,13 @@
     {
         "error_code": "CHARACTER_INVALID",
         "alt_codes": [
-            "TAG_INVALID",
             "VALUE_INVALID"
         ],
         "reason_letters": [
             "a"
         ],
         "name": "invalid-character-name-value-class-early-schema",
-        "description": "An invalid character was as a value in a placeholder or as a tag extension.",
+        "description": "An invalid character was used in a value that replaces a placeholder.",
         "warning": false,
         "schema": "8.2.0",
         "error_category": "validation",
@@ -33826,7 +33825,6 @@
         "error_code": "VALUE_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID",
-            "TAG_INVALID",
             "UNITS_INVALID"
         ],
         "reason_letters": [
@@ -34174,7 +34172,6 @@
     {
         "error_code": "VALUE_INVALID",
         "alt_codes": [
-            "TAG_INVALID",
             "UNITS_INVALID"
         ],
         "reason_letters": [

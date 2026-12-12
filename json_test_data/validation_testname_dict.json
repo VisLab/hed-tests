@@ -19,7 +19,6 @@
     ],
     "invalid-character-name-value-class-early-schema": [
         "CHARACTER_INVALID",
-        "TAG_INVALID",
         "VALUE_INVALID"
     ],
     "character-invalid-structural-in-text-value": [
@@ -759,7 +758,6 @@
     "value-invalid-blank-missing-before-units": [
         "VALUE_INVALID",
         "CHARACTER_INVALID",
-        "TAG_INVALID",
         "UNITS_INVALID"
     ],
     "value-invalid-multiple-blanks-before-units": [
@@ -772,7 +770,6 @@
     ],
     "bad-value-in-curly-column": [
         "VALUE_INVALID",
-        "TAG_INVALID",
         "UNITS_INVALID"
     ],
     "value-invalid-date-time-format": [
