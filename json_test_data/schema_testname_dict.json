@@ -199,8 +199,17 @@
     "library-invalid-rooted-under-reserved": [
         "SCHEMA_LIBRARY_INVALID"
     ],
+    "library-invalid-unmerged-without-with-standard": [
+        "SCHEMA_LIBRARY_INVALID"
+    ],
+    "library-invalid-extra-row-partner-key": [
+        "SCHEMA_LIBRARY_INVALID"
+    ],
     "schema-missing-extra": [
         "SCHEMA_MISSING_EXTRA"
+    ],
+    "schema-placeholder-invalid-sibling-or-child": [
+        "SCHEMA_PLACEHOLDER_INVALID"
     ],
     "schema-reserved-invalid-missing-or-unmarked": [
         "SCHEMA_RESERVED_INVALID"

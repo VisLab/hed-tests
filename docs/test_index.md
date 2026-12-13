@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 290 test cases in the HED test suite.
+Complete index of 293 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -21,9 +21,10 @@ Complete index of 290 test cases in the HED test suite.
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (3 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
-- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (23 tests)
+- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (25 tests)
 - [SCHEMA_LOAD_FAILED](#schema-load-failed) (48 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
+- [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
 - [SCHEMA_SECTION_MISSING](#schema-section-missing) (1 test)
 - [SIDECAR_BRACES_INVALID](#sidecar-braces-invalid) (6 tests)
@@ -808,7 +809,7 @@ Complete index of 290 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 3 fail, 1 pass
+- `schema_tests`: 3 fail, 4 pass
 
 ### attribute-on-nonplaceholder-invalid (correction guidance) (examples)
 
@@ -892,7 +893,7 @@ Complete index of 290 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 1 fail, 1 pass
+- `schema_tests`: 1 fail, 2 pass
 
 ### attribute-invalid-unit-class-without-numeric-value-class (correction guidance) (examples)
 
@@ -912,7 +913,7 @@ Complete index of 290 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 1 fail, 1 pass
+- `schema_tests`: 1 fail, 2 pass
 
 ### attribute-relatedTag-invalid (correction guidance) (examples)
 
@@ -956,7 +957,7 @@ Complete index of 290 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 2 fail, 1 pass
+- `schema_tests`: 3 fail, 1 pass
 
 ### schema-character-invalid-other-term
 
@@ -976,7 +977,7 @@ Complete index of 290 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 2 fail, 3 pass
+- `schema_tests`: 4 fail, 3 pass
 
 ### schema-character-invalid-tag
 
@@ -1040,7 +1041,7 @@ Complete index of 290 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 2 fail, 1 pass
+- `schema_tests`: 3 fail, 2 pass
 
 ### schema-deprecated-invalid-suggested-related-tag
 
@@ -1084,7 +1085,7 @@ Complete index of 290 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 6 fail, 1 pass
+- `schema_tests`: 12 fail, 2 pass
 
 ### attribute-duplicate-node-derived-in-two-classes (correction guidance) (examples)
 
@@ -1288,6 +1289,16 @@ Complete index of 290 test cases in the HED test suite.
 
 - `schema_tests`: 1 fail, 1 pass
 
+### library-invalid-extra-row-partner-key (correction guidance) (examples)
+
+**Description**: An unmerged partnered library schema has a row of Sources, Prefixes or External annotations with the key of a row of its standard schema partner.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 3 fail, 1 pass
+
 ### library-invalid-inlibrary-in-unmerged
 
 **Description**: A schema library issue, indicating the InLibrary attribute appears when it shouldn't.
@@ -1417,6 +1428,16 @@ Complete index of 290 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 2 fail, 1 pass
+
+### library-invalid-unmerged-without-with-standard (correction guidance) (examples)
+
+**Description**: The header has unmerged with the value true but no withStandard attribute.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 2 fail, 3 pass
 
 ### library-invalid-unpartnered-properties-allowed (correction guidance) (examples)
 
@@ -1925,6 +1946,20 @@ Complete index of 290 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 8 fail, 1 pass
+
+## SCHEMA_PLACEHOLDER_INVALID
+
+**File**: `json_test_data/schema_test_data/SCHEMA_PLACEHOLDER_INVALID.json`
+
+### schema-placeholder-invalid-sibling-or-child (correction guidance) (examples)
+
+**Description**: A # placeholder has a sibling or a child of its own.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 4 fail, 1 pass
 
 ## SCHEMA_RESERVED_INVALID
 

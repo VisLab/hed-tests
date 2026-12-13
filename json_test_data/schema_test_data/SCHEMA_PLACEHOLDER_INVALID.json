@@ -1,0 +1,151 @@
+[
+    {
+        "error_code": "SCHEMA_PLACEHOLDER_INVALID",
+        "reason_letters": ["a", "b"],
+        "name": "schema-placeholder-invalid-sibling-or-child",
+        "warning": false,
+        "description": "A # placeholder has a sibling or a child of its own.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Adding a named child beside the # of a tag that takes a value",
+            "Indenting a tag under a # by mistake",
+            "Writing two # lines under one tag"
+        ],
+        "explanation": "A node that has a # child must not have any other child, and a # node has no children. The failing schemas give the # a sibling after it, a sibling before it, and a second # sibling (reason a), and a child (reason b). In an annotation, anything after a tag with a # child is a value, so this rule is what keeps such a tag unambiguous; it is checked only by schema validation.",
+        "correction_strategy": "Keep the # as the only child of its parent, and move other children to another tag",
+        "correction_examples": [
+            {
+                "wrong": "* Extension\n** # {takesValue}\n** Other-child",
+                "correct": "* Extension\n** # {takesValue}",
+                "explanation": "The # is the only child of Extension"
+            },
+            {
+                "wrong": "** # {takesValue}\n*** Child-of-placeholder",
+                "correct": "** # {takesValue}",
+                "explanation": "A # has no children"
+            }
+        ],
+        "correction_patterns": [
+            "# is an only child",
+            "# has no children"
+        ],
+        "fix_instructions": [
+            "1. Find each # node",
+            "2. Move its siblings and children elsewhere in the schema, or remove them"
+        ],
+        "validation_hints": [
+            "A second # beside the first is also a sibling"
+        ],
+        "specification_reference": "3.1.4.3. The schema section",
+        "related_errors": ["SCHEMA_DUPLICATE_NODE", "SCHEMA_RESERVED_INVALID"],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "** # {takesValue}",
+                        "** Other-child",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "** Other-child",
+                        "** # {takesValue}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "** # {takesValue}",
+                        "*** Child-of-placeholder",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "** # {takesValue}",
+                        "** # {takesValue}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "** # {takesValue}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    }
+]
