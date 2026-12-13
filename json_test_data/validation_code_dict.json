@@ -28,7 +28,6 @@
         "character-invalid-non-printing-appears",
         "curly-braces-not-in-sidecar",
         "invalid-character-name-value-class",
-        "invalid-character-name-value-class-early-schema",
         "character-invalid-structural-in-text-value",
         "definition-invalid-tag-group",
         "definition-invalid-placeholder-incorrect-of-positions",
@@ -39,9 +38,7 @@
         "tag-has-extra-whitespace",
         "tag-blank-next-to-slash-in-value",
         "tag-has-leading-trailing-or-consecutive-slashes",
-        "value-invalid-#-substitution",
-        "value-invalid-blank-missing-before-units",
-        "bad-value-in-curly-column"
+        "value-invalid-#-substitution"
     ],
     "UNITS_INVALID": [
         "character-invalid-non-printing-appears",

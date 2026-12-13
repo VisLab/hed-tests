@@ -356,7 +356,6 @@
         "error_code": "VALUE_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID",
-            "TAG_INVALID",
             "UNITS_INVALID"
         ],
         "reason_letters": ["c"],
@@ -688,7 +687,6 @@
     {
         "error_code": "VALUE_INVALID",
         "alt_codes": [
-            "TAG_INVALID",
             "UNITS_INVALID"
         ],
         "reason_letters": ["d"],
