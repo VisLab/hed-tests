@@ -8,7 +8,7 @@ Complete index of 289 test cases in the HED test suite.
 - [COMMA_MISSING](#comma-missing) (2 tests)
 - [DEFINITION_INVALID](#definition-invalid) (18 tests)
 - [DEF_EXPAND_INVALID](#def-expand-invalid) (7 tests)
-- [DEF_INVALID](#def-invalid) (4 tests)
+- [DEF_INVALID](#def-invalid) (5 tests)
 - [ELEMENT_DEPRECATED](#element-deprecated) (3 tests)
 - [PARENTHESES_MISMATCH](#parentheses-mismatch) (4 tests)
 - [PLACEHOLDER_INVALID](#placeholder-invalid) (8 tests)
@@ -39,7 +39,7 @@ Complete index of 289 test cases in the HED test suite.
 - [TAG_NOT_UNIQUE](#tag-not-unique) (2 tests)
 - [TAG_REQUIRES_CHILD](#tag-requires-child) (2 tests)
 - [TEMPORAL_TAG_ERROR](#temporal-tag-error) (32 tests)
-- [UNITS_INVALID](#units-invalid) (9 tests)
+- [UNITS_INVALID](#units-invalid) (8 tests)
 - [VALUE_INVALID](#value-invalid) (7 tests)
 - [WIKI_DELIMITERS_INVALID](#wiki-delimiters-invalid) (2 tests)
 
@@ -537,6 +537,19 @@ Complete index of 289 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 3 fail, 1 pass
+- `sidecar_tests`: 1 fail, 1 pass
+- `event_tests`: 1 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
+
+### def-invalid-value-units-when-definition-has-units (correction guidance) (examples)
+
+**Description**: A Def value carries a unit although the definition's placeholder is already followed by a unit.
+
+**Schema**: 8.5.0 **Category**: validation
+
+**Tests**:
+
+- `string_tests`: 2 fail, 1 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
@@ -2273,13 +2286,13 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-expression-repeated-na-onset-row (correction guidance) (examples)
 
-**Description**: A tag is repeated in the assembled annotation of a row whose onset is n/a.
+**Description**: A tag is repeated in the assembled annotation of a row whose onset is not a number (n/a, an empty cell, or other text).
 
 **Schema**: 8.5.0 **Category**: semantic
 
 **Tests**:
 
-- `combo_tests`: 3 fail, 4 pass
+- `combo_tests`: 5 fail, 7 pass
 
 ### tag-expression-repeated-namespace-case (correction guidance) (examples)
 
@@ -2370,7 +2383,7 @@ Complete index of 289 test cases in the HED test suite.
 
 **Tests**:
 
-- `event_tests`: 1 fail, 1 pass
+- `event_tests`: 2 fail, 2 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ## TAG_EXTENDED
@@ -2705,7 +2718,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-namespace_prefix-invalid-characters (correction guidance) (examples)
 
-**Description**: A tag prefix has invalid characters.
+**Description**: A tag prefix has invalid characters or names no schema in the version specification.
 
 **Schema**: 8.5.0, sc:testconflict_2.1.0 **Category**: syntax
 
@@ -2718,7 +2731,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-namespace_prefix-with-colon-values (correction guidance) (examples)
 
-**Description**: A tag prefix has invalid characters.
+**Description**: A tag has no namespace prefix although every schema in the version specification has one; a colon after the first slash belongs to the value, not to a prefix.
 
 **Schema**: ts:8.5.0 **Category**: validation
 
@@ -2807,13 +2820,14 @@ Complete index of 289 test cases in the HED test suite.
 
 ### na-in-onset column (correction guidance) (examples)
 
-**Description**: n/a is in the onset column.
+**Description**: A row whose onset is not a number (n/a, an empty cell, or other text) uses a tag that needs a time.
 
 **Schema**: 8.5.0 **Category**: data_format
 
 **Tests**:
 
-- `combo_tests`: 2 fail, 2 pass
+- `event_tests`: 2 fail, 4 pass
+- `combo_tests`: 6 fail, 4 pass
 
 ### temporal-tag-error-delay-missing-group (correction guidance) (examples)
 
@@ -3087,7 +3101,7 @@ Complete index of 289 test cases in the HED test suite.
 
 **Tests**:
 
-- `event_tests`: 2 fail, 2 pass
+- `event_tests`: 3 fail, 3 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### temporal-tag-error-onset-has-more-groups (correction guidance) (examples)
@@ -3210,19 +3224,6 @@ Complete index of 289 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 3 fail, 4 pass
-- `sidecar_tests`: 1 fail, 1 pass
-- `event_tests`: 1 fail, 1 pass
-- `combo_tests`: 1 fail, 1 pass
-
-### units-invalid-def-value-units (correction guidance) (examples)
-
-**Description**: A Def value carries units although the definition's placeholder already has them.
-
-**Schema**: 8.5.0 **Category**: validation
-
-**Tests**:
-
-- `string_tests`: 1 fail, 1 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass

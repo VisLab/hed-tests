@@ -160,6 +160,10 @@
         "VALUE_INVALID",
         "UNITS_INVALID"
     ],
+    "def-invalid-value-units-when-definition-has-units": [
+        "DEF_INVALID",
+        "UNITS_INVALID"
+    ],
     "tag-deprecated": [
         "ELEMENT_DEPRECATED"
     ],
@@ -735,11 +739,6 @@
     ],
     "units-invalid-any-units": [
         "UNITS_INVALID"
-    ],
-    "units-invalid-def-value-units": [
-        "UNITS_INVALID",
-        "VALUE_INVALID",
-        "DEF_INVALID"
     ],
     "units-invalid-unit-before-value": [
         "UNITS_INVALID",

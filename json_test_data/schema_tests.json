@@ -1189,7 +1189,7 @@
     {
         "error_code": "SCHEMA_ATTRIBUTE_INVALID",
         "reason_letters": [
-            "b"
+            "c"
         ],
         "name": "attribute-on-nonplaceholder-invalid",
         "warning": false,

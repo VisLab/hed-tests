@@ -1151,6 +1151,23 @@
                             0,
                             "(Def/MyColor, Offset)"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ],
+                        [
+                            0.5,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ]
                     ]
                 ],
                 "passes": [
@@ -1199,6 +1216,23 @@
                         ],
                         [
                             4.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            0.5,
                             0,
                             "(Def/MyColor, Offset)"
                         ]
@@ -3187,7 +3221,7 @@
         ],
         "reason_letters": ["o"],
         "name": "na-in-onset column",
-        "description": "n/a is in the onset column.",
+        "description": "A row whose onset is not a number (n/a, an empty cell, or other text) uses a tag that needs a time.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "data_format",
@@ -3197,7 +3231,7 @@
             "Incorrect data formatting in temporal columns",
             "Confusion about required vs optional temporal data"
         ],
-        "explanation": "Onset columns should contain valid temporal values or be empty. Using 'n/a' in onset columns creates temporal sequence errors.",
+        "explanation": "A row whose onset is not a number has no time. Onset, Offset, Inset and Delay place the annotation on the timeline, so they cannot appear in such a row; Duration can, because it does not need the row's time.",
         "correction_strategy": "Replace n/a with valid onset time or leave empty",
         "correction_examples": [
             {
@@ -3246,8 +3280,112 @@
                 "passes": []
             },
             "event_tests": {
-                "fails": [],
-                "passes": []
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "",
+                            0,
+                            "(Delay/4.0, (Green))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "abc",
+                            0,
+                            "(Delay/4.0, (Green))"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "",
+                            0,
+                            "(Duration/5.0, (Red))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "",
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "abc",
+                            0,
+                            "(Duration/5.0, (Red))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "abc",
+                            0,
+                            "Blue"
+                        ]
+                    ]
+                ]
             },
             "combo_tests": {
                 "fails": [
@@ -3310,6 +3448,126 @@
                                 "Item"
                             ]
                         ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Acceleration/5",
+                                    "ball": "Black, White"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "face",
+                                "Def/MyColor, Red, Blue"
+                            ],
+                            [
+                                "",
+                                0,
+                                "ball",
+                                "(Onset, Def/MyColor, (Red))"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Orange",
+                                    "ball": "(Delay/4.0, (Green))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "face",
+                                "Def/MyColor, Red, Blue"
+                            ],
+                            [
+                                "",
+                                0,
+                                "ball",
+                                "Item"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Acceleration/5",
+                                    "ball": "Black, White"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "face",
+                                "Def/MyColor, Red, Blue"
+                            ],
+                            [
+                                "abc",
+                                0,
+                                "ball",
+                                "(Onset, Def/MyColor, (Red))"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Orange",
+                                    "ball": "(Delay/4.0, (Green))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "face",
+                                "Def/MyColor, Red, Blue"
+                            ],
+                            [
+                                "abc",
+                                0,
+                                "ball",
+                                "Item"
+                            ]
+                        ]
                     }
                 ],
                 "passes": [
@@ -3367,6 +3625,66 @@
                             ],
                             [
                                 "n/a",
+                                0,
+                                "ball",
+                                "(Duration/5.0, (Red))"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Acceleration/5",
+                                    "ball": "(Black, White)"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "face",
+                                "Red, Blue"
+                            ],
+                            [
+                                "",
+                                0,
+                                "ball",
+                                "(Duration/5.0, (Red))"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Acceleration/5",
+                                    "ball": "(Black, White)"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "face",
+                                "Red, Blue"
+                            ],
+                            [
+                                "abc",
                                 0,
                                 "ball",
                                 "(Duration/5.0, (Red))"

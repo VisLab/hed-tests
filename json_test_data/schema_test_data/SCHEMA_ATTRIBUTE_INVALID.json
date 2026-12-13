@@ -419,7 +419,7 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_INVALID",
-        "reason_letters": ["b"],
+        "reason_letters": ["c"],
         "name": "attribute-on-nonplaceholder-invalid",
         "warning": false,
         "description": "A non placeholder tag has takes value, unit class, or value class",
