@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 289 test cases in the HED test suite.
+Complete index of 290 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -10,6 +10,7 @@ Complete index of 289 test cases in the HED test suite.
 - [DEF_EXPAND_INVALID](#def-expand-invalid) (7 tests)
 - [DEF_INVALID](#def-invalid) (5 tests)
 - [ELEMENT_DEPRECATED](#element-deprecated) (3 tests)
+- [ONSETS_UNORDERED](#onsets-unordered) (1 test)
 - [PARENTHESES_MISMATCH](#parentheses-mismatch) (4 tests)
 - [PLACEHOLDER_INVALID](#placeholder-invalid) (8 tests)
 - [SCHEMA_ANNOTATION_INVALID](#schema-annotation-invalid) (1 test)
@@ -596,6 +597,20 @@ Complete index of 289 test cases in the HED test suite.
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
+
+## ONSETS_UNORDERED
+
+**File**: `json_test_data/validation_test_data/ONSETS_UNORDERED.json`
+
+### onsets-unordered-rows (warning) (correction guidance) (examples)
+
+**Description**: The rows of a timeline table are not in time order; rows whose onset is not a number are not considered.
+
+**Schema**: 8.5.0 **Category**: validation
+
+**Tests**:
+
+- `event_tests`: 3 fail, 5 pass
 
 ## PARENTHESES_MISMATCH
 

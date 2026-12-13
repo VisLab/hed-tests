@@ -173,6 +173,9 @@
     "element-deprecated-unit-standard-schema": [
         "ELEMENT_DEPRECATED"
     ],
+    "onsets-unordered-rows": [
+        "ONSETS_UNORDERED"
+    ],
     "parentheses-mismatch-unmatched-parentheses": [
         "PARENTHESES_MISMATCH"
     ],

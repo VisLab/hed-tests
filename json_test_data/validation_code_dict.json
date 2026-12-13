@@ -265,6 +265,9 @@
         "element-deprecated-unit",
         "element-deprecated-unit-standard-schema"
     ],
+    "ONSETS_UNORDERED": [
+        "onsets-unordered-rows"
+    ],
     "SCHEMA_LOAD_FAILED": [
         "different-standard-schemas-in-same-merge-group",
         "extra-standard-schemas-in-same-merge-group",
