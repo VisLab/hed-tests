@@ -220,7 +220,7 @@
             "!# end hed"
           ],
           [
-            "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"false\"",
+            "HED version=\"1.0.0\" library=\"testconflict\" unmerged=\"false\"",
             "'''Prologue'''",
             "!# start schema",
             "!# end schema",
