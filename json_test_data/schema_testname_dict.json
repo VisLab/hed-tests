@@ -109,6 +109,9 @@
     "schema-header-unmerged-value-variants": [
         "SCHEMA_HEADER_INVALID"
     ],
+    "schema-header-unmerged-in-standard-schema": [
+        "SCHEMA_HEADER_INVALID"
+    ],
     "schema-hed-id-invalid-format": [
         "SCHEMA_HED_ID_INVALID"
     ],

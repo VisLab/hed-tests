@@ -5926,6 +5926,121 @@
         }
     },
     {
+        "error_code": "SCHEMA_HEADER_INVALID",
+        "reason_letters": [
+            "c"
+        ],
+        "name": "schema-header-unmerged-in-standard-schema",
+        "warning": false,
+        "description": "A standard schema header (one without the library attribute) has unmerged with the value true.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "A schema writer that adds unmerged to every header it writes",
+            "Copying the header of an unmerged partnered library schema into a standard schema"
+        ],
+        "explanation": "Only a partnered library schema has an unmerged form, so the unmerged attribute has no meaning in a standard schema header. The value is case-insensitive, so True, true and TRUE are all true. A standard schema header with unmerged false, or without unmerged, is valid. A library schema header with unmerged true and no withStandard is SCHEMA_LIBRARY_INVALID o instead.",
+        "correction_strategy": "Remove unmerged from the header of a standard schema",
+        "correction_examples": [
+            {
+                "wrong": "HED version=\"8.2.0\" unmerged=\"True\"",
+                "correct": "HED version=\"8.2.0\"",
+                "explanation": "A standard schema has no unmerged form"
+            }
+        ],
+        "correction_patterns": [
+            "No unmerged in a standard schema header"
+        ],
+        "fix_instructions": [
+            "1. Remove the unmerged attribute from the header of a standard schema"
+        ],
+        "validation_hints": [
+            "The check depends on the header alone",
+            "unmerged false is valid in any header"
+        ],
+        "specification_reference": "3.1.4.1. The header",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" unmerged=\"TRUE\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" unmerged=\"false\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
         "error_code": "SCHEMA_HED_ID_INVALID",
         "reason_letters": [
             "a"
@@ -8557,25 +8672,20 @@
         ],
         "name": "library-invalid-unmerged-without-with-standard",
         "warning": false,
-        "description": "The header has unmerged with the value true but no withStandard attribute.",
+        "description": "A library schema header has unmerged with the value true but no withStandard attribute.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
             "Copying the header of an unmerged partnered library into an unpartnered schema",
             "Removing withStandard from a header without removing unmerged"
         ],
-        "explanation": "Only a partnered library schema has an unmerged form, so unmerged may be true only in a header that also has withStandard. The value of unmerged is case-insensitive: True and true are both true, and False and false are both false. A header with unmerged false is valid with or without withStandard.",
+        "explanation": "Only a partnered library schema has an unmerged form, so in a library schema header unmerged may be true only if the header also has withStandard. The same value in a standard schema header (one without library) is SCHEMA_HEADER_INVALID c. The value of unmerged is case-insensitive: True and true are both true, and False and false are both false. A header with unmerged false is valid with or without withStandard.",
         "correction_strategy": "Remove unmerged from the header, or add the withStandard attribute naming the standard schema partner",
         "correction_examples": [
             {
                 "wrong": "HED version=\"1.0.0\" library=\"score\" unmerged=\"true\"",
                 "correct": "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"true\"",
                 "explanation": "The library is partnered with 8.5.0, so it has an unmerged form"
-            },
-            {
-                "wrong": "HED version=\"1.0.0\" unmerged=\"True\"",
-                "correct": "HED version=\"1.0.0\"",
-                "explanation": "An unpartnered schema has no unmerged form"
             }
         ],
         "correction_patterns": [
@@ -8597,23 +8707,6 @@
         "tests": {
             "schema_tests": {
                 "fails": [
-                    [
-                        "HED version=\"1.0.0\" unmerged=\"True\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag-one'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
                     [
                         "HED version=\"1.0.0\" library=\"score\" unmerged=\"true\"",
                         "'''Prologue'''",

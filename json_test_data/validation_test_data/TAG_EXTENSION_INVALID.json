@@ -1473,5 +1473,168 @@
                 "passes": []
             }
         }
+    },
+    {
+        "error_code": "TAG_EXTENSION_INVALID",
+        "alt_codes": [],
+        "reason_letters": ["c"],
+        "name": "tag-extension-invalid-require-child",
+        "description": "A tag whose schema node has the requireChild attribute but not extensionAllowed is extended (Appendix B TAG_EXTENSION_INVALID c). In the test library testinherit 1.1.0, Need-closed has requireChild, one child Need-closed-one, and no extensionAllowed on it or its ancestors, so Need-closed/My-extension is not allowed. The extension is the defect; the tag does not end at the requireChild node.",
+        "warning": false,
+        "schema": [
+            "testinherit_1.1.0"
+        ],
+        "error_category": "semantic",
+        "common_causes": [
+            "Extending a tag to satisfy its requireChild attribute when the tag does not allow extension",
+            "Assuming that requireChild implies that extension is allowed"
+        ],
+        "explanation": "The requireChild attribute says the tag cannot end at its node; it does not allow an extension. Only a tag that has extensionAllowed, or inherits it from an ancestor, may be extended. Need-closed has neither, so the only way to satisfy its requireChild attribute is to use its child Need-closed-one.",
+        "correction_strategy": "Use a descendant that is in the schema instead of an extension",
+        "correction_examples": [
+            {
+                "wrong": "Need-closed/My-extension",
+                "correct": "Need-closed-one",
+                "explanation": "The child in the schema satisfies requireChild without an extension"
+            }
+        ],
+        "specification_reference": "3.2.5. Tag extensions; Appendix A extensionAllowed; Appendix A requireChild; Appendix B TAG_EXTENSION_INVALID",
+        "related_errors": [
+            "TAG_REQUIRES_CHILD",
+            "TAG_EXTENDED"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Need-closed/My-extension",
+                    "(Need-closed/My-extension, Red)",
+                    "Need-closed-one/My-extension"
+                ],
+                "passes": [
+                    "Need-closed-one",
+                    "Need-closed/Need-closed-one",
+                    "Need-child/My-extension"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Need-closed/My-extension",
+                                "ball": "Red"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Need-closed-one",
+                                "ball": "Red"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Need-closed/My-extension, Red"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Need-closed-one, Red"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Need-closed/My-extension",
+                                    "ball": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Blue"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "Green"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Need-closed-one",
+                                    "ball": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Blue"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "Need-child/My-extension"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
     }
 ]

@@ -12104,6 +12104,253 @@
         }
     },
     {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "extra-rows-identical-compatible",
+        "description": "Rows of the Sources, Prefixes, and External annotations sections that two library schemas of a merge group share with the same key and the same contents are kept once.",
+        "warning": false,
+        "schema": [
+            "testaux_1.2.0",
+            "testclash_22.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "This combination loads. testaux_1.2.0 and testclash_22.0.0 both have the source Testaux-source, the prefix tx:, and the external annotation tx: auxThing, each with the same contents. A row is identified by its key (source in Sources, prefix in Prefixes, prefix and id in External annotations); rows with the same key and the same contents are kept once, and the inLibrary mark of a row is not compared.",
+        "common_causes": [
+            "Believing two library schemas of a merge group may not both list the same source, prefix, or external annotation",
+            "Believing the inLibrary mark of a row makes otherwise identical rows different"
+        ],
+        "correction_strategy": "No correction needed; identical rows of the extra sections are kept once.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testaux_1.2.0\", \"testclash_23.0.0\"]",
+                "correct": "[\"testaux_1.2.0\", \"testclash_22.0.0\"]",
+                "explanation": "testclash_22.0.0 lists Testaux-source with the same link as testaux, so the rows are identical and the schemas merge."
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.4.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID",
+            "SCHEMA_ANNOTATION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Aux-value/xyz, Clash-one",
+                    "Red"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": [
+            "e"
+        ],
+        "name": "extra-rows-source-conflict",
+        "description": "Two library schemas of a merge group have a Sources row with the same source but different contents.",
+        "warning": false,
+        "schema": [
+            "testaux_1.2.0",
+            "testclash_23.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Both libraries list the source Testaux-source, but testaux_1.2.0 gives it the link https://example.org/testaux and testclash_23.0.0 the link https://example.org/other. Rows with the same key and different contents conflict, so the load fails.",
+        "common_causes": [
+            "Updating a source's link or description in one library but not in another that lists the same source",
+            "Two libraries using the same source name for different references"
+        ],
+        "correction_strategy": "Make the shared row identical in every library, give one of the sources another name, or load the libraries in separate namespaces.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testaux_1.2.0\", \"testclash_23.0.0\"]",
+                "correct": "[\"testaux_1.2.0\", \"cl:testclash_23.0.0\"]",
+                "explanation": "In separate namespaces the two rows never meet, so no comparison applies."
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.4.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID",
+            "SCHEMA_ANNOTATION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red",
+                    "Blue"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": [
+            "e"
+        ],
+        "name": "extra-rows-prefix-conflict",
+        "description": "Two library schemas of a merge group have a Prefixes row with the same prefix but different contents.",
+        "warning": false,
+        "schema": [
+            "testaux_1.2.0",
+            "testclash_24.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Both libraries list the prefix tx:, but testaux_1.2.0 maps it to the namespace https://example.org/testaux/# and testclash_24.0.0 to https://example.org/other/#. Rows with the same key and different contents conflict, so the load fails.",
+        "common_causes": [
+            "Two libraries using the same prefix for different namespaces",
+            "Changing a prefix's namespace in one library but not in another that lists it"
+        ],
+        "correction_strategy": "Make the shared row identical in every library, use another prefix in one library, or load the libraries in separate namespaces.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testaux_1.2.0\", \"testclash_24.0.0\"]",
+                "correct": "[\"testaux_1.2.0\", \"cl:testclash_24.0.0\"]",
+                "explanation": "In separate namespaces the two rows never meet, so no comparison applies."
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.4.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID",
+            "SCHEMA_ANNOTATION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red",
+                    "Blue"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": [
+            "e"
+        ],
+        "name": "extra-rows-external-annotation-conflict",
+        "description": "Two library schemas of a merge group have an External annotations row with the same prefix and id but different contents.",
+        "warning": false,
+        "schema": [
+            "testaux_1.2.0",
+            "testclash_25.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Both libraries list the external annotation tx: auxThing with identical Prefixes rows for tx:, but testaux_1.2.0 gives it the IRI https://example.org/testaux/auxThing and testclash_25.0.0 the IRI https://example.org/other/auxThing. The key of an External annotations row is its prefix together with its id; rows with the same key and different contents conflict, so the load fails.",
+        "common_causes": [
+            "Correcting an external annotation's IRI in one library but not in another that lists it",
+            "Assuming that only the prefix of an external annotation must agree across libraries"
+        ],
+        "correction_strategy": "Make the shared row identical in every library, or load the libraries in separate namespaces.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testaux_1.2.0\", \"testclash_25.0.0\"]",
+                "correct": "[\"testaux_1.2.0\", \"cl:testclash_25.0.0\"]",
+                "explanation": "In separate namespaces the two rows never meet, so no comparison applies."
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.4.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID",
+            "SCHEMA_ANNOTATION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red",
+                    "Blue"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "aux-unit-class-differs-only-in-case",
+        "description": "A unit class that two library schemas of a merge group write with different capitalization is one element, and the group loads.",
+        "warning": false,
+        "schema": [
+            "testaux_1.0.0",
+            "testclash_26.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Unit class names are case-insensitive (3.1.5), so testaux_1.0.0's auxUnits and testclash_26.0.0's AuxUnits are the same unit class, with the same units auxunit and bigauxunit and the same attributes and description. A difference only in capitalization is not a conflict, and the units are in the same unit class in both libraries. The merged result uses the spelling of the first schema in the version specification that declares the unit class.",
+        "common_causes": [
+            "Believing a shared element must be spelled with the same capitalization in every library",
+            "Comparing unit class names with their case when checking that a shared unit is in the same unit class"
+        ],
+        "correction_strategy": "No correction needed; names that differ only in capitalization name one element.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"testaux_1.0.0\", \"testclash_26.0.0\"] because auxunit is in auxUnits and in AuxUnits",
+                "correct": "Load the group; auxUnits and AuxUnits are one unit class",
+                "explanation": "Unit class names are compared without regard to case"
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.5. Naming conventions",
+        "related_errors": [
+            "SCHEMA_DUPLICATE_NODE"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Aux-measure/3 bigauxunit, Clash-one",
+                    "Aux-measure/2 auxunit"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "aux-unit-class-differs-only-in-case-order-independent",
+        "description": "A unit class that two library schemas of a merge group write with different capitalization is one element, and the group loads. The order of the schemas does not matter.",
+        "warning": false,
+        "schema": [
+            "testclash_26.0.0",
+            "testaux_1.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Unit class names are case-insensitive (3.1.5), so testaux_1.0.0's auxUnits and testclash_26.0.0's AuxUnits are the same unit class, with the same units auxunit and bigauxunit and the same attributes and description. A difference only in capitalization is not a conflict, and the units are in the same unit class in both libraries. The merged result uses the spelling of the first schema in the version specification that declares the unit class.",
+        "common_causes": [
+            "Believing a shared element must be spelled with the same capitalization in every library",
+            "Comparing unit class names with their case when checking that a shared unit is in the same unit class"
+        ],
+        "correction_strategy": "No correction needed; names that differ only in capitalization name one element.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"testaux_1.0.0\", \"testclash_26.0.0\"] because auxunit is in auxUnits and in AuxUnits",
+                "correct": "Load the group; auxUnits and AuxUnits are one unit class",
+                "explanation": "Unit class names are compared without regard to case"
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.5. Naming conventions",
+        "related_errors": [
+            "SCHEMA_DUPLICATE_NODE"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Aux-measure/3 bigauxunit, Clash-one",
+                    "Aux-measure/2 auxunit"
+                ]
+            }
+        }
+    },
+    {
         "error_code": "SIDECAR_BRACES_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID"
@@ -21255,6 +21502,171 @@
         }
     },
     {
+        "error_code": "TAG_EXTENSION_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "c"
+        ],
+        "name": "tag-extension-invalid-require-child",
+        "description": "A tag whose schema node has the requireChild attribute but not extensionAllowed is extended (Appendix B TAG_EXTENSION_INVALID c). In the test library testinherit 1.1.0, Need-closed has requireChild, one child Need-closed-one, and no extensionAllowed on it or its ancestors, so Need-closed/My-extension is not allowed. The extension is the defect; the tag does not end at the requireChild node.",
+        "warning": false,
+        "schema": [
+            "testinherit_1.1.0"
+        ],
+        "error_category": "semantic",
+        "common_causes": [
+            "Extending a tag to satisfy its requireChild attribute when the tag does not allow extension",
+            "Assuming that requireChild implies that extension is allowed"
+        ],
+        "explanation": "The requireChild attribute says the tag cannot end at its node; it does not allow an extension. Only a tag that has extensionAllowed, or inherits it from an ancestor, may be extended. Need-closed has neither, so the only way to satisfy its requireChild attribute is to use its child Need-closed-one.",
+        "correction_strategy": "Use a descendant that is in the schema instead of an extension",
+        "correction_examples": [
+            {
+                "wrong": "Need-closed/My-extension",
+                "correct": "Need-closed-one",
+                "explanation": "The child in the schema satisfies requireChild without an extension"
+            }
+        ],
+        "specification_reference": "3.2.5. Tag extensions; Appendix A extensionAllowed; Appendix A requireChild; Appendix B TAG_EXTENSION_INVALID",
+        "related_errors": [
+            "TAG_REQUIRES_CHILD",
+            "TAG_EXTENDED"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Need-closed/My-extension",
+                    "(Need-closed/My-extension, Red)",
+                    "Need-closed-one/My-extension"
+                ],
+                "passes": [
+                    "Need-closed-one",
+                    "Need-closed/Need-closed-one",
+                    "Need-child/My-extension"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Need-closed/My-extension",
+                                "ball": "Red"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Need-closed-one",
+                                "ball": "Red"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Need-closed/My-extension, Red"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Need-closed-one, Red"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Need-closed/My-extension",
+                                    "ball": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Blue"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "Green"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Need-closed-one",
+                                    "ball": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Blue"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "Need-child/My-extension"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
         "error_code": "TAG_GROUP_ERROR",
         "alt_codes": [
             "TEMPORAL_TAG_ERROR",
@@ -25607,6 +26019,185 @@
             "combo_tests": {
                 "fails": [],
                 "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "TAG_REQUIRES_CHILD",
+        "alt_codes": [],
+        "reason_letters": [
+            "a"
+        ],
+        "name": "tag-requires-child-no-placeholder",
+        "description": "A tag whose schema node has the requireChild attribute and no # child is used by itself (Appendix B TAG_REQUIRES_CHILD a). In the test library testinherit 1.1.0, Need-child (requireChild, extensionAllowed) and Need-closed (requireChild) each have one child. A descendant satisfies the attribute, and so does an extension where extension is allowed: Need-child-one, Need-child/Need-child-one and Need-child/My-extension pass.",
+        "warning": false,
+        "schema": [
+            "testinherit_1.1.0"
+        ],
+        "error_category": "structure",
+        "common_causes": [
+            "Using a parent tag that only groups its children as if it were a complete description",
+            "Assuming that requireChild applies only to tags that take a value"
+        ],
+        "explanation": "The requireChild schema attribute means the tag cannot end at its node. A tag that takes a value satisfies it with the value; a tag without a # child satisfies it with one of its descendants or, where the tag allows extension, with an extension. Need-closed does not allow extension, so only its child Need-closed-one satisfies it; Need-closed/My-extension is TAG_EXTENSION_INVALID, not this error.",
+        "correction_strategy": "Replace the tag with one of its descendants, or extend it where extension is allowed",
+        "correction_examples": [
+            {
+                "wrong": "Need-child",
+                "correct": "Need-child-one",
+                "explanation": "A descendant of the requireChild tag satisfies the attribute"
+            },
+            {
+                "wrong": "Need-child",
+                "correct": "Need-child/My-extension",
+                "explanation": "Need-child allows extension, so an extension satisfies the attribute (TAG_EXTENDED warning only)"
+            }
+        ],
+        "specification_reference": "3.2.4. Tags that take values; Appendix A requireChild; Appendix B TAG_REQUIRES_CHILD",
+        "related_errors": [
+            "TAG_EXTENSION_INVALID",
+            "TAG_EXTENDED"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Need-child",
+                    "(Need-child, Red)",
+                    "Need-closed",
+                    "Inherit-item/Need-closed"
+                ],
+                "passes": [
+                    "Need-child-one",
+                    "Need-child/Need-child-one",
+                    "Inherit-item/Need-child/Need-child-one",
+                    "Need-child/My-extension",
+                    "Need-closed-one",
+                    "Need-closed/Need-closed-one"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Need-child, Red",
+                                "ball": "(Need-closed, Blue)"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Need-child/My-extension, Red",
+                                "ball": "(Need-closed-one, Blue)"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Need-child, Red"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Need-child-one, Red"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Need-child/My-extension"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Need-closed",
+                                    "ball": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Blue"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "Need-child-one"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Need-child/My-extension",
+                                    "ball": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Need-closed-one"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "Green"
+                            ]
+                        ]
+                    }
+                ]
             }
         }
     },

@@ -314,5 +314,182 @@
                 "passes": []
             }
         }
+    },
+    {
+        "error_code": "TAG_REQUIRES_CHILD",
+        "alt_codes": [],
+        "reason_letters": ["a"],
+        "name": "tag-requires-child-no-placeholder",
+        "description": "A tag whose schema node has the requireChild attribute and no # child is used by itself (Appendix B TAG_REQUIRES_CHILD a). In the test library testinherit 1.1.0, Need-child (requireChild, extensionAllowed) and Need-closed (requireChild) each have one child. A descendant satisfies the attribute, and so does an extension where extension is allowed: Need-child-one, Need-child/Need-child-one and Need-child/My-extension pass.",
+        "warning": false,
+        "schema": [
+            "testinherit_1.1.0"
+        ],
+        "error_category": "structure",
+        "common_causes": [
+            "Using a parent tag that only groups its children as if it were a complete description",
+            "Assuming that requireChild applies only to tags that take a value"
+        ],
+        "explanation": "The requireChild schema attribute means the tag cannot end at its node. A tag that takes a value satisfies it with the value; a tag without a # child satisfies it with one of its descendants or, where the tag allows extension, with an extension. Need-closed does not allow extension, so only its child Need-closed-one satisfies it; Need-closed/My-extension is TAG_EXTENSION_INVALID, not this error.",
+        "correction_strategy": "Replace the tag with one of its descendants, or extend it where extension is allowed",
+        "correction_examples": [
+            {
+                "wrong": "Need-child",
+                "correct": "Need-child-one",
+                "explanation": "A descendant of the requireChild tag satisfies the attribute"
+            },
+            {
+                "wrong": "Need-child",
+                "correct": "Need-child/My-extension",
+                "explanation": "Need-child allows extension, so an extension satisfies the attribute (TAG_EXTENDED warning only)"
+            }
+        ],
+        "specification_reference": "3.2.4. Tags that take values; Appendix A requireChild; Appendix B TAG_REQUIRES_CHILD",
+        "related_errors": [
+            "TAG_EXTENSION_INVALID",
+            "TAG_EXTENDED"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Need-child",
+                    "(Need-child, Red)",
+                    "Need-closed",
+                    "Inherit-item/Need-closed"
+                ],
+                "passes": [
+                    "Need-child-one",
+                    "Need-child/Need-child-one",
+                    "Inherit-item/Need-child/Need-child-one",
+                    "Need-child/My-extension",
+                    "Need-closed-one",
+                    "Need-closed/Need-closed-one"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Need-child, Red",
+                                "ball": "(Need-closed, Blue)"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Need-child/My-extension, Red",
+                                "ball": "(Need-closed-one, Blue)"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Need-child, Red"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Need-child-one, Red"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Need-child/My-extension"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Need-closed",
+                                    "ball": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Blue"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "Need-child-one"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Need-child/My-extension",
+                                    "ball": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Need-closed-one"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "Green"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
     }
 ]

@@ -52,7 +52,8 @@
     "SCHEMA_HEADER_INVALID": [
         "schema-header-malformed-attribute",
         "schema-header-unknown-attribute",
-        "schema-header-unmerged-value-variants"
+        "schema-header-unmerged-value-variants",
+        "schema-header-unmerged-in-standard-schema"
     ],
     "SCHEMA_HED_ID_INVALID": [
         "schema-hed-id-invalid-format",

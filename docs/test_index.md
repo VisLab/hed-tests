@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 293 test cases in the HED test suite.
+Complete index of 302 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -19,10 +19,10 @@ Complete index of 293 test cases in the HED test suite.
 - [SCHEMA_CHARACTER_INVALID](#schema-character-invalid) (6 tests)
 - [SCHEMA_DEPRECATION_ERROR](#schema-deprecation-error) (7 tests)
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
-- [SCHEMA_HEADER_INVALID](#schema-header-invalid) (3 tests)
+- [SCHEMA_HEADER_INVALID](#schema-header-invalid) (4 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (25 tests)
-- [SCHEMA_LOAD_FAILED](#schema-load-failed) (48 tests)
+- [SCHEMA_LOAD_FAILED](#schema-load-failed) (54 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
@@ -34,12 +34,12 @@ Complete index of 293 test cases in the HED test suite.
 - [TAG_EMPTY](#tag-empty) (4 tests)
 - [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (13 tests)
 - [TAG_EXTENDED](#tag-extended) (1 test)
-- [TAG_EXTENSION_INVALID](#tag-extension-invalid) (9 tests)
+- [TAG_EXTENSION_INVALID](#tag-extension-invalid) (10 tests)
 - [TAG_GROUP_ERROR](#tag-group-error) (10 tests)
 - [TAG_INVALID](#tag-invalid) (4 tests)
 - [TAG_NAMESPACE_PREFIX_INVALID](#tag-namespace-prefix-invalid) (4 tests)
 - [TAG_NOT_UNIQUE](#tag-not-unique) (2 tests)
-- [TAG_REQUIRES_CHILD](#tag-requires-child) (2 tests)
+- [TAG_REQUIRES_CHILD](#tag-requires-child) (3 tests)
 - [TEMPORAL_TAG_ERROR](#temporal-tag-error) (32 tests)
 - [UNITS_INVALID](#units-invalid) (8 tests)
 - [VALUE_INVALID](#value-invalid) (7 tests)
@@ -1131,6 +1131,16 @@ Complete index of 293 test cases in the HED test suite.
 
 - `schema_tests`: 1 fail, 1 pass
 
+### schema-header-unmerged-in-standard-schema (correction guidance) (examples)
+
+**Description**: A standard schema header (one without the library attribute) has unmerged with the value true.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 2 fail, 2 pass
+
 ### schema-header-unmerged-value-variants (correction guidance) (examples)
 
 **Description**: The unmerged header attribute value is case-insensitive, and unmerged="false" is equivalent to omitting the attribute (the schema is merged).
@@ -1431,13 +1441,13 @@ Complete index of 293 test cases in the HED test suite.
 
 ### library-invalid-unmerged-without-with-standard (correction guidance) (examples)
 
-**Description**: The header has unmerged with the value true but no withStandard attribute.
+**Description**: A library schema header has unmerged with the value true but no withStandard attribute.
 
 **Schema**: any **Category**: schema_development
 
 **Tests**:
 
-- `schema_tests`: 2 fail, 3 pass
+- `schema_tests`: 1 fail, 3 pass
 
 ### library-invalid-unpartnered-properties-allowed (correction guidance) (examples)
 
@@ -1522,6 +1532,26 @@ Complete index of 293 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 2 fail, 0 pass
+
+### aux-unit-class-differs-only-in-case (correction guidance) (examples)
+
+**Description**: A unit class that two library schemas of a merge group write with different capitalization is one element, and the group loads.
+
+**Schema**: testaux_1.0.0, testclash_26.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### aux-unit-class-differs-only-in-case-order-independent (correction guidance) (examples)
+
+**Description**: A unit class that two library schemas of a merge group write with different capitalization is one element, and the group loads. The order of the schemas does not matter.
+
+**Schema**: testclash_26.0.0, testaux_1.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
 
 ### aux-unit-modifier-conflict (correction guidance) (examples)
 
@@ -1658,6 +1688,46 @@ Complete index of 293 test cases in the HED test suite.
 **Description**: A tag rooted in the standard schema in one library cannot merge with an unrooted top-level tag of the same name in another.
 
 **Schema**: testconflict_2.0.0, testclash_6.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
+### extra-rows-external-annotation-conflict (correction guidance) (examples)
+
+**Description**: Two library schemas of a merge group have an External annotations row with the same prefix and id but different contents.
+
+**Schema**: testaux_1.2.0, testclash_25.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
+### extra-rows-identical-compatible (correction guidance) (examples)
+
+**Description**: Rows of the Sources, Prefixes, and External annotations sections that two library schemas of a merge group share with the same key and the same contents are kept once.
+
+**Schema**: testaux_1.2.0, testclash_22.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### extra-rows-prefix-conflict (correction guidance) (examples)
+
+**Description**: Two library schemas of a merge group have a Prefixes row with the same prefix but different contents.
+
+**Schema**: testaux_1.2.0, testclash_24.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
+### extra-rows-source-conflict (correction guidance) (examples)
+
+**Description**: Two library schemas of a merge group have a Sources row with the same source but different contents.
+
+**Schema**: testaux_1.2.0, testclash_23.0.0 **Category**: schema
 
 **Tests**:
 
@@ -2530,6 +2600,19 @@ Complete index of 293 test cases in the HED test suite.
 - `string_tests`: 2 fail, 2 pass
 - `event_tests`: 1 fail, 1 pass
 
+### tag-extension-invalid-require-child (correction guidance) (examples)
+
+**Description**: A tag whose schema node has the requireChild attribute but not extensionAllowed is extended (Appendix B TAG_EXTENSION_INVALID c). In the test library testinherit 1.1.0, Need-closed has requireChild, one child Need-closed-one, and no extensionAllowed on it or its ancestors, so Need-closed/My-extension is not allowed. The extension is the defect; the tag does not end at the requireChild node.
+
+**Schema**: testinherit_1.1.0 **Category**: semantic
+
+**Tests**:
+
+- `string_tests`: 3 fail, 3 pass
+- `sidecar_tests`: 1 fail, 1 pass
+- `event_tests`: 1 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
+
 ### tag-extension-invalid-reserved-tag (correction guidance) (examples)
 
 **Description**: A structural reserved tag is extended with a term (Onset/Blah, Event-context/Blah). Reserved tags must not be extended although they inherit extensionAllowed from Property. A # after a reserved tag (Onset/#) is tested in tag-extension-invalid-reserved-tag-placeholder, since it may be reported under either of two codes.
@@ -2848,6 +2931,19 @@ Complete index of 293 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 2 fail, 2 pass
+- `sidecar_tests`: 1 fail, 1 pass
+- `event_tests`: 1 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
+
+### tag-requires-child-no-placeholder (correction guidance) (examples)
+
+**Description**: A tag whose schema node has the requireChild attribute and no # child is used by itself (Appendix B TAG_REQUIRES_CHILD a). In the test library testinherit 1.1.0, Need-child (requireChild, extensionAllowed) and Need-closed (requireChild) each have one child. A descendant satisfies the attribute, and so does an extension where extension is allowed: Need-child-one, Need-child/Need-child-one and Need-child/My-extension pass.
+
+**Schema**: testinherit_1.1.0 **Category**: structure
+
+**Tests**:
+
+- `string_tests`: 4 fail, 6 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
