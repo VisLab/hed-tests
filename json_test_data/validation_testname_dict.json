@@ -160,6 +160,10 @@
         "VALUE_INVALID",
         "UNITS_INVALID"
     ],
+    "def-invalid-value-units-when-definition-has-units": [
+        "DEF_INVALID",
+        "UNITS_INVALID"
+    ],
     "tag-deprecated": [
         "ELEMENT_DEPRECATED"
     ],
@@ -168,6 +172,9 @@
     ],
     "element-deprecated-unit-standard-schema": [
         "ELEMENT_DEPRECATED"
+    ],
+    "onsets-unordered-rows": [
+        "ONSETS_UNORDERED"
     ],
     "parentheses-mismatch-unmatched-parentheses": [
         "PARENTHESES_MISMATCH"
@@ -361,6 +368,24 @@
     "same-library-two-versions-in-separate-namespaces": [
         "SCHEMA_LOAD_FAILED"
     ],
+    "extra-rows-identical-compatible": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "extra-rows-source-conflict": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "extra-rows-prefix-conflict": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "extra-rows-external-annotation-conflict": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "aux-unit-class-differs-only-in-case": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "aux-unit-class-differs-only-in-case-order-independent": [
+        "SCHEMA_LOAD_FAILED"
+    ],
     "sidecar-braces-contents-invalid": [
         "SIDECAR_BRACES_INVALID",
         "CHARACTER_INVALID"
@@ -515,6 +540,9 @@
     "tag-extension-invalid-no-letter-8-2-0": [
         "TAG_EXTENSION_INVALID"
     ],
+    "tag-extension-invalid-require-child": [
+        "TAG_EXTENSION_INVALID"
+    ],
     "tag-group-error-missing": [
         "TAG_GROUP_ERROR",
         "TEMPORAL_TAG_ERROR",
@@ -591,6 +619,9 @@
     "tag-requires-child-reserved-value-in-8-2-0": [
         "TAG_REQUIRES_CHILD",
         "TEMPORAL_TAG_ERROR"
+    ],
+    "tag-requires-child-no-placeholder": [
+        "TAG_REQUIRES_CHILD"
     ],
     "temporal-tag-error-not-tag-group": [
         "TEMPORAL_TAG_ERROR",
@@ -735,11 +766,6 @@
     ],
     "units-invalid-any-units": [
         "UNITS_INVALID"
-    ],
-    "units-invalid-def-value-units": [
-        "UNITS_INVALID",
-        "VALUE_INVALID",
-        "DEF_INVALID"
     ],
     "units-invalid-unit-before-value": [
         "UNITS_INVALID",

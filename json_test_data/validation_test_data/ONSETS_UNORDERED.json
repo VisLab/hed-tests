@@ -1,0 +1,220 @@
+[
+    {
+        "error_code": "ONSETS_UNORDERED",
+        "alt_codes": [],
+        "reason_letters": ["a"],
+        "name": "onsets-unordered-rows",
+        "description": "The rows of a timeline table are not in time order; rows whose onset is not a number are not considered.",
+        "warning": true,
+        "schema": "8.5.0",
+        "error_category": "validation",
+        "common_causes": [
+            "Rows written in the order they were logged rather than in time order",
+            "Rows from several sources appended without sorting",
+            "A row with a smaller onset inserted after the table was written"
+        ],
+        "explanation": "The time of a row is its onset value, and a negative number is a time like any other. A table in which a row is earlier than a row above it is valid, since Onset, Offset and Inset groups are matched by time, but the validator reports this warning once for the table. A row whose onset is not a number (n/a, an empty cell, or other text) has no time and takes no part in the order, so it neither causes the warning nor hides it. Rows with equal times are in order.",
+        "correction_strategy": "Sort the rows of the table by their onset values",
+        "correction_examples": [
+            {
+                "wrong": "Rows with onsets 2.0 then 1.0",
+                "correct": "Rows with onsets 1.0 then 2.0",
+                "explanation": "The rows are sorted by onset"
+            }
+        ],
+        "correction_patterns": [
+            "Sort the rows of a timeline table by onset before validating"
+        ],
+        "fix_instructions": [
+            "1. Find the first row whose onset is smaller than the onset of a row above it",
+            "2. Sort the rows by onset, keeping rows with equal onsets in their order"
+        ],
+        "validation_hints": [
+            "This is a warning, not an error",
+            "Rows whose onset is not a number are ignored when the order is checked",
+            "The warning is reported once for the table"
+        ],
+        "specification_reference": "3.2.10.4. Table-level processing",
+        "related_errors": ["TEMPORAL_TAG_ERROR"],
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            3.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "n/a",
+                            0,
+                            "Green"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0.5,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Blue"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "n/a",
+                            0,
+                            "Green"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "",
+                            0,
+                            "Green"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "abc",
+                            0,
+                            "Green"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            0.5,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Blue"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    }
+]

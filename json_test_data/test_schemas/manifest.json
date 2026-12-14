@@ -8,6 +8,9 @@
                 },
                 "1.1.0": {
                     "withStandard": "8.5.0"
+                },
+                "1.2.0": {
+                    "withStandard": "8.5.0"
                 }
             }
         },
@@ -75,6 +78,21 @@
                 },
                 "21.0.0": {
                     "withStandard": "8.5.0"
+                },
+                "22.0.0": {
+                    "withStandard": "8.5.0"
+                },
+                "23.0.0": {
+                    "withStandard": "8.5.0"
+                },
+                "24.0.0": {
+                    "withStandard": "8.5.0"
+                },
+                "25.0.0": {
+                    "withStandard": "8.5.0"
+                },
+                "26.0.0": {
+                    "withStandard": "8.5.0"
                 }
             }
         },
@@ -103,6 +121,9 @@
         "testinherit": {
             "versions": {
                 "1.0.0": {
+                    "withStandard": "8.5.0"
+                },
+                "1.1.0": {
                     "withStandard": "8.5.0"
                 }
             }

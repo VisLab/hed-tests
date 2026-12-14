@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 289 test cases in the HED test suite.
+Complete index of 302 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -8,8 +8,9 @@ Complete index of 289 test cases in the HED test suite.
 - [COMMA_MISSING](#comma-missing) (2 tests)
 - [DEFINITION_INVALID](#definition-invalid) (18 tests)
 - [DEF_EXPAND_INVALID](#def-expand-invalid) (7 tests)
-- [DEF_INVALID](#def-invalid) (4 tests)
+- [DEF_INVALID](#def-invalid) (5 tests)
 - [ELEMENT_DEPRECATED](#element-deprecated) (3 tests)
+- [ONSETS_UNORDERED](#onsets-unordered) (1 test)
 - [PARENTHESES_MISMATCH](#parentheses-mismatch) (4 tests)
 - [PLACEHOLDER_INVALID](#placeholder-invalid) (8 tests)
 - [SCHEMA_ANNOTATION_INVALID](#schema-annotation-invalid) (1 test)
@@ -18,11 +19,12 @@ Complete index of 289 test cases in the HED test suite.
 - [SCHEMA_CHARACTER_INVALID](#schema-character-invalid) (6 tests)
 - [SCHEMA_DEPRECATION_ERROR](#schema-deprecation-error) (7 tests)
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
-- [SCHEMA_HEADER_INVALID](#schema-header-invalid) (3 tests)
+- [SCHEMA_HEADER_INVALID](#schema-header-invalid) (4 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
-- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (23 tests)
-- [SCHEMA_LOAD_FAILED](#schema-load-failed) (48 tests)
+- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (25 tests)
+- [SCHEMA_LOAD_FAILED](#schema-load-failed) (54 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
+- [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
 - [SCHEMA_SECTION_MISSING](#schema-section-missing) (1 test)
 - [SIDECAR_BRACES_INVALID](#sidecar-braces-invalid) (6 tests)
@@ -32,14 +34,14 @@ Complete index of 289 test cases in the HED test suite.
 - [TAG_EMPTY](#tag-empty) (4 tests)
 - [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (13 tests)
 - [TAG_EXTENDED](#tag-extended) (1 test)
-- [TAG_EXTENSION_INVALID](#tag-extension-invalid) (9 tests)
+- [TAG_EXTENSION_INVALID](#tag-extension-invalid) (10 tests)
 - [TAG_GROUP_ERROR](#tag-group-error) (10 tests)
 - [TAG_INVALID](#tag-invalid) (4 tests)
 - [TAG_NAMESPACE_PREFIX_INVALID](#tag-namespace-prefix-invalid) (4 tests)
 - [TAG_NOT_UNIQUE](#tag-not-unique) (2 tests)
-- [TAG_REQUIRES_CHILD](#tag-requires-child) (2 tests)
+- [TAG_REQUIRES_CHILD](#tag-requires-child) (3 tests)
 - [TEMPORAL_TAG_ERROR](#temporal-tag-error) (32 tests)
-- [UNITS_INVALID](#units-invalid) (9 tests)
+- [UNITS_INVALID](#units-invalid) (8 tests)
 - [VALUE_INVALID](#value-invalid) (7 tests)
 - [WIKI_DELIMITERS_INVALID](#wiki-delimiters-invalid) (2 tests)
 
@@ -541,6 +543,19 @@ Complete index of 289 test cases in the HED test suite.
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
+### def-invalid-value-units-when-definition-has-units (correction guidance) (examples)
+
+**Description**: A Def value carries a unit although the definition's placeholder is already followed by a unit.
+
+**Schema**: 8.5.0 **Category**: validation
+
+**Tests**:
+
+- `string_tests`: 2 fail, 1 pass
+- `sidecar_tests`: 1 fail, 1 pass
+- `event_tests`: 1 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
+
 ## ELEMENT_DEPRECATED
 
 **File**: `json_test_data/validation_test_data/ELEMENT_DEPRECATED.json`
@@ -583,6 +598,20 @@ Complete index of 289 test cases in the HED test suite.
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
+
+## ONSETS_UNORDERED
+
+**File**: `json_test_data/validation_test_data/ONSETS_UNORDERED.json`
+
+### onsets-unordered-rows (warning) (correction guidance) (examples)
+
+**Description**: The rows of a timeline table are not in time order; rows whose onset is not a number are not considered.
+
+**Schema**: 8.5.0 **Category**: validation
+
+**Tests**:
+
+- `event_tests`: 3 fail, 5 pass
 
 ## PARENTHESES_MISMATCH
 
@@ -780,7 +809,7 @@ Complete index of 289 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 3 fail, 1 pass
+- `schema_tests`: 3 fail, 4 pass
 
 ### attribute-on-nonplaceholder-invalid (correction guidance) (examples)
 
@@ -864,7 +893,7 @@ Complete index of 289 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 1 fail, 1 pass
+- `schema_tests`: 1 fail, 2 pass
 
 ### attribute-invalid-unit-class-without-numeric-value-class (correction guidance) (examples)
 
@@ -884,7 +913,7 @@ Complete index of 289 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 1 fail, 1 pass
+- `schema_tests`: 1 fail, 2 pass
 
 ### attribute-relatedTag-invalid (correction guidance) (examples)
 
@@ -928,7 +957,7 @@ Complete index of 289 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 2 fail, 1 pass
+- `schema_tests`: 3 fail, 1 pass
 
 ### schema-character-invalid-other-term
 
@@ -948,7 +977,7 @@ Complete index of 289 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 2 fail, 3 pass
+- `schema_tests`: 4 fail, 3 pass
 
 ### schema-character-invalid-tag
 
@@ -1012,7 +1041,7 @@ Complete index of 289 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 2 fail, 1 pass
+- `schema_tests`: 3 fail, 2 pass
 
 ### schema-deprecated-invalid-suggested-related-tag
 
@@ -1056,7 +1085,7 @@ Complete index of 289 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 6 fail, 1 pass
+- `schema_tests`: 12 fail, 2 pass
 
 ### attribute-duplicate-node-derived-in-two-classes (correction guidance) (examples)
 
@@ -1101,6 +1130,16 @@ Complete index of 289 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 1 fail, 1 pass
+
+### schema-header-unmerged-in-standard-schema (correction guidance) (examples)
+
+**Description**: A standard schema header (one without the library attribute) has unmerged with the value true.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 2 fail, 2 pass
 
 ### schema-header-unmerged-value-variants (correction guidance) (examples)
 
@@ -1260,6 +1299,16 @@ Complete index of 289 test cases in the HED test suite.
 
 - `schema_tests`: 1 fail, 1 pass
 
+### library-invalid-extra-row-partner-key (correction guidance) (examples)
+
+**Description**: An unmerged partnered library schema has a row of Sources, Prefixes or External annotations with the key of a row of its standard schema partner.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 3 fail, 1 pass
+
 ### library-invalid-inlibrary-in-unmerged
 
 **Description**: A schema library issue, indicating the InLibrary attribute appears when it shouldn't.
@@ -1390,6 +1439,16 @@ Complete index of 289 test cases in the HED test suite.
 
 - `schema_tests`: 2 fail, 1 pass
 
+### library-invalid-unmerged-without-with-standard (correction guidance) (examples)
+
+**Description**: A library schema header has unmerged with the value true but no withStandard attribute.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 3 pass
+
 ### library-invalid-unpartnered-properties-allowed (correction guidance) (examples)
 
 **Description**: An unpartnered library schema may declare its own schema attributes and a non-empty Properties section.
@@ -1473,6 +1532,26 @@ Complete index of 289 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 2 fail, 0 pass
+
+### aux-unit-class-differs-only-in-case (correction guidance) (examples)
+
+**Description**: A unit class that two library schemas of a merge group write with different capitalization is one element, and the group loads.
+
+**Schema**: testaux_1.0.0, testclash_26.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### aux-unit-class-differs-only-in-case-order-independent (correction guidance) (examples)
+
+**Description**: A unit class that two library schemas of a merge group write with different capitalization is one element, and the group loads. The order of the schemas does not matter.
+
+**Schema**: testclash_26.0.0, testaux_1.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
 
 ### aux-unit-modifier-conflict (correction guidance) (examples)
 
@@ -1609,6 +1688,46 @@ Complete index of 289 test cases in the HED test suite.
 **Description**: A tag rooted in the standard schema in one library cannot merge with an unrooted top-level tag of the same name in another.
 
 **Schema**: testconflict_2.0.0, testclash_6.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
+### extra-rows-external-annotation-conflict (correction guidance) (examples)
+
+**Description**: Two library schemas of a merge group have an External annotations row with the same prefix and id but different contents.
+
+**Schema**: testaux_1.2.0, testclash_25.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
+### extra-rows-identical-compatible (correction guidance) (examples)
+
+**Description**: Rows of the Sources, Prefixes, and External annotations sections that two library schemas of a merge group share with the same key and the same contents are kept once.
+
+**Schema**: testaux_1.2.0, testclash_22.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### extra-rows-prefix-conflict (correction guidance) (examples)
+
+**Description**: Two library schemas of a merge group have a Prefixes row with the same prefix but different contents.
+
+**Schema**: testaux_1.2.0, testclash_24.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
+### extra-rows-source-conflict (correction guidance) (examples)
+
+**Description**: Two library schemas of a merge group have a Sources row with the same source but different contents.
+
+**Schema**: testaux_1.2.0, testclash_23.0.0 **Category**: schema
 
 **Tests**:
 
@@ -1897,6 +2016,20 @@ Complete index of 289 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 8 fail, 1 pass
+
+## SCHEMA_PLACEHOLDER_INVALID
+
+**File**: `json_test_data/schema_test_data/SCHEMA_PLACEHOLDER_INVALID.json`
+
+### schema-placeholder-invalid-sibling-or-child (correction guidance) (examples)
+
+**Description**: A # placeholder has a sibling or a child of its own.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 4 fail, 1 pass
 
 ## SCHEMA_RESERVED_INVALID
 
@@ -2273,13 +2406,13 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-expression-repeated-na-onset-row (correction guidance) (examples)
 
-**Description**: A tag is repeated in the assembled annotation of a row whose onset is n/a.
+**Description**: A tag is repeated in the assembled annotation of a row whose onset is not a number (n/a, an empty cell, or other text).
 
 **Schema**: 8.5.0 **Category**: semantic
 
 **Tests**:
 
-- `combo_tests`: 3 fail, 4 pass
+- `combo_tests`: 5 fail, 7 pass
 
 ### tag-expression-repeated-namespace-case (correction guidance) (examples)
 
@@ -2370,7 +2503,7 @@ Complete index of 289 test cases in the HED test suite.
 
 **Tests**:
 
-- `event_tests`: 1 fail, 1 pass
+- `event_tests`: 2 fail, 2 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ## TAG_EXTENDED
@@ -2466,6 +2599,19 @@ Complete index of 289 test cases in the HED test suite.
 
 - `string_tests`: 2 fail, 2 pass
 - `event_tests`: 1 fail, 1 pass
+
+### tag-extension-invalid-require-child (correction guidance) (examples)
+
+**Description**: A tag whose schema node has the requireChild attribute but not extensionAllowed is extended (Appendix B TAG_EXTENSION_INVALID c). In the test library testinherit 1.1.0, Need-closed has requireChild, one child Need-closed-one, and no extensionAllowed on it or its ancestors, so Need-closed/My-extension is not allowed. The extension is the defect; the tag does not end at the requireChild node.
+
+**Schema**: testinherit_1.1.0 **Category**: semantic
+
+**Tests**:
+
+- `string_tests`: 3 fail, 3 pass
+- `sidecar_tests`: 1 fail, 1 pass
+- `event_tests`: 1 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
 
 ### tag-extension-invalid-reserved-tag (correction guidance) (examples)
 
@@ -2705,7 +2851,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-namespace_prefix-invalid-characters (correction guidance) (examples)
 
-**Description**: A tag prefix has invalid characters.
+**Description**: A tag prefix has invalid characters or names no schema in the version specification.
 
 **Schema**: 8.5.0, sc:testconflict_2.1.0 **Category**: syntax
 
@@ -2718,7 +2864,7 @@ Complete index of 289 test cases in the HED test suite.
 
 ### tag-namespace_prefix-with-colon-values (correction guidance) (examples)
 
-**Description**: A tag prefix has invalid characters.
+**Description**: A tag has no namespace prefix although every schema in the version specification has one; a colon after the first slash belongs to the value, not to a prefix.
 
 **Schema**: ts:8.5.0 **Category**: validation
 
@@ -2789,6 +2935,19 @@ Complete index of 289 test cases in the HED test suite.
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
+### tag-requires-child-no-placeholder (correction guidance) (examples)
+
+**Description**: A tag whose schema node has the requireChild attribute and no # child is used by itself (Appendix B TAG_REQUIRES_CHILD a). In the test library testinherit 1.1.0, Need-child (requireChild, extensionAllowed) and Need-closed (requireChild) each have one child. A descendant satisfies the attribute, and so does an extension where extension is allowed: Need-child-one, Need-child/Need-child-one and Need-child/My-extension pass.
+
+**Schema**: testinherit_1.1.0 **Category**: structure
+
+**Tests**:
+
+- `string_tests`: 4 fail, 6 pass
+- `sidecar_tests`: 1 fail, 1 pass
+- `event_tests`: 1 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
+
 ### tag-requires-child-reserved-value-in-8-2-0 (correction guidance) (examples)
 
 **Description**: Under standard schema 8.2.0, Delay and Duration lack the requireChild attribute but still require a value, because requireValue is true for them in reserved_tags.json: (Delay, (Red)) and (Duration, (Red)) fail. The same strings fail under 8.0.0 and 8.1.0 for the same reason (pinned for 8.1.0 in temporal-tag-error-rules-apply-in-8-1-0).
@@ -2807,13 +2966,14 @@ Complete index of 289 test cases in the HED test suite.
 
 ### na-in-onset column (correction guidance) (examples)
 
-**Description**: n/a is in the onset column.
+**Description**: A row whose onset is not a number (n/a, an empty cell, or other text) uses a tag that needs a time.
 
 **Schema**: 8.5.0 **Category**: data_format
 
 **Tests**:
 
-- `combo_tests`: 2 fail, 2 pass
+- `event_tests`: 2 fail, 4 pass
+- `combo_tests`: 6 fail, 4 pass
 
 ### temporal-tag-error-delay-missing-group (correction guidance) (examples)
 
@@ -3087,7 +3247,7 @@ Complete index of 289 test cases in the HED test suite.
 
 **Tests**:
 
-- `event_tests`: 2 fail, 2 pass
+- `event_tests`: 3 fail, 3 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### temporal-tag-error-onset-has-more-groups (correction guidance) (examples)
@@ -3210,19 +3370,6 @@ Complete index of 289 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 3 fail, 4 pass
-- `sidecar_tests`: 1 fail, 1 pass
-- `event_tests`: 1 fail, 1 pass
-- `combo_tests`: 1 fail, 1 pass
-
-### units-invalid-def-value-units (correction guidance) (examples)
-
-**Description**: A Def value carries units although the definition's placeholder already has them.
-
-**Schema**: 8.5.0 **Category**: validation
-
-**Tests**:
-
-- `string_tests`: 1 fail, 1 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass

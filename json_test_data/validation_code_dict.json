@@ -46,6 +46,7 @@
         "def-expand-invalid-bad-placeholder-value-or-units",
         "def-invalid-bad-placeholder-value",
         "def-invalid-bad-value-from-value-column",
+        "def-invalid-value-units-when-definition-has-units",
         "sidecar-braces-invalid-spot",
         "sidecar-braces-appear-as-value-rather-than-tag",
         "units-invalid-for-unit-class",
@@ -55,7 +56,6 @@
         "units-invalid-plural-not-listed",
         "units-invalid-compound-units",
         "units-invalid-any-units",
-        "units-invalid-def-value-units",
         "units-invalid-unit-before-value",
         "value-invalid-blank-missing-before-units",
         "value-invalid-multiple-blanks-before-units",
@@ -79,7 +79,6 @@
         "placeholder-invalid-not-whole-value",
         "sidecar-braces-invalid-spot",
         "sidecar-braces-appear-as-value-rather-than-tag",
-        "units-invalid-def-value-units",
         "units-invalid-unit-before-value",
         "value-invalid-#-substitution",
         "value-invalid-incompatible-value-class",
@@ -102,7 +101,8 @@
         "tag-extension-invalid-reserved-tag",
         "tag-extension-invalid-reserved-tag-placeholder",
         "tag-extension-invalid-no-letter",
-        "tag-extension-invalid-no-letter-8-2-0"
+        "tag-extension-invalid-no-letter-8-2-0",
+        "tag-extension-invalid-require-child"
     ],
     "PARENTHESES_MISMATCH": [
         "character-invalid-structural-in-text-value",
@@ -247,9 +247,9 @@
         "def-invalid-missing-placeholder",
         "def-invalid-bad-placeholder-value",
         "def-invalid-bad-value-from-value-column",
+        "def-invalid-value-units-when-definition-has-units",
         "sidecar-braces-invalid-spot",
         "tag-requires-child-missing",
-        "units-invalid-def-value-units",
         "value-invalid-#-substitution"
     ],
     "DEF_EXPAND_INVALID": [
@@ -265,6 +265,9 @@
         "tag-deprecated",
         "element-deprecated-unit",
         "element-deprecated-unit-standard-schema"
+    ],
+    "ONSETS_UNORDERED": [
+        "onsets-unordered-rows"
     ],
     "SCHEMA_LOAD_FAILED": [
         "different-standard-schemas-in-same-merge-group",
@@ -314,7 +317,13 @@
         "aux-unit-modifier-conflict",
         "aux-shared-unit-in-different-unit-class",
         "conflicting-libraries-in-separate-namespaces",
-        "same-library-two-versions-in-separate-namespaces"
+        "same-library-two-versions-in-separate-namespaces",
+        "extra-rows-identical-compatible",
+        "extra-rows-source-conflict",
+        "extra-rows-prefix-conflict",
+        "extra-rows-external-annotation-conflict",
+        "aux-unit-class-differs-only-in-case",
+        "aux-unit-class-differs-only-in-case-order-independent"
     ],
     "FILE_NOT_FOUND": [
         "nonexistent-schema-version-in-group"
@@ -386,6 +395,7 @@
     "TAG_REQUIRES_CHILD": [
         "tag-requires-child-missing",
         "tag-requires-child-reserved-value-in-8-2-0",
+        "tag-requires-child-no-placeholder",
         "temporal-tag-error-rules-apply-in-8-1-0"
     ]
 }

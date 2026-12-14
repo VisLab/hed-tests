@@ -52,7 +52,8 @@
     "SCHEMA_HEADER_INVALID": [
         "schema-header-malformed-attribute",
         "schema-header-unknown-attribute",
-        "schema-header-unmerged-value-variants"
+        "schema-header-unmerged-value-variants",
+        "schema-header-unmerged-in-standard-schema"
     ],
     "SCHEMA_HED_ID_INVALID": [
         "schema-hed-id-invalid-format",
@@ -84,7 +85,9 @@
         "library-invalid-reserved-in-unpartnered",
         "library-invalid-reserved-in-merged-library-node",
         "library-invalid-reserved-name",
-        "library-invalid-rooted-under-reserved"
+        "library-invalid-rooted-under-reserved",
+        "library-invalid-unmerged-without-with-standard",
+        "library-invalid-extra-row-partner-key"
     ],
     "SCHEMA_LOAD_FAILED": [
         "library-invalid-duplicate-unit",
@@ -96,6 +99,9 @@
     ],
     "SCHEMA_MISSING_EXTRA": [
         "schema-missing-extra"
+    ],
+    "SCHEMA_PLACEHOLDER_INVALID": [
+        "schema-placeholder-invalid-sibling-or-child"
     ],
     "SCHEMA_RESERVED_INVALID": [
         "schema-reserved-invalid-missing-or-unmarked",

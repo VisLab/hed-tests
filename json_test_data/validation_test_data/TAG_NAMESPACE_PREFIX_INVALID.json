@@ -2,9 +2,9 @@
     {
         "error_code": "TAG_NAMESPACE_PREFIX_INVALID",
         "alt_codes": [],
-        "reason_letters": ["a"],
+        "reason_letters": ["a", "b"],
         "name": "tag-namespace_prefix-invalid-characters",
-        "description": "A tag prefix has invalid characters.",
+        "description": "A tag prefix has invalid characters or names no schema in the version specification.",
         "warning": false,
         "schema": ["8.5.0", "sc:testconflict_2.1.0"],
         "error_category": "syntax",
@@ -142,9 +142,9 @@
     {
         "error_code": "TAG_NAMESPACE_PREFIX_INVALID",
         "alt_codes": [],
-        "reason_letters": ["a"],
+        "reason_letters": ["b"],
         "name": "tag-namespace_prefix-with-colon-values",
-        "description": "A tag prefix has invalid characters.",
+        "description": "A tag has no namespace prefix although every schema in the version specification has one; a colon after the first slash belongs to the value, not to a prefix.",
         "warning": false,
         "schema": ["ts:8.5.0"],
         "error_category": "validation",
@@ -154,7 +154,7 @@
             "Confusion about when namespace prefixes are required",
             "Incorrect tag format for multi-schema contexts"
         ],
-        "explanation": "When using multiple schemas or library schemas, tags must be properly prefixed with their namespace to avoid ambiguity.",
+        "explanation": "Only the tags of schemas listed without a prefix may appear without one. Here the only schema is ts:8.5.0, so Creation-date/2009-04-09T12:04:14 belongs to no schema. A namespace prefix is recognised only before the first slash, so the colons in the date-time value are part of the value.",
         "correction_strategy": "Add appropriate namespace prefix to tags",
         "correction_examples": [
             {
@@ -184,7 +184,7 @@
             "Ensure all library tags have appropriate prefixes",
             "Verify namespace consistency across HED strings"
         ],
-        "specification_reference": "3.3. Library schemas and namespaces",
+        "specification_reference": "3.2.6. Tag namespace prefixes",
         "related_errors": ["TAG_INVALID", "SCHEMA_LIBRARY_INVALID"],
         "definitions": ["(ts:Definition/Acc/#, (ts:Acceleration/# m-per-s^2, ts:Red))", "(ts:Definition/MyColor, (ts:Label/Pie))"],
         "tests": {

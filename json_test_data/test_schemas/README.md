@@ -58,7 +58,12 @@ this folder by cache-convention file name.
   elements shared with testaux 1.0.0 (unit class, unit, unit modifier, value
   class, or schema attribute; 20.0.0 lists a testaux unit in another unit
   class); version 21.0.0 probes a `Shared-item` that differs from
-  testconflict's only in its `hedId`. One conflict per version, so each load
+  testconflict's only in its `hedId`; versions 22.0.0 through 25.0.0 probe
+  the rows of the extra sections of testaux 1.2.0 (22.0.0 has identical
+  copies of its Sources, Prefixes, and External annotations rows; 23.0.0,
+  24.0.0, and 25.0.0 each have one row with the same key and other
+  contents); version 26.0.0 writes testaux 1.0.0's unit class `auxUnits` as
+  `AuxUnits`, which is the same name. One conflict per version, so each load
   test isolates a single rule.
 - **testminimal** - a third library name with an unchanging vocabulary:
   unpartnered 1.0.0, 2.0.0 partnered with 8.4.0, and 2.1.0 partnered with
@@ -74,7 +79,12 @@ this folder by cache-convention file name.
   `auxMod` (`deprecatedFrom=1.0.0`) and adds the SI unit `auxsiunit` for
   `auxMod` to modify; it is used by the ELEMENT_DEPRECATED case
   `element-deprecated-unit`, because no released standard schema has a
-  deprecated unit or unit modifier that an annotation can use.
+  deprecated unit or unit modifier that an annotation can use. Version
+  1.2.0, also partnered with 8.5.0 (minor change), adds one row to each
+  extra section (the source `Testaux-source`, the prefix `tx:`, and the
+  external annotation `tx:` `auxThing`), because no other test schema has
+  such rows; the SCHEMA_LOAD_FAILED cases `extra-rows-*` pair it with
+  testclash 22.0.0 through 25.0.0.
 - **testinherit** - the inherited-attributes library. Version 1.0.0,
   partnered with 8.5.0, has under its scaffold tag `Inherit-item` the
   tag `Uniq-thing` (`unique`) with child `Uniq-child` and the sibling
@@ -85,7 +95,13 @@ this folder by cache-convention file name.
   `tag-group-error-inherited-not-top-level` and
   `tag-group-error-multiple-top-level-tags-inherited`, because no
   released schema has a `unique` or `topLevelTagGroup` tag with a child
-  other than a placeholder.
+  other than a placeholder. Version 1.1.0 (minor change) adds
+  `Need-child` (`requireChild`, `extensionAllowed`) with child
+  `Need-child-one` and `Need-closed` (`requireChild` only) with child
+  `Need-closed-one`, for the TAG_REQUIRES_CHILD case
+  `tag-requires-child-no-placeholder` and the TAG_EXTENSION_INVALID case
+  `tag-extension-invalid-require-child`, because no released standard
+  schema has `requireChild` on a tag without a `#` child.
 
 Each version's prologue states its role and the semver level of its change
 from the predecessor.

@@ -887,6 +887,61 @@
                         "'''Prefixes'''",
                         "'''External annotations'''",
                         "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-with-unknown''' {ExtensionAllowed}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-with-unknown'''",
+                        "* # {TakesValue}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one''' {MyAttribute}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* myAttribute {TagDomain, BoolRange}",
+                        "'''Properties'''",
+                        "* tagDomain",
+                        "* boolRange",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
                     ]
                 ]
             }
@@ -1189,7 +1244,7 @@
     {
         "error_code": "SCHEMA_ATTRIBUTE_INVALID",
         "reason_letters": [
-            "b"
+            "c"
         ],
         "name": "attribute-on-nonplaceholder-invalid",
         "warning": false,
@@ -2362,6 +2417,24 @@
                         "'''Prefixes'''",
                         "'''External annotations'''",
                         "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-with-unknown'''",
+                        "* # {unitClass=TimeUnits, valueClass=numericClass}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
                     ]
                 ]
             }
@@ -2653,6 +2726,24 @@
                         "'''Prefixes'''",
                         "'''External annotations'''",
                         "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-with-unknown'''",
+                        "* # {valueClass=TextClass}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
                     ]
                 ]
             }
@@ -2812,6 +2903,106 @@
                         "* tagDomain",
                         "* boolRange",
                         "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"8.5.0\"",
+                        "'''Prologue'''",
+                        "This is the \"standard\" schema.",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "'''Property'''",
+                        "* Data-property",
+                        "** Data-marker",
+                        "*** Temporal-marker",
+                        "**** Inset {reserved, topLevelTagGroup}",
+                        "**** Offset {reserved, topLevelTagGroup}",
+                        "**** Onset {reserved, topLevelTagGroup}",
+                        "** Data-value",
+                        "*** Spatiotemporal-value",
+                        "**** Temporal-value",
+                        "***** Delay {reserved, topLevelTagGroup}",
+                        "***** Duration {reserved, topLevelTagGroup}",
+                        "* Organizational-property",
+                        "** Collection {reserved}",
+                        "** Condition-variable {reserved}",
+                        "** Control-variable {reserved}",
+                        "** Def {reserved}",
+                        "** Def-expand {reserved}",
+                        "** Definition {reserved, topLevelTagGroup}",
+                        "** Event-context {reserved, topLevelTagGroup}",
+                        "** Event-stream {reserved}",
+                        "** Experimental-intertrial {reserved}",
+                        "** Experimental-trial {reserved}",
+                        "** Indicator-variable {reserved}",
+                        "** Recording {reserved}",
+                        "** Task {reserved}",
+                        "** Time-block {reserved}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* reserved {tagDomain, boolRange}",
+                        "* topLevelTagGroup {tagDomain, boolRange}",
+                        "'''Properties'''",
+                        "* tagDomain",
+                        "* boolRange",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"8.5.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "'''Property'''",
+                        "* Data-property",
+                        "** Data-marker",
+                        "*** Temporal-marker",
+                        "**** Inset {reserved, topLevelTagGroup}",
+                        "**** Offset {reserved, topLevelTagGroup}",
+                        "**** Onset {reserved, topLevelTagGroup}",
+                        "** Data-value",
+                        "*** Spatiotemporal-value",
+                        "**** Temporal-value",
+                        "***** Delay {reserved, topLevelTagGroup}",
+                        "***** Duration {reserved, topLevelTagGroup}",
+                        "* Organizational-property",
+                        "** Collection {reserved}",
+                        "** Condition-variable {reserved}",
+                        "** Control-variable {reserved}",
+                        "** Def {reserved}",
+                        "** Def-expand {reserved}",
+                        "** Definition {reserved, topLevelTagGroup}",
+                        "** Event-context {reserved, topLevelTagGroup}",
+                        "** Event-stream {reserved}",
+                        "** Experimental-intertrial {reserved}",
+                        "** Experimental-trial {reserved}",
+                        "** Indicator-variable {reserved}",
+                        "** Recording {reserved}",
+                        "** Task {reserved}",
+                        "** Time-block {reserved}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* reserved {tagDomain, boolRange}",
+                        "* topLevelTagGroup {tagDomain, boolRange}",
+                        "'''Properties'''",
+                        "* tagDomain",
+                        "* boolRange",
+                        "'''Epilogue'''",
+                        "See the \"license\" file.",
                         "'''Sources'''",
                         "'''Prefixes'''",
                         "'''External annotations'''",
@@ -3967,6 +4158,56 @@
                         "'''Prefixes'''",
                         "'''External annotations'''",
                         "!# end hed"
+                    ],
+                    [
+                        "HED version=\"8.5.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "'''Property'''",
+                        "* Data-property",
+                        "** Data-marker",
+                        "*** Temporal-marker",
+                        "**** Inset {reserved, topLevelTagGroup}",
+                        "**** Offset {reserved, topLevelTagGroup}",
+                        "**** Onset {reserved, topLevelTagGroup}",
+                        "** Data-value",
+                        "*** Spatiotemporal-value",
+                        "**** Temporal-value",
+                        "***** Delay {reserved, topLevelTagGroup}",
+                        "***** Duration {reserved, topLevelTagGroup}",
+                        "* Organizational-property",
+                        "** Collection {reserved}",
+                        "** Condition-variable {reserved}",
+                        "** Control-variable {reserved}",
+                        "** Def {reserved}",
+                        "** Def-expand {reserved}",
+                        "** Definition {reserved, topLevelTagGroup}",
+                        "** Event-context {reserved, topLevelTagGroup}",
+                        "** Event-stream {reserved}",
+                        "** Experimental-intertrial {reserved}",
+                        "** Experimental-trial {reserved}",
+                        "** Indicator-variable {reserved}",
+                        "** Recording {reserved}",
+                        "** Task {reserved}",
+                        "** Time-block {reserved}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* unitClassNew [Description with a \"quoted\" word]",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* reserved {tagDomain, boolRange}",
+                        "* topLevelTagGroup {tagDomain, boolRange}",
+                        "'''Properties'''",
+                        "* tagDomain",
+                        "* boolRange",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
                     ]
                 ],
                 "passes": [
@@ -4194,6 +4435,24 @@
                         "'''Prefixes'''",
                         "'''External annotations'''",
                         "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.1.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag''' {deprecatedFrom=1.0.0}",
+                        "* # {takesValue}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
                     ]
                 ],
                 "passes": [
@@ -4203,6 +4462,24 @@
                         "!# start schema",
                         "'''BaseTag''' {deprecatedFrom=1.0.0}",
                         "* Extension {deprecatedFrom=1.0.0}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.1.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag''' {deprecatedFrom=1.0.0}",
+                        "* # {takesValue, deprecatedFrom=1.0.0}",
                         "!# end schema",
                         "'''Unit classes'''",
                         "'''Unit modifiers'''",
@@ -4938,6 +5215,120 @@
                         "* unitProperty <nowiki></nowiki>",
                         "'''Epilogue'''",
                         "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* unitClass1",
+                        "* unitClass1",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "* valueClass1",
+                        "* valueClass1",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* testUnits",
+                        "* TestUnits",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "* testClass",
+                        "* TestClass",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* myAttribute",
+                        "* MyAttribute",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "* myProperty",
+                        "* MyProperty",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
                     ]
                 ],
                 "passes": [
@@ -4949,6 +5340,25 @@
                         "!# end schema",
                         "'''Unit classes'''",
                         "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "* m",
+                        "* M",
                         "'''Value classes'''",
                         "'''Schema attributes'''",
                         "'''Properties'''",
@@ -5499,6 +5909,121 @@
                         "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"false\"",
                         "'''Prologue'''",
                         "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_HEADER_INVALID",
+        "reason_letters": [
+            "c"
+        ],
+        "name": "schema-header-unmerged-in-standard-schema",
+        "warning": false,
+        "description": "A standard schema header (one without the library attribute) has unmerged with the value true.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "A schema writer that adds unmerged to every header it writes",
+            "Copying the header of an unmerged partnered library schema into a standard schema"
+        ],
+        "explanation": "Only a partnered library schema has an unmerged form, so the unmerged attribute has no meaning in a standard schema header. The value is case-insensitive, so True, true and TRUE are all true. A standard schema header with unmerged false, or without unmerged, is valid. A library schema header with unmerged true and no withStandard is SCHEMA_LIBRARY_INVALID o instead.",
+        "correction_strategy": "Remove unmerged from the header of a standard schema",
+        "correction_examples": [
+            {
+                "wrong": "HED version=\"8.2.0\" unmerged=\"True\"",
+                "correct": "HED version=\"8.2.0\"",
+                "explanation": "A standard schema has no unmerged form"
+            }
+        ],
+        "correction_patterns": [
+            "No unmerged in a standard schema header"
+        ],
+        "fix_instructions": [
+            "1. Remove the unmerged attribute from the header of a standard schema"
+        ],
+        "validation_hints": [
+            "The check depends on the header alone",
+            "unmerged false is valid in any header"
+        ],
+        "specification_reference": "3.1.4.1. The header",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" unmerged=\"TRUE\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" unmerged=\"false\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
                         "!# end schema",
                         "'''Unit classes'''",
                         "'''Unit modifiers'''",
@@ -8141,6 +8666,243 @@
         }
     },
     {
+        "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "o"
+        ],
+        "name": "library-invalid-unmerged-without-with-standard",
+        "warning": false,
+        "description": "A library schema header has unmerged with the value true but no withStandard attribute.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Copying the header of an unmerged partnered library into an unpartnered schema",
+            "Removing withStandard from a header without removing unmerged"
+        ],
+        "explanation": "Only a partnered library schema has an unmerged form, so in a library schema header unmerged may be true only if the header also has withStandard. The same value in a standard schema header (one without library) is SCHEMA_HEADER_INVALID c. The value of unmerged is case-insensitive: True and true are both true, and False and false are both false. A header with unmerged false is valid with or without withStandard.",
+        "correction_strategy": "Remove unmerged from the header, or add the withStandard attribute naming the standard schema partner",
+        "correction_examples": [
+            {
+                "wrong": "HED version=\"1.0.0\" library=\"score\" unmerged=\"true\"",
+                "correct": "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"true\"",
+                "explanation": "The library is partnered with 8.5.0, so it has an unmerged form"
+            }
+        ],
+        "correction_patterns": [
+            "unmerged true only with withStandard"
+        ],
+        "fix_instructions": [
+            "1. Decide whether the schema is a partnered library schema",
+            "2. If it is, add withStandard; if not, remove unmerged"
+        ],
+        "validation_hints": [
+            "The check depends on the header alone",
+            "unmerged false needs no withStandard"
+        ],
+        "specification_reference": "3.1.4.1. The header",
+        "related_errors": [
+            "SCHEMA_HEADER_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" unmerged=\"true\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" unmerged=\"false\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" unmerged=\"False\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "h"
+        ],
+        "name": "library-invalid-extra-row-partner-key",
+        "warning": false,
+        "description": "An unmerged partnered library schema has a row of Sources, Prefixes or External annotations with the key of a row of its standard schema partner.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Copying rows of the standard schema into the extra sections of a library",
+            "Reusing a source name or prefix that the standard schema already defines"
+        ],
+        "explanation": "A row of an extra section is identified by its key: source in Sources, prefix in Prefixes, and prefix with id in External annotations. An unmerged partnered library schema must not repeat the key of a row of its standard schema partner, whether or not the other columns agree, since a tool combines the rows of both. Such a row does not stop the schema from loading: the loader keeps the row of the partner. The failing schemas repeat source=Original, prefix=dc: (with the same contents as in 8.5.0) and the External annotations key dc:, creator of 8.5.0.",
+        "correction_strategy": "Remove the row, which the partner already supplies, or give the library's row a key of its own",
+        "correction_examples": [
+            {
+                "wrong": "* <nowiki>source=Original,link=https://example.org,description=Another meaning.</nowiki>",
+                "correct": "* <nowiki>source=FoodDB,link=https://fooddb.example.org,description=A food database.</nowiki>",
+                "explanation": "Original is a source of the standard schema 8.5.0; the library defines a source of its own"
+            }
+        ],
+        "correction_patterns": [
+            "Rows of the partner are not repeated in an unmerged library",
+            "Library rows use keys of their own"
+        ],
+        "fix_instructions": [
+            "1. Compare the keys of the extra-section rows with those of the standard schema partner",
+            "2. Remove each row whose key the partner already has, or rename its key"
+        ],
+        "validation_hints": [
+            "The key alone decides: a row with the same contents as the partner row is still an error",
+            "Applies only to unmerged partnered library schemas"
+        ],
+        "specification_reference": "3.1.2.2. Merged vs unmerged",
+        "related_errors": [
+            "SCHEMA_ANNOTATION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "* <nowiki>source=Original,link=https://example.org,description=Another meaning.</nowiki>",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "* <nowiki>prefix=dc:,namespace=http://purl.org/dc/elements/1.1/#,description=The Dublin Core elements</nowiki>",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "* <nowiki>prefix=dc:,id=creator,iri=https://example.org/creator,description=Another meaning.</nowiki>",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "* <nowiki>source=FoodDB,link=https://fooddb.example.org,description=A food database.</nowiki>",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
         "error_code": "SCHEMA_MISSING_EXTRA",
         "reason_letters": [
             "a"
@@ -8761,6 +9523,161 @@
                         "'''External annotations'''",
                         "* <nowiki>prefix=foodonto:,id=has_botanical_name,iri=http://purl.obolibrary.org/obo/FOODON_00001234,description=The botanical or scientific name of a food item.</nowiki>",
                         "",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_PLACEHOLDER_INVALID",
+        "reason_letters": [
+            "a",
+            "b"
+        ],
+        "name": "schema-placeholder-invalid-sibling-or-child",
+        "warning": false,
+        "description": "A # placeholder has a sibling or a child of its own.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Adding a named child beside the # of a tag that takes a value",
+            "Indenting a tag under a # by mistake",
+            "Writing two # lines under one tag"
+        ],
+        "explanation": "A node that has a # child must not have any other child, and a # node has no children. The failing schemas give the # a sibling after it, a sibling before it, and a second # sibling (reason a), and a child (reason b). In an annotation, anything after a tag with a # child is a value, so this rule is what keeps such a tag unambiguous; it is checked only by schema validation.",
+        "correction_strategy": "Keep the # as the only child of its parent, and move other children to another tag",
+        "correction_examples": [
+            {
+                "wrong": "* Extension\n** # {takesValue}\n** Other-child",
+                "correct": "* Extension\n** # {takesValue}",
+                "explanation": "The # is the only child of Extension"
+            },
+            {
+                "wrong": "** # {takesValue}\n*** Child-of-placeholder",
+                "correct": "** # {takesValue}",
+                "explanation": "A # has no children"
+            }
+        ],
+        "correction_patterns": [
+            "# is an only child",
+            "# has no children"
+        ],
+        "fix_instructions": [
+            "1. Find each # node",
+            "2. Move its siblings and children elsewhere in the schema, or remove them"
+        ],
+        "validation_hints": [
+            "A second # beside the first is also a sibling"
+        ],
+        "specification_reference": "3.1.4.3. The schema section",
+        "related_errors": [
+            "SCHEMA_DUPLICATE_NODE",
+            "SCHEMA_RESERVED_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "** # {takesValue}",
+                        "** Other-child",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "** Other-child",
+                        "** # {takesValue}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "** # {takesValue}",
+                        "*** Child-of-placeholder",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "** # {takesValue}",
+                        "** # {takesValue}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "** # {takesValue}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ]
                 ]

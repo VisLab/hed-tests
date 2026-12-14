@@ -6914,6 +6914,160 @@
         }
     },
     {
+        "error_code": "DEF_INVALID",
+        "alt_codes": [
+            "UNITS_INVALID"
+        ],
+        "reason_letters": [
+            "c"
+        ],
+        "name": "def-invalid-value-units-when-definition-has-units",
+        "description": "A Def value carries a unit although the definition's placeholder is already followed by a unit.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "validation",
+        "common_causes": [
+            "Giving units in the Def value when the definition supplies them"
+        ],
+        "explanation": "The definition (Definition/Freq/#, (Frequency/# Hz)) gives the unit after its placeholder, so the value of Def/Freq is a number without a unit. Def/Freq/3 kHz and Def/Freq/3 Hz substitute to Frequency/3 kHz Hz and Frequency/3 Hz Hz, which have two units. A validator may report this as DEF_INVALID, because the Def value has a unit the definition does not allow, or as UNITS_INVALID, because the substituted tag is not valid.",
+        "correction_strategy": "Give only the number in the Def value",
+        "correction_examples": [
+            {
+                "wrong": "Def/Freq/3 kHz",
+                "correct": "Def/Freq/3",
+                "explanation": "The definition supplies Hz"
+            }
+        ],
+        "correction_patterns": [
+            "Substitute the Def value into the definition and check the result"
+        ],
+        "fix_instructions": [
+            "1. Find the definition's placeholder",
+            "2. If it has units, give the Def value without units"
+        ],
+        "validation_hints": [
+            "Check the substituted tag, not only the Def value"
+        ],
+        "specification_reference": "3.2.8.2. The Def and Def-expand tags",
+        "related_errors": [
+            "UNITS_INVALID"
+        ],
+        "definitions": [
+            "(Definition/Freq/#, (Frequency/# Hz))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Def/Freq/3 kHz",
+                    "Def/Freq/3 Hz"
+                ],
+                "passes": [
+                    "Def/Freq/3"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Def/Freq/3 kHz",
+                                "ball": "Green"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Def/Freq/3",
+                                "ball": "Green"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Def/Freq/3 kHz"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Def/Freq/3"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Def/Freq/3 kHz"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Def/Freq/3"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
         "error_code": "ELEMENT_DEPRECATED",
         "alt_codes": [],
         "reason_letters": [
@@ -7517,6 +7671,228 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "ONSETS_UNORDERED",
+        "alt_codes": [],
+        "reason_letters": [
+            "a"
+        ],
+        "name": "onsets-unordered-rows",
+        "description": "The rows of a timeline table are not in time order; rows whose onset is not a number are not considered.",
+        "warning": true,
+        "schema": "8.5.0",
+        "error_category": "validation",
+        "common_causes": [
+            "Rows written in the order they were logged rather than in time order",
+            "Rows from several sources appended without sorting",
+            "A row with a smaller onset inserted after the table was written"
+        ],
+        "explanation": "The time of a row is its onset value, and a negative number is a time like any other. A table in which a row is earlier than a row above it is valid, since Onset, Offset and Inset groups are matched by time, but the validator reports this warning once for the table. A row whose onset is not a number (n/a, an empty cell, or other text) has no time and takes no part in the order, so it neither causes the warning nor hides it. Rows with equal times are in order.",
+        "correction_strategy": "Sort the rows of the table by their onset values",
+        "correction_examples": [
+            {
+                "wrong": "Rows with onsets 2.0 then 1.0",
+                "correct": "Rows with onsets 1.0 then 2.0",
+                "explanation": "The rows are sorted by onset"
+            }
+        ],
+        "correction_patterns": [
+            "Sort the rows of a timeline table by onset before validating"
+        ],
+        "fix_instructions": [
+            "1. Find the first row whose onset is smaller than the onset of a row above it",
+            "2. Sort the rows by onset, keeping rows with equal onsets in their order"
+        ],
+        "validation_hints": [
+            "This is a warning, not an error",
+            "Rows whose onset is not a number are ignored when the order is checked",
+            "The warning is reported once for the table"
+        ],
+        "specification_reference": "3.2.10.4. Table-level processing",
+        "related_errors": [
+            "TEMPORAL_TAG_ERROR"
+        ],
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            3.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "n/a",
+                            0,
+                            "Green"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0.5,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Blue"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "n/a",
+                            0,
+                            "Green"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "",
+                            0,
+                            "Green"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "abc",
+                            0,
+                            "Green"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            0.5,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Blue"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },
@@ -11723,6 +12099,253 @@
                 "passes": [
                     "Object-four, alt:Object-four",
                     "Measure-tag/5, alt:Measure-tag/5"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "extra-rows-identical-compatible",
+        "description": "Rows of the Sources, Prefixes, and External annotations sections that two library schemas of a merge group share with the same key and the same contents are kept once.",
+        "warning": false,
+        "schema": [
+            "testaux_1.2.0",
+            "testclash_22.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "This combination loads. testaux_1.2.0 and testclash_22.0.0 both have the source Testaux-source, the prefix tx:, and the external annotation tx: auxThing, each with the same contents. A row is identified by its key (source in Sources, prefix in Prefixes, prefix and id in External annotations); rows with the same key and the same contents are kept once, and the inLibrary mark of a row is not compared.",
+        "common_causes": [
+            "Believing two library schemas of a merge group may not both list the same source, prefix, or external annotation",
+            "Believing the inLibrary mark of a row makes otherwise identical rows different"
+        ],
+        "correction_strategy": "No correction needed; identical rows of the extra sections are kept once.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testaux_1.2.0\", \"testclash_23.0.0\"]",
+                "correct": "[\"testaux_1.2.0\", \"testclash_22.0.0\"]",
+                "explanation": "testclash_22.0.0 lists Testaux-source with the same link as testaux, so the rows are identical and the schemas merge."
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.4.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID",
+            "SCHEMA_ANNOTATION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Aux-value/xyz, Clash-one",
+                    "Red"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": [
+            "e"
+        ],
+        "name": "extra-rows-source-conflict",
+        "description": "Two library schemas of a merge group have a Sources row with the same source but different contents.",
+        "warning": false,
+        "schema": [
+            "testaux_1.2.0",
+            "testclash_23.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Both libraries list the source Testaux-source, but testaux_1.2.0 gives it the link https://example.org/testaux and testclash_23.0.0 the link https://example.org/other. Rows with the same key and different contents conflict, so the load fails.",
+        "common_causes": [
+            "Updating a source's link or description in one library but not in another that lists the same source",
+            "Two libraries using the same source name for different references"
+        ],
+        "correction_strategy": "Make the shared row identical in every library, give one of the sources another name, or load the libraries in separate namespaces.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testaux_1.2.0\", \"testclash_23.0.0\"]",
+                "correct": "[\"testaux_1.2.0\", \"cl:testclash_23.0.0\"]",
+                "explanation": "In separate namespaces the two rows never meet, so no comparison applies."
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.4.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID",
+            "SCHEMA_ANNOTATION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red",
+                    "Blue"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": [
+            "e"
+        ],
+        "name": "extra-rows-prefix-conflict",
+        "description": "Two library schemas of a merge group have a Prefixes row with the same prefix but different contents.",
+        "warning": false,
+        "schema": [
+            "testaux_1.2.0",
+            "testclash_24.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Both libraries list the prefix tx:, but testaux_1.2.0 maps it to the namespace https://example.org/testaux/# and testclash_24.0.0 to https://example.org/other/#. Rows with the same key and different contents conflict, so the load fails.",
+        "common_causes": [
+            "Two libraries using the same prefix for different namespaces",
+            "Changing a prefix's namespace in one library but not in another that lists it"
+        ],
+        "correction_strategy": "Make the shared row identical in every library, use another prefix in one library, or load the libraries in separate namespaces.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testaux_1.2.0\", \"testclash_24.0.0\"]",
+                "correct": "[\"testaux_1.2.0\", \"cl:testclash_24.0.0\"]",
+                "explanation": "In separate namespaces the two rows never meet, so no comparison applies."
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.4.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID",
+            "SCHEMA_ANNOTATION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red",
+                    "Blue"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": [
+            "e"
+        ],
+        "name": "extra-rows-external-annotation-conflict",
+        "description": "Two library schemas of a merge group have an External annotations row with the same prefix and id but different contents.",
+        "warning": false,
+        "schema": [
+            "testaux_1.2.0",
+            "testclash_25.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Both libraries list the external annotation tx: auxThing with identical Prefixes rows for tx:, but testaux_1.2.0 gives it the IRI https://example.org/testaux/auxThing and testclash_25.0.0 the IRI https://example.org/other/auxThing. The key of an External annotations row is its prefix together with its id; rows with the same key and different contents conflict, so the load fails.",
+        "common_causes": [
+            "Correcting an external annotation's IRI in one library but not in another that lists it",
+            "Assuming that only the prefix of an external annotation must agree across libraries"
+        ],
+        "correction_strategy": "Make the shared row identical in every library, or load the libraries in separate namespaces.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testaux_1.2.0\", \"testclash_25.0.0\"]",
+                "correct": "[\"testaux_1.2.0\", \"cl:testclash_25.0.0\"]",
+                "explanation": "In separate namespaces the two rows never meet, so no comparison applies."
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.4.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID",
+            "SCHEMA_ANNOTATION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red",
+                    "Blue"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "aux-unit-class-differs-only-in-case",
+        "description": "A unit class that two library schemas of a merge group write with different capitalization is one element, and the group loads.",
+        "warning": false,
+        "schema": [
+            "testaux_1.0.0",
+            "testclash_26.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Unit class names are case-insensitive (3.1.5), so testaux_1.0.0's auxUnits and testclash_26.0.0's AuxUnits are the same unit class, with the same units auxunit and bigauxunit and the same attributes and description. A difference only in capitalization is not a conflict, and the units are in the same unit class in both libraries. The merged result uses the spelling of the first schema in the version specification that declares the unit class.",
+        "common_causes": [
+            "Believing a shared element must be spelled with the same capitalization in every library",
+            "Comparing unit class names with their case when checking that a shared unit is in the same unit class"
+        ],
+        "correction_strategy": "No correction needed; names that differ only in capitalization name one element.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"testaux_1.0.0\", \"testclash_26.0.0\"] because auxunit is in auxUnits and in AuxUnits",
+                "correct": "Load the group; auxUnits and AuxUnits are one unit class",
+                "explanation": "Unit class names are compared without regard to case"
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.5. Naming conventions",
+        "related_errors": [
+            "SCHEMA_DUPLICATE_NODE"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Aux-measure/3 bigauxunit, Clash-one",
+                    "Aux-measure/2 auxunit"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "aux-unit-class-differs-only-in-case-order-independent",
+        "description": "A unit class that two library schemas of a merge group write with different capitalization is one element, and the group loads. The order of the schemas does not matter.",
+        "warning": false,
+        "schema": [
+            "testclash_26.0.0",
+            "testaux_1.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Unit class names are case-insensitive (3.1.5), so testaux_1.0.0's auxUnits and testclash_26.0.0's AuxUnits are the same unit class, with the same units auxunit and bigauxunit and the same attributes and description. A difference only in capitalization is not a conflict, and the units are in the same unit class in both libraries. The merged result uses the spelling of the first schema in the version specification that declares the unit class.",
+        "common_causes": [
+            "Believing a shared element must be spelled with the same capitalization in every library",
+            "Comparing unit class names with their case when checking that a shared unit is in the same unit class"
+        ],
+        "correction_strategy": "No correction needed; names that differ only in capitalization name one element.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"testaux_1.0.0\", \"testclash_26.0.0\"] because auxunit is in auxUnits and in AuxUnits",
+                "correct": "Load the group; auxUnits and AuxUnits are one unit class",
+                "explanation": "Unit class names are compared without regard to case"
+            }
+        ],
+        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.5. Naming conventions",
+        "related_errors": [
+            "SCHEMA_DUPLICATE_NODE"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Aux-measure/3 bigauxunit, Clash-one",
+                    "Aux-measure/2 auxunit"
                 ]
             }
         }
@@ -17159,6 +17782,28 @@
                             0,
                             "(Def/MyColor, Onset)"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            0.5,
+                            0,
+                            "Blue"
+                        ]
                     ]
                 ],
                 "passes": [
@@ -17182,6 +17827,23 @@
                             4.5,
                             0,
                             "(Blue, (Red, Green))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            0.5,
+                            0,
+                            "Red"
                         ]
                     ]
                 ]
@@ -17522,7 +18184,7 @@
             "a"
         ],
         "name": "tag-expression-repeated-na-onset-row",
-        "description": "A tag is repeated in the assembled annotation of a row whose onset is n/a.",
+        "description": "A tag is repeated in the assembled annotation of a row whose onset is not a number (n/a, an empty cell, or other text).",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "semantic",
@@ -17530,7 +18192,7 @@
             "Repeating in the HED column a tag that the row's sidecar annotation already supplies",
             "Assuming that rows without an onset are not validated"
         ],
-        "explanation": "A row whose onset is n/a is not merged with any other row, but its assembled annotation (the HED column joined with the annotations of its sidecar-annotated columns) is still validated like any other row's. A tag that appears both in the HED column and in the sidecar annotation of the same row is repeated at the top level, wherever the row sits in the file.",
+        "explanation": "A row whose onset is not a number is never merged with any other row, even another row without a time, but its assembled annotation (the HED column joined with the annotations of its sidecar-annotated columns) is still validated like any other row's. A tag that appears both in the HED column and in the sidecar annotation of the same row is repeated at the top level, wherever the row sits in the file.",
         "correction_strategy": "Remove the tag from the HED column or from the sidecar annotation",
         "correction_examples": [
             {
@@ -17685,6 +18347,66 @@
                                 "Sensory-event, Yellow"
                             ]
                         ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "show": "Sensory-event, Visual-presentation",
+                                    "press": "Agent-action"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                "",
+                                0,
+                                "show",
+                                "Sensory-event, Yellow"
+                            ],
+                            [
+                                1.5,
+                                0,
+                                "show",
+                                "Red"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "show": "Sensory-event, Visual-presentation",
+                                    "press": "Agent-action"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                "abc",
+                                0,
+                                "show",
+                                "Sensory-event, Yellow"
+                            ],
+                            [
+                                1.5,
+                                0,
+                                "show",
+                                "Red"
+                            ]
+                        ]
                     }
                 ],
                 "passes": [
@@ -17832,6 +18554,114 @@
                             ],
                             [
                                 "n/a",
+                                0,
+                                "show",
+                                "Red"
+                            ],
+                            [
+                                "n/a",
+                                0,
+                                "show",
+                                "Red"
+                            ],
+                            [
+                                1.5,
+                                0,
+                                "press",
+                                "Blue"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "show": "Sensory-event, Visual-presentation",
+                                    "press": "Agent-action"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                "",
+                                0,
+                                "show",
+                                "Red"
+                            ],
+                            [
+                                "",
+                                0,
+                                "show",
+                                "Red"
+                            ],
+                            [
+                                1.5,
+                                0,
+                                "press",
+                                "Blue"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "show": "Sensory-event, Visual-presentation",
+                                    "press": "Agent-action"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                "abc",
+                                0,
+                                "show",
+                                "Red"
+                            ],
+                            [
+                                "abc",
+                                0,
+                                "show",
+                                "Red"
+                            ],
+                            [
+                                1.5,
+                                0,
+                                "press",
+                                "Blue"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "show": "Sensory-event, Visual-presentation",
+                                    "press": "Agent-action"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                "",
                                 0,
                                 "show",
                                 "Red"
@@ -20668,6 +21498,171 @@
             "combo_tests": {
                 "fails": [],
                 "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "TAG_EXTENSION_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "c"
+        ],
+        "name": "tag-extension-invalid-require-child",
+        "description": "A tag whose schema node has the requireChild attribute but not extensionAllowed is extended (Appendix B TAG_EXTENSION_INVALID c). In the test library testinherit 1.1.0, Need-closed has requireChild, one child Need-closed-one, and no extensionAllowed on it or its ancestors, so Need-closed/My-extension is not allowed. The extension is the defect; the tag does not end at the requireChild node.",
+        "warning": false,
+        "schema": [
+            "testinherit_1.1.0"
+        ],
+        "error_category": "semantic",
+        "common_causes": [
+            "Extending a tag to satisfy its requireChild attribute when the tag does not allow extension",
+            "Assuming that requireChild implies that extension is allowed"
+        ],
+        "explanation": "The requireChild attribute says the tag cannot end at its node; it does not allow an extension. Only a tag that has extensionAllowed, or inherits it from an ancestor, may be extended. Need-closed has neither, so the only way to satisfy its requireChild attribute is to use its child Need-closed-one.",
+        "correction_strategy": "Use a descendant that is in the schema instead of an extension",
+        "correction_examples": [
+            {
+                "wrong": "Need-closed/My-extension",
+                "correct": "Need-closed-one",
+                "explanation": "The child in the schema satisfies requireChild without an extension"
+            }
+        ],
+        "specification_reference": "3.2.5. Tag extensions; Appendix A extensionAllowed; Appendix A requireChild; Appendix B TAG_EXTENSION_INVALID",
+        "related_errors": [
+            "TAG_REQUIRES_CHILD",
+            "TAG_EXTENDED"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Need-closed/My-extension",
+                    "(Need-closed/My-extension, Red)",
+                    "Need-closed-one/My-extension"
+                ],
+                "passes": [
+                    "Need-closed-one",
+                    "Need-closed/Need-closed-one",
+                    "Need-child/My-extension"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Need-closed/My-extension",
+                                "ball": "Red"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Need-closed-one",
+                                "ball": "Red"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Need-closed/My-extension, Red"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Need-closed-one, Red"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Need-closed/My-extension",
+                                    "ball": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Blue"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "Green"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Need-closed-one",
+                                    "ball": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Blue"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "Need-child/My-extension"
+                            ]
+                        ]
+                    }
+                ]
             }
         }
     },
@@ -23566,10 +24561,11 @@
         "error_code": "TAG_NAMESPACE_PREFIX_INVALID",
         "alt_codes": [],
         "reason_letters": [
-            "a"
+            "a",
+            "b"
         ],
         "name": "tag-namespace_prefix-invalid-characters",
-        "description": "A tag prefix has invalid characters.",
+        "description": "A tag prefix has invalid characters or names no schema in the version specification.",
         "warning": false,
         "schema": [
             "8.5.0",
@@ -23761,10 +24757,10 @@
         "error_code": "TAG_NAMESPACE_PREFIX_INVALID",
         "alt_codes": [],
         "reason_letters": [
-            "a"
+            "b"
         ],
         "name": "tag-namespace_prefix-with-colon-values",
-        "description": "A tag prefix has invalid characters.",
+        "description": "A tag has no namespace prefix although every schema in the version specification has one; a colon after the first slash belongs to the value, not to a prefix.",
         "warning": false,
         "schema": [
             "ts:8.5.0"
@@ -23776,7 +24772,7 @@
             "Confusion about when namespace prefixes are required",
             "Incorrect tag format for multi-schema contexts"
         ],
-        "explanation": "When using multiple schemas or library schemas, tags must be properly prefixed with their namespace to avoid ambiguity.",
+        "explanation": "Only the tags of schemas listed without a prefix may appear without one. Here the only schema is ts:8.5.0, so Creation-date/2009-04-09T12:04:14 belongs to no schema. A namespace prefix is recognised only before the first slash, so the colons in the date-time value are part of the value.",
         "correction_strategy": "Add appropriate namespace prefix to tags",
         "correction_examples": [
             {
@@ -23806,7 +24802,7 @@
             "Ensure all library tags have appropriate prefixes",
             "Verify namespace consistency across HED strings"
         ],
-        "specification_reference": "3.3. Library schemas and namespaces",
+        "specification_reference": "3.2.6. Tag namespace prefixes",
         "related_errors": [
             "TAG_INVALID",
             "SCHEMA_LIBRARY_INVALID"
@@ -25027,6 +26023,185 @@
         }
     },
     {
+        "error_code": "TAG_REQUIRES_CHILD",
+        "alt_codes": [],
+        "reason_letters": [
+            "a"
+        ],
+        "name": "tag-requires-child-no-placeholder",
+        "description": "A tag whose schema node has the requireChild attribute and no # child is used by itself (Appendix B TAG_REQUIRES_CHILD a). In the test library testinherit 1.1.0, Need-child (requireChild, extensionAllowed) and Need-closed (requireChild) each have one child. A descendant satisfies the attribute, and so does an extension where extension is allowed: Need-child-one, Need-child/Need-child-one and Need-child/My-extension pass.",
+        "warning": false,
+        "schema": [
+            "testinherit_1.1.0"
+        ],
+        "error_category": "structure",
+        "common_causes": [
+            "Using a parent tag that only groups its children as if it were a complete description",
+            "Assuming that requireChild applies only to tags that take a value"
+        ],
+        "explanation": "The requireChild schema attribute means the tag cannot end at its node. A tag that takes a value satisfies it with the value; a tag without a # child satisfies it with one of its descendants or, where the tag allows extension, with an extension. Need-closed does not allow extension, so only its child Need-closed-one satisfies it; Need-closed/My-extension is TAG_EXTENSION_INVALID, not this error.",
+        "correction_strategy": "Replace the tag with one of its descendants, or extend it where extension is allowed",
+        "correction_examples": [
+            {
+                "wrong": "Need-child",
+                "correct": "Need-child-one",
+                "explanation": "A descendant of the requireChild tag satisfies the attribute"
+            },
+            {
+                "wrong": "Need-child",
+                "correct": "Need-child/My-extension",
+                "explanation": "Need-child allows extension, so an extension satisfies the attribute (TAG_EXTENDED warning only)"
+            }
+        ],
+        "specification_reference": "3.2.4. Tags that take values; Appendix A requireChild; Appendix B TAG_REQUIRES_CHILD",
+        "related_errors": [
+            "TAG_EXTENSION_INVALID",
+            "TAG_EXTENDED"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Need-child",
+                    "(Need-child, Red)",
+                    "Need-closed",
+                    "Inherit-item/Need-closed"
+                ],
+                "passes": [
+                    "Need-child-one",
+                    "Need-child/Need-child-one",
+                    "Inherit-item/Need-child/Need-child-one",
+                    "Need-child/My-extension",
+                    "Need-closed-one",
+                    "Need-closed/Need-closed-one"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Need-child, Red",
+                                "ball": "(Need-closed, Blue)"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Need-child/My-extension, Red",
+                                "ball": "(Need-closed-one, Blue)"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Need-child, Red"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Need-child-one, Red"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Need-child/My-extension"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Need-closed",
+                                    "ball": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Blue"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "Need-child-one"
+                            ]
+                        ]
+                    }
+                ],
+                "passes": [
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Need-child/My-extension",
+                                    "ball": "Red"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face",
+                                "Need-closed-one"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball",
+                                "Green"
+                            ]
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
         "error_code": "TEMPORAL_TAG_ERROR",
         "alt_codes": [
             "TAG_GROUP_ERROR"
@@ -26191,6 +27366,23 @@
                             0,
                             "(Def/MyColor, Offset)"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ],
+                        [
+                            0.5,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ]
                     ]
                 ],
                 "passes": [
@@ -26239,6 +27431,23 @@
                         ],
                         [
                             4.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            0.5,
                             0,
                             "(Def/MyColor, Offset)"
                         ]
@@ -28246,7 +29455,7 @@
             "o"
         ],
         "name": "na-in-onset column",
-        "description": "n/a is in the onset column.",
+        "description": "A row whose onset is not a number (n/a, an empty cell, or other text) uses a tag that needs a time.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "data_format",
@@ -28256,7 +29465,7 @@
             "Incorrect data formatting in temporal columns",
             "Confusion about required vs optional temporal data"
         ],
-        "explanation": "Onset columns should contain valid temporal values or be empty. Using 'n/a' in onset columns creates temporal sequence errors.",
+        "explanation": "A row whose onset is not a number has no time. Onset, Offset, Inset and Delay place the annotation on the timeline, so they cannot appear in such a row; Duration can, because it does not need the row's time.",
         "correction_strategy": "Replace n/a with valid onset time or leave empty",
         "correction_examples": [
             {
@@ -28305,8 +29514,112 @@
                 "passes": []
             },
             "event_tests": {
-                "fails": [],
-                "passes": []
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "",
+                            0,
+                            "(Delay/4.0, (Green))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "abc",
+                            0,
+                            "(Delay/4.0, (Green))"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "",
+                            0,
+                            "(Duration/5.0, (Red))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "",
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "abc",
+                            0,
+                            "(Duration/5.0, (Red))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "abc",
+                            0,
+                            "Blue"
+                        ]
+                    ]
+                ]
             },
             "combo_tests": {
                 "fails": [
@@ -28369,6 +29682,126 @@
                                 "Item"
                             ]
                         ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Acceleration/5",
+                                    "ball": "Black, White"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "face",
+                                "Def/MyColor, Red, Blue"
+                            ],
+                            [
+                                "",
+                                0,
+                                "ball",
+                                "(Onset, Def/MyColor, (Red))"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Orange",
+                                    "ball": "(Delay/4.0, (Green))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "face",
+                                "Def/MyColor, Red, Blue"
+                            ],
+                            [
+                                "",
+                                0,
+                                "ball",
+                                "Item"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Acceleration/5",
+                                    "ball": "Black, White"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "face",
+                                "Def/MyColor, Red, Blue"
+                            ],
+                            [
+                                "abc",
+                                0,
+                                "ball",
+                                "(Onset, Def/MyColor, (Red))"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Orange",
+                                    "ball": "(Delay/4.0, (Green))"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "face",
+                                "Def/MyColor, Red, Blue"
+                            ],
+                            [
+                                "abc",
+                                0,
+                                "ball",
+                                "Item"
+                            ]
+                        ]
                     }
                 ],
                 "passes": [
@@ -28426,6 +29859,66 @@
                             ],
                             [
                                 "n/a",
+                                0,
+                                "ball",
+                                "(Duration/5.0, (Red))"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Acceleration/5",
+                                    "ball": "(Black, White)"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "face",
+                                "Red, Blue"
+                            ],
+                            [
+                                "",
+                                0,
+                                "ball",
+                                "(Duration/5.0, (Red))"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Acceleration/5",
+                                    "ball": "(Black, White)"
+                                }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code",
+                                "HED"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "face",
+                                "Red, Blue"
+                            ],
+                            [
+                                "abc",
                                 0,
                                 "ball",
                                 "(Duration/5.0, (Red))"
@@ -33102,160 +34595,6 @@
             "combo_tests": {
                 "fails": [],
                 "passes": []
-            }
-        }
-    },
-    {
-        "error_code": "UNITS_INVALID",
-        "alt_codes": [
-            "VALUE_INVALID",
-            "DEF_INVALID"
-        ],
-        "reason_letters": [
-            "a"
-        ],
-        "name": "units-invalid-def-value-units",
-        "description": "A Def value carries units although the definition's placeholder already has them.",
-        "warning": false,
-        "schema": "8.5.0",
-        "error_category": "validation",
-        "common_causes": [
-            "Giving units in the Def value when the definition supplies them"
-        ],
-        "explanation": "The value of Def/Freq/3 kHz replaces the # in (Frequency/# Hz), giving Frequency/3 kHz Hz, which has two units. A validator may report this as VALUE_INVALID, as the substituted value is not valid, or as DEF_INVALID, as the Def value has units the definition does not allow.",
-        "correction_strategy": "Give only the number in the Def value",
-        "correction_examples": [
-            {
-                "wrong": "Def/Freq/3 kHz",
-                "correct": "Def/Freq/3",
-                "explanation": "The definition supplies Hz"
-            }
-        ],
-        "correction_patterns": [
-            "Substitute the Def value into the definition and check the result"
-        ],
-        "fix_instructions": [
-            "1. Find the definition's placeholder",
-            "2. If it has units, give the Def value without units"
-        ],
-        "validation_hints": [
-            "Check the substituted tag, not only the Def value"
-        ],
-        "specification_reference": "3.2.4. Tags that take values",
-        "related_errors": [
-            "VALUE_INVALID"
-        ],
-        "definitions": [
-            "(Definition/Freq/#, (Frequency/# Hz))"
-        ],
-        "tests": {
-            "string_tests": {
-                "fails": [
-                    "Def/Freq/3 kHz"
-                ],
-                "passes": [
-                    "Def/Freq/3"
-                ]
-            },
-            "sidecar_tests": {
-                "fails": [
-                    {
-                        "event_code": {
-                            "HED": {
-                                "face": "Def/Freq/3 kHz",
-                                "ball": "Green"
-                            }
-                        }
-                    }
-                ],
-                "passes": [
-                    {
-                        "event_code": {
-                            "HED": {
-                                "face": "Def/Freq/3",
-                                "ball": "Green"
-                            }
-                        }
-                    }
-                ]
-            },
-            "event_tests": {
-                "fails": [
-                    [
-                        [
-                            "onset",
-                            "duration",
-                            "HED"
-                        ],
-                        [
-                            4.5,
-                            0,
-                            "Def/Freq/3 kHz"
-                        ]
-                    ]
-                ],
-                "passes": [
-                    [
-                        [
-                            "onset",
-                            "duration",
-                            "HED"
-                        ],
-                        [
-                            4.5,
-                            0,
-                            "Def/Freq/3"
-                        ]
-                    ]
-                ]
-            },
-            "combo_tests": {
-                "fails": [
-                    {
-                        "sidecar": {
-                            "event_code": {
-                                "HED": {
-                                    "face": "Def/Freq/3 kHz"
-                                }
-                            }
-                        },
-                        "events": [
-                            [
-                                "onset",
-                                "duration",
-                                "event_code"
-                            ],
-                            [
-                                4.5,
-                                0,
-                                "face"
-                            ]
-                        ]
-                    }
-                ],
-                "passes": [
-                    {
-                        "sidecar": {
-                            "event_code": {
-                                "HED": {
-                                    "face": "Def/Freq/3"
-                                }
-                            }
-                        },
-                        "events": [
-                            [
-                                "onset",
-                                "duration",
-                                "event_code"
-                            ],
-                            [
-                                4.5,
-                                0,
-                                "face"
-                            ]
-                        ]
-                    }
-                ]
             }
         }
     },
