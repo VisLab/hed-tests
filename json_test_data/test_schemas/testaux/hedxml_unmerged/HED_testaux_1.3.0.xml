@@ -114,11 +114,6 @@
    <epilogue>Part of the hed-tests test schema set. See json_test_data/test_schemas/README.md for the loading convention.</epilogue>
    <schemaSources>
       <schemaSource>
-         <name>Original</name>
-         <link>https://example.org/testaux-original</link>
-         <description>A testaux row with the key of a partner row.</description>
-      </schemaSource>
-      <schemaSource>
          <name>Testaux-source</name>
          <link>https://example.org/testaux</link>
          <description>The source of the testaux test vocabulary.</description>
