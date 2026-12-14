@@ -87,7 +87,8 @@
         "library-invalid-reserved-name",
         "library-invalid-rooted-under-reserved",
         "library-invalid-unmerged-without-with-standard",
-        "library-invalid-extra-row-partner-key"
+        "library-invalid-extra-row-partner-key",
+        "library-invalid-merged-standard-respelled"
     ],
     "SCHEMA_LOAD_FAILED": [
         "library-invalid-duplicate-unit",

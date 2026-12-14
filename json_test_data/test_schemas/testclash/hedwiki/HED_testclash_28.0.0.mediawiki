@@ -1,0 +1,34 @@
+HED version="28.0.0" library="testclash" withStandard="8.5.0" unmerged="True"
+
+'''Prologue'''
+testclash 28.0.0 partners with standard schema 8.5.0. Change from 27.0.0: deletes the Attribute-item probe and adds the Sources row Original (major bump: tag deleted). Probe difference vs testaux 1.3.0: both repeat the key Original of a Sources row of the standard schema partner, each with another link. A library row with the key of a partner row is a compliance error of the library (Appendix B SCHEMA_LIBRARY_INVALID h), not a conflict between the libraries: the merged result keeps the row of the partner.
+
+!# start schema
+
+'''Clash-tag''' <nowiki>[The constant testclash scaffold tag.]</nowiki>
+* Clash-one <nowiki>[The first scaffold child of Clash-tag.]</nowiki>
+* Clash-two <nowiki>[The second scaffold child of Clash-tag.]</nowiki>
+
+!# end schema
+
+'''Unit classes'''
+
+'''Unit modifiers'''
+
+'''Value classes'''
+
+'''Schema attributes'''
+
+'''Properties'''
+
+'''Epilogue'''
+Part of the hed-tests test schema set. See json_test_data/test_schemas/README.md for the loading convention.
+
+'''Sources'''
+* <nowiki>source=Original,link=https://example.org/testclash-original,description=A testclash row with the key of a partner row.</nowiki>
+
+'''Prefixes'''
+
+'''External annotations'''
+
+!# end hed

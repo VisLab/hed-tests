@@ -1,5 +1,11 @@
 # Unreleased
 
+- SCHEMA_LIBRARY_INVALID, a merged partnered library whose copy of its standard schema partner writes a name with other capitalization (hed-specification 3.1.1.2, Appendix B SCHEMA_LIBRARY_INVALID p). New case library-invalid-merged-standard-respelled: a merged library whose copy writes the tag `Event` as `EVENT`, or the schema attribute `rooted` as `Rooted`, fails; the same schema with the partner's spelling passes.
+
+- SCHEMA_LOAD_FAILED, a tag-valued attribute naming the same tag with different capitalization in two libraries is compatible (hed-specification 3.1.1.4, 3.1.3). New test schema testclash 27.0.0 copies testconflict 2.0.0's `Attribute-item` with `suggestedTag=OBJECT-ONE`. New passing cases shared-tag-related-value-differs-only-in-case and shared-tag-related-value-differs-only-in-case-order-independent.
+
+- SCHEMA_LOAD_FAILED, two libraries that repeat the key of a row of their standard schema partner with different contents still load together; the row of the partner is kept (hed-specification 3.1.1.2, 3.1.1.4; Appendix B SCHEMA_LIBRARY_INVALID h). New test schemas testaux 1.3.0 and testclash 28.0.0 each have a Sources row `Original` with another link. New passing cases extra-rows-partner-key-in-two-libraries and extra-rows-partner-key-in-two-libraries-order-independent.
+
 - SCHEMA_HEADER_INVALID schema-header-unmerged-value-variants: the passing schema with `unmerged="false"` no longer has `withStandard="8.5.0"`. With `unmerged="false"` the file is a merged schema (hed-specification 3.1.2.2), and a merged partnered library holds the sections of its standard partner, so this schema, with empty sections, was a non-compliant merged library (Appendix B SCHEMA_LIBRARY_INVALID k). As an unpartnered library it is valid, and it still shows that `unmerged="false"` is accepted.
 
 - SCHEMA_LOAD_FAILED, a shared case-insensitive name written with different capitalization in two libraries of a merge group is one element and loads; the merged result keeps the spelling of the first schema listed (hed-specification 3.1.2.4, 3.1.5). New test schema testclash 26.0.0 writes testaux 1.0.0's unit class `auxUnits` as `AuxUnits`. New passing cases aux-unit-class-differs-only-in-case and aux-unit-class-differs-only-in-case-order-independent.

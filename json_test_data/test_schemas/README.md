@@ -63,7 +63,11 @@ this folder by cache-convention file name.
   copies of its Sources, Prefixes, and External annotations rows; 23.0.0,
   24.0.0, and 25.0.0 each have one row with the same key and other
   contents); version 26.0.0 writes testaux 1.0.0's unit class `auxUnits` as
-  `AuxUnits`, which is the same name. One conflict per version, so each load
+  `AuxUnits`, which is the same name; version 27.0.0 copies testconflict's
+  `Attribute-item` with its `suggestedTag` value written `OBJECT-ONE`, the
+  same tag as `Object-one`; version 28.0.0 has a Sources row `Original`,
+  the key of a row of the standard schema partner, which testaux 1.3.0
+  repeats with another link. One conflict per version, so each load
   test isolates a single rule.
 - **testminimal** - a third library name with an unchanging vocabulary:
   unpartnered 1.0.0, 2.0.0 partnered with 8.4.0, and 2.1.0 partnered with
@@ -84,7 +88,12 @@ this folder by cache-convention file name.
   extra section (the source `Testaux-source`, the prefix `tx:`, and the
   external annotation `tx:` `auxThing`), because no other test schema has
   such rows; the SCHEMA_LOAD_FAILED cases `extra-rows-*` pair it with
-  testclash 22.0.0 through 25.0.0.
+  testclash 22.0.0 through 25.0.0. Version 1.3.0, also partnered with
+  8.5.0 (minor change), adds the Sources row `Original` with another link:
+  its key is the key of a row of the standard schema partner, a compliance
+  error of the library (Appendix B SCHEMA_LIBRARY_INVALID h). The
+  SCHEMA_LOAD_FAILED cases `extra-rows-partner-key-*` pair it with
+  testclash 28.0.0, which repeats the same key with a third link.
 - **testinherit** - the inherited-attributes library. Version 1.0.0,
   partnered with 8.5.0, has under its scaffold tag `Inherit-item` the
   tag `Uniq-thing` (`unique`) with child `Uniq-child` and the sibling

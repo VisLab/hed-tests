@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 302 test cases in the HED test suite.
+Complete index of 307 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -21,8 +21,8 @@ Complete index of 302 test cases in the HED test suite.
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (4 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
-- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (25 tests)
-- [SCHEMA_LOAD_FAILED](#schema-load-failed) (54 tests)
+- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (26 tests)
+- [SCHEMA_LOAD_FAILED](#schema-load-failed) (58 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
@@ -1339,6 +1339,16 @@ Complete index of 302 test cases in the HED test suite.
 
 - `schema_tests`: 2 fail, 1 pass
 
+### library-invalid-merged-standard-respelled (correction guidance) (examples)
+
+**Description**: A merged partnered library schema writes the name of an element or schema attribute of its standard schema partner with other capitalization.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 2 fail, 1 pass
+
 ### library-invalid-properties-in-unmerged (correction guidance) (examples)
 
 **Description**: An unmerged partnered library schema has a non-empty Properties section.
@@ -1713,6 +1723,26 @@ Complete index of 302 test cases in the HED test suite.
 
 - `string_tests`: 0 fail, 2 pass
 
+### extra-rows-partner-key-in-two-libraries (correction guidance) (examples)
+
+**Description**: Two library schemas of a merge group that repeat the key of a row of their standard schema partner with different contents still load together.
+
+**Schema**: testaux_1.3.0, testclash_28.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### extra-rows-partner-key-in-two-libraries-order-independent (correction guidance) (examples)
+
+**Description**: Two library schemas of a merge group that repeat the key of a row of their standard schema partner with different contents still load together. The order of the schemas does not matter.
+
+**Schema**: testclash_28.0.0, testaux_1.3.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
 ### extra-rows-prefix-conflict (correction guidance) (examples)
 
 **Description**: Two library schemas of a merge group have a Prefixes row with the same prefix but different contents.
@@ -1928,6 +1958,26 @@ Complete index of 302 test cases in the HED test suite.
 **Description**: A shared element's children may be entirely disjoint between libraries.
 
 **Schema**: testconflict_2.0.0, testclash_10.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### shared-tag-related-value-differs-only-in-case (correction guidance) (examples)
+
+**Description**: A tag that two library schemas of a merge group share, whose tag-valued attribute names the same tag with different capitalization, is compatible, and the group loads.
+
+**Schema**: testconflict_2.0.0, testclash_27.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### shared-tag-related-value-differs-only-in-case-order-independent (correction guidance) (examples)
+
+**Description**: A tag that two library schemas of a merge group share, whose tag-valued attribute names the same tag with different capitalization, is compatible, and the group loads. The order of the schemas does not matter.
+
+**Schema**: testclash_27.0.0, testconflict_2.0.0 **Category**: schema
 
 **Tests**:
 

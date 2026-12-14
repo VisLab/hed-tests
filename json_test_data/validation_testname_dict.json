@@ -386,6 +386,18 @@
     "aux-unit-class-differs-only-in-case-order-independent": [
         "SCHEMA_LOAD_FAILED"
     ],
+    "shared-tag-related-value-differs-only-in-case": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "shared-tag-related-value-differs-only-in-case-order-independent": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "extra-rows-partner-key-in-two-libraries": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "extra-rows-partner-key-in-two-libraries-order-independent": [
+        "SCHEMA_LOAD_FAILED"
+    ],
     "sidecar-braces-contents-invalid": [
         "SIDECAR_BRACES_INVALID",
         "CHARACTER_INVALID"
