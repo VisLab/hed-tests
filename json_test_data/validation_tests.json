@@ -12351,6 +12351,162 @@
         }
     },
     {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "shared-tag-related-value-differs-only-in-case",
+        "description": "A tag that two library schemas of a merge group share, whose tag-valued attribute names the same tag with different capitalization, is compatible, and the group loads.",
+        "warning": false,
+        "schema": [
+            "testconflict_2.0.0",
+            "testclash_27.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Tag names are case-insensitive (3.1.3), including where a tag is named as the value of an attribute such as suggestedTag or relatedTag. testconflict_2.0.0 and testclash_27.0.0 both declare Attribute-item with the same description and the suggestedTag value Object-one, written OBJECT-ONE in testclash_27.0.0. A value that differs only in capitalization names the same tag, so the two declarations are compatible and the group loads. testclash_2.0.0, whose value is Clash-one, is the conflicting probe (element-conflict-attribute-value).",
+        "common_causes": [
+            "Comparing the values of a tag-valued attribute such as suggestedTag or relatedTag with their case",
+            "Believing a shared element must name its related tags with the same capitalization in every library"
+        ],
+        "correction_strategy": "No correction needed; tag names that differ only in capitalization name one tag.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"testconflict_2.0.0\", \"testclash_27.0.0\"] because suggestedTag is Object-one in one library and OBJECT-ONE in the other",
+                "correct": "Load the group; Object-one and OBJECT-ONE name one tag",
+                "explanation": "Tag names are compared without regard to case, also as attribute values"
+            }
+        ],
+        "specification_reference": "3.1.1.4. Partnered combinations; 3.1.3. Schema naming rules",
+        "related_errors": [
+            "SCHEMA_DUPLICATE_NODE"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Attribute-item, Clash-one",
+                    "Object-one"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "shared-tag-related-value-differs-only-in-case-order-independent",
+        "description": "A tag that two library schemas of a merge group share, whose tag-valued attribute names the same tag with different capitalization, is compatible, and the group loads. The order of the schemas does not matter.",
+        "warning": false,
+        "schema": [
+            "testclash_27.0.0",
+            "testconflict_2.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "Tag names are case-insensitive (3.1.3), including where a tag is named as the value of an attribute such as suggestedTag or relatedTag. testconflict_2.0.0 and testclash_27.0.0 both declare Attribute-item with the same description and the suggestedTag value Object-one, written OBJECT-ONE in testclash_27.0.0. A value that differs only in capitalization names the same tag, so the two declarations are compatible and the group loads. testclash_2.0.0, whose value is Clash-one, is the conflicting probe (element-conflict-attribute-value).",
+        "common_causes": [
+            "Comparing the values of a tag-valued attribute such as suggestedTag or relatedTag with their case",
+            "Believing a shared element must name its related tags with the same capitalization in every library"
+        ],
+        "correction_strategy": "No correction needed; tag names that differ only in capitalization name one tag.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"testconflict_2.0.0\", \"testclash_27.0.0\"] because suggestedTag is Object-one in one library and OBJECT-ONE in the other",
+                "correct": "Load the group; Object-one and OBJECT-ONE name one tag",
+                "explanation": "Tag names are compared without regard to case, also as attribute values"
+            }
+        ],
+        "specification_reference": "3.1.1.4. Partnered combinations; 3.1.3. Schema naming rules",
+        "related_errors": [
+            "SCHEMA_DUPLICATE_NODE"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Attribute-item, Clash-one",
+                    "Object-one"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "extra-rows-partner-key-in-two-libraries",
+        "description": "Two library schemas of a merge group that repeat the key of a row of their standard schema partner with different contents still load together.",
+        "warning": false,
+        "schema": [
+            "testaux_1.3.0",
+            "testclash_28.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "testaux_1.3.0 and testclash_28.0.0 each have a Sources row with the key Original, which is the key of a Sources row of their standard schema partner 8.5.0, and each gives it another link. A library row with the key of a partner row is a compliance error of that library (Appendix B SCHEMA_LIBRARY_INVALID h), reported when the library is validated; it is not a conflict between the libraries, because the loader keeps the row of the standard schema partner and the rows of the libraries are not compared. The group loads.",
+        "common_causes": [
+            "Comparing the library rows that repeat a key of the standard schema partner across the libraries of a merge group",
+            "Treating a compliance error of one library schema as a reason the merge group cannot load"
+        ],
+        "correction_strategy": "No correction needed for loading; remove each library's repeated row to make the library compliant.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"testaux_1.3.0\", \"testclash_28.0.0\"] because the Sources row Original has a different link in each library",
+                "correct": "Load the group; the merged result keeps the Original row of the standard schema partner",
+                "explanation": "A row with the key of a partner row is the partner's row; each library's repeat is reported by schema validation"
+            }
+        ],
+        "specification_reference": "3.1.1.2. Merged vs unmerged; 3.1.1.4. Partnered combinations; Appendix B SCHEMA_LIBRARY_INVALID",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Aux-value/xyz, Clash-one",
+                    "Red"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "extra-rows-partner-key-in-two-libraries-order-independent",
+        "description": "Two library schemas of a merge group that repeat the key of a row of their standard schema partner with different contents still load together. The order of the schemas does not matter.",
+        "warning": false,
+        "schema": [
+            "testclash_28.0.0",
+            "testaux_1.3.0"
+        ],
+        "error_category": "schema",
+        "explanation": "testaux_1.3.0 and testclash_28.0.0 each have a Sources row with the key Original, which is the key of a Sources row of their standard schema partner 8.5.0, and each gives it another link. A library row with the key of a partner row is a compliance error of that library (Appendix B SCHEMA_LIBRARY_INVALID h), reported when the library is validated; it is not a conflict between the libraries, because the loader keeps the row of the standard schema partner and the rows of the libraries are not compared. The group loads.",
+        "common_causes": [
+            "Comparing the library rows that repeat a key of the standard schema partner across the libraries of a merge group",
+            "Treating a compliance error of one library schema as a reason the merge group cannot load"
+        ],
+        "correction_strategy": "No correction needed for loading; remove each library's repeated row to make the library compliant.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"testaux_1.3.0\", \"testclash_28.0.0\"] because the Sources row Original has a different link in each library",
+                "correct": "Load the group; the merged result keeps the Original row of the standard schema partner",
+                "explanation": "A row with the key of a partner row is the partner's row; each library's repeat is reported by schema validation"
+            }
+        ],
+        "specification_reference": "3.1.1.2. Merged vs unmerged; 3.1.1.4. Partnered combinations; Appendix B SCHEMA_LIBRARY_INVALID",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Aux-value/xyz, Clash-one",
+                    "Red"
+                ]
+            }
+        }
+    },
+    {
         "error_code": "SIDECAR_BRACES_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID"
