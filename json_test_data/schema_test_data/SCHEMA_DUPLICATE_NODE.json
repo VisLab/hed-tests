@@ -72,6 +72,9 @@
             "'''Properties''' <nowiki></nowiki>",
             "* unitProperty <nowiki></nowiki>",
             "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
             "!# end hed"
           ],
           [
@@ -90,6 +93,9 @@
             "'''Properties''' <nowiki></nowiki>",
             "* unitProperty <nowiki></nowiki>",
             "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
             "!# end hed"
           ],
           [
@@ -109,6 +115,9 @@
             "'''Properties''' <nowiki></nowiki>",
             "* unitProperty <nowiki></nowiki>",
             "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
             "!# end hed"
           ],
           [
@@ -126,6 +135,9 @@
             "'''Properties''' <nowiki></nowiki>",
             "* unitProperty <nowiki></nowiki>",
             "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
             "!# end hed"
           ],
           [
@@ -143,6 +155,9 @@
             "* unitProperty <nowiki></nowiki>",
             "* unitProperty <nowiki></nowiki>",
             "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
             "!# end hed"
           ],
           [
@@ -162,6 +177,9 @@
             "'''Properties''' <nowiki></nowiki>",
             "* unitProperty <nowiki></nowiki>",
             "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
             "!# end hed"
           ],
           [
@@ -349,6 +367,9 @@
             "'''Properties''' <nowiki></nowiki>",
             "* unitProperty <nowiki></nowiki>",
             "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
             "!# end hed"
           ],
           [
@@ -579,6 +600,9 @@
             "* unitClassProperty",
             "* unitModifierProperty",
             "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
             "!# end hed"
           ]
         ],

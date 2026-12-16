@@ -68,6 +68,9 @@
                         "'''Schema attributes'''",
                         "'''Properties'''",
                         "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ],
                     [
@@ -81,6 +84,9 @@
                         "'''Schema attributes'''",
                         "'''Properties'''",
                         "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ],
                     [
@@ -94,6 +100,9 @@
                         "'''Schema attributes'''",
                         "'''Properties'''",
                         "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ],
                     [
@@ -107,6 +116,9 @@
                         "'''Schema attributes'''",
                         "'''Properties'''",
                         "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ],
                     [
@@ -120,6 +132,9 @@
                         "'''Schema attributes'''",
                         "'''Properties'''",
                         "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ],
                     [
@@ -133,6 +148,9 @@
                         "'''Schema attributes'''",
                         "'''Properties'''",
                         "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ],
                     [
@@ -146,6 +164,9 @@
                         "'''Value classes'''",
                         "'''Properties'''",
                         "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ],
                     [
@@ -159,6 +180,9 @@
                         "'''Value classes'''",
                         "'''Schema attributes'''",
                         "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ],
                     [
@@ -172,7 +196,10 @@
                         "'''Value classes'''",
                         "'''Schema attributes'''",
                         "'''Properties'''",
-                        "'''Epilogue'''"
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''"
                     ]
                 ],
                 "passes": [

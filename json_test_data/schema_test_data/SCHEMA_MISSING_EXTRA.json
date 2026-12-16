@@ -80,6 +80,8 @@
                         "'''Sources'''",
                         "* <nowiki>source=,link=https://fooddb.example.org,description=A botanical database.</nowiki>",
                         "",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ],
                     [
@@ -117,9 +119,11 @@
                         "'''Epilogue'''",
                         "A final section.",
                         "",
+                        "'''Sources'''",
                         "'''Prefixes'''",
                         "* <nowiki>prefix=foodonto:,namespace=,description=Food Ontology</nowiki>",
                         "",
+                        "'''External annotations'''",
                         "!# end hed"
                     ],
                     [
@@ -157,6 +161,8 @@
                         "'''Epilogue'''",
                         "A final section.",
                         "",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
                         "'''External annotations'''",
                         "* <nowiki>prefix=foodonto:,id=,iri=http://example.org/123,description=A name property.</nowiki>",
                         "",
