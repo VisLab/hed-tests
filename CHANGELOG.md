@@ -1,5 +1,7 @@
 # Unreleased
 
+- Schema cases: 43 failing inline schemas in 9 files of `json_test_data/schema_test_data/` now have the empty `'''Sources'''`, `'''Prefixes'''` and `'''External annotations'''` sections they lacked, so that each fails only for the reason its case is about (SCHEMA_SECTION_MISSING no longer fits them as well). In schema-section-missing each failing schema now lacks exactly one section. No expected result changes.
+
 - SCHEMA_LIBRARY_INVALID, a merged partnered library whose copy of its standard schema partner writes a name with other capitalization (hed-specification 3.1.1.2, Appendix B SCHEMA_LIBRARY_INVALID p). New case library-invalid-merged-standard-respelled: a merged library whose copy writes the tag `Event` as `EVENT`, or the schema attribute `rooted` as `Rooted`, fails; the same schema with the partner's spelling passes.
 
 - SCHEMA_LOAD_FAILED, a tag-valued attribute naming the same tag with different capitalization in two libraries is compatible (hed-specification 3.1.1.4, 3.1.3). New test schema testclash 27.0.0 copies testconflict 2.0.0's `Attribute-item` with `suggestedTag=OBJECT-ONE`. New passing cases shared-tag-related-value-differs-only-in-case and shared-tag-related-value-differs-only-in-case-order-independent.
