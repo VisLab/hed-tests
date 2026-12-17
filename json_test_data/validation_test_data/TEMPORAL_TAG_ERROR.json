@@ -3314,6 +3314,40 @@
                             0,
                             "(Delay/4.0, (Green))"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "0x10",
+                            0,
+                            "(Delay/4.0, (Green))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "Infinity",
+                            0,
+                            "(Delay/4.0, (Green))"
+                        ]
                     ]
                 ],
                 "passes": [

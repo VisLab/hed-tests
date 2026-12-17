@@ -611,7 +611,7 @@ Complete index of 319 test cases in the HED test suite.
 
 **Tests**:
 
-- `event_tests`: 3 fail, 5 pass
+- `event_tests`: 4 fail, 7 pass
 
 ## PARENTHESES_MISMATCH
 
@@ -3142,7 +3142,7 @@ Complete index of 319 test cases in the HED test suite.
 
 **Tests**:
 
-- `event_tests`: 2 fail, 4 pass
+- `event_tests`: 4 fail, 4 pass
 - `combo_tests`: 6 fail, 4 pass
 
 ### temporal-tag-error-delay-missing-group (correction guidance) (examples)

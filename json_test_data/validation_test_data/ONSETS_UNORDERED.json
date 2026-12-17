@@ -13,7 +13,7 @@
             "Rows from several sources appended without sorting",
             "A row with a smaller onset inserted after the table was written"
         ],
-        "explanation": "The time of a row is its onset value, and a negative number is a time like any other. A table in which a row is earlier than a row above it is valid, since Onset, Offset and Inset groups are matched by time, but the validator reports this warning once for the table. A row whose onset is not a number (n/a, an empty cell, or other text) has no time and takes no part in the order, so it neither causes the warning nor hides it. Rows with equal times are in order.",
+        "explanation": "The time of a row is its onset value, and a negative number is a time like any other. A table in which a row is earlier than a row above it is valid, since Onset, Offset and Inset groups are matched by time, but the validator reports this warning once for the table. A row whose onset is not a number (n/a, an empty cell, or other text such as 0x10 or Infinity) has no time and takes no part in the order, so it neither causes the warning nor hides it. Rows with equal times are in order.",
         "correction_strategy": "Sort the rows of the table by their onset values",
         "correction_examples": [
             {
@@ -64,6 +64,23 @@
                         ],
                         [
                             1.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            " 1.0 ",
                             0,
                             "Blue"
                         ]
@@ -166,6 +183,50 @@
                         ],
                         [
                             "abc",
+                            0,
+                            "Green"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "0x10",
+                            0,
+                            "Green"
+                        ],
+                        [
+                            2.0,
+                            0,
+                            "Blue"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            "Infinity",
                             0,
                             "Green"
                         ],
