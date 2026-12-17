@@ -1182,6 +1182,7 @@
         "alt_codes": [
             "VALUE_INVALID"
         ],
+        "reason_letters": ["d"],
         "name": "character-invalid-blank-in-name-value",
         "description": "A value of a nameClass placeholder, such as the value of Label, contains a blank. The name character set has no blank, so one blank or several are invalid. Blanks inside a value are judged by the value class, not by TAG_INVALID.",
         "warning": false,

@@ -1,0 +1,34 @@
+HED version="29.0.0" library="testclash" withStandard="8.5.0" unmerged="True"
+
+'''Prologue'''
+testclash 29.0.0 partners with standard schema 8.5.0. Change from 28.0.0: deletes the Sources row Original and adds the Sources row TESTAUX-SOURCE with another link (major bump: row deleted). Probe difference vs testaux 1.2.0: the source Testaux-source is written TESTAUX-SOURCE here, which is the same key, and has the link https://example.org/other here and https://example.org/testaux there, so the rows conflict.
+
+!# start schema
+
+'''Clash-tag''' <nowiki>[The constant testclash scaffold tag.]</nowiki>
+* Clash-one <nowiki>[The first scaffold child of Clash-tag.]</nowiki>
+* Clash-two <nowiki>[The second scaffold child of Clash-tag.]</nowiki>
+
+!# end schema
+
+'''Unit classes'''
+
+'''Unit modifiers'''
+
+'''Value classes'''
+
+'''Schema attributes'''
+
+'''Properties'''
+
+'''Epilogue'''
+Part of the hed-tests test schema set. See json_test_data/test_schemas/README.md for the loading convention.
+
+'''Sources'''
+* <nowiki>source=TESTAUX-SOURCE,link=https://example.org/other,description=The source of the testaux test vocabulary.</nowiki>
+
+'''Prefixes'''
+
+'''External annotations'''
+
+!# end hed

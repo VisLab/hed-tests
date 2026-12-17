@@ -47,7 +47,8 @@
     "SCHEMA_DUPLICATE_NODE": [
         "attribute-duplicate-node",
         "attribute-duplicate-node-unit",
-        "attribute-duplicate-node-derived-in-two-classes"
+        "attribute-duplicate-node-derived-in-two-classes",
+        "duplicate-node-extra-section-key"
     ],
     "SCHEMA_HEADER_INVALID": [
         "schema-header-malformed-attribute",

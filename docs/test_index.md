@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 307 test cases in the HED test suite.
+Complete index of 319 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -18,11 +18,11 @@ Complete index of 307 test cases in the HED test suite.
 - [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (11 tests)
 - [SCHEMA_CHARACTER_INVALID](#schema-character-invalid) (6 tests)
 - [SCHEMA_DEPRECATION_ERROR](#schema-deprecation-error) (7 tests)
-- [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (3 tests)
+- [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (4 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (4 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (26 tests)
-- [SCHEMA_LOAD_FAILED](#schema-load-failed) (58 tests)
+- [SCHEMA_LOAD_FAILED](#schema-load-failed) (69 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
@@ -775,7 +775,7 @@ Complete index of 307 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 9 fail, 8 pass
+- `schema_tests`: 9 fail, 11 pass
 
 ## SCHEMA_ATTRIBUTE_INVALID
 
@@ -1107,6 +1107,16 @@ Complete index of 307 test cases in the HED test suite.
 
 - `schema_tests`: 3 fail, 4 pass
 
+### duplicate-node-extra-section-key (correction guidance) (examples)
+
+**Description**: A key of a row of the Sources, Prefixes, or External annotations section appears more than once in its section of one schema file, compared without regard to case.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 9 fail, 2 pass
+
 ## SCHEMA_HEADER_INVALID
 
 **File**: `json_test_data/schema_test_data/SCHEMA_HEADER_INVALID.json`
@@ -1301,13 +1311,13 @@ Complete index of 307 test cases in the HED test suite.
 
 ### library-invalid-extra-row-partner-key (correction guidance) (examples)
 
-**Description**: An unmerged partnered library schema has a row of Sources, Prefixes or External annotations with the key of a row of its standard schema partner.
+**Description**: A partnered library schema has a row of Sources, Prefixes or External annotations with the key of a row of its standard schema partner.
 
 **Schema**: any **Category**: schema_development
 
 **Tests**:
 
-- `schema_tests`: 3 fail, 1 pass
+- `schema_tests`: 5 fail, 2 pass
 
 ### library-invalid-inlibrary-in-unmerged
 
@@ -1723,25 +1733,45 @@ Complete index of 307 test cases in the HED test suite.
 
 - `string_tests`: 0 fail, 2 pass
 
-### extra-rows-partner-key-in-two-libraries (correction guidance) (examples)
+### extra-rows-identical-keys-differ-in-case-compatible (correction guidance) (examples)
 
-**Description**: Two library schemas of a merge group that repeat the key of a row of their standard schema partner with different contents still load together.
+**Description**: Rows of the Sources, Prefixes, and External annotations sections whose keys differ only in case and whose contents are the same are one item, kept once.
+
+**Schema**: testaux_1.2.0, testclash_30.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### extra-rows-partner-key-other-contents-in-two-libraries (correction guidance) (examples)
+
+**Description**: Two library schemas that each repeat the key of a row of their standard schema partner with other contents do not load.
 
 **Schema**: testaux_1.3.0, testclash_28.0.0 **Category**: schema
 
 **Tests**:
 
-- `string_tests`: 0 fail, 2 pass
+- `string_tests`: 2 fail, 0 pass
 
-### extra-rows-partner-key-in-two-libraries-order-independent (correction guidance) (examples)
+### extra-rows-partner-key-other-contents-in-two-libraries-order-independent (correction guidance) (examples)
 
-**Description**: Two library schemas of a merge group that repeat the key of a row of their standard schema partner with different contents still load together. The order of the schemas does not matter.
+**Description**: Two library schemas that each repeat the key of a row of their standard schema partner with other contents do not load. The order of the schemas does not matter.
 
 **Schema**: testclash_28.0.0, testaux_1.3.0 **Category**: schema
 
 **Tests**:
 
-- `string_tests`: 0 fail, 2 pass
+- `string_tests`: 2 fail, 0 pass
+
+### extra-rows-partner-key-other-contents-library-alone (correction guidance) (examples)
+
+**Description**: A library schema that repeats the key of a row of its standard schema partner with other contents does not load, even alone.
+
+**Schema**: testaux_1.3.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
 
 ### extra-rows-prefix-conflict (correction guidance) (examples)
 
@@ -1758,6 +1788,16 @@ Complete index of 307 test cases in the HED test suite.
 **Description**: Two library schemas of a merge group have a Sources row with the same source but different contents.
 
 **Schema**: testaux_1.2.0, testclash_23.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
+### extra-rows-source-conflict-key-differs-in-case (correction guidance) (examples)
+
+**Description**: Two library schemas of a merge group have a Sources row whose source differs only in case, with different contents.
+
+**Schema**: testaux_1.2.0, testclash_29.0.0 **Category**: schema
 
 **Tests**:
 
@@ -1783,11 +1823,51 @@ Complete index of 307 test cases in the HED test suite.
 
 - `string_tests`: 2 fail, 0 pass
 
+### library-name-in-other-case-loads (correction guidance) (examples)
+
+**Description**: The library name in a version specification is case-insensitive: Testaux_1.0.0 specifies the schema testaux_1.0.0.
+
+**Schema**: Testaux_1.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
 ### merge-order-independent-loads (correction guidance) (examples)
 
 **Description**: Reordering the schemas of a loadable merge group does not change the result; schemas in a merge group can be combined in any order.
 
 **Schema**: testminimal_2.1.0, testclash_1.0.0, testconflict_2.1.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### merged-file-changed-partner-copy-loads-alone (correction guidance) (examples)
+
+**Description**: A merged library schema whose copy of a standard schema tag differs from its partner loads.
+
+**Schema**: testaux_1.4.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### merged-file-changed-partner-copy-loads-with-partner (correction guidance) (examples)
+
+**Description**: A merged library schema whose copy of a standard schema tag differs from its partner loads with the partner listed first.
+
+**Schema**: 8.5.0, testaux_1.4.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### merged-file-changed-partner-copy-loads-with-partner-after (correction guidance) (examples)
+
+**Description**: A merged library schema whose copy of a standard schema tag differs from its partner loads with the partner listed after it.
+
+**Schema**: testaux_1.4.0, 8.5.0 **Category**: schema
 
 **Tests**:
 
@@ -1873,6 +1953,26 @@ Complete index of 307 test cases in the HED test suite.
 
 - `string_tests`: 2 fail, 0 pass
 
+### released-libraries-repeat-partner-rows-early-schema (correction guidance) (examples)
+
+**Description**: Two released library schemas whose unmerged files repeat rows of their standard schema partner with the same contents load together. The case uses lang 1.1.0 and score 2.1.0, partnered with standard schema 8.4.0, because they are the released library schemas that repeat partner rows.
+
+**Schema**: lang_1.1.0, score_2.1.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
+### same-library-twice-in-group-differing-case (correction guidance) (examples)
+
+**Description**: A library schema listed twice in one namespace group, with its library name written in different case, is the same schema twice.
+
+**Schema**: testaux_1.0.0, TESTAUX_1.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
 ### same-library-two-incompatible-versions (correction guidance) (examples)
 
 **Description**: Two versions of the same library cannot appear in one merge group, even when they differ only by a patch-level change such as a revised element description.
@@ -1888,6 +1988,16 @@ Complete index of 307 test cases in the HED test suite.
 **Description**: Two different versions of the same library schema cannot appear in the same merge group.
 
 **Schema**: testconflict_2.0.0, testconflict_2.1.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
+### same-library-two-versions-in-group-differing-case (correction guidance) (examples)
+
+**Description**: A library schema listed twice in one namespace group, with its library name written in different case, is the same schema twice.
+
+**Schema**: testaux_1.0.0, Testaux_1.1.0 **Category**: schema
 
 **Tests**:
 
@@ -2042,6 +2152,16 @@ Complete index of 307 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 2 fail, 0 pass
+
+### unpartnered-library-alone-in-default-namespace (correction guidance) (examples)
+
+**Description**: An unpartnered library schema listed alone loads in the default namespace.
+
+**Schema**: testconflict_1.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
 
 ### unpartnered-library-in-shared-namespace (correction guidance) (examples)
 

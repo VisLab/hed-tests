@@ -100,6 +100,9 @@
     "attribute-duplicate-node-derived-in-two-classes": [
         "SCHEMA_DUPLICATE_NODE"
     ],
+    "duplicate-node-extra-section-key": [
+        "SCHEMA_DUPLICATE_NODE"
+    ],
     "schema-header-malformed-attribute": [
         "SCHEMA_HEADER_INVALID"
     ],

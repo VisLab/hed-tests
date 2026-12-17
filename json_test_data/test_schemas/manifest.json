@@ -14,6 +14,9 @@
                 },
                 "1.3.0": {
                     "withStandard": "8.5.0"
+                },
+                "1.4.0": {
+                    "withStandard": "8.5.0"
                 }
             }
         },
@@ -101,6 +104,12 @@
                     "withStandard": "8.5.0"
                 },
                 "28.0.0": {
+                    "withStandard": "8.5.0"
+                },
+                "29.0.0": {
+                    "withStandard": "8.5.0"
+                },
+                "30.0.0": {
                     "withStandard": "8.5.0"
                 }
             }

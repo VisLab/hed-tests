@@ -326,8 +326,19 @@
         "aux-unit-class-differs-only-in-case-order-independent",
         "shared-tag-related-value-differs-only-in-case",
         "shared-tag-related-value-differs-only-in-case-order-independent",
-        "extra-rows-partner-key-in-two-libraries",
-        "extra-rows-partner-key-in-two-libraries-order-independent"
+        "extra-rows-partner-key-other-contents-in-two-libraries",
+        "extra-rows-partner-key-other-contents-in-two-libraries-order-independent",
+        "released-libraries-repeat-partner-rows-early-schema",
+        "unpartnered-library-alone-in-default-namespace",
+        "library-name-in-other-case-loads",
+        "same-library-two-versions-in-group-differing-case",
+        "same-library-twice-in-group-differing-case",
+        "extra-rows-source-conflict-key-differs-in-case",
+        "extra-rows-identical-keys-differ-in-case-compatible",
+        "extra-rows-partner-key-other-contents-library-alone",
+        "merged-file-changed-partner-copy-loads-alone",
+        "merged-file-changed-partner-copy-loads-with-partner",
+        "merged-file-changed-partner-copy-loads-with-partner-after"
     ],
     "FILE_NOT_FOUND": [
         "nonexistent-schema-version-in-group"

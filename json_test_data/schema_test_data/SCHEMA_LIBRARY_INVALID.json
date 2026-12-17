@@ -1925,24 +1925,24 @@
         "reason_letters": ["h"],
         "name": "library-invalid-extra-row-partner-key",
         "warning": false,
-        "description": "An unmerged partnered library schema has a row of Sources, Prefixes or External annotations with the key of a row of its standard schema partner.",
+        "description": "A partnered library schema has a row of Sources, Prefixes or External annotations with the key of a row of its standard schema partner.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
             "Copying rows of the standard schema into the extra sections of a library",
             "Reusing a source name or prefix that the standard schema already defines"
         ],
-        "explanation": "A row of an extra section is identified by its key: source in Sources, prefix in Prefixes, and prefix with id in External annotations. An unmerged partnered library schema must not repeat the key of a row of its standard schema partner, whether or not the other columns agree, since a tool combines the rows of both. Such a row does not stop the schema from loading: the loader keeps the row of the partner. The failing schemas repeat source=Original, prefix=dc: (with the same contents as in 8.5.0) and the External annotations key dc:, creator of 8.5.0.",
+        "explanation": "A row of an extra section is identified by its key: source in Sources, prefix in Prefixes, and prefix with id in External annotations. Keys are case-insensitive. A partnered library schema must not repeat the key of a row of its standard schema partner, since a tool combines the rows of both. A repeated row with the same contents as the partner row does not stop the schema from loading: the loader keeps the row of the partner, and the repeat is reported when the library is validated. A repeated row with other contents fails the load (SCHEMA_LOAD_FAILED), so it never reaches this check. The failing schemas repeat, with the contents they have in 8.5.0, the source Original, the prefix dc:, the External annotations key dc: creator,, and the source Original written ORIGINAL; the last failing schema is a merged file whose row Original with inLibrary repeats the row Original of the partner.",
         "correction_strategy": "Remove the row, which the partner already supplies, or give the library's row a key of its own",
         "correction_examples": [
             {
-                "wrong": "* <nowiki>source=Original,link=https://example.org,description=Another meaning.</nowiki>",
+                "wrong": "* <nowiki>source=Original,link=https://www.hedtags.org,description=The definition was written by the schema authors and has no external source.</nowiki>",
                 "correct": "* <nowiki>source=FoodDB,link=https://fooddb.example.org,description=A food database.</nowiki>",
-                "explanation": "Original is a source of the standard schema 8.5.0; the library defines a source of its own"
+                "explanation": "Original is a source of the standard schema 8.5.0, which the partner already supplies; the library defines a source of its own"
             }
         ],
         "correction_patterns": [
-            "Rows of the partner are not repeated in an unmerged library",
+            "Rows of the partner are not repeated as rows of the library",
             "Library rows use keys of their own"
         ],
         "fix_instructions": [
@@ -1951,11 +1951,12 @@
         ],
         "validation_hints": [
             "The key alone decides: a row with the same contents as the partner row is still an error",
-            "Applies only to unmerged partnered library schemas"
+            "In a merged partnered library schema the rows of the library are those with the inLibrary attribute"
         ],
-        "specification_reference": "3.1.2.2. Merged vs unmerged",
+        "specification_reference": "3.1.1.3. Unmerged loading; 3.1.1.5. Combining schemas",
         "related_errors": [
-            "SCHEMA_ANNOTATION_INVALID"
+            "SCHEMA_ANNOTATION_INVALID",
+            "SCHEMA_LOAD_FAILED"
         ],
         "definitions": [],
         "tests": {
@@ -1974,7 +1975,7 @@
                         "'''Properties'''",
                         "'''Epilogue'''",
                         "'''Sources'''",
-                        "* <nowiki>source=Original,link=https://example.org,description=Another meaning.</nowiki>",
+                        "* <nowiki>source=Original,link=https://www.hedtags.org,description=The definition was written by the schema authors and has no external source.</nowiki>",
                         "'''Prefixes'''",
                         "'''External annotations'''",
                         "!# end hed"
@@ -2012,7 +2013,61 @@
                         "'''Sources'''",
                         "'''Prefixes'''",
                         "'''External annotations'''",
-                        "* <nowiki>prefix=dc:,id=creator,iri=https://example.org/creator,description=Another meaning.</nowiki>",
+                        "* <nowiki>prefix=dc:,id=creator,iri=http://purl.org/dc/elements/1.1/creator,description=An entity primarily responsible for making the resource.</nowiki>",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag-one'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "* <nowiki>source=ORIGINAL,link=https://www.hedtags.org,description=The definition was written by the schema authors and has no external source.</nowiki>",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Event''' <nowiki>[Something that happens at a given place and time.]</nowiki>",
+                        "* Rooted-tag <nowiki>{rooted=Event, inLibrary=testconflict}[A library subtree rooted under Event.]</nowiki>",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* rooted <nowiki>{tagDomain, tagRange, annotationProperty} [This top-level library schema node should have a parent which is the indicated node in the partnered standard schema.]</nowiki>",
+                        "* inLibrary <nowiki>{elementDomain, stringRange} [The named library schema that this schema element is from. This attribute is added by tools when a library schema is merged into its partnered standard schema.]</nowiki>",
+                        "'''Properties'''",
+                        "* annotationProperty <nowiki>[The value is not inherited by child nodes.]</nowiki>",
+                        "* boolRange <nowiki>[This schema attribute's value can be true or false. This property was formerly named boolProperty.]</nowiki>",
+                        "* elementDomain <nowiki>[This schema attribute can apply to any type of element class (i.e., tag, unit, unit class, unit modifier, or value class). This property was formerly named elementProperty.]</nowiki>",
+                        "* tagDomain <nowiki>[This schema attribute can apply to node (tag-term) elements. This was added so attributes could apply to multiple types of elements. This property was formerly named nodeProperty.]</nowiki>",
+                        "* tagRange <nowiki>[This schema attribute's value can be a node. This property was formerly named nodeProperty.]</nowiki>",
+                        "* numericRange <nowiki>[This schema attribute's value can be numeric.]</nowiki>",
+                        "* stringRange <nowiki>[This schema attribute's value can be a string.]</nowiki>",
+                        "* unitClassDomain <nowiki>[This schema attribute can apply to unit classes. This property was formerly named unitClassProperty.]</nowiki>",
+                        "* unitClassRange <nowiki>[This schema attribute's value can be a unit class.]</nowiki>",
+                        "* unitModifierDomain <nowiki>[This schema attribute can apply to unit modifiers. This property was formerly named unitModifierProperty.]</nowiki>",
+                        "* unitDomain <nowiki>[This schema attribute can apply to units. This property was formerly named unitProperty.]</nowiki>",
+                        "* unitRange <nowiki>[This schema attribute's value can be units.]</nowiki>",
+                        "* valueClassDomain <nowiki>[This schema attribute can apply to value classes. This property was formerly named valueClassProperty.]</nowiki>",
+                        "* valueClassRange <nowiki>[This schema attribute's value can be a value class.]</nowiki>",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "* <nowiki>source=Original,link=https://www.hedtags.org,description=The definition was written by the schema authors and has no external source.</nowiki>",
+                        "* <nowiki>{inLibrary=testconflict} source=Original,link=https://www.hedtags.org,description=The definition was written by the schema authors and has no external source.</nowiki>",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ]
                 ],
@@ -2031,6 +2086,42 @@
                         "'''Epilogue'''",
                         "'''Sources'''",
                         "* <nowiki>source=FoodDB,link=https://fooddb.example.org,description=A food database.</nowiki>",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Event''' <nowiki>[Something that happens at a given place and time.]</nowiki>",
+                        "* Rooted-tag <nowiki>{rooted=Event, inLibrary=testconflict}[A library subtree rooted under Event.]</nowiki>",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* rooted <nowiki>{tagDomain, tagRange, annotationProperty} [This top-level library schema node should have a parent which is the indicated node in the partnered standard schema.]</nowiki>",
+                        "* inLibrary <nowiki>{elementDomain, stringRange} [The named library schema that this schema element is from. This attribute is added by tools when a library schema is merged into its partnered standard schema.]</nowiki>",
+                        "'''Properties'''",
+                        "* annotationProperty <nowiki>[The value is not inherited by child nodes.]</nowiki>",
+                        "* boolRange <nowiki>[This schema attribute's value can be true or false. This property was formerly named boolProperty.]</nowiki>",
+                        "* elementDomain <nowiki>[This schema attribute can apply to any type of element class (i.e., tag, unit, unit class, unit modifier, or value class). This property was formerly named elementProperty.]</nowiki>",
+                        "* tagDomain <nowiki>[This schema attribute can apply to node (tag-term) elements. This was added so attributes could apply to multiple types of elements. This property was formerly named nodeProperty.]</nowiki>",
+                        "* tagRange <nowiki>[This schema attribute's value can be a node. This property was formerly named nodeProperty.]</nowiki>",
+                        "* numericRange <nowiki>[This schema attribute's value can be numeric.]</nowiki>",
+                        "* stringRange <nowiki>[This schema attribute's value can be a string.]</nowiki>",
+                        "* unitClassDomain <nowiki>[This schema attribute can apply to unit classes. This property was formerly named unitClassProperty.]</nowiki>",
+                        "* unitClassRange <nowiki>[This schema attribute's value can be a unit class.]</nowiki>",
+                        "* unitModifierDomain <nowiki>[This schema attribute can apply to unit modifiers. This property was formerly named unitModifierProperty.]</nowiki>",
+                        "* unitDomain <nowiki>[This schema attribute can apply to units. This property was formerly named unitProperty.]</nowiki>",
+                        "* unitRange <nowiki>[This schema attribute's value can be units.]</nowiki>",
+                        "* valueClassDomain <nowiki>[This schema attribute can apply to value classes. This property was formerly named valueClassProperty.]</nowiki>",
+                        "* valueClassRange <nowiki>[This schema attribute's value can be a value class.]</nowiki>",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "* <nowiki>source=Original,link=https://www.hedtags.org,description=The definition was written by the schema authors and has no external source.</nowiki>",
+                        "* <nowiki>{inLibrary=testconflict} source=FoodDB,link=https://fooddb.example.org,description=A food database.</nowiki>",
                         "'''Prefixes'''",
                         "'''External annotations'''",
                         "!# end hed"

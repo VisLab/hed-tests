@@ -1,0 +1,36 @@
+HED version="30.0.0" library="testclash" withStandard="8.5.0" unmerged="True"
+
+'''Prologue'''
+testclash 30.0.0 partners with standard schema 8.5.0. Change from 29.0.0: gives the Sources row TESTAUX-SOURCE the link of testaux 1.2.0 and adds the Prefixes row TX: and the External annotations row TX: AUXTHING (major bump: row changed). Probe difference vs testaux 1.2.0: the keys of all three rows are written in other case (TESTAUX-SOURCE, TX:, TX: AUXTHING), which are the same keys, and the contents are the same, so the rows are kept once.
+
+!# start schema
+
+'''Clash-tag''' <nowiki>[The constant testclash scaffold tag.]</nowiki>
+* Clash-one <nowiki>[The first scaffold child of Clash-tag.]</nowiki>
+* Clash-two <nowiki>[The second scaffold child of Clash-tag.]</nowiki>
+
+!# end schema
+
+'''Unit classes'''
+
+'''Unit modifiers'''
+
+'''Value classes'''
+
+'''Schema attributes'''
+
+'''Properties'''
+
+'''Epilogue'''
+Part of the hed-tests test schema set. See json_test_data/test_schemas/README.md for the loading convention.
+
+'''Sources'''
+* <nowiki>source=TESTAUX-SOURCE,link=https://example.org/testaux,description=The source of the testaux test vocabulary.</nowiki>
+
+'''Prefixes'''
+* <nowiki>prefix=TX:,namespace=https://example.org/testaux/#,description=The testaux test namespace.</nowiki>
+
+'''External annotations'''
+* <nowiki>prefix=TX:,id=AUXTHING,iri=https://example.org/testaux/auxThing,description=A testaux test annotation.</nowiki>
+
+!# end hed
