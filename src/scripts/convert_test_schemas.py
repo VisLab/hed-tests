@@ -11,8 +11,10 @@ This script generates, for every library version:
 
 It also verifies that no library tag name exists in the library's standard
 schema partner (spec SCHEMA_LIBRARY_INVALID reason i) and regenerates
-manifest.json. Generated XML is committed alongside the sources; rerun this
-script after any mediawiki edit, as with consolidate_tests.py.
+manifest.json. The versions in HAND_MAINTAINED are not converted: their
+XML files are edited by hand. Generated XML is committed alongside the
+sources; rerun this script after any mediawiki edit, as with
+consolidate_tests.py.
 
 Usage:
     python src/scripts/convert_test_schemas.py [--refresh --hed-schemas PATH] [--verbose]
@@ -41,6 +43,17 @@ HEDXML_DIR = TEST_SCHEMAS_DIR / "hedxml"
 MANIFEST_PATH = TEST_SCHEMAS_DIR / "manifest.json"
 
 SOURCE_REPOSITORY = "https://github.com/hed-standard/hed-schemas"
+
+# Library versions whose XML files are edited by hand and never regenerated:
+# each is a schema that a load must reject, or a merged file that a save never
+# writes, so it cannot be made by loading its .mediawiki source and saving it.
+# The source stays for the manifest and as the record of what the XML holds;
+# after editing it, edit both XML files to match.
+HAND_MAINTAINED = {
+    ("testaux", "1.3.0"): "repeats the standard source Original with another link, so it does not load",
+    ("testaux", "1.4.0"): "a merged file whose copy of the standard tag Sensory-event has another description",
+    ("testclash", "28.0.0"): "repeats the standard source Original with another link, so it does not load",
+}
 
 # The vendored standard schema snapshots kept in hedxml/ so schema loading is
 # fully hermetic. --refresh re-copies these from a hed-schemas checkout.
@@ -283,12 +296,23 @@ def convert_all(verbose: bool) -> tuple[dict, list[str]]:
                         continue
                     if partner:
                         errors.extend(check_partner_collisions(library, wiki_path, partner, standard_names))
+                    xml_name = f"HED_{library}_{version}.xml"
+                    if (library, version) in HAND_MAINTAINED:
+                        missing = [
+                            str(path) for path in (unmerged_dir / xml_name, HEDXML_DIR / xml_name) if not path.is_file()
+                        ]
+                        if missing:
+                            errors.append(f"{wiki_path.name}: hand-maintained XML missing: {', '.join(missing)}")
+                            continue
+                        versions[version] = {"withStandard": partner}
+                        if verbose:
+                            print(f"Kept {wiki_path.name} (hand-maintained XML: {HAND_MAINTAINED[(library, version)]})")
+                        continue
                     try:
                         schema = load_schema(str(wiki_path))
                     except Exception as e:  # noqa: BLE001 - report every load failure uniformly
                         errors.append(f"{wiki_path.name}: load failed: {e}")
                         continue
-                    xml_name = f"HED_{library}_{version}.xml"
                     schema.save_as_xml(str(unmerged_dir / xml_name), save_merged=False)
                     schema.save_as_xml(str(HEDXML_DIR / xml_name), save_merged=True)
                     versions[version] = {"withStandard": partner}

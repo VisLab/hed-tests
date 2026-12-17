@@ -2273,30 +2273,346 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
-        "name": "extra-rows-partner-key-in-two-libraries",
-        "description": "Two library schemas of a merge group that repeat the key of a row of their standard schema partner with different contents still load together.",
+        "reason_letters": ["e"],
+        "name": "extra-rows-partner-key-other-contents-in-two-libraries",
+        "description": "Two library schemas that each repeat the key of a row of their standard schema partner with other contents do not load.",
         "warning": false,
         "schema": [
             "testaux_1.3.0",
             "testclash_28.0.0"
         ],
         "error_category": "schema",
-        "explanation": "testaux_1.3.0 and testclash_28.0.0 each have a Sources row with the key Original, which is the key of a Sources row of their standard schema partner 8.5.0, and each gives it another link. A library row with the key of a partner row is a compliance error of that library (Appendix B SCHEMA_LIBRARY_INVALID h), reported when the library is validated; it is not a conflict between the libraries, because the loader keeps the row of the standard schema partner and the rows of the libraries are not compared. The group loads.",
+        "explanation": "testaux_1.3.0 and testclash_28.0.0 each have a Sources row with the key Original, which is the key of a Sources row of their standard schema partner 8.5.0, and each gives it another link. A library item with the key of an item of its standard schema partner must have the same contents as the partner's item; with other contents the schema does not load, alone or in a group. The load fails.",
         "common_causes": [
-            "Comparing the library rows that repeat a key of the standard schema partner across the libraries of a merge group",
-            "Treating a compliance error of one library schema as a reason the merge group cannot load"
+            "Keeping the partner's row and ignoring a library row with the same key and other contents",
+            "Checking a library row with a partner key only when the library is validated, not when it is loaded"
         ],
-        "correction_strategy": "No correction needed for loading; remove each library's repeated row to make the library compliant.",
+        "correction_strategy": "Remove the library's row, which the partner already supplies, or give the library's row a key of its own.",
         "correction_examples": [
             {
-                "wrong": "Rejecting [\"testaux_1.3.0\", \"testclash_28.0.0\"] because the Sources row Original has a different link in each library",
-                "correct": "Load the group; the merged result keeps the Original row of the standard schema partner",
-                "explanation": "A row with the key of a partner row is the partner's row; each library's repeat is reported by schema validation"
+                "wrong": "source=Original,link=https://example.org/testaux-original,description=A testaux row with the key of a partner row.",
+                "correct": "source=Testaux-original,link=https://example.org/testaux-original,description=A testaux row with a key of its own.",
+                "explanation": "Original is the key of a Sources row of 8.5.0 with another link, so the library's row conflicts with it; a key of the library's own does not"
             }
         ],
-        "specification_reference": "3.1.1.2. Merged vs unmerged; 3.1.1.4. Partnered combinations; Appendix B SCHEMA_LIBRARY_INVALID",
+        "specification_reference": "3.1.1.3. Unmerged loading; 3.1.1.5. Combining schemas",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Aux-value/xyz, Clash-one",
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": ["e"],
+        "name": "extra-rows-partner-key-other-contents-in-two-libraries-order-independent",
+        "description": "Two library schemas that each repeat the key of a row of their standard schema partner with other contents do not load. The order of the schemas does not matter.",
+        "warning": false,
+        "schema": [
+            "testclash_28.0.0",
+            "testaux_1.3.0"
+        ],
+        "error_category": "schema",
+        "explanation": "testaux_1.3.0 and testclash_28.0.0 each have a Sources row with the key Original, which is the key of a Sources row of their standard schema partner 8.5.0, and each gives it another link. A library item with the key of an item of its standard schema partner must have the same contents as the partner's item; with other contents the schema does not load, alone or in a group. The load fails.",
+        "common_causes": [
+            "Keeping the partner's row and ignoring a library row with the same key and other contents",
+            "Checking a library row with a partner key only when the library is validated, not when it is loaded"
+        ],
+        "correction_strategy": "Remove the library's row, which the partner already supplies, or give the library's row a key of its own.",
+        "correction_examples": [
+            {
+                "wrong": "source=Original,link=https://example.org/testaux-original,description=A testaux row with the key of a partner row.",
+                "correct": "source=Testaux-original,link=https://example.org/testaux-original,description=A testaux row with a key of its own.",
+                "explanation": "Original is the key of a Sources row of 8.5.0 with another link, so the library's row conflicts with it; a key of the library's own does not"
+            }
+        ],
+        "specification_reference": "3.1.1.3. Unmerged loading; 3.1.1.5. Combining schemas",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Aux-value/xyz, Clash-one",
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "released-libraries-repeat-partner-rows-early-schema",
+        "description": "Two released library schemas whose unmerged files repeat rows of their standard schema partner with the same contents load together. The case uses lang 1.1.0 and score 2.1.0, partnered with standard schema 8.4.0, because they are the released library schemas that repeat partner rows.",
+        "warning": false,
+        "schema": [
+            "lang_1.1.0",
+            "score_2.1.0"
+        ],
+        "error_category": "schema",
+        "explanation": "lang_1.1.0 and score_2.1.0 are partnered with standard schema 8.4.0, and the extra sections of each unmerged file repeat rows of 8.4.0, each with the same key and the same contents as the row of the partner. A library item with the key of a partner item and the same contents does not stop a load: the item is kept once, as the partner's. Such a library is not compliant, which is reported when the library is validated. The group loads.",
+        "common_causes": [
+            "Treating a library row that repeats a partner row as a conflict even when its contents are the same",
+            "Comparing the repeated partner rows of two library schemas with each other and rejecting the group"
+        ],
+        "correction_strategy": "No correction needed for loading; remove the repeated rows from each library to make it compliant.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"lang_1.1.0\", \"score_2.1.0\"] because both libraries list rows of the Sources section of 8.4.0",
+                "correct": "Load the group; each repeated row has the contents of the partner row and is kept once",
+                "explanation": "An extra section item with the key of a partner item fails the load only if its contents differ"
+            }
+        ],
+        "specification_reference": "3.1.1.3. Unmerged loading; 3.1.1.5. Combining schemas",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Vietnamese, Manual-eye-opening",
+                    "Red"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "unpartnered-library-alone-in-default-namespace",
+        "description": "An unpartnered library schema listed alone loads in the default namespace.",
+        "warning": false,
+        "schema": [
+            "testconflict_1.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "testconflict_1.0.0 is an unpartnered library schema. An unpartnered library schema must be the only schema in its namespace group, and here it is: it is the only schema listed, so it needs no namespace prefix. Its tags are written without a prefix.",
+        "common_causes": [
+            "Believing an unpartnered library schema always needs a namespace prefix"
+        ],
+        "correction_strategy": "No correction needed; an unpartnered library schema alone in a version specification loads in the default namespace.",
+        "correction_examples": [
+            {
+                "wrong": "[\"tc:testconflict_1.0.0\"] with the tags written tc:Object-one, only because the library is unpartnered",
+                "correct": "[\"testconflict_1.0.0\"] with the tags written Object-one",
+                "explanation": "The prefix is needed only when another schema is listed in the same namespace"
+            }
+        ],
+        "specification_reference": "3.1.1.4. Namespace groups",
+        "related_errors": [
+            "TAG_NAMESPACE_PREFIX_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Object-one",
+                    "Measure-tag/3"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "library-name-in-other-case-loads",
+        "description": "The library name in a version specification is case-insensitive: Testaux_1.0.0 specifies the schema testaux_1.0.0.",
+        "warning": false,
+        "schema": [
+            "Testaux_1.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "The library name of a version specification is compared without regard to case, so Testaux_1.0.0 and testaux_1.0.0 specify the same schema, which is found and loaded although its library name is written in lowercase. A schema file whose own library name is not lowercase is not compliant, but a version specification may write the name in any case.",
+        "common_causes": [
+            "Looking up the file of a library schema by the library name exactly as written in the version specification",
+            "Treating Testaux_1.0.0 as a library that does not exist"
+        ],
+        "correction_strategy": "No correction needed; the library is found whatever the case of its name.",
+        "correction_examples": [
+            {
+                "wrong": "Reporting [\"Testaux_1.0.0\"] as a schema that cannot be found",
+                "correct": "Load [\"Testaux_1.0.0\"] as testaux_1.0.0",
+                "explanation": "Library names in a version specification are case-insensitive"
+            }
+        ],
+        "specification_reference": "3.1.1. Version specification",
+        "related_errors": [
+            "SCHEMA_VERSION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Aux-value/xyz",
+                    "Red"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": ["c"],
+        "name": "same-library-two-versions-in-group-differing-case",
+        "description": "A library schema listed twice in one namespace group, with its library name written in different case, is the same schema twice.",
+        "warning": false,
+        "schema": [
+            "testaux_1.0.0",
+            "Testaux_1.1.0"
+        ],
+        "error_category": "schema",
+        "explanation": "The version specification lists two versions of testaux, the second written Testaux. The library name is case-insensitive, so both entries name the library testaux, and a namespace group must not contain the same schema more than once, in the same or in different versions. The load fails because the schema is listed twice, not because a schema cannot be found.",
+        "common_causes": [
+            "Comparing library names with their case when looking for a schema listed twice",
+            "Reporting a library whose name is written in other case as a schema that cannot be found"
+        ],
+        "correction_strategy": "List each library once in a namespace group, or put the second listing in a namespace of its own.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testaux_1.0.0\", \"Testaux_1.1.0\"]",
+                "correct": "[\"testaux_1.0.0\"]",
+                "explanation": "testaux and Testaux are one library; it is listed once"
+            }
+        ],
+        "specification_reference": "3.1.1. Version specification; 3.1.1.4. Namespace groups",
+        "related_errors": [
+            "SCHEMA_VERSION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Aux-value/xyz",
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": ["c"],
+        "name": "same-library-twice-in-group-differing-case",
+        "description": "A library schema listed twice in one namespace group, with its library name written in different case, is the same schema twice.",
+        "warning": false,
+        "schema": [
+            "testaux_1.0.0",
+            "TESTAUX_1.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "The version specification lists testaux_1.0.0 twice, the second written TESTAUX. The library name is case-insensitive, so both entries name the library testaux, and a namespace group must not contain the same schema more than once, in the same or in different versions. The load fails because the schema is listed twice, not because a schema cannot be found.",
+        "common_causes": [
+            "Comparing library names with their case when looking for a schema listed twice",
+            "Reporting a library whose name is written in other case as a schema that cannot be found"
+        ],
+        "correction_strategy": "List each library once in a namespace group, or put the second listing in a namespace of its own.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testaux_1.0.0\", \"TESTAUX_1.0.0\"]",
+                "correct": "[\"testaux_1.0.0\"]",
+                "explanation": "testaux and TESTAUX are one library; it is listed once"
+            }
+        ],
+        "specification_reference": "3.1.1. Version specification; 3.1.1.4. Namespace groups",
+        "related_errors": [
+            "SCHEMA_VERSION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Aux-value/xyz",
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": ["e"],
+        "name": "extra-rows-source-conflict-key-differs-in-case",
+        "description": "Two library schemas of a merge group have a Sources row whose source differs only in case, with different contents.",
+        "warning": false,
+        "schema": [
+            "testaux_1.2.0",
+            "testclash_29.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "testaux_1.2.0 lists the source Testaux-source with the link https://example.org/testaux, and testclash_29.0.0 lists TESTAUX-SOURCE with the link https://example.org/other. Keys of the extra sections are case-insensitive, so the two rows have the same key, and rows with the same key and different contents conflict. The load fails.",
+        "common_causes": [
+            "Comparing the keys of the extra sections with their case, so that rows whose keys differ only in case are never compared",
+            "Two libraries writing one source name in different case for different references"
+        ],
+        "correction_strategy": "Make the shared row identical in every library, give one of the sources a name of its own, or load the libraries in separate namespaces.",
+        "correction_examples": [
+            {
+                "wrong": "[\"testaux_1.2.0\", \"testclash_29.0.0\"]",
+                "correct": "[\"testaux_1.2.0\", \"testclash_30.0.0\"]",
+                "explanation": "testclash_30.0.0 writes the key TESTAUX-SOURCE too, but with the contents of the row of testaux, so the rows are the same item."
+            }
+        ],
+        "specification_reference": "3.1.1.3. Unmerged loading; 3.1.1.5. Combining schemas",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID",
+            "SCHEMA_ANNOTATION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Aux-value/xyz, Clash-one",
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "extra-rows-identical-keys-differ-in-case-compatible",
+        "description": "Rows of the Sources, Prefixes, and External annotations sections whose keys differ only in case and whose contents are the same are one item, kept once.",
+        "warning": false,
+        "schema": [
+            "testaux_1.2.0",
+            "testclash_30.0.0"
+        ],
+        "error_category": "schema",
+        "explanation": "This combination loads. testaux_1.2.0 has the source Testaux-source, the prefix tx:, and the external annotation tx: auxThing; testclash_30.0.0 has the same three rows with the keys written TESTAUX-SOURCE, TX:, and TX: AUXTHING. Keys are case-insensitive and the other contents are the same, so each pair is one item, kept once with the spelling of the first library listed that contributes it. Differences in the case of a key are not conflicts.",
+        "common_causes": [
+            "Treating keys that differ only in case as different rows and keeping both",
+            "Treating a difference in the case of a key as a conflict"
+        ],
+        "correction_strategy": "No correction needed; rows whose keys differ only in case and whose contents are the same are kept once.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"testaux_1.2.0\", \"testclash_30.0.0\"] because the prefix is tx: in one library and TX: in the other",
+                "correct": "Load the group; tx: and TX: are the same key with the same contents",
+                "explanation": "Keys of the extra sections are compared without regard to case"
+            }
+        ],
+        "specification_reference": "3.1.1.3. Unmerged loading; 3.1.1.5. Combining schemas",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID",
+            "SCHEMA_ANNOTATION_INVALID"
         ],
         "definitions": [],
         "tests": {
@@ -2312,28 +2628,65 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
-        "name": "extra-rows-partner-key-in-two-libraries-order-independent",
-        "description": "Two library schemas of a merge group that repeat the key of a row of their standard schema partner with different contents still load together. The order of the schemas does not matter.",
+        "reason_letters": ["e"],
+        "name": "extra-rows-partner-key-other-contents-library-alone",
+        "description": "A library schema that repeats the key of a row of its standard schema partner with other contents does not load, even alone.",
         "warning": false,
         "schema": [
-            "testclash_28.0.0",
             "testaux_1.3.0"
         ],
         "error_category": "schema",
-        "explanation": "testaux_1.3.0 and testclash_28.0.0 each have a Sources row with the key Original, which is the key of a Sources row of their standard schema partner 8.5.0, and each gives it another link. A library row with the key of a partner row is a compliance error of that library (Appendix B SCHEMA_LIBRARY_INVALID h), reported when the library is validated; it is not a conflict between the libraries, because the loader keeps the row of the standard schema partner and the rows of the libraries are not compared. The group loads.",
+        "explanation": "testaux_1.3.0 has a Sources row with the key Original, which is the key of a Sources row of its standard schema partner 8.5.0, with another link. A library item with the key of an item of its standard schema partner must have the same contents as the partner's item. The rule holds for a library loaded alone, since the library is always combined with its partner. The load fails.",
         "common_causes": [
-            "Comparing the library rows that repeat a key of the standard schema partner across the libraries of a merge group",
-            "Treating a compliance error of one library schema as a reason the merge group cannot load"
+            "Comparing the library's rows with the partner's only when two libraries are loaded together"
         ],
-        "correction_strategy": "No correction needed for loading; remove each library's repeated row to make the library compliant.",
+        "correction_strategy": "Remove the library's row, which the partner already supplies, or give the library's row a key of its own.",
         "correction_examples": [
             {
-                "wrong": "Rejecting [\"testaux_1.3.0\", \"testclash_28.0.0\"] because the Sources row Original has a different link in each library",
-                "correct": "Load the group; the merged result keeps the Original row of the standard schema partner",
-                "explanation": "A row with the key of a partner row is the partner's row; each library's repeat is reported by schema validation"
+                "wrong": "source=Original,link=https://example.org/testaux-original,description=A testaux row with the key of a partner row.",
+                "correct": "source=Testaux-original,link=https://example.org/testaux-original,description=A testaux row with a key of its own.",
+                "explanation": "Original is the key of a Sources row of 8.5.0 with another link, so the library's row conflicts with it; a key of the library's own does not"
             }
         ],
-        "specification_reference": "3.1.1.2. Merged vs unmerged; 3.1.1.4. Partnered combinations; Appendix B SCHEMA_LIBRARY_INVALID",
+        "specification_reference": "3.1.1.3. Unmerged loading; 3.1.1.5. Combining schemas",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Aux-value/xyz",
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "merged-file-changed-partner-copy-loads-alone",
+        "description": "A merged library schema whose copy of a standard schema tag differs from its partner loads.",
+        "warning": false,
+        "schema": [
+            "testaux_1.4.0"
+        ],
+        "error_category": "schema",
+        "explanation": "testaux_1.4.0 is a merged file whose copy of the standard tag Sensory-event has another description than the tag has in 8.5.0. Such a file is not compliant, which is reported when the library is validated, but loading does not check compliance, and listing the standard schema partner has no effect on the result. The schema loads, alone or with 8.5.0 listed in either order.",
+        "common_causes": [
+            "Comparing the copy of the standard schema in a merged file with the listed standard schema and rejecting the group",
+            "Loading a merged file alone but rejecting it when its partner is listed"
+        ],
+        "correction_strategy": "No correction needed for loading; write the merged file again from the library's unmerged source to make it compliant.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"8.5.0\", \"testaux_1.4.0\"] because the two schemas describe Sensory-event differently",
+                "correct": "Load the group as testaux_1.4.0 alone is loaded",
+                "explanation": "A standard schema listed with partnered library schemas has no effect; the difference is a compliance error of the merged file"
+            }
+        ],
+        "specification_reference": "3.1.1.4. Namespace groups; 3.1.1.5. Combining schemas",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID"
         ],
@@ -2342,7 +2695,85 @@
             "string_tests": {
                 "fails": [],
                 "passes": [
-                    "Aux-value/xyz, Clash-one",
+                    "Sensory-event, Aux-value/xyz",
+                    "Red"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "merged-file-changed-partner-copy-loads-with-partner",
+        "description": "A merged library schema whose copy of a standard schema tag differs from its partner loads with the partner listed first.",
+        "warning": false,
+        "schema": [
+            "8.5.0",
+            "testaux_1.4.0"
+        ],
+        "error_category": "schema",
+        "explanation": "testaux_1.4.0 is a merged file whose copy of the standard tag Sensory-event has another description than the tag has in 8.5.0. Such a file is not compliant, which is reported when the library is validated, but loading does not check compliance, and listing the standard schema partner has no effect on the result. The schema loads, alone or with 8.5.0 listed in either order.",
+        "common_causes": [
+            "Comparing the copy of the standard schema in a merged file with the listed standard schema and rejecting the group",
+            "Loading a merged file alone but rejecting it when its partner is listed"
+        ],
+        "correction_strategy": "No correction needed for loading; write the merged file again from the library's unmerged source to make it compliant.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"8.5.0\", \"testaux_1.4.0\"] because the two schemas describe Sensory-event differently",
+                "correct": "Load the group as testaux_1.4.0 alone is loaded",
+                "explanation": "A standard schema listed with partnered library schemas has no effect; the difference is a compliance error of the merged file"
+            }
+        ],
+        "specification_reference": "3.1.1.4. Namespace groups; 3.1.1.5. Combining schemas",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Sensory-event, Aux-value/xyz",
+                    "Red"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "merged-file-changed-partner-copy-loads-with-partner-after",
+        "description": "A merged library schema whose copy of a standard schema tag differs from its partner loads with the partner listed after it.",
+        "warning": false,
+        "schema": [
+            "testaux_1.4.0",
+            "8.5.0"
+        ],
+        "error_category": "schema",
+        "explanation": "testaux_1.4.0 is a merged file whose copy of the standard tag Sensory-event has another description than the tag has in 8.5.0. Such a file is not compliant, which is reported when the library is validated, but loading does not check compliance, and listing the standard schema partner has no effect on the result. The schema loads, alone or with 8.5.0 listed in either order.",
+        "common_causes": [
+            "Comparing the copy of the standard schema in a merged file with the listed standard schema and rejecting the group",
+            "Loading a merged file alone but rejecting it when its partner is listed"
+        ],
+        "correction_strategy": "No correction needed for loading; write the merged file again from the library's unmerged source to make it compliant.",
+        "correction_examples": [
+            {
+                "wrong": "Rejecting [\"8.5.0\", \"testaux_1.4.0\"] because the two schemas describe Sensory-event differently",
+                "correct": "Load the group as testaux_1.4.0 alone is loaded",
+                "explanation": "A standard schema listed with partnered library schemas has no effect; the difference is a compliance error of the merged file"
+            }
+        ],
+        "specification_reference": "3.1.1.4. Namespace groups; 3.1.1.5. Combining schemas",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Sensory-event, Aux-value/xyz",
                     "Red"
                 ]
             }

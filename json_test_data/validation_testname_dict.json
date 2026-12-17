@@ -392,10 +392,43 @@
     "shared-tag-related-value-differs-only-in-case-order-independent": [
         "SCHEMA_LOAD_FAILED"
     ],
-    "extra-rows-partner-key-in-two-libraries": [
+    "extra-rows-partner-key-other-contents-in-two-libraries": [
         "SCHEMA_LOAD_FAILED"
     ],
-    "extra-rows-partner-key-in-two-libraries-order-independent": [
+    "extra-rows-partner-key-other-contents-in-two-libraries-order-independent": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "released-libraries-repeat-partner-rows-early-schema": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "unpartnered-library-alone-in-default-namespace": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "library-name-in-other-case-loads": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "same-library-two-versions-in-group-differing-case": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "same-library-twice-in-group-differing-case": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "extra-rows-source-conflict-key-differs-in-case": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "extra-rows-identical-keys-differ-in-case-compatible": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "extra-rows-partner-key-other-contents-library-alone": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "merged-file-changed-partner-copy-loads-alone": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "merged-file-changed-partner-copy-loads-with-partner": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "merged-file-changed-partner-copy-loads-with-partner-after": [
         "SCHEMA_LOAD_FAILED"
     ],
     "sidecar-braces-contents-invalid": [

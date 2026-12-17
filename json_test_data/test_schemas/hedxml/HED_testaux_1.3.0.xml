@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <HED version="1.3.0" library="testaux" withStandard="8.5.0">
-   <prologue>testaux 1.3.0 is the partner-key version of the testaux auxiliary-items library of the hed-tests test schema set, partnered with standard schema 8.5.0 like 1.2.0. It is a copy of testaux 1.2.0 with one more Sources row, Original, whose key is the key of a Sources row of the standard schema partner, with another link. A library row with the key of a partner row is a compliance error of the library (Appendix B SCHEMA_LIBRARY_INVALID h); it exists so the suite can test that two libraries repeating a partner key with different contents still load together, with testclash 28.0.0. Change from testaux 1.2.0: minor (row added).</prologue>
+   <prologue>testaux 1.3.0 is the partner-key version of the testaux auxiliary-items library of the hed-tests test schema set, partnered with standard schema 8.5.0 like 1.2.0. It is a copy of testaux 1.2.0 with one more Sources row, Original, whose key is the key of a Sources row of the standard schema partner, with another link. A library row with the key of a partner row must have the contents of the partner row; with other contents the load fails (SCHEMA_LOAD_FAILED), whether testaux 1.3.0 is loaded alone or with testclash 28.0.0. Its XML files are edited by hand (HAND_MAINTAINED in src/scripts/convert_test_schemas.py), since a schema that does not load cannot be converted. Change from testaux 1.2.0: minor (row added).</prologue>
    <schema>
       <node>
          <name>Aux-measure</name>

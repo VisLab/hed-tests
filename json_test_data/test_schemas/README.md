@@ -11,7 +11,7 @@ schema-combination rule with fully controlled vocabularies.
 ## Loading convention (for validator implementers)
 
 Test cases keep plain version strings in their `schema` fields (for example
-`"8.5.0, testconflict_1.0.0"`, prefixed forms included) because the tests are
+`["8.5.0", "testconflict_2.0.0"]`, prefixed forms included) because the tests are
 about version-string and merge-group semantics. Runners resolve those version
 strings against the flat folder `json_test_data/test_schemas/hedxml/` as a
 local schema directory instead of the released-schema repositories. The
@@ -39,6 +39,13 @@ this folder by cache-convention file name.
 - `<library>/hedwiki/` - hand-edited unmerged `.mediawiki` sources, the
   source of truth for each library.
 - `<library>/hedxml_unmerged/` - generated unmerged XML.
+- Hand-maintained versions - testaux 1.3.0, testaux 1.4.0 and testclash
+  28.0.0 are listed in `HAND_MAINTAINED` in
+  `src/scripts/convert_test_schemas.py`, which does not regenerate their
+  XML: each is a schema that must not load, or a merged file that a save
+  never writes, so loading its source and saving it cannot make it. Their
+  `.mediawiki` sources stay; after editing one, edit both XML files to
+  match.
 - `manifest.json` - machine-readable inventory: libraries, versions, each
   version's `withStandard` partner, and the hed-schemas commit each vendored
   standard snapshot came from.
@@ -67,8 +74,12 @@ this folder by cache-convention file name.
   `Attribute-item` with its `suggestedTag` value written `OBJECT-ONE`, the
   same tag as `Object-one`; version 28.0.0 has a Sources row `Original`,
   the key of a row of the standard schema partner, which testaux 1.3.0
-  repeats with another link. One conflict per version, so each load
-  test isolates a single rule.
+  repeats with another link; version 29.0.0 has the Sources row
+  `TESTAUX-SOURCE`, the key of testaux 1.2.0's `Testaux-source` written in
+  other case, with another link; version 30.0.0 has the three extra-section
+  rows of testaux 1.2.0 with their keys written in other case
+  (`TESTAUX-SOURCE`, `TX:`, `TX:` `AUXTHING`) and the same contents. One
+  conflict per version, so each load test isolates a single rule.
 - **testminimal** - a third library name with an unchanging vocabulary:
   unpartnered 1.0.0, 2.0.0 partnered with 8.4.0, and 2.1.0 partnered with
   8.5.0, for the mismatched-partner and multi-library cases.
@@ -90,10 +101,15 @@ this folder by cache-convention file name.
   such rows; the SCHEMA_LOAD_FAILED cases `extra-rows-*` pair it with
   testclash 22.0.0 through 25.0.0. Version 1.3.0, also partnered with
   8.5.0 (minor change), adds the Sources row `Original` with another link:
-  its key is the key of a row of the standard schema partner, a compliance
-  error of the library (Appendix B SCHEMA_LIBRARY_INVALID h). The
-  SCHEMA_LOAD_FAILED cases `extra-rows-partner-key-*` pair it with
-  testclash 28.0.0, which repeats the same key with a third link.
+  its key is the key of a row of the standard schema partner, and a library
+  row with a partner key must have the partner row's contents, so it does
+  not load. The SCHEMA_LOAD_FAILED cases
+  `extra-rows-partner-key-other-contents-*` load it alone and with
+  testclash 28.0.0, which repeats the same key with a third link. Version
+  1.4.0 (minor change) is a copy of 1.0.0 whose merged file's copy of the
+  standard tag `Sensory-event` has another description; it loads, alone
+  and with 8.5.0 listed, in the SCHEMA_LOAD_FAILED cases
+  `merged-file-changed-partner-copy-*`. Both versions are hand-maintained.
 - **testinherit** - the inherited-attributes library. Version 1.0.0,
   partnered with 8.5.0, has under its scaffold tag `Inherit-item` the
   tag `Uniq-thing` (`unique`) with child `Uniq-child` and the sibling
