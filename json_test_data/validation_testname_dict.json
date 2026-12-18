@@ -223,10 +223,10 @@
         "VALUE_INVALID",
         "CHARACTER_INVALID"
     ],
-    "different-standard-schemas-in-same-merge-group": [
+    "different-standard-schemas-in-same-namespace-group": [
         "SCHEMA_LOAD_FAILED"
     ],
-    "extra-standard-schemas-in-same-merge-group": [
+    "extra-standard-schemas-in-same-namespace-group": [
         "SCHEMA_LOAD_FAILED"
     ],
     "standard-schema-after-library-loads": [
@@ -256,13 +256,13 @@
     "namespaced-groups-load-independently": [
         "SCHEMA_LOAD_FAILED"
     ],
-    "two-standard-versions-in-same-merge-group": [
+    "two-standard-versions-in-same-namespace-group": [
         "SCHEMA_LOAD_FAILED"
     ],
-    "same-standard-version-twice-in-merge-group": [
+    "same-standard-version-twice-in-namespace-group": [
         "SCHEMA_LOAD_FAILED"
     ],
-    "prefixed-standard-version-twice-in-merge-group": [
+    "prefixed-standard-version-twice-in-namespace-group": [
         "SCHEMA_LOAD_FAILED"
     ],
     "standard-version-twice-in-namespace-differing-case": [
@@ -287,7 +287,7 @@
     "namespace-name-not-ascii-letters": [
         "SCHEMA_LOAD_FAILED"
     ],
-    "duplicate-schema-in-merge-group": [
+    "duplicate-schema-in-namespace-group": [
         "SCHEMA_LOAD_FAILED"
     ],
     "element-conflict-attribute-value": [

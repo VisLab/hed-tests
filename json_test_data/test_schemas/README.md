@@ -12,12 +12,12 @@ schema-combination rule with fully controlled vocabularies.
 
 Test cases keep plain version strings in their `schema` fields (for example
 `["8.5.0", "testconflict_2.0.0"]`, prefixed forms included) because the tests are
-about version-string and merge-group semantics. Runners resolve those version
+about version-string and namespace-group semantics. Runners resolve those version
 strings against the flat folder `json_test_data/test_schemas/hedxml/` as a
 local schema directory instead of the released-schema repositories. The
 folder contains every merged library version plus the vendored standard
 schemas, under the standard cache-convention file names
-(`HED_<library>_<version>.xml`, `HED<version>.xml`), so a whole merge group
+(`HED_<library>_<version>.xml`, `HED<version>.xml`), so a whole namespace group
 resolves against this single directory and no network access is needed.
 
 In hed-python this is exactly:

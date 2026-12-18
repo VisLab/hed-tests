@@ -37,7 +37,7 @@ class TestCheckDefaultSchema(unittest.TestCase):
         self.assertEqual(len(check_default_schema([case("value-8-3-0-style-check", "8.3.0")])), 1)
 
     def test_list_schemas_are_not_checked(self):
-        self.assertEqual(check_default_schema([case("merge-group-mismatch", ["8.4.0", "testconflict_2.0.0"])]), [])
+        self.assertEqual(check_default_schema([case("namespace-group-mismatch", ["8.4.0", "testconflict_2.0.0"])]), [])
 
     def test_malformed_name_is_skipped(self):
         cases = [case(None, "8.4.0"), case(3, "8.4.0"), case(["tag-invalid"], "8.4.0")]

@@ -10018,15 +10018,15 @@
         "reason_letters": [
             "a"
         ],
-        "name": "different-standard-schemas-in-same-merge-group",
-        "description": "A standard schema version in a merge group must match the withStandard partner of the group's library schemas.",
+        "name": "different-standard-schemas-in-same-namespace-group",
+        "description": "A standard schema version in a namespace group must match the withStandard partner of the group's library schemas.",
         "warning": false,
         "schema": [
             "8.4.0",
             "testconflict_2.0.0"
         ],
         "error_category": "schema",
-        "explanation": "All schemas in a merge group (the unprefixed schemas, or the schemas sharing one namespace prefix) must resolve to a single standard schema partner. Here testconflict_2.0.0 is partnered with standard schema 8.5.0 (its withStandard attribute), but the group also lists standard schema 8.4.0. A standard schema in a merge group must be the same version as the group partner, so the load fails.",
+        "explanation": "All schemas in a namespace group (the unprefixed schemas, or the schemas sharing one namespace prefix) must resolve to a single standard schema partner. Here testconflict_2.0.0 is partnered with standard schema 8.5.0 (its withStandard attribute), but the group also lists standard schema 8.4.0. A standard schema in a namespace group must be the same version as the group partner, so the load fails.",
         "common_causes": [
             "Listing a standard schema version different from the library's withStandard partner",
             "Updating the library schema version without updating the standard schema version in the specification",
@@ -10038,7 +10038,7 @@
             {
                 "wrong": "[\"8.4.0\", \"testconflict_2.0.0\"]",
                 "correct": "[\"8.5.0\", \"testconflict_2.0.0\"]",
-                "explanation": "testconflict_2.0.0 has withStandard=8.5.0, so the standard schema in its merge group must be 8.5.0."
+                "explanation": "testconflict_2.0.0 has withStandard=8.5.0, so the standard schema in its namespace group must be 8.5.0."
             },
             {
                 "wrong": "[\"8.4.0\", \"testconflict_2.0.0\"]",
@@ -10052,7 +10052,7 @@
             "Or remove the standard schema from the list and rely on the partner"
         ],
         "fix_instructions": [
-            "1. Find the withStandard value of each library schema in the merge group",
+            "1. Find the withStandard value of each library schema in the namespace group",
             "2. Confirm all libraries in the group have the same withStandard value",
             "3. Change the listed standard schema version to that value, or delete it",
             "4. Reload and confirm the schemas load without error"
@@ -10081,8 +10081,8 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
-        "name": "extra-standard-schemas-in-same-merge-group",
-        "description": "A standard schema in a merge group is allowed when it matches the group partner and adds nothing to the merged result.",
+        "name": "extra-standard-schemas-in-same-namespace-group",
+        "description": "A standard schema in a namespace group is allowed when it matches the group partner and adds nothing to the merged result.",
         "warning": false,
         "schema": [
             "8.5.0",
@@ -10121,18 +10121,18 @@
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
         "name": "standard-schema-after-library-loads",
-        "description": "A standard schema matching the group partner may appear anywhere in the list; schemas in a merge group can be combined in any order.",
+        "description": "A standard schema matching the group partner may appear anywhere in the list; schemas in a namespace group can be combined in any order.",
         "warning": false,
         "schema": [
             "testconflict_2.0.0",
             "8.5.0"
         ],
         "error_category": "schema",
-        "explanation": "This combination loads. Schemas in a merge group can be combined in any order, so this is the same merge group as extra-standard-schemas-in-same-merge-group with the standard schema listed after the library instead of before it. The standard schema 8.5.0 matches the partner of testconflict_2.0.0, so it is allowed and adds nothing to the merged result.",
+        "explanation": "This combination loads. Schemas in a namespace group can be combined in any order, so this is the same namespace group as extra-standard-schemas-in-same-namespace-group with the standard schema listed after the library instead of before it. The standard schema 8.5.0 matches the partner of testconflict_2.0.0, so it is allowed and adds nothing to the merged result.",
         "common_causes": [
             "Believing that the standard schema must be listed before its partnered library schemas"
         ],
-        "correction_strategy": "No correction needed; the position of a standard schema in the list does not affect whether the merge group loads.",
+        "correction_strategy": "No correction needed; the position of a standard schema in the list does not affect whether the namespace group loads.",
         "correction_examples": [
             {
                 "wrong": "[\"testconflict_2.0.0\", \"8.4.0\"]",
@@ -10163,14 +10163,14 @@
             "a"
         ],
         "name": "standard-schema-after-library-mismatch",
-        "description": "A standard schema that differs from the group partner fails wherever it appears in the list; schemas in a merge group can be combined in any order.",
+        "description": "A standard schema that differs from the group partner fails wherever it appears in the list; schemas in a namespace group can be combined in any order.",
         "warning": false,
         "schema": [
             "testconflict_2.0.0",
             "8.4.0"
         ],
         "error_category": "schema",
-        "explanation": "Schemas in a merge group can be combined in any order, so this is the same merge group as different-standard-schemas-in-same-merge-group with the standard schema listed after the library instead of before it. testconflict_2.0.0 is partnered with 8.5.0, and the listed standard schema 8.4.0 differs from the group partner, so the load fails regardless of order.",
+        "explanation": "Schemas in a namespace group can be combined in any order, so this is the same namespace group as different-standard-schemas-in-same-namespace-group with the standard schema listed after the library instead of before it. testconflict_2.0.0 is partnered with 8.5.0, and the listed standard schema 8.4.0 differs from the group partner, so the load fails regardless of order.",
         "common_causes": [
             "Expecting a later standard schema in the list to be overridden by an earlier library schema's partner",
             "Listing an outdated standard schema version after upgrading a partnered library"
@@ -10185,7 +10185,7 @@
             {
                 "wrong": "[\"testconflict_2.0.0\", \"8.4.0\"]",
                 "correct": "[\"testconflict_2.0.0\", \"st:8.4.0\"]",
-                "explanation": "Under a namespace prefix the standard schema 8.4.0 forms its own merge group and no longer conflicts."
+                "explanation": "Under a namespace prefix the standard schema 8.4.0 forms its own namespace group and no longer conflicts."
             }
         ],
         "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
@@ -10211,19 +10211,19 @@
             "c"
         ],
         "name": "same-library-two-versions-in-group",
-        "description": "Two different versions of the same library schema cannot appear in the same merge group.",
+        "description": "Two different versions of the same library schema cannot appear in the same namespace group.",
         "warning": false,
         "schema": [
             "testconflict_2.0.0",
             "testconflict_2.1.0"
         ],
         "error_category": "schema",
-        "explanation": "Different versions of the same schema cannot appear in the same merge group. testconflict_2.0.0 and testconflict_2.1.0 are both partnered with standard schema 8.5.0 and 2.1.0 is 2.0.0 plus one added tag (Object-four), so no element conflict is involved; the load fails because two versions of one library are listed in the same merge group.",
+        "explanation": "Different versions of the same schema cannot appear in the same namespace group. testconflict_2.0.0 and testconflict_2.1.0 are both partnered with standard schema 8.5.0 and 2.1.0 is 2.0.0 plus one added tag (Object-four), so no element conflict is involved; the load fails because two versions of one library are listed in the same namespace group.",
         "common_causes": [
             "Believing that two versions of one library merge when their elements do not conflict",
             "Concatenating version lists that name different versions of the same library"
         ],
-        "correction_strategy": "Use a single version of the library, or give the second version its own namespace so the two versions are in different merge groups.",
+        "correction_strategy": "Use a single version of the library, or give the second version its own namespace so the two versions are in different namespace groups.",
         "correction_examples": [
             {
                 "wrong": "[\"testconflict_2.0.0\", \"testconflict_2.1.0\"]",
@@ -10233,7 +10233,7 @@
             {
                 "wrong": "[\"testconflict_2.0.0\", \"testconflict_2.1.0\"]",
                 "correct": "[\"testconflict_2.0.0\", \"alt:testconflict_2.1.0\"]",
-                "explanation": "With its own namespace the second version is in a separate merge group, so the version rule does not apply."
+                "explanation": "With its own namespace the second version is in a separate namespace group, so the version rule does not apply."
             }
         ],
         "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
@@ -10256,14 +10256,14 @@
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
         "name": "prefixed-standard-schema-forms-own-group",
-        "description": "A standard schema under a namespace prefix forms its own merge group independent of the unprefixed group.",
+        "description": "A standard schema under a namespace prefix forms its own namespace group independent of the unprefixed group.",
         "warning": false,
         "schema": [
             "8.5.0",
             "sc:8.4.0"
         ],
         "error_category": "schema",
-        "explanation": "This combination loads. The unprefixed group holds standard schema 8.5.0 and the sc: group holds standard schema 8.4.0. Each namespace is a separate merge group, so the two standard versions do not conflict.",
+        "explanation": "This combination loads. The unprefixed group holds standard schema 8.5.0 and the sc: group holds standard schema 8.4.0. Each namespace has its own namespace group, so the two standard versions do not conflict.",
         "common_causes": [
             "Believing only library schemas may appear under a namespace prefix",
             "Believing all standard schema versions in a specification must agree"
@@ -10273,7 +10273,7 @@
             {
                 "wrong": "[\"8.5.0\", \"8.4.0\"]",
                 "correct": "[\"8.5.0\", \"sc:8.4.0\"]",
-                "explanation": "Two bare standard versions share the unprefixed group and fail; prefixing the second gives it its own merge group."
+                "explanation": "Two bare standard versions share the unprefixed group and fail; prefixing the second gives it its own namespace group."
             }
         ],
         "specification_reference": "3.1.1. Schema versions; 7.3.6. Lazy partnering",
@@ -10299,14 +10299,14 @@
             "a"
         ],
         "name": "incompatible-merge-schemas",
-        "description": "Library schemas in a merge group must all have the same standard schema partner.",
+        "description": "Library schemas in a namespace group must all have the same standard schema partner.",
         "warning": false,
         "schema": [
             "testconflict_2.0.0",
             "testminimal_2.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Partnered library schemas can only merge into one namespace if they share the same withStandard partner. testconflict_2.0.0 is partnered with standard schema 8.5.0 while testminimal_2.0.0 is partnered with 8.4.0, so these two libraries cannot form a merge group and the load fails.",
+        "explanation": "Partnered library schemas can only merge into one namespace if they share the same withStandard partner. testconflict_2.0.0 is partnered with standard schema 8.5.0 while testminimal_2.0.0 is partnered with 8.4.0, so these two libraries cannot form a namespace group and the load fails.",
         "common_causes": [
             "Combining library schema versions released against different standard schema versions",
             "Upgrading one library in a specification without upgrading the others",
@@ -10322,7 +10322,7 @@
             {
                 "wrong": "[\"testconflict_2.0.0\", \"testminimal_2.0.0\"]",
                 "correct": "[\"testconflict_2.0.0\", \"tm:testminimal_2.0.0\"]",
-                "explanation": "Giving testminimal_2.0.0 its own namespace prefix removes it from the unprefixed merge group, so the partners no longer need to match."
+                "explanation": "Giving testminimal_2.0.0 its own namespace prefix removes it from the unprefixed namespace group, so the partners no longer need to match."
             }
         ],
         "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
@@ -10386,7 +10386,7 @@
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
         "name": "merge-order-independent-loads",
-        "description": "Reordering the schemas of a loadable merge group does not change the result; schemas in a merge group can be combined in any order.",
+        "description": "Reordering the schemas of a loadable namespace group does not change the result; schemas in a namespace group can be combined in any order.",
         "warning": false,
         "schema": [
             "testminimal_2.1.0",
@@ -10394,11 +10394,11 @@
             "testconflict_2.1.0"
         ],
         "error_category": "schema",
-        "explanation": "This combination loads. It lists the same three libraries as multiple-libraries-with-same-partner in reverse order. Schemas in a merge group can be combined in any order, so the merged vocabulary is the same: all three are partnered with 8.5.0 and their elements are either disjoint or identical.",
+        "explanation": "This combination loads. It lists the same three libraries as multiple-libraries-with-same-partner in reverse order. Schemas in a namespace group can be combined in any order, so the merged vocabulary is the same: all three are partnered with 8.5.0 and their elements are either disjoint or identical.",
         "common_causes": [
             "Believing that library schemas must be listed in a particular order to merge"
         ],
-        "correction_strategy": "No correction needed; the order in which the schemas of a merge group are listed does not affect the merged result.",
+        "correction_strategy": "No correction needed; the order in which the schemas of a namespace group are listed does not affect the merged result.",
         "correction_examples": [
             {
                 "wrong": "[\"testminimal_2.0.0\", \"testclash_1.0.0\", \"testconflict_2.1.0\"]",
@@ -10465,7 +10465,7 @@
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
         "name": "namespaced-groups-load-independently",
-        "description": "Schemas with different namespace prefixes form independent merge groups whose partners need not match.",
+        "description": "Schemas with different namespace prefixes form independent namespace groups whose partners need not match.",
         "warning": false,
         "schema": [
             "8.4.0",
@@ -10473,7 +10473,7 @@
             "ts:testminimal_1.0.0"
         ],
         "error_category": "schema",
-        "explanation": "This combination loads. Each namespace prefix forms its own merge group: the unprefixed group holds standard schema 8.4.0, the sc: group holds testconflict_2.1.0 (with its 8.5.0 partner), and the ts: group holds the unpartnered testminimal_1.0.0, which is allowed because it is alone in its own namespace. Compatibility rules apply within each group separately, so the differing standard versions across groups are not a conflict.",
+        "explanation": "This combination loads. Each namespace prefix forms its own namespace group: the unprefixed group holds standard schema 8.4.0, the sc: group holds testconflict_2.1.0 (with its 8.5.0 partner), and the ts: group holds the unpartnered testminimal_1.0.0, which is allowed because it is alone in its own namespace. Compatibility rules apply within each group separately, so the differing standard versions across groups are not a conflict.",
         "common_causes": [
             "Believing all schemas in a specification must share one standard schema version",
             "Believing unpartnered library schemas can no longer be used at all"
@@ -10483,7 +10483,7 @@
             {
                 "wrong": "[\"8.4.0\", \"testconflict_2.1.0\", \"testminimal_1.0.0\"]",
                 "correct": "[\"8.4.0\", \"sc:testconflict_2.1.0\", \"ts:testminimal_1.0.0\"]",
-                "explanation": "Unprefixed, testconflict_2.1.0's 8.5.0 partner conflicts with 8.4.0 and unpartnered testminimal_1.0.0 cannot share a namespace; prefixes give each schema its own merge group."
+                "explanation": "Unprefixed, testconflict_2.1.0's 8.5.0 partner conflicts with 8.4.0 and unpartnered testminimal_1.0.0 cannot share a namespace; prefixes give each schema its own namespace group."
             }
         ],
         "specification_reference": "3.1.1. Schema versions; 7.3.6. Lazy partnering",
@@ -10507,15 +10507,15 @@
         "reason_letters": [
             "c"
         ],
-        "name": "two-standard-versions-in-same-merge-group",
-        "description": "Two different standard schema versions cannot appear in the same merge group.",
+        "name": "two-standard-versions-in-same-namespace-group",
+        "description": "Two different standard schema versions cannot appear in the same namespace group.",
         "warning": false,
         "schema": [
             "8.4.0",
             "8.5.0"
         ],
         "error_category": "schema",
-        "explanation": "A merge group resolves to exactly one standard schema partner. A standard schema cannot be listed twice in the same merge group, in the same or in different versions; listing two different bare standard schema versions in the unprefixed group makes the load fail.",
+        "explanation": "A namespace group resolves to exactly one standard schema partner. A standard schema cannot be listed twice in the same namespace group, in the same or in different versions; listing two different bare standard schema versions in the unprefixed group makes the load fail.",
         "common_causes": [
             "Concatenating version specifications from two datasets",
             "Trying to validate against two standard versions at once",
@@ -10555,15 +10555,15 @@
         "reason_letters": [
             "c"
         ],
-        "name": "same-standard-version-twice-in-merge-group",
-        "description": "The same standard schema version cannot be listed twice in the same merge group.",
+        "name": "same-standard-version-twice-in-namespace-group",
+        "description": "The same standard schema version cannot be listed twice in the same namespace group.",
         "warning": false,
         "schema": [
             "8.5.0",
             "8.5.0"
         ],
         "error_category": "schema",
-        "explanation": "A schema is listed once in a merge group. An exact duplicate of a standard schema fails the load just as two different versions of it do.",
+        "explanation": "A schema is listed once in a namespace group. An exact duplicate of a standard schema fails the load just as two different versions of it do.",
         "common_causes": [
             "Concatenating version specifications from two datasets that use the same standard version",
             "Repeating the standard version when adding a library schema to an existing specification",
@@ -10603,15 +10603,15 @@
         "reason_letters": [
             "c"
         ],
-        "name": "prefixed-standard-version-twice-in-merge-group",
-        "description": "The same standard schema version cannot be listed twice in the same prefixed merge group.",
+        "name": "prefixed-standard-version-twice-in-namespace-group",
+        "description": "The same standard schema version cannot be listed twice in the same prefixed namespace group.",
         "warning": false,
         "schema": [
             "ts:8.5.0",
             "ts:8.5.0"
         ],
         "error_category": "schema",
-        "explanation": "A schema is listed once in a merge group, and a namespace prefix does not change that: both entries are in the ts: group. An exact duplicate of a standard schema fails the load just as two different versions of it do.",
+        "explanation": "A schema is listed once in a namespace group, and a namespace prefix does not change that: both entries are in the ts: group. An exact duplicate of a standard schema fails the load just as two different versions of it do.",
         "common_causes": [
             "Concatenating version specifications that both use the same prefix and standard version",
             "Repeating the prefixed standard version when adding a library schema to an existing specification",
@@ -10659,7 +10659,7 @@
             "TS:8.5.0"
         ],
         "error_category": "schema",
-        "explanation": "Namespace names are case-insensitive, so ts: and TS: are one namespace and both entries are in the same merge group. A standard schema listed twice in one merge group fails the load.",
+        "explanation": "Namespace names are case-insensitive, so ts: and TS: are one namespace and both entries are in the same namespace group. A standard schema listed twice in one namespace group fails the load.",
         "common_causes": [
             "Assuming that ts: and TS: are different namespaces",
             "Concatenating version specifications that write the same prefix in different case"
@@ -10754,10 +10754,10 @@
             "ts:testminimal_1.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Schemas with the same namespace prefix form one merge group, and merging requires partnered schemas with a shared standard partner. testconflict_1.1.2 and testminimal_1.0.0 are both unpartnered, so they cannot merge, and an unpartnered schema must be alone in its namespace. The load fails.",
+        "explanation": "Schemas with the same namespace prefix form one namespace group, and merging requires partnered schemas with a shared standard partner. testconflict_1.1.2 and testminimal_1.0.0 are both unpartnered, so they cannot merge, and an unpartnered schema must be alone in its namespace. The load fails.",
         "common_causes": [
             "Reusing one prefix for several old-style library schemas",
-            "Assuming a prefix is a label rather than a merge group identifier"
+            "Assuming a prefix is a label rather than a namespace group identifier"
         ],
         "correction_strategy": "Give each unpartnered library schema its own distinct namespace prefix.",
         "correction_examples": [
@@ -10790,7 +10790,7 @@
             "a"
         ],
         "name": "prefixed-group-with-mismatched-partners",
-        "description": "The partnered-combination rules apply inside each prefixed merge group, not only to unprefixed schemas.",
+        "description": "The partnered-combination rules apply inside each prefixed namespace group, not only to unprefixed schemas.",
         "warning": false,
         "schema": [
             "8.5.0",
@@ -10798,7 +10798,7 @@
             "sc:testminimal_2.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Schemas sharing the sc: prefix form one merge group and must satisfy the same combination rules as unprefixed schemas. testconflict_2.0.0 is partnered with standard schema 8.5.0 while testminimal_2.0.0 is partnered with 8.4.0, so the sc: group has conflicting partners and the load fails even though the unprefixed group (8.5.0) is fine.",
+        "explanation": "Schemas sharing the sc: prefix form one namespace group and must satisfy the same combination rules as unprefixed schemas. testconflict_2.0.0 is partnered with standard schema 8.5.0 while testminimal_2.0.0 is partnered with 8.4.0, so the sc: group has conflicting partners and the load fails even though the unprefixed group (8.5.0) is fine.",
         "common_causes": [
             "Assuming prefixed schemas are exempt from partner compatibility rules",
             "Grouping unrelated libraries under one prefix for convenience"
@@ -10813,7 +10813,7 @@
             {
                 "wrong": "[\"8.5.0\", \"sc:testconflict_2.0.0\", \"sc:testminimal_2.0.0\"]",
                 "correct": "[\"8.5.0\", \"sc:testconflict_2.0.0\", \"tm:testminimal_2.0.0\"]",
-                "explanation": "Splitting the libraries into different prefixes makes each its own merge group, so the partners no longer need to match."
+                "explanation": "Splitting the libraries into different prefixes makes each its own namespace group, so the partners no longer need to match."
             }
         ],
         "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
@@ -10967,20 +10967,20 @@
         "reason_letters": [
             "c"
         ],
-        "name": "duplicate-schema-in-merge-group",
-        "description": "The same schema (same name and version) listed twice in one merge group is an error; a schema name may appear only once in a merge group.",
+        "name": "duplicate-schema-in-namespace-group",
+        "description": "The same schema (same name and version) listed twice in one namespace group is an error; a schema name may appear only once in a namespace group.",
         "warning": false,
         "schema": [
             "testconflict_2.0.0",
             "testconflict_2.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Listing testconflict_2.0.0 twice in the unprefixed merge group is an error: duplicate schemas (the same name, whatever the version) cannot appear in the same merge group. The rule is about the schema name, so an exact duplicate fails for the same reason as two different versions of one library (same-library-two-versions-in-group); identical versions do not make the listing valid.",
+        "explanation": "Listing testconflict_2.0.0 twice in the unprefixed namespace group is an error: duplicate schemas (the same name, whatever the version) cannot appear in the same namespace group. The rule is about the schema name, so an exact duplicate fails for the same reason as two different versions of one library (same-library-two-versions-in-group); identical versions do not make the listing valid.",
         "common_causes": [
             "Copy-paste duplication in the version specification",
             "Concatenating version lists that share a schema"
         ],
-        "correction_strategy": "List each schema once in a merge group; remove the duplicate entry.",
+        "correction_strategy": "List each schema once in a namespace group; remove the duplicate entry.",
         "correction_examples": [
             {
                 "wrong": "[\"testconflict_2.0.0\", \"testconflict_2.0.0\"]",
@@ -11018,7 +11018,7 @@
             "testclash_2.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Schemas in a merge group may share an element only if the element is identical in every schema that declares it. Both libraries declare the top-level tag Attribute-item, but testconflict gives it suggestedTag=Object-one while testclash gives it suggestedTag=Clash-one. The attribute values differ, so the elements are incompatible and the load fails.",
+        "explanation": "Schemas in a namespace group may share an element only if the element is identical in every schema that declares it. Both libraries declare the top-level tag Attribute-item, but testconflict gives it suggestedTag=Object-one while testclash gives it suggestedTag=Clash-one. The attribute values differ, so the elements are incompatible and the load fails.",
         "common_causes": [
             "Two libraries reusing a tag name for different purposes",
             "Copies of a shared element drifting apart as the libraries evolve",
@@ -11060,14 +11060,14 @@
             "b"
         ],
         "name": "element-conflict-order-independent",
-        "description": "An element conflict between two libraries fails the merge whichever library is listed first; schemas in a merge group can be combined in any order.",
+        "description": "An element conflict between two libraries fails the merge whichever library is listed first; schemas in a namespace group can be combined in any order.",
         "warning": false,
         "schema": [
             "testclash_2.0.0",
             "testconflict_2.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Schemas in a merge group can be combined in any order, so this is the same merge group as element-conflict-attribute-value with the two libraries swapped. Both declare the top-level tag Attribute-item with different suggestedTag values (Clash-one versus Object-one). The conflict exists regardless of which library is listed first, so the load fails. Which element a validator reports first may depend on the order, but whether the load fails does not.",
+        "explanation": "Schemas in a namespace group can be combined in any order, so this is the same namespace group as element-conflict-attribute-value with the two libraries swapped. Both declare the top-level tag Attribute-item with different suggestedTag values (Clash-one versus Object-one). The conflict exists regardless of which library is listed first, so the load fails. Which element a validator reports first may depend on the order, but whether the load fails does not.",
         "common_causes": [
             "Expecting the first-listed library to take precedence over a later one for a shared element",
             "Reordering a version list in an attempt to resolve an element conflict"
@@ -11115,7 +11115,7 @@
             "testclash_3.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Schemas in a merge group may share an element only if the element is identical in every schema that declares it, including its description text. Both libraries declare the top-level tag Description-item with the same attributes and position, but the description texts differ, so the elements are incompatible and the load fails.",
+        "explanation": "Schemas in a namespace group may share an element only if the element is identical in every schema that declares it, including its description text. Both libraries declare the top-level tag Description-item with the same attributes and position, but the description texts differ, so the elements are incompatible and the load fails.",
         "common_causes": [
             "Rewording a shared element's description in one library only",
             "Two libraries independently defining the same tag name with different meanings"
@@ -11163,7 +11163,7 @@
             "testclash_4.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Schemas in a merge group may share an element only if the element has the same ancestor path in every schema that declares it. testconflict declares Nested-item as a child of Anchor-item while testclash_4.0.0 declares Nested-item at the top level. The ancestor paths differ, so the elements are incompatible and the load fails.",
+        "explanation": "Schemas in a namespace group may share an element only if the element has the same ancestor path in every schema that declares it. testconflict declares Nested-item as a child of Anchor-item while testclash_4.0.0 declares Nested-item at the top level. The ancestor paths differ, so the elements are incompatible and the load fails.",
         "common_causes": [
             "Moving a tag to a new parent in one library but not in its counterpart",
             "Two libraries placing the same tag name at different points in their hierarchies"
@@ -11211,7 +11211,7 @@
             "testclash_5.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Schemas in a merge group may share an element only if the element takes a value in every schema that declares it or in none. testconflict's Placeholder-item has a # (takesValue) child while testclash_5.0.0's Placeholder-item has no children. The placeholder presence differs, so the elements are incompatible and the load fails.",
+        "explanation": "Schemas in a namespace group may share an element only if the element takes a value in every schema that declares it or in none. testconflict's Placeholder-item has a # (takesValue) child while testclash_5.0.0's Placeholder-item has no children. The placeholder presence differs, so the elements are incompatible and the load fails.",
         "common_causes": [
             "Adding a value placeholder to a shared tag in one library only",
             "Two libraries disagreeing on whether a tag takes a value"
@@ -11330,19 +11330,19 @@
             "c"
         ],
         "name": "same-library-two-incompatible-versions",
-        "description": "Two versions of the same library cannot appear in one merge group, even when they differ only by a patch-level change such as a revised element description.",
+        "description": "Two versions of the same library cannot appear in one namespace group, even when they differ only by a patch-level change such as a revised element description.",
         "warning": false,
         "schema": [
             "testconflict_2.1.0",
             "testconflict_2.1.1"
         ],
         "error_category": "schema",
-        "explanation": "Different versions of the same schema cannot appear in the same merge group, and two versions of one library are never compared element by element. testconflict_2.1.1 is testconflict_2.1.0 with one revised tag description, so the two versions differ only by a patch-level change - yet the load still fails, because the version rule alone bars them. A validator must not merge two versions of one library just because their differences are minor; how similar the versions are is irrelevant.",
+        "explanation": "Different versions of the same schema cannot appear in the same namespace group, and two versions of one library are never compared element by element. testconflict_2.1.1 is testconflict_2.1.0 with one revised tag description, so the two versions differ only by a patch-level change - yet the load still fails, because the version rule alone bars them. A validator must not merge two versions of one library just because their differences are minor; how similar the versions are is irrelevant.",
         "common_causes": [
             "Assuming any two versions of one library can be combined",
             "Expecting a patch release to merge with its predecessor because almost nothing changed"
         ],
-        "correction_strategy": "Use a single version of the library, or give the second version its own namespace so each version is in its own merge group.",
+        "correction_strategy": "Use a single version of the library, or give the second version its own namespace so each version is in its own namespace group.",
         "correction_examples": [
             {
                 "wrong": "[\"testconflict_2.1.0\", \"testconflict_2.1.1\"]",
@@ -11352,7 +11352,7 @@
             {
                 "wrong": "[\"testconflict_2.1.0\", \"testconflict_2.1.1\"]",
                 "correct": "[\"testconflict_2.1.0\", \"alt:testconflict_2.1.1\"]",
-                "explanation": "With its own namespace the patch release is in a separate merge group, and the version rule applies only within a merge group."
+                "explanation": "With its own namespace the patch release is in a separate namespace group, and the version rule applies only within a namespace group."
             }
         ],
         "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
@@ -11693,15 +11693,15 @@
         "error_category": "schema",
         "explanation": "This combination loads. testconflict_2.0.0 and testaux_1.0.0 are both partnered with standard schema 8.5.0, and no auxiliary element of testaux appears in testconflict or in the standard partner: the unit class auxUnits (with its units auxunit and bigauxunit), the unit modifier auxMod, the value class auxClass, and the schema attribute auxAttribute are all new. New library schema unit classes and their accompanying units are merged directly, as are new value classes, unit modifiers, and schema attributes, so the merged vocabulary validates Aux-measure values with auxUnits units and Aux-value values against auxClass.",
         "common_causes": [
-            "Believing library schemas cannot add unit classes, value classes, unit modifiers, or schema attributes to a merge group",
-            "Believing auxiliary sections must be identical across the schemas of a merge group"
+            "Believing library schemas cannot add unit classes, value classes, unit modifiers, or schema attributes to a namespace group",
+            "Believing auxiliary sections must be identical across the schemas of a namespace group"
         ],
-        "correction_strategy": "No correction needed; an auxiliary element that appears in only one schema of a merge group is merged directly.",
+        "correction_strategy": "No correction needed; an auxiliary element that appears in only one schema of a namespace group is merged directly.",
         "correction_examples": [
             {
                 "wrong": "[\"8.4.0\", \"testaux_1.0.0\"]",
                 "correct": "[\"testconflict_2.0.0\", \"testaux_1.0.0\"]",
-                "explanation": "testaux_1.0.0 is partnered with 8.5.0, so it cannot share a merge group with standard schema 8.4.0; with testconflict_2.0.0 (also partnered with 8.5.0) the libraries merge and testaux's auxiliary elements are added directly."
+                "explanation": "testaux_1.0.0 is partnered with 8.5.0, so it cannot share a namespace group with standard schema 8.4.0; with testconflict_2.0.0 (also partnered with 8.5.0) the libraries merge and testaux's auxiliary elements are added directly."
             }
         ],
         "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
@@ -12098,7 +12098,7 @@
             "cl:testclash_2.0.0"
         ],
         "error_category": "schema",
-        "explanation": "This combination loads. Unprefixed, testconflict_2.0.0 and testclash_2.0.0 fail to merge because both declare the tag Attribute-item with different suggestedTag values (see element-conflict-attribute-value). With the cl: prefix, testclash_2.0.0 forms its own merge group, each group resolves independently with its own copy of the 8.5.0 partner, and the two Attribute-item declarations never meet. Both tags are then usable: Attribute-item refers to the testconflict tag and cl:Attribute-item to the testclash tag.",
+        "explanation": "This combination loads. Unprefixed, testconflict_2.0.0 and testclash_2.0.0 fail to merge because both declare the tag Attribute-item with different suggestedTag values (see element-conflict-attribute-value). With the cl: prefix, testclash_2.0.0 forms its own namespace group, each group resolves independently with its own copy of the 8.5.0 partner, and the two Attribute-item declarations never meet. Both tags are then usable: Attribute-item refers to the testconflict tag and cl:Attribute-item to the testclash tag.",
         "common_causes": [
             "Believing two libraries with conflicting elements can never be used together",
             "Omitting the namespace prefix that keeps incompatible libraries apart"
@@ -12108,7 +12108,7 @@
             {
                 "wrong": "[\"testconflict_2.0.0\", \"testclash_2.0.0\"]",
                 "correct": "[\"testconflict_2.0.0\", \"cl:testclash_2.0.0\"]",
-                "explanation": "Unprefixed, the conflicting Attribute-item declarations share one merge group and fail; the prefix puts testclash_2.0.0 in its own merge group."
+                "explanation": "Unprefixed, the conflicting Attribute-item declarations share one namespace group and fail; the prefix puts testclash_2.0.0 in its own namespace group."
             }
         ],
         "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
@@ -12138,7 +12138,7 @@
             "alt:testconflict_2.1.1"
         ],
         "error_category": "schema",
-        "explanation": "This combination loads. Two versions of one library cannot share a merge group (see same-library-two-versions-in-group), but with the alt: prefix testconflict_2.1.1 forms its own merge group. Each group resolves independently with its own copy of the 8.5.0 partner, so neither the version rule nor the element comparison ever applies across the groups, and both versions' tags are usable with the appropriate prefix.",
+        "explanation": "This combination loads. Two versions of one library cannot share a namespace group (see same-library-two-versions-in-group), but with the alt: prefix testconflict_2.1.1 forms its own namespace group. Each group resolves independently with its own copy of the 8.5.0 partner, so neither the version rule nor the element comparison ever applies across the groups, and both versions' tags are usable with the appropriate prefix.",
         "common_causes": [
             "Believing two versions of one library can never appear in the same version specification",
             "Omitting the namespace prefix the second version requires"
@@ -12148,7 +12148,7 @@
             {
                 "wrong": "[\"testconflict_2.1.0\", \"testconflict_2.1.1\"]",
                 "correct": "[\"testconflict_2.1.0\", \"alt:testconflict_2.1.1\"]",
-                "explanation": "Unprefixed, two versions of one library share a merge group and fail; the prefix puts the second version in its own merge group."
+                "explanation": "Unprefixed, two versions of one library share a namespace group and fail; the prefix puts the second version in its own namespace group."
             }
         ],
         "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
@@ -12171,7 +12171,7 @@
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
         "name": "extra-rows-identical-compatible",
-        "description": "Rows of the Sources, Prefixes, and External annotations sections that two library schemas of a merge group share with the same key and the same contents are kept once.",
+        "description": "Rows of the Sources, Prefixes, and External annotations sections that two library schemas of a namespace group share with the same key and the same contents are kept once.",
         "warning": false,
         "schema": [
             "testaux_1.2.0",
@@ -12180,7 +12180,7 @@
         "error_category": "schema",
         "explanation": "This combination loads. testaux_1.2.0 and testclash_22.0.0 both have the source Testaux-source, the prefix tx:, and the external annotation tx: auxThing, each with the same contents. A row is identified by its key (source in Sources, prefix in Prefixes, prefix and id in External annotations); rows with the same key and the same contents are kept once, and the inLibrary mark of a row is not compared.",
         "common_causes": [
-            "Believing two library schemas of a merge group may not both list the same source, prefix, or external annotation",
+            "Believing two library schemas of a namespace group may not both list the same source, prefix, or external annotation",
             "Believing the inLibrary mark of a row makes otherwise identical rows different"
         ],
         "correction_strategy": "No correction needed; identical rows of the extra sections are kept once.",
@@ -12214,7 +12214,7 @@
             "e"
         ],
         "name": "extra-rows-source-conflict",
-        "description": "Two library schemas of a merge group have a Sources row with the same source but different contents.",
+        "description": "Two library schemas of a namespace group have a Sources row with the same source but different contents.",
         "warning": false,
         "schema": [
             "testaux_1.2.0",
@@ -12257,7 +12257,7 @@
             "e"
         ],
         "name": "extra-rows-prefix-conflict",
-        "description": "Two library schemas of a merge group have a Prefixes row with the same prefix but different contents.",
+        "description": "Two library schemas of a namespace group have a Prefixes row with the same prefix but different contents.",
         "warning": false,
         "schema": [
             "testaux_1.2.0",
@@ -12300,7 +12300,7 @@
             "e"
         ],
         "name": "extra-rows-external-annotation-conflict",
-        "description": "Two library schemas of a merge group have an External annotations row with the same prefix and id but different contents.",
+        "description": "Two library schemas of a namespace group have an External annotations row with the same prefix and id but different contents.",
         "warning": false,
         "schema": [
             "testaux_1.2.0",
@@ -12340,7 +12340,7 @@
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
         "name": "aux-unit-class-differs-only-in-case",
-        "description": "A unit class that two library schemas of a merge group write with different capitalization is one element, and the group loads.",
+        "description": "A unit class that two library schemas of a namespace group write with different capitalization is one element, and the group loads.",
         "warning": false,
         "schema": [
             "testaux_1.0.0",
@@ -12379,7 +12379,7 @@
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
         "name": "aux-unit-class-differs-only-in-case-order-independent",
-        "description": "A unit class that two library schemas of a merge group write with different capitalization is one element, and the group loads. The order of the schemas does not matter.",
+        "description": "A unit class that two library schemas of a namespace group write with different capitalization is one element, and the group loads. The order of the schemas does not matter.",
         "warning": false,
         "schema": [
             "testclash_26.0.0",
@@ -12418,7 +12418,7 @@
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
         "name": "shared-tag-related-value-differs-only-in-case",
-        "description": "A tag that two library schemas of a merge group share, whose tag-valued attribute names the same tag with different capitalization, is compatible, and the group loads.",
+        "description": "A tag that two library schemas of a namespace group share, whose tag-valued attribute names the same tag with different capitalization, is compatible, and the group loads.",
         "warning": false,
         "schema": [
             "testconflict_2.0.0",
@@ -12457,7 +12457,7 @@
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
         "name": "shared-tag-related-value-differs-only-in-case-order-independent",
-        "description": "A tag that two library schemas of a merge group share, whose tag-valued attribute names the same tag with different capitalization, is compatible, and the group loads. The order of the schemas does not matter.",
+        "description": "A tag that two library schemas of a namespace group share, whose tag-valued attribute names the same tag with different capitalization, is compatible, and the group loads. The order of the schemas does not matter.",
         "warning": false,
         "schema": [
             "testclash_27.0.0",
@@ -12781,7 +12781,7 @@
             "e"
         ],
         "name": "extra-rows-source-conflict-key-differs-in-case",
-        "description": "Two library schemas of a merge group have a Sources row whose source differs only in case, with different contents.",
+        "description": "Two library schemas of a namespace group have a Sources row whose source differs only in case, with different contents.",
         "warning": false,
         "schema": [
             "testaux_1.2.0",
