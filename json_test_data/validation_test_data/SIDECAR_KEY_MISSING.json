@@ -216,7 +216,7 @@
             "Verify column reference accuracy",
             "Consider if HED column is actually needed"
         ],
-        "specification_reference": "3.2.9. Sidecars and HED column references",
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
         "related_errors": [
             "SIDECAR_INVALID",
             "SIDECAR_KEY_MISSING",

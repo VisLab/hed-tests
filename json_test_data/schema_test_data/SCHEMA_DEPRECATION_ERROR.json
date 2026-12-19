@@ -47,7 +47,7 @@
       "Ensure deprecation follows schema evolution rules",
       "Test with different schema version combinations"
     ],
-    "specification_reference": "3.1.4. Schema versioning and deprecation",
+    "specification_reference": "3.1.1.6. Version updates",
     "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "SCHEMA_VERSION_INVALID"],
     "definitions": [],
     "tests": {

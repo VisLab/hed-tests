@@ -299,7 +299,7 @@
                 "explanation": "No schema is loaded in the xs namespace; ts: names the TS namespace because namespace names are compared without regard to case."
             }
         ],
-        "specification_reference": "3.1.1. Schema versions",
+        "specification_reference": "3.1.1.1. Namespaces",
         "related_errors": ["SCHEMA_LOAD_FAILED", "TAG_EXPRESSION_REPEATED"],
         "definitions": [],
         "tests": {

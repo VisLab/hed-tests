@@ -600,7 +600,7 @@
             "Check for double slashes within tag paths",
             "Verify proper tag structure and hierarchy"
         ],
-        "specification_reference": "3.2.7.1. Tag slash usage requirements",
+        "specification_reference": "3.2.2. Tag forms",
         "related_errors": [
             "CHARACTER_INVALID",
             "TAG_INVALID",

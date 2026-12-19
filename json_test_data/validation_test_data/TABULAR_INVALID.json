@@ -43,7 +43,7 @@
             "Compare the number of column names with the number of distinct column names",
             "Column names that differ only by a suffix (trial, trial_type) are distinct"
         ],
-        "specification_reference": "3.2.10. Tabular files",
+        "specification_reference": "3.2.10. Tabular files and structures",
         "related_errors": [
             "TAG_EXPRESSION_REPEATED"
         ],
@@ -278,7 +278,7 @@
             "Blanks inside a name (trial type) are not padding and are not this error",
             "A name made only of whitespace is padding, not a blank name"
         ],
-        "specification_reference": "3.2.10. Tabular files",
+        "specification_reference": "3.2.10. Tabular files and structures",
         "related_errors": [
             "SIDECAR_INVALID"
         ],
@@ -542,7 +542,7 @@
             "A name made only of whitespace is padding, not a blank name",
             "Several blank names are each reported as blank, not as a repeated name"
         ],
-        "specification_reference": "3.2.10. Tabular files",
+        "specification_reference": "3.2.10. Tabular files and structures",
         "related_errors": [],
         "definitions": [],
         "tests": {
@@ -1208,7 +1208,7 @@
             "A line of only tabs with the right number of cells, or of only blanks, is not empty",
             "The reported line number counts the column-name line as line 1"
         ],
-        "specification_reference": "3.2.10. Tabular files",
+        "specification_reference": "3.2.10. Tabular files and structures",
         "related_errors": [],
         "definitions": [],
         "tests": {
@@ -1376,7 +1376,7 @@
             "An empty line is reported as an empty line, not as a wrong count",
             "The error gives the line number, the cells found, and the cells expected"
         ],
-        "specification_reference": "3.2.10. Tabular files",
+        "specification_reference": "3.2.10. Tabular files and structures",
         "related_errors": [],
         "definitions": [],
         "tests": {

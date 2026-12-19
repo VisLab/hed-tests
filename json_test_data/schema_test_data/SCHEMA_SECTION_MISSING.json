@@ -48,7 +48,7 @@
             "Use exact section names and formatting",
             "Check both start and end markers"
         ],
-        "specification_reference": "3.1.2. Schema layout overview",
+        "specification_reference": "3.1.2. Schema layout",
         "related_errors": [
             "SCHEMA_HEADER_INVALID",
             "WIKI_SEPARATOR_INVALID"

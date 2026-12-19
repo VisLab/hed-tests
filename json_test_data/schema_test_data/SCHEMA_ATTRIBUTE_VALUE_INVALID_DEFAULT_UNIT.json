@@ -39,7 +39,7 @@
       "Check unit name spelling and case sensitivity",
       "Verify unit symbols match schema specification"
     ],
-    "specification_reference": "3.1.2.5. Unit classes and default units",
+    "specification_reference": "3.1.2.7. Schema attributes",
     "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "UNITS_INVALID"],
     "definitions": [],
     "tests": {

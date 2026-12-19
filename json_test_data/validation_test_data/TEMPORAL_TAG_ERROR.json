@@ -265,7 +265,7 @@
             "Ensure temporal tags are not inside content groups",
             "Verify proper separation of temporal and content elements"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag group structure",
+        "specification_reference": "3.2.8. Reserved tags",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "PARENTHESES_MISMATCH"
@@ -442,7 +442,7 @@
             "Ensure temporal events have clear definitions",
             "Check for missing or duplicate definitions"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag definition requirements",
+        "specification_reference": "3.2.8. Reserved tags (table column Anchor)",
         "related_errors": [
             "DEFINITION_INVALID",
             "DEF_INVALID"
@@ -644,7 +644,7 @@
             "Ensure proper definition content grouping",
             "Verify temporal group simplicity"
         ],
-        "specification_reference": "3.2.8.3. Onset group structure",
+        "specification_reference": "3.2.8. Reserved tags (table column Max groups)",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "DEFINITION_INVALID"
@@ -841,7 +841,7 @@
             "Ensure Offset appears without companions",
             "Verify proper temporal sequence"
         ],
-        "specification_reference": "3.2.8.3. Offset group structure",
+        "specification_reference": "3.2.8. Reserved tags",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "TEMPORAL_TAG_ERROR"
@@ -1088,7 +1088,7 @@
             "Ensure logical temporal sequence",
             "Check for an Offset that follows an earlier Offset of the same anchor with no Onset between them"
         ],
-        "specification_reference": "3.2.8.3. Onset/Offset pairing requirements",
+        "specification_reference": "3.2.8.3. Onset, Offset, and Inset",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR"
@@ -1360,7 +1360,7 @@
             "Ensure definition content is properly grouped",
             "Verify temporal tag order and structure"
         ],
-        "specification_reference": "3.2.8.3. Temporal group content structure",
+        "specification_reference": "3.2.8. Reserved tags (table column Other tags)",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "DEFINITION_INVALID"
@@ -1549,7 +1549,7 @@
             "Ensure temporal uniqueness per definition",
             "Verify proper event separation"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag uniqueness",
+        "specification_reference": "3.2.8.3. Onset, Offset, and Inset",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "DEFINITION_INVALID"
@@ -1817,7 +1817,7 @@
             "Verify Inset and Onset use same definition",
             "Ensure proper temporal sequence order"
         ],
-        "specification_reference": "3.2.8.3. Inset temporal relationships",
+        "specification_reference": "3.2.8.3. Onset, Offset, and Inset",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "DEFINITION_INVALID"
@@ -2027,7 +2027,7 @@
             "An Inset group holds its anchor, an optional Delay, the Inset tag, and at most one inner group",
             "A bare content tag in an Inset group is an error; the same tag inside the inner group is fine"
         ],
-        "specification_reference": "3.2.8.3. Inset minimal boundary requirements",
+        "specification_reference": "3.2.8. Reserved tags",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -2289,7 +2289,7 @@
             "Verify proper separation of temporal and descriptive content",
             "A curly-brace reference that supplies the inner group is not checked for the group in the sidecar; the row is checked after assembly (TEMPORAL_TAG_ERROR or TAG_GROUP_ERROR)"
         ],
-        "specification_reference": "3.2.8.3. Duration and Delay group structure",
+        "specification_reference": "3.2.8. Reserved tags; 3.2.8.4. Duration and Delay",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "TEMPORAL_TAG_ERROR"
@@ -2578,7 +2578,7 @@
             "Report on the row that holds the Delay; validate the rest of the file normally",
             "The unit itself is valid, so UNITS_INVALID is not the right code"
         ],
-        "specification_reference": "Appendix B, TEMPORAL_TAG_ERROR; 3.2.8.4 Duration and Delay",
+        "specification_reference": "3.2.8.4. Duration and Delay; Appendix B TEMPORAL_TAG_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "UNITS_INVALID"
@@ -2790,7 +2790,7 @@
             "The unit itself is valid, so UNITS_INVALID is not the right code",
             "A group pairing a convertible Delay with a non-convertible Duration is still an error"
         ],
-        "specification_reference": "Appendix B, TEMPORAL_TAG_ERROR; 3.2.8.4 Duration and Delay",
+        "specification_reference": "3.2.8.4. Duration and Delay; Appendix B TEMPORAL_TAG_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "UNITS_INVALID"
@@ -3047,7 +3047,7 @@
             "Verify proper temporal structure",
             "Remove temporal tags from inappropriate files"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag context requirements",
+        "specification_reference": "3.2.8. Reserved tags (table column Timeline only)",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "SIDECAR_INVALID",
@@ -3261,7 +3261,7 @@
             "Ensure temporal data is properly formatted",
             "Verify onset times align with event structure"
         ],
-        "specification_reference": "3.4. Temporal data formatting requirements",
+        "specification_reference": "3.2.10.4. Table-level processing",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "SIDECAR_INVALID"
@@ -3998,7 +3998,7 @@
                 "explanation": "The Def-expand group goes inside the inner group"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (rule 2, table column Anchor); 3.2.8.2. Def and Def-expand tags; Appendix B TEMPORAL_TAG_ERROR",
+        "specification_reference": "3.2.8. Reserved tags (table column Anchor); 3.2.8.2. Def and Def-expand tags; Appendix B TEMPORAL_TAG_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -4097,7 +4097,7 @@
                 "explanation": "Duration needs a time value"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (table rows Delay and Duration; rules 1, 3 and 4); Appendix B TEMPORAL_TAG_ERROR; Appendix B TAG_REQUIRES_CHILD; Appendix B.3. Differences for earlier schema versions",
+        "specification_reference": "3.2.8. Reserved tags (table rows Delay and Duration); Appendix B TEMPORAL_TAG_ERROR; Appendix B TAG_REQUIRES_CHILD; Appendix B.3. Differences for earlier schema versions",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -4247,7 +4247,7 @@
                 "explanation": "Later schemas give minute a conversionFactor"
             }
         ],
-        "specification_reference": "3.2.8.4 Duration and Delay; Appendix B TEMPORAL_TAG_ERROR; Appendix B.3. Differences for earlier schema versions",
+        "specification_reference": "3.2.8.4. Duration and Delay; Appendix B TEMPORAL_TAG_ERROR; Appendix B.3. Differences for earlier schema versions",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "UNITS_INVALID"
@@ -4368,7 +4368,7 @@
                 "explanation": "A delay is measured forward from the time of the row"
             }
         ],
-        "specification_reference": "3.2.8.4. Delay and Duration; Appendix B TEMPORAL_TAG_ERROR; Appendix A.3 (minValue and maxValue)",
+        "specification_reference": "3.2.8.4. Duration and Delay; Appendix B TEMPORAL_TAG_ERROR; A.6.2. Tag fields",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"

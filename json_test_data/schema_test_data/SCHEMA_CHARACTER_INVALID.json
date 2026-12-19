@@ -47,7 +47,7 @@
       "Look for parsing errors in prologue/epilogue sections",
       "Verify no control characters remain in schema text"
     ],
-    "specification_reference": "2.2. Character sets and schema formatting",
+    "specification_reference": "3.1.2.2. The prologue; 3.1.2.9. The epilogue",
     "related_errors": ["SCHEMA_LOAD_FAILED", "CHARACTER_INVALID"],
     "definitions": [],
     "tests": {

@@ -40,7 +40,7 @@
       "Check value class name case sensitivity",
       "Verify value class exists before referencing"
     ],
-    "specification_reference": "3.1.2.11. Value classes and valueClass attributes",
+    "specification_reference": "3.1.2.7. Schema attributes",
     "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "VALUE_INVALID"],
     "definitions": [],
     "tests": {

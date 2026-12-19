@@ -47,7 +47,7 @@
       "Verify tag hierarchy uniqueness",
       "Test schema loading after duplicate removal"
     ],
-    "specification_reference": "3.1.2. Schema structure and uniqueness",
+    "specification_reference": "3.1.2.3. The schema section",
     "related_errors": [
       "SCHEMA_LOAD_FAILED",
       "SCHEMA_ATTRIBUTE_INVALID"
@@ -561,7 +561,7 @@
       "Build the set of derived forms per class; a form in two classes and not listed anywhere is the error",
       "A form listed in one class and derived in another is allowed"
     ],
-    "specification_reference": "3.1.4.4. Unit classes and units",
+    "specification_reference": "3.1.2.4. Unit classes and units",
     "related_errors": [
       "SCHEMA_ATTRIBUTE_INVALID",
       "UNITS_INVALID"

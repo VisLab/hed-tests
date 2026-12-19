@@ -244,7 +244,7 @@
             "Check column type specification",
             "Verify HED content is appropriate for categorical data"
         ],
-        "specification_reference": "3.2.9. Categorical vs value columns in sidecars",
+        "specification_reference": "3.2.9.2. Sidecar validation",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "SIDECAR_INVALID",
@@ -402,7 +402,7 @@
             "Check for missing or extra placeholders",
             "Verify proper value substitution behavior"
         ],
-        "specification_reference": "3.2.9. Value column placeholder requirements",
+        "specification_reference": "3.2.9.2. Sidecar validation",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "SIDECAR_INVALID",
@@ -581,7 +581,7 @@
             "Verify tag extensibility in current schema version",
             "Look for 'takes value' attributes in schema"
         ],
-        "specification_reference": "Schema extensibility and placeholder support",
+        "specification_reference": "3.2.4. Tags that take values",
         "related_errors": [
             "TAG_EXTENSION_INVALID",
             "VALUE_INVALID",
@@ -1181,7 +1181,7 @@
         "validation_hints": [
             "Check the template itself, not only the substituted string: Label/#x with value 5 gives a valid Label/5x"
         ],
-        "specification_reference": "3.2.9. Value column placeholder requirements",
+        "specification_reference": "3.2.9.2. Sidecar validation",
         "related_errors": [
             "VALUE_INVALID",
             "CHARACTER_INVALID"

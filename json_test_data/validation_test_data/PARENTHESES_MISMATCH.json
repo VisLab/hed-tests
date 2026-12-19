@@ -253,7 +253,7 @@
             "Verify nested groups don't overlap boundaries",
             "Ensure proper sequential ordering"
         ],
-        "specification_reference": "3.2.2. Tag group structure",
+        "specification_reference": "3.2.7.1. Parentheses and order",
         "related_errors": [
             "PARENTHESES_MISMATCH",
             "TAG_GROUP_ERROR",
@@ -570,7 +570,7 @@
         "validation_hints": [
             "An equal number of ( and ) does not mean the string is balanced"
         ],
-        "specification_reference": "3.2.2. Tag group structure",
+        "specification_reference": "3.2.7.1. Parentheses and order",
         "related_errors": [
             "COMMA_MISSING",
             "TAG_GROUP_ERROR"

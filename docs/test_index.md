@@ -1555,7 +1555,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### aux-unit-class-differs-only-in-case (correction guidance) (examples)
 
-**Description**: A unit class that two library schemas of a merge group write with different capitalization is one element, and the group loads.
+**Description**: A unit class that two library schemas of a namespace group write with different capitalization is one element, and the group loads.
 
 **Schema**: testaux_1.0.0, testclash_26.0.0 **Category**: schema
 
@@ -1565,7 +1565,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### aux-unit-class-differs-only-in-case-order-independent (correction guidance) (examples)
 
-**Description**: A unit class that two library schemas of a merge group write with different capitalization is one element, and the group loads. The order of the schemas does not matter.
+**Description**: A unit class that two library schemas of a namespace group write with different capitalization is one element, and the group loads. The order of the schemas does not matter.
 
 **Schema**: testclash_26.0.0, testaux_1.0.0 **Category**: schema
 
@@ -1603,9 +1603,9 @@ Complete index of 319 test cases in the HED test suite.
 
 - `string_tests`: 0 fail, 2 pass
 
-### different-standard-schemas-in-same-merge-group (correction guidance) (examples)
+### different-standard-schemas-in-same-namespace-group (correction guidance) (examples)
 
-**Description**: A standard schema version in a merge group must match the withStandard partner of the group's library schemas.
+**Description**: A standard schema version in a namespace group must match the withStandard partner of the group's library schemas.
 
 **Schema**: 8.4.0, testconflict_2.0.0 **Category**: schema
 
@@ -1613,9 +1613,9 @@ Complete index of 319 test cases in the HED test suite.
 
 - `string_tests`: 2 fail, 0 pass
 
-### duplicate-schema-in-merge-group (correction guidance) (examples)
+### duplicate-schema-in-namespace-group (correction guidance) (examples)
 
-**Description**: The same schema (same name and version) listed twice in one merge group is an error; a schema name may appear only once in a merge group.
+**Description**: The same schema (same name and version) listed twice in one namespace group is an error; a schema name may appear only once in a namespace group.
 
 **Schema**: testconflict_2.0.0, testconflict_2.0.0 **Category**: schema
 
@@ -1675,7 +1675,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### element-conflict-order-independent (correction guidance) (examples)
 
-**Description**: An element conflict between two libraries fails the merge whichever library is listed first; schemas in a merge group can be combined in any order.
+**Description**: An element conflict between two libraries fails the merge whichever library is listed first; schemas in a namespace group can be combined in any order.
 
 **Schema**: testclash_2.0.0, testconflict_2.0.0 **Category**: schema
 
@@ -1715,7 +1715,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### extra-rows-external-annotation-conflict (correction guidance) (examples)
 
-**Description**: Two library schemas of a merge group have an External annotations row with the same prefix and id but different contents.
+**Description**: Two library schemas of a namespace group have an External annotations row with the same prefix and id but different contents.
 
 **Schema**: testaux_1.2.0, testclash_25.0.0 **Category**: schema
 
@@ -1725,7 +1725,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### extra-rows-identical-compatible (correction guidance) (examples)
 
-**Description**: Rows of the Sources, Prefixes, and External annotations sections that two library schemas of a merge group share with the same key and the same contents are kept once.
+**Description**: Rows of the Sources, Prefixes, and External annotations sections that two library schemas of a namespace group share with the same key and the same contents are kept once.
 
 **Schema**: testaux_1.2.0, testclash_22.0.0 **Category**: schema
 
@@ -1775,7 +1775,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### extra-rows-prefix-conflict (correction guidance) (examples)
 
-**Description**: Two library schemas of a merge group have a Prefixes row with the same prefix but different contents.
+**Description**: Two library schemas of a namespace group have a Prefixes row with the same prefix but different contents.
 
 **Schema**: testaux_1.2.0, testclash_24.0.0 **Category**: schema
 
@@ -1785,7 +1785,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### extra-rows-source-conflict (correction guidance) (examples)
 
-**Description**: Two library schemas of a merge group have a Sources row with the same source but different contents.
+**Description**: Two library schemas of a namespace group have a Sources row with the same source but different contents.
 
 **Schema**: testaux_1.2.0, testclash_23.0.0 **Category**: schema
 
@@ -1795,7 +1795,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### extra-rows-source-conflict-key-differs-in-case (correction guidance) (examples)
 
-**Description**: Two library schemas of a merge group have a Sources row whose source differs only in case, with different contents.
+**Description**: Two library schemas of a namespace group have a Sources row whose source differs only in case, with different contents.
 
 **Schema**: testaux_1.2.0, testclash_29.0.0 **Category**: schema
 
@@ -1803,9 +1803,9 @@ Complete index of 319 test cases in the HED test suite.
 
 - `string_tests`: 2 fail, 0 pass
 
-### extra-standard-schemas-in-same-merge-group (correction guidance) (examples)
+### extra-standard-schemas-in-same-namespace-group (correction guidance) (examples)
 
-**Description**: A standard schema in a merge group is allowed when it matches the group partner and adds nothing to the merged result.
+**Description**: A standard schema in a namespace group is allowed when it matches the group partner and adds nothing to the merged result.
 
 **Schema**: 8.5.0, testconflict_2.0.0 **Category**: schema
 
@@ -1815,7 +1815,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### incompatible-merge-schemas (correction guidance) (examples)
 
-**Description**: Library schemas in a merge group must all have the same standard schema partner.
+**Description**: Library schemas in a namespace group must all have the same standard schema partner.
 
 **Schema**: testconflict_2.0.0, testminimal_2.0.0 **Category**: schema
 
@@ -1835,7 +1835,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### merge-order-independent-loads (correction guidance) (examples)
 
-**Description**: Reordering the schemas of a loadable merge group does not change the result; schemas in a merge group can be combined in any order.
+**Description**: Reordering the schemas of a loadable namespace group does not change the result; schemas in a namespace group can be combined in any order.
 
 **Schema**: testminimal_2.1.0, testclash_1.0.0, testconflict_2.1.0 **Category**: schema
 
@@ -1895,7 +1895,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### namespaced-groups-load-independently (correction guidance) (examples)
 
-**Description**: Schemas with different namespace prefixes form independent merge groups whose partners need not match.
+**Description**: Schemas with different namespace prefixes form independent namespace groups whose partners need not match.
 
 **Schema**: 8.4.0, sc:testconflict_2.1.0, ts:testminimal_1.0.0 **Category**: schema
 
@@ -1925,7 +1925,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### prefixed-group-with-mismatched-partners (correction guidance) (examples)
 
-**Description**: The partnered-combination rules apply inside each prefixed merge group, not only to unprefixed schemas.
+**Description**: The partnered-combination rules apply inside each prefixed namespace group, not only to unprefixed schemas.
 
 **Schema**: 8.5.0, sc:testconflict_2.0.0, sc:testminimal_2.0.0 **Category**: schema
 
@@ -1935,7 +1935,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### prefixed-standard-schema-forms-own-group (correction guidance) (examples)
 
-**Description**: A standard schema under a namespace prefix forms its own merge group independent of the unprefixed group.
+**Description**: A standard schema under a namespace prefix forms its own namespace group independent of the unprefixed group.
 
 **Schema**: 8.5.0, sc:8.4.0 **Category**: schema
 
@@ -1943,9 +1943,9 @@ Complete index of 319 test cases in the HED test suite.
 
 - `string_tests`: 0 fail, 2 pass
 
-### prefixed-standard-version-twice-in-merge-group (correction guidance) (examples)
+### prefixed-standard-version-twice-in-namespace-group (correction guidance) (examples)
 
-**Description**: The same standard schema version cannot be listed twice in the same prefixed merge group.
+**Description**: The same standard schema version cannot be listed twice in the same prefixed namespace group.
 
 **Schema**: ts:8.5.0, ts:8.5.0 **Category**: schema
 
@@ -1975,7 +1975,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### same-library-two-incompatible-versions (correction guidance) (examples)
 
-**Description**: Two versions of the same library cannot appear in one merge group, even when they differ only by a patch-level change such as a revised element description.
+**Description**: Two versions of the same library cannot appear in one namespace group, even when they differ only by a patch-level change such as a revised element description.
 
 **Schema**: testconflict_2.1.0, testconflict_2.1.1 **Category**: schema
 
@@ -1985,7 +1985,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### same-library-two-versions-in-group (correction guidance) (examples)
 
-**Description**: Two different versions of the same library schema cannot appear in the same merge group.
+**Description**: Two different versions of the same library schema cannot appear in the same namespace group.
 
 **Schema**: testconflict_2.0.0, testconflict_2.1.0 **Category**: schema
 
@@ -2013,9 +2013,9 @@ Complete index of 319 test cases in the HED test suite.
 
 - `string_tests`: 0 fail, 2 pass
 
-### same-standard-version-twice-in-merge-group (correction guidance) (examples)
+### same-standard-version-twice-in-namespace-group (correction guidance) (examples)
 
-**Description**: The same standard schema version cannot be listed twice in the same merge group.
+**Description**: The same standard schema version cannot be listed twice in the same namespace group.
 
 **Schema**: 8.5.0, 8.5.0 **Category**: schema
 
@@ -2075,7 +2075,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### shared-tag-related-value-differs-only-in-case (correction guidance) (examples)
 
-**Description**: A tag that two library schemas of a merge group share, whose tag-valued attribute names the same tag with different capitalization, is compatible, and the group loads.
+**Description**: A tag that two library schemas of a namespace group share, whose tag-valued attribute names the same tag with different capitalization, is compatible, and the group loads.
 
 **Schema**: testconflict_2.0.0, testclash_27.0.0 **Category**: schema
 
@@ -2085,7 +2085,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### shared-tag-related-value-differs-only-in-case-order-independent (correction guidance) (examples)
 
-**Description**: A tag that two library schemas of a merge group share, whose tag-valued attribute names the same tag with different capitalization, is compatible, and the group loads. The order of the schemas does not matter.
+**Description**: A tag that two library schemas of a namespace group share, whose tag-valued attribute names the same tag with different capitalization, is compatible, and the group loads. The order of the schemas does not matter.
 
 **Schema**: testclash_27.0.0, testconflict_2.0.0 **Category**: schema
 
@@ -2095,7 +2095,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### standard-schema-after-library-loads (correction guidance) (examples)
 
-**Description**: A standard schema matching the group partner may appear anywhere in the list; schemas in a merge group can be combined in any order.
+**Description**: A standard schema matching the group partner may appear anywhere in the list; schemas in a namespace group can be combined in any order.
 
 **Schema**: testconflict_2.0.0, 8.5.0 **Category**: schema
 
@@ -2105,7 +2105,7 @@ Complete index of 319 test cases in the HED test suite.
 
 ### standard-schema-after-library-mismatch (correction guidance) (examples)
 
-**Description**: A standard schema that differs from the group partner fails wherever it appears in the list; schemas in a merge group can be combined in any order.
+**Description**: A standard schema that differs from the group partner fails wherever it appears in the list; schemas in a namespace group can be combined in any order.
 
 **Schema**: testconflict_2.0.0, 8.4.0 **Category**: schema
 
@@ -2133,9 +2133,9 @@ Complete index of 319 test cases in the HED test suite.
 
 - `string_tests`: 1 fail, 0 pass
 
-### two-standard-versions-in-same-merge-group (correction guidance) (examples)
+### two-standard-versions-in-same-namespace-group (correction guidance) (examples)
 
-**Description**: Two different standard schema versions cannot appear in the same merge group.
+**Description**: Two different standard schema versions cannot appear in the same namespace group.
 
 **Schema**: 8.4.0, 8.5.0 **Category**: schema
 

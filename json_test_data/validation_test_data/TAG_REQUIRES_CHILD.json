@@ -231,7 +231,7 @@
                 "explanation": "Added the delay"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (table column Value); Appendix A.6 (requireValue); Appendix B TAG_REQUIRES_CHILD; Appendix B.3. Differences for earlier schema versions",
+        "specification_reference": "3.2.8. Reserved tags (table column Value); A.6.2. Tag fields; Appendix B TAG_REQUIRES_CHILD; Appendix B.3. Differences for earlier schema versions",
         "related_errors": [
             "TAG_REQUIRES_CHILD",
             "TEMPORAL_TAG_ERROR"
@@ -344,7 +344,7 @@
                 "explanation": "Need-child allows extension, so an extension satisfies the attribute (TAG_EXTENDED warning only)"
             }
         ],
-        "specification_reference": "3.2.4. Tags that take values; Appendix A requireChild; Appendix B TAG_REQUIRES_CHILD",
+        "specification_reference": "3.2.4. Tags that take values; A.1.4.11. requireChild; Appendix B TAG_REQUIRES_CHILD",
         "related_errors": [
             "TAG_EXTENSION_INVALID",
             "TAG_EXTENDED"

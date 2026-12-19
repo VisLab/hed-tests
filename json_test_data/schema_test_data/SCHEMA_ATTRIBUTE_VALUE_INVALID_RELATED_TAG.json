@@ -41,7 +41,7 @@
       "Verify complete tag paths",
       "Check for circular references"
     ],
-    "specification_reference": "3.1.2.8. Tag relationships and relatedTag attributes",
+    "specification_reference": "3.1.2.7. Schema attributes",
     "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "TAG_INVALID"],
     "definitions": [],
     "tests": {

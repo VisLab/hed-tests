@@ -53,7 +53,7 @@
             "Verify spelling matches definition exactly",
             "Ensure definition scope availability"
         ],
-        "specification_reference": "3.2.8.2. The Def and Def-expand tags",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": ["DEF_EXPAND_INVALID", "DEFINITION_INVALID", "PLACEHOLDER_INVALID"],
         "definitions": ["(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))", "(Definition/MyColor, (Label/Pie))"],
         "tests": {
@@ -192,7 +192,7 @@
             "Check definition-usage pattern matching",
             "Verify placeholder substitution works"
         ],
-        "specification_reference": "3.2.8.1. Definition placeholder requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "DEF_INVALID",
@@ -336,7 +336,7 @@
             "Test placeholder substitution results",
             "Ensure value format is appropriate"
         ],
-        "specification_reference": "3.2.8.1. Def placeholder value requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "VALUE_INVALID",
             "DEF_INVALID",
@@ -490,7 +490,7 @@
             "Test placeholder substitution results",
             "Ensure value format is appropriate"
         ],
-        "specification_reference": "3.2.8.1. Def placeholder value requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "VALUE_INVALID",
             "DEF_INVALID",
@@ -642,7 +642,7 @@
         "validation_hints": [
             "Check the substituted tag, not only the Def value"
         ],
-        "specification_reference": "3.2.8.2. The Def and Def-expand tags",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": ["UNITS_INVALID"],
         "definitions": [
             "(Definition/Freq/#, (Frequency/# Hz))"
