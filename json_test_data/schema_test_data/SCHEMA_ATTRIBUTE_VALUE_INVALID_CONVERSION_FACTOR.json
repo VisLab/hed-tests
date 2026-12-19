@@ -46,7 +46,7 @@
       "Test unit conversion calculations",
       "Ensure scientific notation is properly formatted"
     ],
-    "specification_reference": "3.1.2.4. Unit classes and conversion factors; 3.1.4.4. Unit classes and units; Appendix B SCHEMA_ATTRIBUTE_VALUE_INVALID",
+    "specification_reference": "3.1.2.7. Schema attributes; 3.1.2.4. Unit classes and units; Appendix B SCHEMA_ATTRIBUTE_VALUE_INVALID",
     "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "SCHEMA_ATTRIBUTE_VALUE_INVALID", "UNITS_INVALID"],
     "definitions": [],
     "tests": {
@@ -203,7 +203,7 @@
       "Verify proper brace closure",
       "Ensure numeric values are provided"
     ],
-    "specification_reference": "3.1.2.4. Unit class conversion factor syntax",
+    "specification_reference": "A.2.5.1. Unit classes and units",
     "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "SCHEMA_ATTRIBUTE_VALUE_INVALID", "SCHEMA_LOAD_FAILED"],
     "definitions": [],
     "tests": {

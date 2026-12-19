@@ -264,7 +264,7 @@
             "Check for empty elements after comma removal",
             "Verify proper tag separation after cleanup"
         ],
-        "specification_reference": "3.2.7. HED string syntax rules",
+        "specification_reference": "3.2.7.3. Empty tags and groups",
         "related_errors": ["COMMA_MISSING", "TAG_EMPTY"],
         "definitions": [
             "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",
@@ -469,7 +469,7 @@
             "Check for whitespace-only groups",
             "Verify all groups have content"
         ],
-        "specification_reference": "3.2.7.1. Tag group requirements",
+        "specification_reference": "3.2.7.3. Empty tags and groups",
         "related_errors": ["TAG_EMPTY", "PARENTHESES_MISMATCH"],
         "definitions": [
             "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",

@@ -483,7 +483,7 @@
             "A deprecated unit is a warning, not an error",
             "Temperature/3 degrees Celsius is an error: degree Celsius has no plural"
         ],
-        "specification_reference": "3.1.4.4. Unit classes and units",
+        "specification_reference": "3.1.2.4. Unit classes and units",
         "related_errors": [
             "UNITS_INVALID"
         ],

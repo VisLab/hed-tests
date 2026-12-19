@@ -207,7 +207,7 @@
             "Ensure one Definition per group maximum",
             "Check definition content distribution"
         ],
-        "specification_reference": "3.2.8.1. Definition group structure",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "DEFINITION_INVALID"
@@ -348,7 +348,7 @@
             "Ensure definition content is purely descriptive",
             "Verify no recursive definition structures"
         ],
-        "specification_reference": "3.2.8.1. Definition content restrictions",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "DEFINITION_INVALID"
@@ -500,7 +500,7 @@
             "Remove extra placeholders",
             "Add missing placeholder pairs"
         ],
-        "specification_reference": "3.2.8.1. Definition placeholder requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "DEFINITION_INVALID",
@@ -645,7 +645,7 @@
             "No standalone # characters",
             "Match definition and content placeholder usage"
         ],
-        "specification_reference": "3.2.8.1. Placeholder positioning requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "TAG_INVALID",
@@ -790,7 +790,7 @@
             "Verify placeholder usage consistency",
             "Ensure definition name uniqueness"
         ],
-        "specification_reference": "3.2.8.1. Definition consistency requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "DEFINITION_INVALID",
             "PLACEHOLDER_INVALID",
@@ -928,7 +928,7 @@
             "Treat identical repeats as one definition",
             "Compare contents across all definition sources of the dataset"
         ],
-        "specification_reference": "3.2.8.1. Definition uniqueness requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "DEFINITION_INVALID",
             "DEF_INVALID",
@@ -1280,7 +1280,7 @@
             "Check file structure for proper definition placement",
             "Separate definition declaration from usage"
         ],
-        "specification_reference": "3.2.8.1. Definition placement requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "TAG_INVALID",
             "SIDECAR_INVALID",
@@ -1772,7 +1772,7 @@
         "validation_hints": [
             "A value entry is a string with one #, not a dictionary"
         ],
-        "specification_reference": "3.2.8.1. Definition placement requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "TAG_INVALID"
@@ -1894,7 +1894,7 @@
         "validation_hints": [
             "Every annotation in the failing columns has a definition, so comparing annotations is not enough"
         ],
-        "specification_reference": "3.2.8.1. Definition placement requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "TAG_INVALID"
         ],
@@ -2577,7 +2577,7 @@
             "The same sidecar is valid alone and with a table that does not have the column",
             "A dummy entry may be a dictionary of annotations or a single HED string"
         ],
-        "specification_reference": "3.2.8.1. Definition placement requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [],
         "tests": {
             "string_tests": {

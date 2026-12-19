@@ -403,7 +403,7 @@
             "Ensure extension can be parsed correctly",
             "Test extension in HED validation tools"
         ],
-        "specification_reference": "3.2.2. Tag forms and naming conventions",
+        "specification_reference": "3.2.5. Tag extensions (rule 2)",
         "related_errors": [
             "CHARACTER_INVALID",
             "TAG_INVALID",
@@ -701,7 +701,7 @@
                 "explanation": "Agent-trait is a Property and allows extensions; Human-agent does not"
             }
         ],
-        "specification_reference": "3.2.5. Tag extensions; Appendix A extensionAllowed; Appendix B TAG_EXTENSION_INVALID",
+        "specification_reference": "3.2.5. Tag extensions; A.1.4.6. extensionAllowed; Appendix B TAG_EXTENSION_INVALID",
         "related_errors": [
             "TAG_EXTENSION_INVALID",
             "TAG_EXTENDED",
@@ -905,7 +905,7 @@
                 "explanation": "Agent-trait is a Property and allows extensions; Human-agent does not"
             }
         ],
-        "specification_reference": "3.2.5. Tag extensions; Appendix A extensionAllowed; Appendix B TAG_EXTENSION_INVALID",
+        "specification_reference": "3.2.5. Tag extensions; A.1.4.6. extensionAllowed; Appendix B TAG_EXTENSION_INVALID",
         "related_errors": [
             "TAG_EXTENSION_INVALID",
             "TAG_EXTENDED",
@@ -1141,7 +1141,7 @@
                 "explanation": "Event-context takes no value, and no # belongs in a HED string or events file"
             }
         ],
-        "specification_reference": "3.2.5. Tag extensions; 3.2.8. Reserved tags; Appendix B TAG_EXTENSION_INVALID, PLACEHOLDER_INVALID",
+        "specification_reference": "3.2.5. Tag extensions; 3.2.8. Reserved tags; Appendix B TAG_EXTENSION_INVALID; Appendix B PLACEHOLDER_INVALID",
         "related_errors": [
             "TAG_EXTENSION_INVALID",
             "PLACEHOLDER_INVALID",
@@ -1498,7 +1498,7 @@
                 "explanation": "The child in the schema satisfies requireChild without an extension"
             }
         ],
-        "specification_reference": "3.2.5. Tag extensions; Appendix A extensionAllowed; Appendix A requireChild; Appendix B TAG_EXTENSION_INVALID",
+        "specification_reference": "3.2.5. Tag extensions; A.1.4.6. extensionAllowed; A.1.4.11. requireChild; Appendix B TAG_EXTENSION_INVALID",
         "related_errors": [
             "TAG_REQUIRES_CHILD",
             "TAG_EXTENDED"

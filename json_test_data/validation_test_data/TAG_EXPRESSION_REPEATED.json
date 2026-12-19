@@ -310,7 +310,7 @@
             "Verify column content doesn't overlap inappropriately",
             "Test annotation assembly across multiple events"
         ],
-        "specification_reference": "3.2.9. Tag duplication in assembled annotations",
+        "specification_reference": "3.2.7.4. Repeated expressions; 3.2.10.4. Table-level processing",
         "related_errors": [
             "TAG_EXPRESSION_REPEATED",
             "SIDECAR_INVALID",
@@ -508,7 +508,7 @@
             "Verify temporal logic across entire event sequence",
             "Look for missing temporal boundaries"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag sequencing requirements",
+        "specification_reference": "3.2.7.4. Repeated expressions; 3.2.10.4. Table-level processing",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_EXPRESSION_REPEATED",
@@ -1816,7 +1816,7 @@
                 "explanation": "ts: and TS: name the same namespace, so TS:Red repeats ts:Red"
             }
         ],
-        "specification_reference": "3.1.1. Schema versions; 3.2.3. Tag case-sensitivity",
+        "specification_reference": "3.1.1.1. Namespaces; 3.2.3. Tag case-sensitivity",
         "related_errors": [
             "TAG_NAMESPACE_PREFIX_INVALID"
         ],

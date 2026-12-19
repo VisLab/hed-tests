@@ -237,7 +237,7 @@
             "Ensure n/a values are treated as missing data",
             "Verify annotation consistency"
         ],
-        "specification_reference": "3.4. Sidecar annotation rules",
+        "specification_reference": "3.2.9.2. Sidecar validation",
         "related_errors": ["SIDECAR_KEY_MISSING", "TAG_INVALID"],
         "definitions": [
             "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",

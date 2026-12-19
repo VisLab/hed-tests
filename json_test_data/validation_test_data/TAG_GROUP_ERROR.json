@@ -277,7 +277,7 @@
             "Look for extra parentheses around top-level tags",
             "Verify proper tag group hierarchy"
         ],
-        "specification_reference": "3.2.8. Top-level tag group requirements",
+        "specification_reference": "3.2.7.2. Tag group attributes",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "PARENTHESES_MISMATCH",
@@ -614,7 +614,7 @@
             "Verify top-level tags remain at top level",
             "Test sidecar processing results"
         ],
-        "specification_reference": "3.2.9.3. Sidecar curly braces (rule 9); 3.2.8. Reserved tags (rule 5); Appendix B TAG_GROUP_ERROR",
+        "specification_reference": "3.2.9.3. Sidecar curly braces (rule 9); 3.2.8. Reserved tags (table column { } allowed); Appendix B TAG_GROUP_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "SIDECAR_INVALID",
@@ -943,7 +943,7 @@
             "Check for multiple temporal tags in same group",
             "Verify cardinality constraints"
         ],
-        "specification_reference": "3.2.8. Top-level tag cardinality constraints",
+        "specification_reference": "3.2.7.2. Tag group attributes",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -1405,7 +1405,7 @@
             "Only Event-context may be a bare tag in its group",
             "Any number of content groups, including none, is allowed"
         ],
-        "specification_reference": "3.2.8.5. The Event-context tag; 5.5. Event contexts",
+        "specification_reference": "3.2.8.5. The Event-context tag; 5.5.1. Event contexts",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -1598,7 +1598,7 @@
                 "explanation": "The reference moves outside the group"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (table row Event-context, rule 5); 3.2.9.3. Sidecar curly braces (rule 5); Appendix B TAG_GROUP_ERROR",
+        "specification_reference": "3.2.8. Reserved tags (table row Event-context, column { } allowed); 3.2.9.3. Sidecar curly braces (rule 5); Appendix B TAG_GROUP_ERROR",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "SIDECAR_BRACES_INVALID",

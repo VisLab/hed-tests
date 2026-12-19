@@ -228,7 +228,7 @@
         "validation_hints": [
             "Applies to any schema that defines a unit class named anyUnits"
         ],
-        "specification_reference": "3.1.4.4. Unit classes and units",
+        "specification_reference": "3.1.2.4. Unit classes and units",
         "related_errors": [
             "SCHEMA_ATTRIBUTE_VALUE_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -374,7 +374,7 @@
             "Check every entry of the Properties section, used or not",
             "hedId is the only attribute a schema property may have"
         ],
-        "specification_reference": "3.1.4.8. Schema properties",
+        "specification_reference": "3.1.2.8. Schema properties",
         "related_errors": [
             "SCHEMA_DEPRECATION_ERROR",
             "SCHEMA_ATTRIBUTE_VALUE_INVALID"
@@ -545,7 +545,7 @@
             "Verify schema structure follows placeholder rules",
             "Ensure attribute usage matches tag type"
         ],
-        "specification_reference": "3.1.2.7. Placeholder tags and class attributes",
+        "specification_reference": "3.1.2.7. Schema attributes",
         "related_errors": ["SCHEMA_ATTRIBUTE_VALUE_INVALID", "PLACEHOLDER_INVALID"],
         "definitions": [],
         "tests": {

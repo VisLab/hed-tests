@@ -40,7 +40,7 @@
             "An attribute has the boolRange property if its definition in the Schema attributes section lists boolRange",
             "The JSON format writes the JSON value true for a boolean attribute; that is not this error"
         ],
-        "specification_reference": "3.1.4.7. Schema attributes",
+        "specification_reference": "3.1.2.7. Schema attributes",
         "related_errors": [
             "SCHEMA_ATTRIBUTE_INVALID"
         ],

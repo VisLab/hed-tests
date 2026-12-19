@@ -39,7 +39,7 @@
       "Verify against HED allowed character classes",
       "Test schema loading after character corrections"
     ],
-    "specification_reference": "3.1.2.3. Schema attributes and character specifications",
+    "specification_reference": "3.1.2.7. Schema attributes",
     "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "CHARACTER_INVALID"],
     "definitions": [],
     "tests": {

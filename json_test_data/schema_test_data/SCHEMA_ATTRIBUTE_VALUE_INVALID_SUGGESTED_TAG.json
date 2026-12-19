@@ -41,7 +41,7 @@
       "Verify complete tag paths",
       "Check that suggestedTag doesn't reference itself"
     ],
-    "specification_reference": "3.1.2.9. Tag suggestions and suggestedTag attributes",
+    "specification_reference": "3.1.2.7. Schema attributes",
     "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "TAG_INVALID"],
     "definitions": [],
     "tests": {

@@ -40,7 +40,7 @@
       "Check unit class name case sensitivity",
       "Verify unit class exists before referencing"
     ],
-    "specification_reference": "3.1.2.10. Unit classes and unitClass attributes",
+    "specification_reference": "3.1.2.7. Schema attributes",
     "related_errors": [
       "SCHEMA_ATTRIBUTE_INVALID",
       "UNITS_INVALID"
@@ -143,7 +143,7 @@
       "In MediaWiki a repeated attribute is written unitClass=a, unitClass=b; loaders join the values with a comma, and more than one value is an error",
       "The check applies to every schema version; no released schema has such a placeholder"
     ],
-    "specification_reference": "3.1.4.4. Unit classes and units",
+    "specification_reference": "3.1.2.4. Unit classes and units",
     "related_errors": [
       "SCHEMA_ATTRIBUTE_INVALID",
       "UNITS_INVALID"
@@ -233,7 +233,7 @@
       "Check only schemas whose standard version (own or withStandard) is 8.5.0 or later; unpartnered libraries are not checked",
       "A missing valueClass counts as a violation"
     ],
-    "specification_reference": "3.1.4.4. Unit classes and units",
+    "specification_reference": "3.1.2.4. Unit classes and units",
     "related_errors": [
       "SCHEMA_ATTRIBUTE_INVALID",
       "VALUE_INVALID"

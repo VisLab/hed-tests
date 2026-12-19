@@ -49,7 +49,7 @@
             "Verify expanded content structure",
             "Ensure proper tag group formatting"
         ],
-        "specification_reference": "3.2.8.2. The Def and Def-expand tags",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "DEF_INVALID",
             "DEFINITION_INVALID",
@@ -248,7 +248,7 @@
             "Verify Def-expand provides correct number of values",
             "Check placeholder value types are compatible"
         ],
-        "specification_reference": "3.2.8.2. Def-expand placeholder requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "VALUE_INVALID",
             "DEFINITION_INVALID"
@@ -446,7 +446,7 @@
             "Check for proper spacing in unit formatting",
             "Verify value type compatibility"
         ],
-        "specification_reference": "3.2.8.2. Def-expand value type requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID",
@@ -665,7 +665,7 @@
             "Verify all definition tags are present",
             "Ensure no unauthorized modifications"
         ],
-        "specification_reference": "3.2.8.2. Def-expand content matching requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "DEF_EXPAND_INVALID",
             "DEFINITION_INVALID",
@@ -878,7 +878,7 @@
             "Verify complete definition expansion",
             "Ensure all definition tags are included"
         ],
-        "specification_reference": "3.2.8.2. Def-expand structure requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "DEF_EXPAND_INVALID",
             "PARENTHESES_MISMATCH",
@@ -1074,7 +1074,7 @@
             "Check for proper self-contained structure",
             "Verify no additional elements"
         ],
-        "specification_reference": "3.2.8.2. Def-expand self-containment requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "DEFINITION_INVALID",
             "TAG_GROUP_ERROR",
@@ -1269,7 +1269,7 @@
             "Do not report a mismatch for order alone",
             "Keep reporting a mismatch for a changed tag, value, or nesting"
         ],
-        "specification_reference": "3.2.8.2. Def-expand content matching requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "DEF_EXPAND_INVALID",
             "DEFINITION_INVALID"

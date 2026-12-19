@@ -237,7 +237,7 @@
             "Check that braces are in valid tag positions",
             "Verify proper separation of dynamic and static content"
         ],
-        "specification_reference": "3.2.9. Sidecar column reference positioning",
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
         "related_errors": [
             "VALUE_INVALID",
             "CHARACTER_INVALID",
@@ -342,7 +342,7 @@
             "Check for indirect circular dependencies",
             "Verify reference graph is acyclic"
         ],
-        "specification_reference": "3.2.9. Sidecar column reference constraints",
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
         "related_errors": [
             "SIDECAR_BRACES_INVALID",
             "SIDECAR_INVALID"
@@ -530,7 +530,7 @@
             "Verify column definitions are self-contained",
             "Look for direct self-referencing patterns"
         ],
-        "specification_reference": "3.2.9. Sidecar self-reference restrictions",
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
         "related_errors": [
             "SIDECAR_BRACES_INVALID",
             "SIDECAR_INVALID"
@@ -794,7 +794,7 @@
             "Check for proper separation of dynamic and static content",
             "Verify tag structure remains valid after substitution"
         ],
-        "specification_reference": "3.2.9. Sidecar column substitution syntax",
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
         "related_errors": [
             "CHARACTER_INVALID",
             "VALUE_INVALID",

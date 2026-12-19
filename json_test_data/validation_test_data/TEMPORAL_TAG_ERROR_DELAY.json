@@ -270,7 +270,7 @@
             "Ensure delay tags are not inside content groups",
             "Verify proper separation of delay and content elements"
         ],
-        "specification_reference": "3.2.8.3. Delay tag group structure",
+        "specification_reference": "3.2.8. Reserved tags",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "PARENTHESES_MISMATCH"
@@ -450,7 +450,7 @@
             "Check temporal tag definition requirements",
             "Verify delayed context structure"
         ],
-        "specification_reference": "3.2.8.3. Onset, Offset temporal requirements",
+        "specification_reference": "3.2.8. Reserved tags (table column Anchor)",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "DEFINITION_INVALID",
@@ -656,7 +656,7 @@
             "Check temporal tag cardinality rules",
             "Verify delayed Onset structure limits"
         ],
-        "specification_reference": "3.2.8.3. Onset group cardinality rules",
+        "specification_reference": "3.2.8. Reserved tags (table column Max groups)",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "PARENTHESES_MISMATCH",
@@ -903,7 +903,7 @@
             "Check clean temporal boundary requirements",
             "Verify delayed Offset structure rules"
         ],
-        "specification_reference": "3.2.8.3. Offset boundary requirements",
+        "specification_reference": "3.2.8. Reserved tags",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "TEMPORAL_TAG_ERROR",
@@ -1191,7 +1191,7 @@
             "Verify proper Onset/Offset alternation with delays",
             "Ensure temporal logic consistency"
         ],
-        "specification_reference": "3.2.8.3. Delayed temporal tag pairing",
+        "specification_reference": "3.2.8.3. Onset, Offset, and Inset; 3.2.8.4. Duration and Delay",
         "related_errors": [
             "TEMPORAL_TAG_ERROR"
         ],
@@ -1382,7 +1382,7 @@
             "Check delayed temporal group structure",
             "Verify proper Onset organization"
         ],
-        "specification_reference": "3.2.8.3. Delayed Onset group structure",
+        "specification_reference": "3.2.8. Reserved tags (table column Other tags)",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "PARENTHESES_MISMATCH",
@@ -1584,7 +1584,7 @@
             "Check temporal tag uniqueness requirements",
             "Verify delayed context temporal organization"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag uniqueness requirements",
+        "specification_reference": "3.2.8.3. Onset, Offset, and Inset; 3.2.8.4. Duration and Delay",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -1875,7 +1875,7 @@
             "Verify delayed temporal context establishment",
             "Look for orphaned Inset tags"
         ],
-        "specification_reference": "3.2.8.3. Inset temporal dependency requirements",
+        "specification_reference": "3.2.8.3. Onset, Offset, and Inset; 3.2.8.4. Duration and Delay",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -2067,7 +2067,7 @@
             "An Inset group holds its anchor, an optional Delay, the Inset tag, and at most one inner group",
             "A bare content tag in an Inset group is an error; the same tag inside the inner group is fine"
         ],
-        "specification_reference": "3.2.8.3. Inset minimal boundary requirements",
+        "specification_reference": "3.2.8. Reserved tags",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -2284,7 +2284,7 @@
             "Verify proper temporal structure",
             "Remove temporal tags from inappropriate files"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag context requirements",
+        "specification_reference": "3.2.8. Reserved tags (table column Timeline only)",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "SIDECAR_INVALID",
@@ -2472,7 +2472,7 @@
                 "explanation": "The Duration group needs its inner group"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (table rows Delay and Duration; rule 3); Appendix B TEMPORAL_TAG_ERROR",
+        "specification_reference": "3.2.8. Reserved tags (table rows Delay and Duration); Appendix B TEMPORAL_TAG_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR"

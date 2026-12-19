@@ -195,7 +195,7 @@
             "Use parentheses for grouping tags together",
             "Column references must reference actual sidecar columns"
         ],
-        "specification_reference": "3.4. Sidecar files and column references",
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
         "related_errors": ["SIDECAR_BRACES_INVALID", "TAG_INVALID"],
         "definitions": ["(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))", "(Definition/MyColor, (Label/Pie))"],
         "tests": {
@@ -289,7 +289,7 @@
             "Parameter-value allows most characters including spaces and symbols",
             "Check HED schema for specific tag name class properties"
         ],
-        "specification_reference": "2.2. Character sets and name classes",
+        "specification_reference": "2.2. Character sets and restrictions",
         "related_errors": ["TAG_INVALID", "VALUE_INVALID"],
         "definitions": ["(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))", "(Definition/MyColor, (Label/Pie))"],
         "tests": {
@@ -410,7 +410,7 @@
             "Consider upgrading to HED 8.3.0+ for better character support",
             "Use only basic ASCII characters for maximum compatibility"
         ],
-        "specification_reference": "2.2. Character sets and schema versioning; Appendix B.3. Differences for earlier schema versions",
+        "specification_reference": "2.2. Character sets and restrictions; Appendix B.3. Differences for earlier schema versions",
         "related_errors": ["TAG_INVALID", "VALUE_INVALID", "SCHEMA_VERSION_INVALID"],
         "definitions": ["(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))", "(Definition/MyColor, (Label/Pie))"],
         "tests": {

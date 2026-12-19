@@ -182,7 +182,7 @@
     "validation_hints": [
       "Check header parsing against 3.1.2.2. Merged vs unmerged"
     ],
-    "specification_reference": "3.1.2.2. Merged vs unmerged",
+    "specification_reference": "3.1.1.3. Unmerged loading",
     "related_errors": [
       "SCHEMA_LIBRARY_INVALID"
     ],
@@ -276,7 +276,7 @@
       "The check depends on the header alone",
       "unmerged false is valid in any header"
     ],
-    "specification_reference": "3.1.4.1. The header",
+    "specification_reference": "3.1.2.1. The header",
     "related_errors": [
       "SCHEMA_LIBRARY_INVALID"
     ],

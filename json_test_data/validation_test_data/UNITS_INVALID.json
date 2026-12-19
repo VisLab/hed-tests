@@ -253,7 +253,7 @@
             "Verify modifier applies to SI base unit",
             "Ensure proper prefix abbreviation format"
         ],
-        "specification_reference": "3.1.2.2. SI units and modifiers",
+        "specification_reference": "3.1.2.5. Unit modifiers",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"
@@ -450,7 +450,7 @@
             "Check the modifier prefix separately from the base unit",
             "Symbols and names are both case-sensitive"
         ],
-        "specification_reference": "3.1.4.4. Unit classes and units",
+        "specification_reference": "3.1.2.4. Unit classes and units",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"
@@ -648,7 +648,7 @@
             "Names match their singular and the one plural listed for them",
             "hertz is its own listed plural"
         ],
-        "specification_reference": "3.1.4.4. Unit classes and units",
+        "specification_reference": "3.1.2.4. Unit classes and units",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"
@@ -860,7 +860,7 @@
             "A unit name that is not listed has no plural",
             "An entry of the plurals file applies only if its key is a unit name of the schema in use"
         ],
-        "specification_reference": "3.1.4.4. Unit classes and units; A.8. Unit plurals file",
+        "specification_reference": "3.1.2.4. Unit classes and units; A.8. Unit plurals file",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"
@@ -936,7 +936,7 @@
             "A modifier belongs to a component, not to the string",
             "cm-per-us is centimeters per microsecond"
         ],
-        "specification_reference": "3.1.4.5. Unit modifiers",
+        "specification_reference": "3.1.2.5. Unit modifiers",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"
@@ -1125,7 +1125,7 @@
             "Resolve the unit against every unit class when the placeholder's class is anyUnits",
             "Prefer a listed unit over a derived form when two classes match"
         ],
-        "specification_reference": "3.1.4.4. Unit classes and units",
+        "specification_reference": "3.1.2.4. Unit classes and units",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"

@@ -262,7 +262,7 @@
             "Use parentheses for grouping tags together",
             "Column references must reference actual sidecar columns"
         ],
-        "specification_reference": "3.4. Sidecar files and column references",
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
         "related_errors": [
             "SIDECAR_BRACES_INVALID",
             "TAG_INVALID"
@@ -388,7 +388,7 @@
             "Parameter-value allows most characters including spaces and symbols",
             "Check HED schema for specific tag name class properties"
         ],
-        "specification_reference": "2.2. Character sets and name classes",
+        "specification_reference": "2.2. Character sets and restrictions",
         "related_errors": [
             "TAG_INVALID",
             "VALUE_INVALID"
@@ -559,7 +559,7 @@
             "Consider upgrading to HED 8.3.0+ for better character support",
             "Use only basic ASCII characters for maximum compatibility"
         ],
-        "specification_reference": "2.2. Character sets and schema versioning; Appendix B.3. Differences for earlier schema versions",
+        "specification_reference": "2.2. Character sets and restrictions; Appendix B.3. Differences for earlier schema versions",
         "related_errors": [
             "TAG_INVALID",
             "VALUE_INVALID",
@@ -2033,7 +2033,7 @@
             "Ensure one Definition per group maximum",
             "Check definition content distribution"
         ],
-        "specification_reference": "3.2.8.1. Definition group structure",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "DEFINITION_INVALID"
@@ -2176,7 +2176,7 @@
             "Ensure definition content is purely descriptive",
             "Verify no recursive definition structures"
         ],
-        "specification_reference": "3.2.8.1. Definition content restrictions",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "DEFINITION_INVALID"
@@ -2330,7 +2330,7 @@
             "Remove extra placeholders",
             "Add missing placeholder pairs"
         ],
-        "specification_reference": "3.2.8.1. Definition placeholder requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "DEFINITION_INVALID",
@@ -2477,7 +2477,7 @@
             "No standalone # characters",
             "Match definition and content placeholder usage"
         ],
-        "specification_reference": "3.2.8.1. Placeholder positioning requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "TAG_INVALID",
@@ -2624,7 +2624,7 @@
             "Verify placeholder usage consistency",
             "Ensure definition name uniqueness"
         ],
-        "specification_reference": "3.2.8.1. Definition consistency requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "DEFINITION_INVALID",
             "PLACEHOLDER_INVALID",
@@ -2764,7 +2764,7 @@
             "Treat identical repeats as one definition",
             "Compare contents across all definition sources of the dataset"
         ],
-        "specification_reference": "3.2.8.1. Definition uniqueness requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "DEFINITION_INVALID",
             "DEF_INVALID",
@@ -3121,7 +3121,7 @@
             "Check file structure for proper definition placement",
             "Separate definition declaration from usage"
         ],
-        "specification_reference": "3.2.8.1. Definition placement requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "TAG_INVALID",
             "SIDECAR_INVALID",
@@ -3624,7 +3624,7 @@
         "validation_hints": [
             "A value entry is a string with one #, not a dictionary"
         ],
-        "specification_reference": "3.2.8.1. Definition placement requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "TAG_INVALID"
@@ -3748,7 +3748,7 @@
         "validation_hints": [
             "Every annotation in the failing columns has a definition, so comparing annotations is not enough"
         ],
-        "specification_reference": "3.2.8.1. Definition placement requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [
             "TAG_INVALID"
         ],
@@ -4439,7 +4439,7 @@
             "The same sidecar is valid alone and with a table that does not have the column",
             "A dummy entry may be a dictionary of annotations or a single HED string"
         ],
-        "specification_reference": "3.2.8.1. Definition placement requirements",
+        "specification_reference": "3.2.8.1. The Definition tag",
         "related_errors": [],
         "tests": {
             "string_tests": {
@@ -4664,7 +4664,7 @@
             "Verify expanded content structure",
             "Ensure proper tag group formatting"
         ],
-        "specification_reference": "3.2.8.2. The Def and Def-expand tags",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "DEF_INVALID",
             "DEFINITION_INVALID",
@@ -4865,7 +4865,7 @@
             "Verify Def-expand provides correct number of values",
             "Check placeholder value types are compatible"
         ],
-        "specification_reference": "3.2.8.2. Def-expand placeholder requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "VALUE_INVALID",
             "DEFINITION_INVALID"
@@ -5065,7 +5065,7 @@
             "Check for proper spacing in unit formatting",
             "Verify value type compatibility"
         ],
-        "specification_reference": "3.2.8.2. Def-expand value type requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID",
@@ -5286,7 +5286,7 @@
             "Verify all definition tags are present",
             "Ensure no unauthorized modifications"
         ],
-        "specification_reference": "3.2.8.2. Def-expand content matching requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "DEF_EXPAND_INVALID",
             "DEFINITION_INVALID",
@@ -5501,7 +5501,7 @@
             "Verify complete definition expansion",
             "Ensure all definition tags are included"
         ],
-        "specification_reference": "3.2.8.2. Def-expand structure requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "DEF_EXPAND_INVALID",
             "PARENTHESES_MISMATCH",
@@ -5699,7 +5699,7 @@
             "Check for proper self-contained structure",
             "Verify no additional elements"
         ],
-        "specification_reference": "3.2.8.2. Def-expand self-containment requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "DEFINITION_INVALID",
             "TAG_GROUP_ERROR",
@@ -5896,7 +5896,7 @@
             "Do not report a mismatch for order alone",
             "Keep reporting a mismatch for a changed tag, value, or nesting"
         ],
-        "specification_reference": "3.2.8.2. Def-expand content matching requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "DEF_EXPAND_INVALID",
             "DEFINITION_INVALID"
@@ -6103,7 +6103,7 @@
             "Verify spelling matches definition exactly",
             "Ensure definition scope availability"
         ],
-        "specification_reference": "3.2.8.2. The Def and Def-expand tags",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "DEF_EXPAND_INVALID",
             "DEFINITION_INVALID",
@@ -6299,7 +6299,7 @@
             "Check definition-usage pattern matching",
             "Verify placeholder substitution works"
         ],
-        "specification_reference": "3.2.8.1. Definition placeholder requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "DEF_INVALID",
@@ -6504,7 +6504,7 @@
             "Test placeholder substitution results",
             "Ensure value format is appropriate"
         ],
-        "specification_reference": "3.2.8.1. Def placeholder value requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "VALUE_INVALID",
             "DEF_INVALID",
@@ -6731,7 +6731,7 @@
             "Test placeholder substitution results",
             "Ensure value format is appropriate"
         ],
-        "specification_reference": "3.2.8.1. Def placeholder value requirements",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "VALUE_INVALID",
             "DEF_INVALID",
@@ -6951,7 +6951,7 @@
         "validation_hints": [
             "Check the substituted tag, not only the Def value"
         ],
-        "specification_reference": "3.2.8.2. The Def and Def-expand tags",
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
         "related_errors": [
             "UNITS_INVALID"
         ],
@@ -7560,7 +7560,7 @@
             "A deprecated unit is a warning, not an error",
             "Temperature/3 degrees Celsius is an error: degree Celsius has no plural"
         ],
-        "specification_reference": "3.1.4.4. Unit classes and units",
+        "specification_reference": "3.1.2.4. Unit classes and units",
         "related_errors": [
             "UNITS_INVALID"
         ],
@@ -8219,7 +8219,7 @@
             "Verify nested groups don't overlap boundaries",
             "Ensure proper sequential ordering"
         ],
-        "specification_reference": "3.2.2. Tag group structure",
+        "specification_reference": "3.2.7.1. Parentheses and order",
         "related_errors": [
             "PARENTHESES_MISMATCH",
             "TAG_GROUP_ERROR",
@@ -8540,7 +8540,7 @@
         "validation_hints": [
             "An equal number of ( and ) does not mean the string is balanced"
         ],
-        "specification_reference": "3.2.2. Tag group structure",
+        "specification_reference": "3.2.7.1. Parentheses and order",
         "related_errors": [
             "COMMA_MISSING",
             "TAG_GROUP_ERROR"
@@ -8962,7 +8962,7 @@
             "Check column type specification",
             "Verify HED content is appropriate for categorical data"
         ],
-        "specification_reference": "3.2.9. Categorical vs value columns in sidecars",
+        "specification_reference": "3.2.9.2. Sidecar validation",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "SIDECAR_INVALID",
@@ -9123,7 +9123,7 @@
             "Check for missing or extra placeholders",
             "Verify proper value substitution behavior"
         ],
-        "specification_reference": "3.2.9. Value column placeholder requirements",
+        "specification_reference": "3.2.9.2. Sidecar validation",
         "related_errors": [
             "PLACEHOLDER_INVALID",
             "SIDECAR_INVALID",
@@ -9304,7 +9304,7 @@
             "Verify tag extensibility in current schema version",
             "Look for 'takes value' attributes in schema"
         ],
-        "specification_reference": "Schema extensibility and placeholder support",
+        "specification_reference": "3.2.4. Tags that take values",
         "related_errors": [
             "TAG_EXTENSION_INVALID",
             "VALUE_INVALID",
@@ -9912,7 +9912,7 @@
         "validation_hints": [
             "Check the template itself, not only the substituted string: Label/#x with value 5 gives a valid Label/5x"
         ],
-        "specification_reference": "3.2.9. Value column placeholder requirements",
+        "specification_reference": "3.2.9.2. Sidecar validation",
         "related_errors": [
             "VALUE_INVALID",
             "CHARACTER_INVALID"
@@ -10062,7 +10062,7 @@
             "A partnered library loads its standard partner automatically",
             "Schema loading happens before any annotation is validated"
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_VERSION_INVALID"
@@ -10101,7 +10101,7 @@
                 "explanation": "A standard schema listed with a partnered library must match the library's withStandard partner (8.5.0); it then adds nothing to the merged result."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_VERSION_INVALID"
@@ -10140,7 +10140,7 @@
                 "explanation": "Order is irrelevant; what matters is that the listed standard schema matches the library's withStandard partner (8.5.0)."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_VERSION_INVALID"
@@ -10188,7 +10188,7 @@
                 "explanation": "Under a namespace prefix the standard schema 8.4.0 forms its own namespace group and no longer conflicts."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_VERSION_INVALID"
@@ -10236,7 +10236,7 @@
                 "explanation": "With its own namespace the second version is in a separate namespace group, so the version rule does not apply."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_VERSION_INVALID"
@@ -10276,7 +10276,7 @@
                 "explanation": "Two bare standard versions share the unprefixed group and fail; prefixing the second gives it its own namespace group."
             }
         ],
-        "specification_reference": "3.1.1. Schema versions; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_VERSION_INVALID",
             "TAG_NAMESPACE_PREFIX_INVALID"
@@ -10325,7 +10325,7 @@
                 "explanation": "Giving testminimal_2.0.0 its own namespace prefix removes it from the unprefixed namespace group, so the partners no longer need to match."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_VERSION_INVALID"
@@ -10366,7 +10366,7 @@
                 "explanation": "testminimal_2.0.0 is partnered with 8.4.0 and would break the group; testminimal_2.1.0 shares the 8.5.0 partner with the other two libraries."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_VERSION_INVALID"
@@ -10406,7 +10406,7 @@
                 "explanation": "testminimal_2.0.0 is partnered with 8.4.0 and would fail in any position; testminimal_2.1.0 shares the 8.5.0 partner."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_VERSION_INVALID"
@@ -10445,7 +10445,7 @@
                 "explanation": "Listing a non-matching standard schema (8.4.0) with testconflict_2.0.0 (partnered with 8.5.0) fails; the library alone already includes its partner."
             }
         ],
-        "specification_reference": "3.1.2.1. Partnered vs unpartnered; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.2. Partnering; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_VERSION_INVALID"
@@ -10486,7 +10486,7 @@
                 "explanation": "Unprefixed, testconflict_2.1.0's 8.5.0 partner conflicts with 8.4.0 and unpartnered testminimal_1.0.0 cannot share a namespace; prefixes give each schema its own namespace group."
             }
         ],
-        "specification_reference": "3.1.1. Schema versions; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "TAG_NAMESPACE_PREFIX_INVALID"
         ],
@@ -10534,7 +10534,7 @@
                 "explanation": "If both versions are needed, put the second in its own namespace and prefix its tags with old: in annotations."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_VERSION_INVALID"
         ],
@@ -10582,7 +10582,7 @@
                 "explanation": "If the same version is genuinely needed twice, put the second in its own namespace and prefix its tags with other: in annotations."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_VERSION_INVALID"
         ],
@@ -10630,7 +10630,7 @@
                 "explanation": "If the same version is genuinely needed twice, put the second in a different namespace and prefix its tags with other: in annotations."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_VERSION_INVALID"
         ],
@@ -10677,7 +10677,7 @@
                 "explanation": "If the same version is genuinely needed twice, put the second in a namespace with a different name and prefix its tags with other: in annotations."
             }
         ],
-        "specification_reference": "3.1.1. Schema versions; 3.1.2.4. Partnered combinations",
+        "specification_reference": "3.1.1.1. Namespaces; 3.1.1.4. Namespace groups",
         "related_errors": [
             "SCHEMA_VERSION_INVALID"
         ],
@@ -10724,7 +10724,7 @@
                 "explanation": "The prefix gives the unpartnered library its own namespace; its tags are then written with the tc: prefix."
             }
         ],
-        "specification_reference": "3.1.2.1. Partnered vs unpartnered",
+        "specification_reference": "3.1.1.4. Namespace groups",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "TAG_NAMESPACE_PREFIX_INVALID"
@@ -10767,7 +10767,7 @@
                 "explanation": "Distinct prefixes put each unpartnered library in its own namespace, which is required for unpartnered schemas."
             }
         ],
-        "specification_reference": "3.1.2.1. Partnered vs unpartnered; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "TAG_NAMESPACE_PREFIX_INVALID"
@@ -10816,7 +10816,7 @@
                 "explanation": "Splitting the libraries into different prefixes makes each its own namespace group, so the partners no longer need to match."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "TAG_NAMESPACE_PREFIX_INVALID"
@@ -10862,7 +10862,7 @@
                 "explanation": "testconflict_2.0.0 is an existing version partnered with 8.5.0; testconflict_99.0.0 does not exist."
             }
         ],
-        "specification_reference": "3.1.1. Schema versions",
+        "specification_reference": "3.1.1. Version specification",
         "related_errors": [
             "SCHEMA_VERSION_INVALID",
             "SCHEMA_LIBRARY_INVALID"
@@ -10904,7 +10904,7 @@
                 "explanation": "8.5.0 is a supported standard schema; annotations written for a 7.x schema must be revised to the tags of 8.5.0."
             }
         ],
-        "specification_reference": "3.1.1. Schema versions",
+        "specification_reference": "3.1.1. Version specification",
         "related_errors": [
             "SCHEMA_VERSION_INVALID"
         ],
@@ -10945,7 +10945,7 @@
                 "explanation": "vb is made of ASCII letters only; the annotation uses the same prefix."
             }
         ],
-        "specification_reference": "3.1.1. Schema versions",
+        "specification_reference": "3.1.1.1. Namespaces",
         "related_errors": [
             "SCHEMA_VERSION_INVALID",
             "TAG_NAMESPACE_PREFIX_INVALID"
@@ -10988,7 +10988,7 @@
                 "explanation": "The single entry loads the vocabulary; the duplicate entry is the error."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations",
+        "specification_reference": "3.1.1.4. Namespace groups",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_VERSION_INVALID"
@@ -11037,7 +11037,7 @@
                 "explanation": "In separate namespaces the two Attribute-item declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11085,7 +11085,7 @@
                 "explanation": "In separate namespaces the two Attribute-item declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11133,7 +11133,7 @@
                 "explanation": "In separate namespaces the two Description-item declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11181,7 +11181,7 @@
                 "explanation": "In separate namespaces the two Nested-item declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11229,7 +11229,7 @@
                 "explanation": "In separate namespaces the two Placeholder-item declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11268,7 +11268,7 @@
                 "explanation": "testclash_3.0.0's shared element differs in description and cannot merge; testclash_1.0.0's shared element is an identical copy and can."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11307,7 +11307,7 @@
                 "explanation": "testclash_3.0.0's shared element differs in description and cannot merge; testclash_21.0.0's differs only in hedId and can."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11355,7 +11355,7 @@
                 "explanation": "With its own namespace the patch release is in a separate namespace group, and the version rule applies only within a namespace group."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11403,7 +11403,7 @@
                 "explanation": "In separate namespaces the two Rooted-tag declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11451,7 +11451,7 @@
                 "explanation": "In separate namespaces the two Rooted-tag declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11490,7 +11490,7 @@
                 "explanation": "testclash_9.0.0 changes the shared child Rooted-one's description and cannot merge; testclash_8.0.0 keeps the shared elements identical and adds only its own child."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11538,7 +11538,7 @@
                 "explanation": "In separate namespaces the two Rooted-one declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11577,7 +11577,7 @@
                 "explanation": "testclash_6.0.0's Rooted-tag is unrooted and conflicts; testclash_10.0.0's Rooted-tag matches testconflict's and only its children differ, which is allowed."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11616,7 +11616,7 @@
                 "explanation": "testclash_12.0.0 changes the shared grandchild Deep-one's description and cannot merge; testclash_11.0.0 adds its own grandchild Deep-two instead, which is allowed."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11664,7 +11664,7 @@
                 "explanation": "In separate namespaces the two Deep-one declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11704,7 +11704,7 @@
                 "explanation": "testaux_1.0.0 is partnered with 8.5.0, so it cannot share a namespace group with standard schema 8.4.0; with testconflict_2.0.0 (also partnered with 8.5.0) the libraries merge and testaux's auxiliary elements are added directly."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11744,7 +11744,7 @@
                 "explanation": "testclash_14.0.0 changes the conversionFactor of the shared unit auxunit and cannot merge; testclash_13.0.0's auxiliary elements are identical copies and can."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11792,7 +11792,7 @@
                 "explanation": "In separate namespaces the two auxunit declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11831,7 +11831,7 @@
                 "explanation": "testclash_14.0.0 changes a shared unit's conversionFactor and cannot merge; testclash_15.0.0 keeps the shared units identical and only adds its own unit smallauxunit, which is allowed."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11879,7 +11879,7 @@
                 "explanation": "In separate namespaces the two auxClass declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11927,7 +11927,7 @@
                 "explanation": "In separate namespaces the two auxAttribute declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -11975,7 +11975,7 @@
                 "explanation": "In separate namespaces the two auxAttribute declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -12023,7 +12023,7 @@
                 "explanation": "In separate namespaces the two auxMod declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -12071,7 +12071,7 @@
                 "explanation": "In separate namespaces the two bigauxunit declarations never meet, so no compatibility check applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.5. Combining schemas; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_DUPLICATE_NODE"
@@ -12111,7 +12111,7 @@
                 "explanation": "Unprefixed, the conflicting Attribute-item declarations share one namespace group and fail; the prefix puts testclash_2.0.0 in its own namespace group."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "TAG_NAMESPACE_PREFIX_INVALID"
@@ -12151,7 +12151,7 @@
                 "explanation": "Unprefixed, two versions of one library share a namespace group and fail; the prefix puts the second version in its own namespace group."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 7.3.6. Lazy partnering",
+        "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "TAG_NAMESPACE_PREFIX_INVALID"
@@ -12191,7 +12191,7 @@
                 "explanation": "testclash_22.0.0 lists Testaux-source with the same link as testaux, so the rows are identical and the schemas merge."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.4.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
+        "specification_reference": "3.1.1.5. Combining schemas; 3.1.2.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_ANNOTATION_INVALID"
@@ -12234,7 +12234,7 @@
                 "explanation": "In separate namespaces the two rows never meet, so no comparison applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.4.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
+        "specification_reference": "3.1.1.5. Combining schemas; 3.1.2.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_ANNOTATION_INVALID"
@@ -12277,7 +12277,7 @@
                 "explanation": "In separate namespaces the two rows never meet, so no comparison applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.4.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
+        "specification_reference": "3.1.1.5. Combining schemas; 3.1.2.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_ANNOTATION_INVALID"
@@ -12320,7 +12320,7 @@
                 "explanation": "In separate namespaces the two rows never meet, so no comparison applies."
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.4.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
+        "specification_reference": "3.1.1.5. Combining schemas; 3.1.2.10. Sources, prefixes, and external annotations; Appendix B SCHEMA_LOAD_FAILED",
         "related_errors": [
             "SCHEMA_LIBRARY_INVALID",
             "SCHEMA_ANNOTATION_INVALID"
@@ -12360,7 +12360,7 @@
                 "explanation": "Unit class names are compared without regard to case"
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.5. Naming conventions",
+        "specification_reference": "3.1.1.5. Combining schemas; 3.1.3. Schema naming rules",
         "related_errors": [
             "SCHEMA_DUPLICATE_NODE"
         ],
@@ -12399,7 +12399,7 @@
                 "explanation": "Unit class names are compared without regard to case"
             }
         ],
-        "specification_reference": "3.1.2.4. Partnered combinations; 3.1.5. Naming conventions",
+        "specification_reference": "3.1.1.5. Combining schemas; 3.1.3. Schema naming rules",
         "related_errors": [
             "SCHEMA_DUPLICATE_NODE"
         ],
@@ -12438,7 +12438,7 @@
                 "explanation": "Tag names are compared without regard to case, also as attribute values"
             }
         ],
-        "specification_reference": "3.1.1.4. Partnered combinations; 3.1.3. Schema naming rules",
+        "specification_reference": "3.1.1.5. Combining schemas; 3.1.3. Schema naming rules",
         "related_errors": [
             "SCHEMA_DUPLICATE_NODE"
         ],
@@ -12477,7 +12477,7 @@
                 "explanation": "Tag names are compared without regard to case, also as attribute values"
             }
         ],
-        "specification_reference": "3.1.1.4. Partnered combinations; 3.1.3. Schema naming rules",
+        "specification_reference": "3.1.1.5. Combining schemas; 3.1.3. Schema naming rules",
         "related_errors": [
             "SCHEMA_DUPLICATE_NODE"
         ],
@@ -13255,7 +13255,7 @@
             "Check that braces are in valid tag positions",
             "Verify proper separation of dynamic and static content"
         ],
-        "specification_reference": "3.2.9. Sidecar column reference positioning",
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
         "related_errors": [
             "VALUE_INVALID",
             "CHARACTER_INVALID",
@@ -13362,7 +13362,7 @@
             "Check for indirect circular dependencies",
             "Verify reference graph is acyclic"
         ],
-        "specification_reference": "3.2.9. Sidecar column reference constraints",
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
         "related_errors": [
             "SIDECAR_BRACES_INVALID",
             "SIDECAR_INVALID"
@@ -13552,7 +13552,7 @@
             "Verify column definitions are self-contained",
             "Look for direct self-referencing patterns"
         ],
-        "specification_reference": "3.2.9. Sidecar self-reference restrictions",
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
         "related_errors": [
             "SIDECAR_BRACES_INVALID",
             "SIDECAR_INVALID"
@@ -13818,7 +13818,7 @@
             "Check for proper separation of dynamic and static content",
             "Verify tag structure remains valid after substitution"
         ],
-        "specification_reference": "3.2.9. Sidecar column substitution syntax",
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
         "related_errors": [
             "CHARACTER_INVALID",
             "VALUE_INVALID",
@@ -14351,7 +14351,7 @@
             "Ensure n/a values are treated as missing data",
             "Verify annotation consistency"
         ],
-        "specification_reference": "3.4. Sidecar annotation rules",
+        "specification_reference": "3.2.9.2. Sidecar validation",
         "related_errors": [
             "SIDECAR_KEY_MISSING",
             "TAG_INVALID"
@@ -15383,7 +15383,7 @@
             "Verify column reference accuracy",
             "Consider if HED column is actually needed"
         ],
-        "specification_reference": "3.2.9. Sidecars and HED column references",
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
         "related_errors": [
             "SIDECAR_INVALID",
             "SIDECAR_KEY_MISSING",
@@ -15526,7 +15526,7 @@
             "Compare the number of column names with the number of distinct column names",
             "Column names that differ only by a suffix (trial, trial_type) are distinct"
         ],
-        "specification_reference": "3.2.10. Tabular files",
+        "specification_reference": "3.2.10. Tabular files and structures",
         "related_errors": [
             "TAG_EXPRESSION_REPEATED"
         ],
@@ -15763,7 +15763,7 @@
             "Blanks inside a name (trial type) are not padding and are not this error",
             "A name made only of whitespace is padding, not a blank name"
         ],
-        "specification_reference": "3.2.10. Tabular files",
+        "specification_reference": "3.2.10. Tabular files and structures",
         "related_errors": [
             "SIDECAR_INVALID"
         ],
@@ -16031,7 +16031,7 @@
             "A name made only of whitespace is padding, not a blank name",
             "Several blank names are each reported as blank, not as a repeated name"
         ],
-        "specification_reference": "3.2.10. Tabular files",
+        "specification_reference": "3.2.10. Tabular files and structures",
         "related_errors": [],
         "definitions": [],
         "tests": {
@@ -16701,7 +16701,7 @@
             "A line of only tabs with the right number of cells, or of only blanks, is not empty",
             "The reported line number counts the column-name line as line 1"
         ],
-        "specification_reference": "3.2.10. Tabular files",
+        "specification_reference": "3.2.10. Tabular files and structures",
         "related_errors": [],
         "definitions": [],
         "tests": {
@@ -16871,7 +16871,7 @@
             "An empty line is reported as an empty line, not as a wrong count",
             "The error gives the line number, the cells found, and the cells expected"
         ],
-        "specification_reference": "3.2.10. Tabular files",
+        "specification_reference": "3.2.10. Tabular files and structures",
         "related_errors": [],
         "definitions": [],
         "tests": {
@@ -17310,7 +17310,7 @@
             "Check for empty elements after comma removal",
             "Verify proper tag separation after cleanup"
         ],
-        "specification_reference": "3.2.7. HED string syntax rules",
+        "specification_reference": "3.2.7.3. Empty tags and groups",
         "related_errors": [
             "COMMA_MISSING",
             "TAG_EMPTY"
@@ -17520,7 +17520,7 @@
             "Check for whitespace-only groups",
             "Verify all groups have content"
         ],
-        "specification_reference": "3.2.7.1. Tag group requirements",
+        "specification_reference": "3.2.7.3. Empty tags and groups",
         "related_errors": [
             "TAG_EMPTY",
             "PARENTHESES_MISMATCH"
@@ -18203,7 +18203,7 @@
             "Verify column content doesn't overlap inappropriately",
             "Test annotation assembly across multiple events"
         ],
-        "specification_reference": "3.2.9. Tag duplication in assembled annotations",
+        "specification_reference": "3.2.7.4. Repeated expressions; 3.2.10.4. Table-level processing",
         "related_errors": [
             "TAG_EXPRESSION_REPEATED",
             "SIDECAR_INVALID",
@@ -18403,7 +18403,7 @@
             "Verify temporal logic across entire event sequence",
             "Look for missing temporal boundaries"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag sequencing requirements",
+        "specification_reference": "3.2.7.4. Repeated expressions; 3.2.10.4. Table-level processing",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_EXPRESSION_REPEATED",
@@ -19725,7 +19725,7 @@
                 "explanation": "ts: and TS: name the same namespace, so TS:Red repeats ts:Red"
             }
         ],
-        "specification_reference": "3.1.1. Schema versions; 3.2.3. Tag case-sensitivity",
+        "specification_reference": "3.1.1.1. Namespaces; 3.2.3. Tag case-sensitivity",
         "related_errors": [
             "TAG_NAMESPACE_PREFIX_INVALID"
         ],
@@ -21081,7 +21081,7 @@
             "Ensure extension can be parsed correctly",
             "Test extension in HED validation tools"
         ],
-        "specification_reference": "3.2.2. Tag forms and naming conventions",
+        "specification_reference": "3.2.5. Tag extensions (rule 2)",
         "related_errors": [
             "CHARACTER_INVALID",
             "TAG_INVALID",
@@ -21381,7 +21381,7 @@
                 "explanation": "Agent-trait is a Property and allows extensions; Human-agent does not"
             }
         ],
-        "specification_reference": "3.2.5. Tag extensions; Appendix A extensionAllowed; Appendix B TAG_EXTENSION_INVALID",
+        "specification_reference": "3.2.5. Tag extensions; A.1.4.6. extensionAllowed; Appendix B TAG_EXTENSION_INVALID",
         "related_errors": [
             "TAG_EXTENSION_INVALID",
             "TAG_EXTENDED",
@@ -21587,7 +21587,7 @@
                 "explanation": "Agent-trait is a Property and allows extensions; Human-agent does not"
             }
         ],
-        "specification_reference": "3.2.5. Tag extensions; Appendix A extensionAllowed; Appendix B TAG_EXTENSION_INVALID",
+        "specification_reference": "3.2.5. Tag extensions; A.1.4.6. extensionAllowed; Appendix B TAG_EXTENSION_INVALID",
         "related_errors": [
             "TAG_EXTENSION_INVALID",
             "TAG_EXTENDED",
@@ -21827,7 +21827,7 @@
                 "explanation": "Event-context takes no value, and no # belongs in a HED string or events file"
             }
         ],
-        "specification_reference": "3.2.5. Tag extensions; 3.2.8. Reserved tags; Appendix B TAG_EXTENSION_INVALID, PLACEHOLDER_INVALID",
+        "specification_reference": "3.2.5. Tag extensions; 3.2.8. Reserved tags; Appendix B TAG_EXTENSION_INVALID; Appendix B PLACEHOLDER_INVALID",
         "related_errors": [
             "TAG_EXTENSION_INVALID",
             "PLACEHOLDER_INVALID",
@@ -22190,7 +22190,7 @@
                 "explanation": "The child in the schema satisfies requireChild without an extension"
             }
         ],
-        "specification_reference": "3.2.5. Tag extensions; Appendix A extensionAllowed; Appendix A requireChild; Appendix B TAG_EXTENSION_INVALID",
+        "specification_reference": "3.2.5. Tag extensions; A.1.4.6. extensionAllowed; A.1.4.11. requireChild; Appendix B TAG_EXTENSION_INVALID",
         "related_errors": [
             "TAG_REQUIRES_CHILD",
             "TAG_EXTENDED"
@@ -22611,7 +22611,7 @@
             "Look for extra parentheses around top-level tags",
             "Verify proper tag group hierarchy"
         ],
-        "specification_reference": "3.2.8. Top-level tag group requirements",
+        "specification_reference": "3.2.7.2. Tag group attributes",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "PARENTHESES_MISMATCH",
@@ -22954,7 +22954,7 @@
             "Verify top-level tags remain at top level",
             "Test sidecar processing results"
         ],
-        "specification_reference": "3.2.9.3. Sidecar curly braces (rule 9); 3.2.8. Reserved tags (rule 5); Appendix B TAG_GROUP_ERROR",
+        "specification_reference": "3.2.9.3. Sidecar curly braces (rule 9); 3.2.8. Reserved tags (table column { } allowed); Appendix B TAG_GROUP_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "SIDECAR_INVALID",
@@ -23285,7 +23285,7 @@
             "Check for multiple temporal tags in same group",
             "Verify cardinality constraints"
         ],
-        "specification_reference": "3.2.8. Top-level tag cardinality constraints",
+        "specification_reference": "3.2.7.2. Tag group attributes",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -23751,7 +23751,7 @@
             "Only Event-context may be a bare tag in its group",
             "Any number of content groups, including none, is allowed"
         ],
-        "specification_reference": "3.2.8.5. The Event-context tag; 5.5. Event contexts",
+        "specification_reference": "3.2.8.5. The Event-context tag; 5.5.1. Event contexts",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -23946,7 +23946,7 @@
                 "explanation": "The reference moves outside the group"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (table row Event-context, rule 5); 3.2.9.3. Sidecar curly braces (rule 5); Appendix B TAG_GROUP_ERROR",
+        "specification_reference": "3.2.8. Reserved tags (table row Event-context, column { } allowed); 3.2.9.3. Sidecar curly braces (rule 5); Appendix B TAG_GROUP_ERROR",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "SIDECAR_BRACES_INVALID",
@@ -25050,7 +25050,7 @@
             "Check for double slashes within tag paths",
             "Verify proper tag structure and hierarchy"
         ],
-        "specification_reference": "3.2.7.1. Tag slash usage requirements",
+        "specification_reference": "3.2.2. Tag forms",
         "related_errors": [
             "CHARACTER_INVALID",
             "TAG_INVALID",
@@ -25640,7 +25640,7 @@
                 "explanation": "No schema is loaded in the xs namespace; ts: names the TS namespace because namespace names are compared without regard to case."
             }
         ],
-        "specification_reference": "3.1.1. Schema versions",
+        "specification_reference": "3.1.1.1. Namespaces",
         "related_errors": [
             "SCHEMA_LOAD_FAILED",
             "TAG_EXPRESSION_REPEATED"
@@ -26601,7 +26601,7 @@
                 "explanation": "Added the delay"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (table column Value); Appendix A.6 (requireValue); Appendix B TAG_REQUIRES_CHILD; Appendix B.3. Differences for earlier schema versions",
+        "specification_reference": "3.2.8. Reserved tags (table column Value); A.6.2. Tag fields; Appendix B TAG_REQUIRES_CHILD; Appendix B.3. Differences for earlier schema versions",
         "related_errors": [
             "TAG_REQUIRES_CHILD",
             "TEMPORAL_TAG_ERROR"
@@ -26716,7 +26716,7 @@
                 "explanation": "Need-child allows extension, so an extension satisfies the attribute (TAG_EXTENDED warning only)"
             }
         ],
-        "specification_reference": "3.2.4. Tags that take values; Appendix A requireChild; Appendix B TAG_REQUIRES_CHILD",
+        "specification_reference": "3.2.4. Tags that take values; A.1.4.11. requireChild; Appendix B TAG_REQUIRES_CHILD",
         "related_errors": [
             "TAG_EXTENSION_INVALID",
             "TAG_EXTENDED"
@@ -27134,7 +27134,7 @@
             "Ensure temporal tags are not inside content groups",
             "Verify proper separation of temporal and content elements"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag group structure",
+        "specification_reference": "3.2.8. Reserved tags",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "PARENTHESES_MISMATCH"
@@ -27313,7 +27313,7 @@
             "Ensure temporal events have clear definitions",
             "Check for missing or duplicate definitions"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag definition requirements",
+        "specification_reference": "3.2.8. Reserved tags (table column Anchor)",
         "related_errors": [
             "DEFINITION_INVALID",
             "DEF_INVALID"
@@ -27517,7 +27517,7 @@
             "Ensure proper definition content grouping",
             "Verify temporal group simplicity"
         ],
-        "specification_reference": "3.2.8.3. Onset group structure",
+        "specification_reference": "3.2.8. Reserved tags (table column Max groups)",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "DEFINITION_INVALID"
@@ -27716,7 +27716,7 @@
             "Ensure Offset appears without companions",
             "Verify proper temporal sequence"
         ],
-        "specification_reference": "3.2.8.3. Offset group structure",
+        "specification_reference": "3.2.8. Reserved tags",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "TEMPORAL_TAG_ERROR"
@@ -27966,7 +27966,7 @@
             "Ensure logical temporal sequence",
             "Check for an Offset that follows an earlier Offset of the same anchor with no Onset between them"
         ],
-        "specification_reference": "3.2.8.3. Onset/Offset pairing requirements",
+        "specification_reference": "3.2.8.3. Onset, Offset, and Inset",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR"
@@ -28240,7 +28240,7 @@
             "Ensure definition content is properly grouped",
             "Verify temporal tag order and structure"
         ],
-        "specification_reference": "3.2.8.3. Temporal group content structure",
+        "specification_reference": "3.2.8. Reserved tags (table column Other tags)",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "DEFINITION_INVALID"
@@ -28431,7 +28431,7 @@
             "Ensure temporal uniqueness per definition",
             "Verify proper event separation"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag uniqueness",
+        "specification_reference": "3.2.8.3. Onset, Offset, and Inset",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "DEFINITION_INVALID"
@@ -28701,7 +28701,7 @@
             "Verify Inset and Onset use same definition",
             "Ensure proper temporal sequence order"
         ],
-        "specification_reference": "3.2.8.3. Inset temporal relationships",
+        "specification_reference": "3.2.8.3. Onset, Offset, and Inset",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "DEFINITION_INVALID"
@@ -28914,7 +28914,7 @@
             "An Inset group holds its anchor, an optional Delay, the Inset tag, and at most one inner group",
             "A bare content tag in an Inset group is an error; the same tag inside the inner group is fine"
         ],
-        "specification_reference": "3.2.8.3. Inset minimal boundary requirements",
+        "specification_reference": "3.2.8. Reserved tags",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -29178,7 +29178,7 @@
             "Verify proper separation of temporal and descriptive content",
             "A curly-brace reference that supplies the inner group is not checked for the group in the sidecar; the row is checked after assembly (TEMPORAL_TAG_ERROR or TAG_GROUP_ERROR)"
         ],
-        "specification_reference": "3.2.8.3. Duration and Delay group structure",
+        "specification_reference": "3.2.8. Reserved tags; 3.2.8.4. Duration and Delay",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "TEMPORAL_TAG_ERROR"
@@ -29469,7 +29469,7 @@
             "Report on the row that holds the Delay; validate the rest of the file normally",
             "The unit itself is valid, so UNITS_INVALID is not the right code"
         ],
-        "specification_reference": "Appendix B, TEMPORAL_TAG_ERROR; 3.2.8.4 Duration and Delay",
+        "specification_reference": "3.2.8.4. Duration and Delay; Appendix B TEMPORAL_TAG_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "UNITS_INVALID"
@@ -29683,7 +29683,7 @@
             "The unit itself is valid, so UNITS_INVALID is not the right code",
             "A group pairing a convertible Delay with a non-convertible Duration is still an error"
         ],
-        "specification_reference": "Appendix B, TEMPORAL_TAG_ERROR; 3.2.8.4 Duration and Delay",
+        "specification_reference": "3.2.8.4. Duration and Delay; Appendix B TEMPORAL_TAG_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "UNITS_INVALID"
@@ -29942,7 +29942,7 @@
             "Verify proper temporal structure",
             "Remove temporal tags from inappropriate files"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag context requirements",
+        "specification_reference": "3.2.8. Reserved tags (table column Timeline only)",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "SIDECAR_INVALID",
@@ -30158,7 +30158,7 @@
             "Ensure temporal data is properly formatted",
             "Verify onset times align with event structure"
         ],
-        "specification_reference": "3.4. Temporal data formatting requirements",
+        "specification_reference": "3.2.10.4. Table-level processing",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "SIDECAR_INVALID"
@@ -30899,7 +30899,7 @@
                 "explanation": "The Def-expand group goes inside the inner group"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (rule 2, table column Anchor); 3.2.8.2. Def and Def-expand tags; Appendix B TEMPORAL_TAG_ERROR",
+        "specification_reference": "3.2.8. Reserved tags (table column Anchor); 3.2.8.2. Def and Def-expand tags; Appendix B TEMPORAL_TAG_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -31002,7 +31002,7 @@
                 "explanation": "Duration needs a time value"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (table rows Delay and Duration; rules 1, 3 and 4); Appendix B TEMPORAL_TAG_ERROR; Appendix B TAG_REQUIRES_CHILD; Appendix B.3. Differences for earlier schema versions",
+        "specification_reference": "3.2.8. Reserved tags (table rows Delay and Duration); Appendix B TEMPORAL_TAG_ERROR; Appendix B TAG_REQUIRES_CHILD; Appendix B.3. Differences for earlier schema versions",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -31154,7 +31154,7 @@
                 "explanation": "Later schemas give minute a conversionFactor"
             }
         ],
-        "specification_reference": "3.2.8.4 Duration and Delay; Appendix B TEMPORAL_TAG_ERROR; Appendix B.3. Differences for earlier schema versions",
+        "specification_reference": "3.2.8.4. Duration and Delay; Appendix B TEMPORAL_TAG_ERROR; Appendix B.3. Differences for earlier schema versions",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "UNITS_INVALID"
@@ -31277,7 +31277,7 @@
                 "explanation": "A delay is measured forward from the time of the row"
             }
         ],
-        "specification_reference": "3.2.8.4. Delay and Duration; Appendix B TEMPORAL_TAG_ERROR; Appendix A.3 (minValue and maxValue)",
+        "specification_reference": "3.2.8.4. Duration and Delay; Appendix B TEMPORAL_TAG_ERROR; A.6.2. Tag fields",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"
@@ -31671,7 +31671,7 @@
             "Ensure delay tags are not inside content groups",
             "Verify proper separation of delay and content elements"
         ],
-        "specification_reference": "3.2.8.3. Delay tag group structure",
+        "specification_reference": "3.2.8. Reserved tags",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "PARENTHESES_MISMATCH"
@@ -31853,7 +31853,7 @@
             "Check temporal tag definition requirements",
             "Verify delayed context structure"
         ],
-        "specification_reference": "3.2.8.3. Onset, Offset temporal requirements",
+        "specification_reference": "3.2.8. Reserved tags (table column Anchor)",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "DEFINITION_INVALID",
@@ -32061,7 +32061,7 @@
             "Check temporal tag cardinality rules",
             "Verify delayed Onset structure limits"
         ],
-        "specification_reference": "3.2.8.3. Onset group cardinality rules",
+        "specification_reference": "3.2.8. Reserved tags (table column Max groups)",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "PARENTHESES_MISMATCH",
@@ -32310,7 +32310,7 @@
             "Check clean temporal boundary requirements",
             "Verify delayed Offset structure rules"
         ],
-        "specification_reference": "3.2.8.3. Offset boundary requirements",
+        "specification_reference": "3.2.8. Reserved tags",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "TEMPORAL_TAG_ERROR",
@@ -32601,7 +32601,7 @@
             "Verify proper Onset/Offset alternation with delays",
             "Ensure temporal logic consistency"
         ],
-        "specification_reference": "3.2.8.3. Delayed temporal tag pairing",
+        "specification_reference": "3.2.8.3. Onset, Offset, and Inset; 3.2.8.4. Duration and Delay",
         "related_errors": [
             "TEMPORAL_TAG_ERROR"
         ],
@@ -32794,7 +32794,7 @@
             "Check delayed temporal group structure",
             "Verify proper Onset organization"
         ],
-        "specification_reference": "3.2.8.3. Delayed Onset group structure",
+        "specification_reference": "3.2.8. Reserved tags (table column Other tags)",
         "related_errors": [
             "TAG_GROUP_ERROR",
             "PARENTHESES_MISMATCH",
@@ -32998,7 +32998,7 @@
             "Check temporal tag uniqueness requirements",
             "Verify delayed context temporal organization"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag uniqueness requirements",
+        "specification_reference": "3.2.8.3. Onset, Offset, and Inset; 3.2.8.4. Duration and Delay",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -33291,7 +33291,7 @@
             "Verify delayed temporal context establishment",
             "Look for orphaned Inset tags"
         ],
-        "specification_reference": "3.2.8.3. Inset temporal dependency requirements",
+        "specification_reference": "3.2.8.3. Onset, Offset, and Inset; 3.2.8.4. Duration and Delay",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -33485,7 +33485,7 @@
             "An Inset group holds its anchor, an optional Delay, the Inset tag, and at most one inner group",
             "A bare content tag in an Inset group is an error; the same tag inside the inner group is fine"
         ],
-        "specification_reference": "3.2.8.3. Inset minimal boundary requirements",
+        "specification_reference": "3.2.8. Reserved tags",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR",
@@ -33704,7 +33704,7 @@
             "Verify proper temporal structure",
             "Remove temporal tags from inappropriate files"
         ],
-        "specification_reference": "3.2.8.3. Temporal tag context requirements",
+        "specification_reference": "3.2.8. Reserved tags (table column Timeline only)",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "SIDECAR_INVALID",
@@ -33894,7 +33894,7 @@
                 "explanation": "The Duration group needs its inner group"
             }
         ],
-        "specification_reference": "3.2.8. Reserved tags (table rows Delay and Duration; rule 3); Appendix B TEMPORAL_TAG_ERROR",
+        "specification_reference": "3.2.8. Reserved tags (table rows Delay and Duration); Appendix B TEMPORAL_TAG_ERROR",
         "related_errors": [
             "TEMPORAL_TAG_ERROR",
             "TAG_GROUP_ERROR"
@@ -34334,7 +34334,7 @@
             "Verify modifier applies to SI base unit",
             "Ensure proper prefix abbreviation format"
         ],
-        "specification_reference": "3.1.2.2. SI units and modifiers",
+        "specification_reference": "3.1.2.5. Unit modifiers",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"
@@ -34533,7 +34533,7 @@
             "Check the modifier prefix separately from the base unit",
             "Symbols and names are both case-sensitive"
         ],
-        "specification_reference": "3.1.4.4. Unit classes and units",
+        "specification_reference": "3.1.2.4. Unit classes and units",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"
@@ -34733,7 +34733,7 @@
             "Names match their singular and the one plural listed for them",
             "hertz is its own listed plural"
         ],
-        "specification_reference": "3.1.4.4. Unit classes and units",
+        "specification_reference": "3.1.2.4. Unit classes and units",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"
@@ -34947,7 +34947,7 @@
             "A unit name that is not listed has no plural",
             "An entry of the plurals file applies only if its key is a unit name of the schema in use"
         ],
-        "specification_reference": "3.1.4.4. Unit classes and units; A.8. Unit plurals file",
+        "specification_reference": "3.1.2.4. Unit classes and units; A.8. Unit plurals file",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"
@@ -35025,7 +35025,7 @@
             "A modifier belongs to a component, not to the string",
             "cm-per-us is centimeters per microsecond"
         ],
-        "specification_reference": "3.1.4.5. Unit modifiers",
+        "specification_reference": "3.1.2.5. Unit modifiers",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"
@@ -35216,7 +35216,7 @@
             "Resolve the unit against every unit class when the placeholder's class is anyUnits",
             "Prefer a listed unit over a derived form when two classes match"
         ],
-        "specification_reference": "3.1.4.4. Unit classes and units",
+        "specification_reference": "3.1.2.4. Unit classes and units",
         "related_errors": [
             "VALUE_INVALID",
             "UNITS_INVALID"
@@ -35721,7 +35721,7 @@
             "Ensure text values only contain allowed characters",
             "Confirm units are valid for the specific tag"
         ],
-        "specification_reference": "2.2. Value classes and validation",
+        "specification_reference": "2.2. Character sets and restrictions; A.1.3. Value classes",
         "related_errors": [
             "CHARACTER_INVALID",
             "UNITS_INVALID",
@@ -35909,7 +35909,7 @@
             "Ensure units match HED unit specifications",
             "Check that the complete value+unit expression is valid"
         ],
-        "specification_reference": "2.3.1. Units and unit classes",
+        "specification_reference": "3.2.4. Tags that take values",
         "related_errors": [
             "UNITS_INVALID",
             "CHARACTER_INVALID",
@@ -36146,7 +36146,7 @@
             "Units must be separated from values by exactly one space",
             "No currency symbols, percentages, or letters in numeric fields"
         ],
-        "specification_reference": "2.2. Numeric value classes in HED 8.3.0+",
+        "specification_reference": "2.2. Character sets and restrictions; A.1.3. Value classes",
         "related_errors": [
             "CHARACTER_INVALID",
             "UNITS_INVALID"

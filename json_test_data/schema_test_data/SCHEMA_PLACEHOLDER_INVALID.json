@@ -37,7 +37,7 @@
         "validation_hints": [
             "A second # beside the first is also a sibling"
         ],
-        "specification_reference": "3.1.4.3. The schema section",
+        "specification_reference": "3.1.2.3. The schema section",
         "related_errors": ["SCHEMA_DUPLICATE_NODE", "SCHEMA_RESERVED_INVALID"],
         "definitions": [],
         "tests": {
