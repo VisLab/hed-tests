@@ -291,6 +291,8 @@
         "nonexistent-schema-version-in-group",
         "standard-schema-before-8-0-0-early-schema",
         "namespace-name-not-ascii-letters",
+        "namespace-name-empty",
+        "library-name-empty",
         "duplicate-schema-in-namespace-group",
         "element-conflict-attribute-value",
         "element-conflict-order-independent",

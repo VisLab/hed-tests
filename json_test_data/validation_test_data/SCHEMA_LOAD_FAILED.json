@@ -869,6 +869,93 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
+        "reason_letters": ["h"],
+        "name": "namespace-name-empty",
+        "description": "A version specification with a colon and no namespace name before it fails to load.",
+        "warning": false,
+        "schema": [
+            ":8.5.0"
+        ],
+        "error_category": "schema",
+        "explanation": "A namespace name is one or more ASCII letters, so :8.5.0 has an empty namespace name, which is not a namespace name. The specification fails to load; it does not load 8.5.0 into the default namespace, so the unprefixed Red cannot be validated against it.",
+        "common_causes": [
+            "Leaving out the namespace name but keeping the colon",
+            "Building a version specification from an empty prefix variable"
+        ],
+        "correction_strategy": "Remove the colon to load the schema in the default namespace, or write a namespace name made of ASCII letters before it.",
+        "correction_examples": [
+            {
+                "wrong": "[\":8.5.0\"]",
+                "correct": "[\"8.5.0\"]",
+                "explanation": "Without a namespace prefix the schema is in the default namespace."
+            },
+            {
+                "wrong": "[\":8.5.0\"] with the tag Red",
+                "correct": "[\"ts:8.5.0\"] with the tag ts:Red",
+                "explanation": "ts is made of ASCII letters; the annotation uses the same prefix."
+            }
+        ],
+        "specification_reference": "3.1.1.1. Namespaces",
+        "related_errors": [
+            "SCHEMA_VERSION_INVALID",
+            "TAG_NAMESPACE_PREFIX_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": ["d"],
+        "name": "library-name-empty",
+        "description": "A version specification with an underscore and no library name before it fails to load.",
+        "warning": false,
+        "schema": [
+            "_8.5.0"
+        ],
+        "error_category": "schema",
+        "explanation": "A library version is the library name, an underscore and the version, so _8.5.0 names a library with an empty name, and no schema has that name and version. It is not the standard schema 8.5.0: the specification fails to load, and the unprefixed Red cannot be validated against it.",
+        "common_causes": [
+            "Building a library version from an empty library name variable",
+            "Writing an underscore before a standard schema version"
+        ],
+        "correction_strategy": "Write the standard schema version without the underscore, or put the library name before it.",
+        "correction_examples": [
+            {
+                "wrong": "[\"_8.5.0\"]",
+                "correct": "[\"8.5.0\"]",
+                "explanation": "A standard schema version has no underscore."
+            },
+            {
+                "wrong": "[\"_2.0.0\"]",
+                "correct": "[\"testconflict_2.0.0\"]",
+                "explanation": "A library version starts with the library name."
+            }
+        ],
+        "specification_reference": "3.1.1. Version specification",
+        "related_errors": [
+            "SCHEMA_VERSION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
         "reason_letters": ["c"],
         "name": "duplicate-schema-in-namespace-group",
         "description": "The same schema (same name and version) listed twice in one namespace group is an error; a schema name may appear only once in a namespace group.",

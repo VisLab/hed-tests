@@ -1205,10 +1205,11 @@
         "alt_codes": [],
         "reason_letters": [
             "a",
-            "b"
+            "b",
+            "d"
         ],
         "name": "character-invalid-text-value-before-8-5-0",
-        "description": "Under standard schemas 8.3.0 and 8.4.0 a textClass value uses the text character set: printable or non-ASCII characters except comma, square brackets, and curly braces, with the double quote and tilde excluded from every HED string. Under 8.0.0 to 8.2.0 the same applies without the non-ASCII characters, which those schemas exclude from every HED string.",
+        "description": "Under standard schemas 8.3.0 and 8.4.0 a textClass value uses the text character set: printable or non-ASCII characters except comma, square brackets, and curly braces, with the double quote and tilde excluded from every HED string. Under 8.0.0 to 8.2.0 the same applies: a textClass value may hold a non-ASCII character under every standard schema version, while a nameClass value, such as the value of Label, may hold one only from 8.3.0.",
         "warning": false,
         "schema": "8.2.0",
         "error_category": "validation",
@@ -1217,7 +1218,7 @@
             "Applying the 8.5.0 value-text restrictions to a dataset annotated with an earlier schema",
             "Applying the character list the 8.0.0 to 8.2.0 schemas declare for textClass, which omits the underscore and the apostrophe"
         ],
-        "explanation": "Before standard schema 8.5.0 a textClass value may contain any printable or non-ASCII character except the comma, square brackets, and curly braces (the text set of section 2.2), and the double quote and tilde that no HED string may contain; before 8.3.0 the non-ASCII characters are excluded from every HED string as well. Both validators have always applied the text set there, also under 8.0.0 to 8.2.0, whose schemas declare an explicit list without the underscore and the apostrophe; the specification's character_sets.json records text as the default for those versions, so file names and contractions remain valid. From 8.5.0 the value-text set also excludes parentheses, the number sign, and the tilde.",
+        "explanation": "Before standard schema 8.5.0 a textClass value may contain any printable or non-ASCII character except the comma, square brackets, and curly braces (the text set of section 2.2), and the double quote and tilde that no HED string may contain. The text set includes the non-ASCII characters under every standard schema version; a nameClass value, such as the value of Label, may hold a non-ASCII character only from 8.3.0, so Label/caf\u00e9 is invalid under 8.2.0. Both validators have always applied the text set there, also under 8.0.0 to 8.2.0, whose schemas declare an explicit list without the underscore and the apostrophe; the specification's character_sets.json records text as the default for those versions, so file names and contractions remain valid. From 8.5.0 the value-text set also excludes parentheses, the number sign, and the tilde.",
         "correction_strategy": "Remove the square bracket, curly brace, or double quote from the value, or rephrase",
         "correction_examples": [
             {
@@ -1260,12 +1261,14 @@
                 "fails": [
                     "Description/Stimulus [left]",
                     "Description/Trial {3}",
-                    "Description/The \"go\" cue"
+                    "Description/The \"go\" cue",
+                    "Label/caf\u00e9"
                 ],
                 "passes": [
                     "ID/left_hand.png",
                     "Description/Don't press; 50% done? a=b <c> & d!",
-                    "Description/Response time 350 ms @ 60% - ok!"
+                    "Description/Response time 350 ms @ 60% - ok!",
+                    "Description/Caf\u00e9 au lait"
                 ]
             },
             "sidecar_tests": {
@@ -5301,10 +5304,15 @@
                 "fails": [
                     "(Def-expand/Acc/4.5, (Acceleration/6, Red))",
                     "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Blue))",
-                    "(Def-expand/MyColor, (Label/Cake))"
+                    "(Def-expand/MyColor, (Label/Cake))",
+                    "(Def-expand/MyColor, (Label/pie))"
                 ],
                 "passes": [
-                    "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red))"
+                    "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red))",
+                    "(Def-expand/MyColor, (Label/Pie))",
+                    "(Def-expand/mycolor, (Label/Pie))",
+                    "(Def-expand/MyColor, (label/Pie))",
+                    "(Def-expand/Acc/4.5, (Red, Acceleration/4.5 m-per-s^2))"
                 ]
             },
             "sidecar_tests": {
@@ -5317,6 +5325,13 @@
                                 "square": "(Def-expand/MyColor, (Label/Cake))"
                             }
                         }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Def-expand/MyColor, (Label/pie))"
+                            }
+                        }
                     }
                 ],
                 "passes": [
@@ -5325,6 +5340,15 @@
                             "HED": {
                                 "face": "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red))",
                                 "ball": "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red))"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Def-expand/mycolor, (Label/Pie))",
+                                "ball": "(Def-expand/MyColor, (label/Pie))",
+                                "square": "(Def-expand/Acc/4.5, (Red, Acceleration/4.5 m-per-s^2))"
                             }
                         }
                     }
@@ -10955,6 +10979,97 @@
             "string_tests": {
                 "fails": [
                     "v2:Red",
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": [
+            "h"
+        ],
+        "name": "namespace-name-empty",
+        "description": "A version specification with a colon and no namespace name before it fails to load.",
+        "warning": false,
+        "schema": [
+            ":8.5.0"
+        ],
+        "error_category": "schema",
+        "explanation": "A namespace name is one or more ASCII letters, so :8.5.0 has an empty namespace name, which is not a namespace name. The specification fails to load; it does not load 8.5.0 into the default namespace, so the unprefixed Red cannot be validated against it.",
+        "common_causes": [
+            "Leaving out the namespace name but keeping the colon",
+            "Building a version specification from an empty prefix variable"
+        ],
+        "correction_strategy": "Remove the colon to load the schema in the default namespace, or write a namespace name made of ASCII letters before it.",
+        "correction_examples": [
+            {
+                "wrong": "[\":8.5.0\"]",
+                "correct": "[\"8.5.0\"]",
+                "explanation": "Without a namespace prefix the schema is in the default namespace."
+            },
+            {
+                "wrong": "[\":8.5.0\"] with the tag Red",
+                "correct": "[\"ts:8.5.0\"] with the tag ts:Red",
+                "explanation": "ts is made of ASCII letters; the annotation uses the same prefix."
+            }
+        ],
+        "specification_reference": "3.1.1.1. Namespaces",
+        "related_errors": [
+            "SCHEMA_VERSION_INVALID",
+            "TAG_NAMESPACE_PREFIX_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": [
+            "d"
+        ],
+        "name": "library-name-empty",
+        "description": "A version specification with an underscore and no library name before it fails to load.",
+        "warning": false,
+        "schema": [
+            "_8.5.0"
+        ],
+        "error_category": "schema",
+        "explanation": "A library version is the library name, an underscore and the version, so _8.5.0 names a library with an empty name, and no schema has that name and version. It is not the standard schema 8.5.0: the specification fails to load, and the unprefixed Red cannot be validated against it.",
+        "common_causes": [
+            "Building a library version from an empty library name variable",
+            "Writing an underscore before a standard schema version"
+        ],
+        "correction_strategy": "Write the standard schema version without the underscore, or put the library name before it.",
+        "correction_examples": [
+            {
+                "wrong": "[\"_8.5.0\"]",
+                "correct": "[\"8.5.0\"]",
+                "explanation": "A standard schema version has no underscore."
+            },
+            {
+                "wrong": "[\"_2.0.0\"]",
+                "correct": "[\"testconflict_2.0.0\"]",
+                "explanation": "A library version starts with the library name."
+            }
+        ],
+        "specification_reference": "3.1.1. Version specification",
+        "related_errors": [
+            "SCHEMA_VERSION_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
                     "Red"
                 ],
                 "passes": []

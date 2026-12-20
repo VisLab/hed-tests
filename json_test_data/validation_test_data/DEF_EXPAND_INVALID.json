@@ -680,10 +680,15 @@
                 "fails": [
                     "(Def-expand/Acc/4.5, (Acceleration/6, Red))",
                     "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Blue))",
-                    "(Def-expand/MyColor, (Label/Cake))"
+                    "(Def-expand/MyColor, (Label/Cake))",
+                    "(Def-expand/MyColor, (Label/pie))"
                 ],
                 "passes": [
-                    "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red))"
+                    "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red))",
+                    "(Def-expand/MyColor, (Label/Pie))",
+                    "(Def-expand/mycolor, (Label/Pie))",
+                    "(Def-expand/MyColor, (label/Pie))",
+                    "(Def-expand/Acc/4.5, (Red, Acceleration/4.5 m-per-s^2))"
                 ]
             },
             "sidecar_tests": {
@@ -696,6 +701,13 @@
                                 "square": "(Def-expand/MyColor, (Label/Cake))"
                             }
                         }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Def-expand/MyColor, (Label/pie))"
+                            }
+                        }
                     }
                 ],
                 "passes": [
@@ -704,6 +716,15 @@
                             "HED": {
                                 "face": "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red))",
                                 "ball": "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red))"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Def-expand/mycolor, (Label/Pie))",
+                                "ball": "(Def-expand/MyColor, (label/Pie))",
+                                "square": "(Def-expand/Acc/4.5, (Red, Acceleration/4.5 m-per-s^2))"
                             }
                         }
                     }

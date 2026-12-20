@@ -287,6 +287,12 @@
     "namespace-name-not-ascii-letters": [
         "SCHEMA_LOAD_FAILED"
     ],
+    "namespace-name-empty": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "library-name-empty": [
+        "SCHEMA_LOAD_FAILED"
+    ],
     "duplicate-schema-in-namespace-group": [
         "SCHEMA_LOAD_FAILED"
     ],
