@@ -1,5 +1,15 @@
 # Unreleased
 
+- Test schemas: the 35 MediaWiki sources in `json_test_data/test_schemas/*/hedwiki/` that had no Sources, Prefixes or External annotations section now have the three sections, empty, so they pass schema compliance. Every section is required and may be empty. The generated XML already had them and does not change. No expected result changes.
+
+- SCHEMA_SECTION_MISSING schema-section-missing: three new failing schemas, each without one of the Sources, Prefixes and External annotations sections. A schema without one of them loads but is not compliant. The explanation and the corrected example now name all eleven required sections.
+
+- SCHEMA_LOAD_FAILED, a version specification with an empty namespace name or an empty library name fails to load. New cases namespace-name-empty (`[":8.5.0"]`, reason h) and library-name-empty (`["_8.5.0"]`, reason d: no schema has an empty library name).
+
+- CHARACTER_INVALID character-invalid-text-value-before-8-5-0 (schema 8.2.0): the description and explanation no longer say that schemas before 8.3.0 exclude non-ASCII characters from every HED string. A textClass value may hold a non-ASCII character under every standard schema version; a nameClass value only from 8.3.0. New passing string entry `Description/Caf<U+00E9> au lait` and new failing string entry `Label/caf<U+00E9>`; reason d added to `reason_letters`.
+
+- DEF_EXPAND_INVALID def-expand-invalid-tags-not-in-definition: the contents of a `Def-expand` group are compared with the definition with tag names without regard to case and values exactly as written. New failing string and sidecar entries `(Def-expand/MyColor, (Label/pie))` against `(Definition/MyColor, (Label/Pie))`; new passing entries with the definition name or a tag name in other case (`Def-expand/mycolor`, `label/Pie`) and with the contents in another order.
+
 - Every `specification_reference` now names a section that the HED specification has today, by its current number and title: 207 of 319 cases change, and the 13 cases without a reference keep none. Rules of the reserved-tag table are cited by the table column (`3.2.8. Reserved tags (table column Anchor)`), schema attribute definitions by their Appendix A.1.4 entry, and error codes in one form, `Appendix B CODE`. No expected result changes.
 
 - "Merge group" is now "namespace group", the term of the HED specification for the schemas that a version specification lists in one namespace (hed-specification 3.1.1.4). Six SCHEMA_LOAD_FAILED cases are renamed: different-standard-schemas-in-same-merge-group, duplicate-schema-in-merge-group, extra-standard-schemas-in-same-merge-group, prefixed-standard-version-twice-in-merge-group, same-standard-version-twice-in-merge-group and two-standard-versions-in-same-merge-group end in `namespace-group` instead of `merge-group`. Descriptions and explanations use the new term. No expected result changes.

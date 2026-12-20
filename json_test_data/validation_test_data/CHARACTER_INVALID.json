@@ -1009,9 +1009,9 @@
     {
         "error_code": "CHARACTER_INVALID",
         "alt_codes": [],
-        "reason_letters": ["a", "b"],
+        "reason_letters": ["a", "b", "d"],
         "name": "character-invalid-text-value-before-8-5-0",
-        "description": "Under standard schemas 8.3.0 and 8.4.0 a textClass value uses the text character set: printable or non-ASCII characters except comma, square brackets, and curly braces, with the double quote and tilde excluded from every HED string. Under 8.0.0 to 8.2.0 the same applies without the non-ASCII characters, which those schemas exclude from every HED string.",
+        "description": "Under standard schemas 8.3.0 and 8.4.0 a textClass value uses the text character set: printable or non-ASCII characters except comma, square brackets, and curly braces, with the double quote and tilde excluded from every HED string. Under 8.0.0 to 8.2.0 the same applies: a textClass value may hold a non-ASCII character under every standard schema version, while a nameClass value, such as the value of Label, may hold one only from 8.3.0.",
         "warning": false,
         "schema": "8.2.0",
         "error_category": "validation",
@@ -1020,7 +1020,7 @@
             "Applying the 8.5.0 value-text restrictions to a dataset annotated with an earlier schema",
             "Applying the character list the 8.0.0 to 8.2.0 schemas declare for textClass, which omits the underscore and the apostrophe"
         ],
-        "explanation": "Before standard schema 8.5.0 a textClass value may contain any printable or non-ASCII character except the comma, square brackets, and curly braces (the text set of section 2.2), and the double quote and tilde that no HED string may contain; before 8.3.0 the non-ASCII characters are excluded from every HED string as well. Both validators have always applied the text set there, also under 8.0.0 to 8.2.0, whose schemas declare an explicit list without the underscore and the apostrophe; the specification's character_sets.json records text as the default for those versions, so file names and contractions remain valid. From 8.5.0 the value-text set also excludes parentheses, the number sign, and the tilde.",
+        "explanation": "Before standard schema 8.5.0 a textClass value may contain any printable or non-ASCII character except the comma, square brackets, and curly braces (the text set of section 2.2), and the double quote and tilde that no HED string may contain. The text set includes the non-ASCII characters under every standard schema version; a nameClass value, such as the value of Label, may hold a non-ASCII character only from 8.3.0, so Label/caf\u00e9 is invalid under 8.2.0. Both validators have always applied the text set there, also under 8.0.0 to 8.2.0, whose schemas declare an explicit list without the underscore and the apostrophe; the specification's character_sets.json records text as the default for those versions, so file names and contractions remain valid. From 8.5.0 the value-text set also excludes parentheses, the number sign, and the tilde.",
         "correction_strategy": "Remove the square bracket, curly brace, or double quote from the value, or rephrase",
         "correction_examples": [
             {
@@ -1063,12 +1063,14 @@
                 "fails": [
                     "Description/Stimulus [left]",
                     "Description/Trial {3}",
-                    "Description/The \"go\" cue"
+                    "Description/The \"go\" cue",
+                    "Label/caf\u00e9"
                 ],
                 "passes": [
                     "ID/left_hand.png",
                     "Description/Don't press; 50% done? a=b <c> & d!",
-                    "Description/Response time 350 ms @ 60% - ok!"
+                    "Description/Response time 350 ms @ 60% - ok!",
+                    "Description/Caf\u00e9 au lait"
                 ]
             },
             "sidecar_tests": {

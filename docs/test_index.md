@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 319 test cases in the HED test suite.
+Complete index of 321 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -22,7 +22,7 @@ Complete index of 319 test cases in the HED test suite.
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (4 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (26 tests)
-- [SCHEMA_LOAD_FAILED](#schema-load-failed) (69 tests)
+- [SCHEMA_LOAD_FAILED](#schema-load-failed) (71 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
@@ -113,13 +113,13 @@ Complete index of 319 test cases in the HED test suite.
 
 ### character-invalid-text-value-before-8-5-0 (correction guidance) (examples)
 
-**Description**: Under standard schemas 8.3.0 and 8.4.0 a textClass value uses the text character set: printable or non-ASCII characters except comma, square brackets, and curly braces, with the double quote and tilde excluded from every HED string. Under 8.0.0 to 8.2.0 the same applies without the non-ASCII characters, which those schemas exclude from every HED string.
+**Description**: Under standard schemas 8.3.0 and 8.4.0 a textClass value uses the text character set: printable or non-ASCII characters except comma, square brackets, and curly braces, with the double quote and tilde excluded from every HED string. Under 8.0.0 to 8.2.0 the same applies: a textClass value may hold a non-ASCII character under every standard schema version, while a nameClass value, such as the value of Label, may hold one only from 8.3.0.
 
 **Schema**: 8.2.0 **Category**: validation
 
 **Tests**:
 
-- `string_tests`: 3 fail, 3 pass
+- `string_tests`: 4 fail, 4 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
@@ -459,8 +459,8 @@ Complete index of 319 test cases in the HED test suite.
 
 **Tests**:
 
-- `string_tests`: 3 fail, 1 pass
-- `sidecar_tests`: 1 fail, 1 pass
+- `string_tests`: 4 fail, 5 pass
+- `sidecar_tests`: 2 fail, 2 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
@@ -1823,6 +1823,16 @@ Complete index of 319 test cases in the HED test suite.
 
 - `string_tests`: 2 fail, 0 pass
 
+### library-name-empty (correction guidance) (examples)
+
+**Description**: A version specification with an underscore and no library name before it fails to load.
+
+**Schema**: \_8.5.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 1 fail, 0 pass
+
 ### library-name-in-other-case-loads (correction guidance) (examples)
 
 **Description**: The library name in a version specification is case-insensitive: Testaux_1.0.0 specifies the schema testaux_1.0.0.
@@ -1882,6 +1892,16 @@ Complete index of 319 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 0 fail, 2 pass
+
+### namespace-name-empty (correction guidance) (examples)
+
+**Description**: A version specification with a colon and no namespace name before it fails to load.
+
+**Schema**: :8.5.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 1 fail, 0 pass
 
 ### namespace-name-not-ascii-letters (correction guidance) (examples)
 
@@ -2237,7 +2257,7 @@ Complete index of 319 test cases in the HED test suite.
 
 **Tests**:
 
-- `schema_tests`: 9 fail, 1 pass
+- `schema_tests`: 12 fail, 1 pass
 
 ## SIDECAR_BRACES_INVALID
 
