@@ -37,15 +37,14 @@
         ],
         "fix_instructions": [
             "1. Check the list of definitions given for the dataset",
-            "2. Verify the Def tag name matches an existing definition exactly",
-            "3. Ensure proper case sensitivity in definition names",
-            "4. Add required parameters for parameterized definitions",
-            "5. Remove or replace invalid definition references"
+            "2. Verify the Def tag name has the same spelling as an existing definition (case does not matter)",
+            "3. Add required parameters for parameterized definitions",
+            "4. Remove or replace invalid definition references"
         ],
         "validation_hints": [
             "Cross-reference with available definitions list",
             "Check definition parameter requirements",
-            "Verify spelling matches definition exactly",
+            "Verify the spelling matches the definition name; case does not matter",
             "Ensure definition scope availability"
         ],
         "specification_reference": "3.2.8.2. Def and Def-expand tags",
