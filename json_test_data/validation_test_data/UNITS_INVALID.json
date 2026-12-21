@@ -232,9 +232,9 @@
                 "explanation": "Converted to proper SI unit with conversion"
             },
             {
-                "wrong": "Distance/3 kmeters",
-                "correct": "Distance/3 km",
-                "explanation": "Used proper SI abbreviation for kilometers"
+                "wrong": "Distance/3 kilofeet",
+                "correct": "Distance/3 kilometers",
+                "explanation": "The modifier kilo applies only to an SI unit; foot is not one, meter is"
             }
         ],
         "correction_patterns": [
@@ -266,7 +266,7 @@
             "string_tests": {
                 "fails": [
                     "Distance/3 kfeet",
-                    "Distance/3 kmeters"
+                    "Distance/3 kilofeet"
                 ],
                 "passes": [
                     "Distance/3 kilometres"
@@ -278,7 +278,7 @@
                         "event_code": {
                             "HED": {
                                 "face": "Distance/3 kfeet",
-                                "ball": "Distance/3 kmeters"
+                                "ball": "Distance/3 kilofeet"
                             }
                         }
                     }
@@ -309,7 +309,7 @@
                         [
                             5.0,
                             0,
-                            "Distance/3 kmeters"
+                            "Distance/3 kilofeet"
                         ]
                     ]
                 ],
@@ -335,7 +335,7 @@
                             "event_code": {
                                 "HED": {
                                     "face": "Distance/3 kfeet",
-                                    "ball": "Distance/3 kmeters"
+                                    "ball": "Distance/3 kilofeet"
                                 }
                             }
                         },

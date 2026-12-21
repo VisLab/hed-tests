@@ -3,8 +3,7 @@
         "error_code": "TAG_GROUP_ERROR",
         "alt_codes": [
             "TEMPORAL_TAG_ERROR",
-            "TAG_INVALID",
-            "DEFINITION_INVALID"
+            "DEF_EXPAND_INVALID"
         ],
         "reason_letters": ["a"],
         "name": "tag-group-error-missing",
@@ -29,12 +28,12 @@
             },
             {
                 "wrong": "Onset",
-                "correct": "(Onset, (Def/SomeDef))",
-                "explanation": "Put Onset in group with required definition"
+                "correct": "(Onset, Def/MyColor)",
+                "explanation": "Put Onset in a group with the Def tag of its definition"
             },
             {
                 "wrong": "Duration/5 s, Delay/2 s, Onset",
-                "correct": "(Duration/5 s, Delay/2 s), (Onset, (Def/SomeDef))",
+                "correct": "(Duration/5 s, Delay/2 s, (Red)), (Onset, Def/MyColor)",
                 "explanation": "Properly grouped temporal tags according to their requirements"
             }
         ],
@@ -899,7 +898,7 @@
         ],
         "reason_letters": ["c"],
         "name": "multiple-top-level-tags-in-same-group",
-        "description": "Multiple tags with the topLevelTagGroup attribute appear in the same top-level tag group. (Delay and Duration are allowed to be in the same topLevelTagGroup).",
+        "description": "Multiple tags with the topLevelTagGroup attribute appear in the same top-level tag group. One Delay may share a group with one Duration, Onset, Offset or Inset.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "cardinality",
@@ -910,7 +909,7 @@
             "Misunderstanding top-level tag exclusivity rules",
             "Incorrect grouping of Event-context with temporal tags"
         ],
-        "explanation": "Most top-level tags are mutually exclusive within a group. Only Delay and Duration can coexist in the same top-level group. Other combinations violate cardinality constraints.",
+        "explanation": "A tag with the topLevelTagGroup attribute, such as Event-context, Onset or Duration, must be the only such tag in its top-level group. The one exception is Delay: one Delay may be paired with one Duration, Onset, Offset or Inset in the same group.",
         "correction_strategy": "Separate incompatible top-level tags into different groups",
         "correction_examples": [
             {
@@ -920,25 +919,25 @@
             },
             {
                 "wrong": "(Event-context, Duration/3.0 s, Offset)",
-                "correct": "(Event-context, (Label/Context)), (Duration/3.0 s, Offset)",
+                "correct": "(Event-context, (Label/Context)), (Duration/3.0 s, (Red))",
                 "explanation": "Moved Event-context to separate group from temporal tags"
             }
         ],
         "correction_patterns": [
             "Separate Event-context from temporal tags",
-            "Allow only Delay/Duration combinations",
+            "Pair Delay with at most one Duration, Onset, Offset or Inset",
             "Create separate groups for incompatible top-level tags",
             "Verify top-level tag cardinality rules"
         ],
         "fix_instructions": [
             "1. Identify groups with multiple top-level tags",
-            "2. Check if combination is allowed (only Delay+Duration)",
+            "2. Check if the combination is allowed (one Delay with one Duration, Onset, Offset or Inset)",
             "3. Separate incompatible tags into different groups",
             "4. Verify proper group structure",
             "5. Test cardinality compliance"
         ],
         "validation_hints": [
-            "Only one top-level tag per group (except Delay+Duration)",
+            "Only one topLevelTagGroup tag per group, except that one Delay may join one Duration, Onset, Offset or Inset",
             "Separate Event-context from temporal tags",
             "Check for multiple temporal tags in same group",
             "Verify cardinality constraints"
@@ -1370,9 +1369,7 @@
     },
     {
         "error_code": "TAG_GROUP_ERROR",
-        "alt_codes": [
-            "TEMPORAL_TAG_ERROR"
-        ],
+        "alt_codes": [],
         "reason_letters": ["d"],
         "name": "tag-group-error-event-context-contents",
         "description": "An `Event-context` group contains, besides the `Event-context` tag, only tag groups, one per ongoing event process.",

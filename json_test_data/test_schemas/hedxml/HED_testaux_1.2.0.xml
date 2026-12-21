@@ -20,6 +20,10 @@
                <value>auxUnits</value>
             </attribute>
             <attribute>
+               <name>valueClass</name>
+               <value>numericClass</value>
+            </attribute>
+            <attribute>
                <name>inLibrary</name>
                <value>testaux</value>
             </attribute>

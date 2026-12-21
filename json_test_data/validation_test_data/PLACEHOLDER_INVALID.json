@@ -532,8 +532,7 @@
     {
         "error_code": "PLACEHOLDER_INVALID",
         "alt_codes": [
-            "TAG_EXTENSION_INVALID",
-            "VALUE_INVALID"
+            "TAG_EXTENSION_INVALID"
         ],
         "reason_letters": ["d"],
         "name": "placeholder-invalid-json-#-misplaced",
@@ -601,9 +600,13 @@
                     {
                         "trial": {
                             "HED": "Sensory-event/#"
-                        },
+                        }
+                    },
+                    {
                         "defs": {
-                            "def1": "(Definition/Blech/#, (Red, Blue/#))"
+                            "HED": {
+                                "def1": "(Definition/Blech/#, (Red, Blue/#))"
+                            }
                         }
                     },
                     {
@@ -632,7 +635,9 @@
                                 "HED": "Sensory-event/#"
                             },
                             "defs": {
-                                "def1": "(Definition/Blech/#, (Red, Blue/#))"
+                                "HED": {
+                                    "def1": "(Definition/Blech/#, (Red, Blue/#))"
+                                }
                             }
                         },
                         "events": [
@@ -664,7 +669,9 @@
                                 "HED": "Sensory-event, Label/#"
                             },
                             "defs": {
-                                "def1": "(Definition/Blech/#, (Red, Label/#))"
+                                "HED": {
+                                    "def1": "(Definition/Blech/#, (Red, Label/#))"
+                                }
                             }
                         },
                         "events": [

@@ -22,13 +22,13 @@
         "correction_examples": [
             {
                 "wrong": "Onset, Red",
-                "correct": "(Onset, (Def/MyEvent, (Red)))",
-                "explanation": "Enclosed Onset in group with required definition"
+                "correct": "(Onset, Def/MyColor, (Red))",
+                "explanation": "Put Onset in a group with the Def tag of its definition and an inner group for the other tags"
             },
             {
                 "wrong": "Offset, Def/Acc/5.4",
-                "correct": "(Offset, (Def/Acc/5.4))",
-                "explanation": "Properly grouped Offset with definition"
+                "correct": "(Offset, Def/Acc/5.4)",
+                "explanation": "Put Offset and the Def tag of its definition in one group"
             },
             {
                 "wrong": "(Duration/5 s, Red, Blue)",
@@ -422,8 +422,8 @@
             },
             {
                 "wrong": "(Offset, Red, Blue)",
-                "correct": "(Offset, (Def/MyEvent, (Red, Blue)))",
-                "explanation": "Added required definition for temporal tag"
+                "correct": "(Offset, Def/MyColor)",
+                "explanation": "An Offset group holds the Def tag of the event it ends and nothing else"
             }
         ],
         "correction_patterns": [
@@ -614,18 +614,18 @@
             "Incorrectly nesting additional content in Onset group",
             "Confusion about what belongs in temporal groups"
         ],
-        "explanation": "Onset groups should contain only the temporal tag and its required definition group. Additional groups create structural violations.",
+        "explanation": "An Onset group holds its Def tag or Def-expand group, optionally a Delay, and at most one inner tag group with other information about the event. A second inner group is an error: combine the groups, or move the extra one out of the Onset group.",
         "correction_strategy": "Remove extra groups from Onset or restructure properly",
         "correction_examples": [
             {
-                "wrong": "(Onset, Def/Event, (Red), (Blue))",
-                "correct": "(Onset, (Def/Event, (Red, Blue)))",
-                "explanation": "Combined extra groups into single definition content group"
+                "wrong": "(Onset, Def/MyColor, (Red), (Blue))",
+                "correct": "(Onset, Def/MyColor, (Red, Blue))",
+                "explanation": "Combined the two inner groups into one"
             },
             {
-                "wrong": "(Onset, Def/Action, (Extra, Group))",
-                "correct": "(Onset, Def/Action), (Extra, Group)",
-                "explanation": "Moved extra group outside Onset to top level"
+                "wrong": "(Onset, Def/Acc/4.5, (Red), (Blue))",
+                "correct": "(Onset, Def/Acc/4.5, (Red)), (Blue)",
+                "explanation": "Moved the second inner group out of the Onset group"
             }
         ],
         "correction_patterns": [
@@ -811,18 +811,18 @@
             "Including tags that belong outside the Offset group",
             "Confusion about Offset group structure"
         ],
-        "explanation": "Offset tags should appear alone in their groups without additional tags or nested groups. Extra content violates temporal structure requirements.",
+        "explanation": "An Offset group holds the Def tag or Def-expand group of the event it ends and may hold a Delay; nothing else. Tags or groups that describe what happens when the event ends go outside the Offset group.",
         "correction_strategy": "Remove extra content from Offset groups",
         "correction_examples": [
             {
-                "wrong": "(Offset, Red, Blue)",
-                "correct": "(Offset)",
+                "wrong": "(Offset, Def/MyColor, Red, Blue)",
+                "correct": "(Offset, Def/MyColor)",
                 "explanation": "Removed extra tags from Offset group"
             },
             {
-                "wrong": "(Offset, (Extra, Group))",
-                "correct": "(Offset), (Extra, Group)",
-                "explanation": "Moved extra group outside Offset to top level"
+                "wrong": "(Offset, Def/MyColor, (Red, Blue))",
+                "correct": "(Offset, Def/MyColor), (Red, Blue)",
+                "explanation": "Moved the inner group outside the Offset group"
             }
         ],
         "correction_patterns": [
@@ -1056,14 +1056,14 @@
         "correction_strategy": "Add corresponding Onset tag or remove orphaned Offset",
         "correction_examples": [
             {
-                "wrong": "(Offset)",
-                "correct": "(Onset, Def/MyEvent), (Offset)",
-                "explanation": "Added corresponding Onset to complete temporal pair"
+                "wrong": "(Offset, Def/MyColor)",
+                "correct": "Rows: 1.0 (Onset, Def/MyColor); 2.0 (Offset, Def/MyColor)",
+                "explanation": "Added an Onset of the same anchor in an earlier row"
             },
             {
-                "wrong": "Red, (Offset), Blue",
-                "correct": "(Onset, Def/MyEvent), Red, (Offset), Blue",
-                "explanation": "Added Onset before the temporal sequence"
+                "wrong": "Red, (Offset, Def/MyColor), Blue",
+                "correct": "Rows: 1.0 (Onset, Def/MyColor); 2.0 Red, (Offset, Def/MyColor), Blue",
+                "explanation": "Added the Onset in an earlier row; in the same row it would put an Onset and an Offset of one anchor at the same time"
             },
             {
                 "wrong": "Rows: 1.0 (Def/MyColor, Onset); 2.0 (Def/MyColor, Offset); 3.0 (Def/MyColor, Offset)",
@@ -1319,7 +1319,7 @@
             "TAG_GROUP_ERROR"
         ],
         "reason_letters": ["h"],
-        "name": "temporal-tag-error-extra tags",
+        "name": "temporal-tag-error-extra-tags",
         "description": "An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.",
         "warning": false,
         "schema": "8.5.0",
@@ -1330,18 +1330,18 @@
             "Incorrectly placing tags alongside definitions",
             "Confusion about what content belongs in temporal groups"
         ],
-        "explanation": "Temporal groups should contain only the temporal tag and its definition group. Extra tags must be properly grouped within the definition content.",
+        "explanation": "An Onset group holds its Def tag or Def-expand group, optionally a Delay, and at most one inner tag group. Other tags that describe the event go in that inner group; they are not added to the definition, and they may not stand at the top level of the Onset group.",
         "correction_strategy": "Group extra tags properly within definition content",
         "correction_examples": [
             {
                 "wrong": "(Def/MyColor, Blue, Green, Onset)",
-                "correct": "(Onset, (Def/MyColor, (Blue, Green)))",
-                "explanation": "Grouped extra tags within definition content and reordered properly"
+                "correct": "(Def/MyColor, (Blue, Green), Onset)",
+                "explanation": "Put the extra tags in the one inner group of the Onset group"
             },
             {
-                "wrong": "(Onset, Def/Action, Red, Blue)",
-                "correct": "(Onset, (Def/Action, (Red, Blue)))",
-                "explanation": "Grouped loose tags within definition content"
+                "wrong": "(Onset, Def/Acc/4.5, Red, Blue)",
+                "correct": "(Onset, Def/Acc/4.5, (Red, Blue))",
+                "explanation": "Put the loose tags in the one inner group of the Onset group"
             }
         ],
         "correction_patterns": [
@@ -1705,36 +1705,6 @@
                                 "(Def/MyColor, Offset)"
                             ]
                         ]
-                    },
-                    {
-                        "sidecar": {
-                            "event_code": {
-                                "HED": {
-                                    "face": "(Def/MyColor, (Green), Onset)",
-                                    "ball": "(Def/MyColor, Onset)"
-                                }
-                            }
-                        },
-                        "events": [
-                            [
-                                "onset",
-                                "duration",
-                                "event_code",
-                                "HED"
-                            ],
-                            [
-                                4.5,
-                                0,
-                                "face",
-                                "(Def/MyColor, Offset)"
-                            ],
-                            [
-                                5.0,
-                                0,
-                                "ball",
-                                "(Def/MyColor, Offset)"
-                            ]
-                        ]
                     }
                 ],
                 "passes": [
@@ -1791,14 +1761,14 @@
         "correction_strategy": "Ensure Inset appears within corresponding Onset temporal window",
         "correction_examples": [
             {
-                "wrong": "(Inset, Def/Event), (Onset, Def/Action)",
-                "correct": "(Onset, Def/Event), (Inset, Def/Event)",
-                "explanation": "Made Inset reference same definition as preceding Onset"
+                "wrong": "(Inset, Def/MyColor), (Onset, Def/Acc/4.5)",
+                "correct": "Rows: 1.0 (Onset, Def/MyColor); 2.0 (Inset, Def/MyColor)",
+                "explanation": "The Inset follows, in a later row, an Onset of the same definition"
             },
             {
-                "wrong": "(Offset, Def/Event), (Inset, Def/Event)",
-                "correct": "(Onset, Def/Event), (Inset, Def/Event), (Offset, Def/Event)",
-                "explanation": "Added missing Onset before Inset"
+                "wrong": "(Offset, Def/MyColor), (Inset, Def/MyColor)",
+                "correct": "Rows: 1.0 (Onset, Def/MyColor); 2.0 (Inset, Def/MyColor); 3.0 (Offset, Def/MyColor)",
+                "explanation": "Added the missing Onset, and put the Onset, Inset and Offset in rows at different times"
             }
         ],
         "correction_patterns": [
@@ -2130,43 +2100,6 @@
                             "event_code": {
                                 "HED": {
                                     "face": "(Def/MyColor, Onset)",
-                                    "ball": "(Def/MyColor, Offset)",
-                                    "snack": "(Def/MyColor, Inset)"
-                                }
-                            }
-                        },
-                        "events": [
-                            [
-                                "onset",
-                                "duration",
-                                "event_code",
-                                "HED"
-                            ],
-                            [
-                                4.5,
-                                0,
-                                "snack",
-                                "Red, Blue"
-                            ],
-                            [
-                                4.8,
-                                0,
-                                "face",
-                                "Red, Blue"
-                            ],
-                            [
-                                5.0,
-                                0,
-                                "face",
-                                "Green"
-                            ]
-                        ]
-                    },
-                    {
-                        "sidecar": {
-                            "event_code": {
-                                "HED": {
-                                    "face": "(Def/MyColor, Onset)",
                                     "snack": "(Def/MyColor, (Blue), (Green), Inset)"
                                 }
                             }
@@ -2258,18 +2191,18 @@
             "Including descriptive content that belongs elsewhere",
             "Confusion about temporal tag group structure"
         ],
-        "explanation": "Duration and Delay tags should appear alone in their groups with only their time values. Extra content violates temporal structure requirements.",
+        "explanation": "A Duration group, and a Delay group without Onset, Offset or Inset, holds its time value and exactly one inner tag group describing what happens; Delay and Duration may share one group. Other tags at the top level of the group, or a second inner group, are an error.",
         "correction_strategy": "Remove extra content from Duration/Delay groups",
         "correction_examples": [
             {
                 "wrong": "(Duration/3.0 s, (Green), (Blue))",
-                "correct": "(Duration/3.0 s), (Green), (Blue)",
-                "explanation": "Moved extra content outside Duration group"
+                "correct": "(Duration/3.0 s, (Green, Blue))",
+                "explanation": "Merged the two inner groups into the one inner group"
             },
             {
                 "wrong": "(Delay/2.0 s, Red, Blue)",
-                "correct": "(Delay/2.0 s), Red, Blue",
-                "explanation": "Separated Delay from descriptive content"
+                "correct": "(Delay/2.0 s, (Red, Blue))",
+                "explanation": "Put the delayed tags in one inner group"
             }
         ],
         "correction_patterns": [
@@ -2539,7 +2472,7 @@
         "alt_codes": [],
         "reason_letters": ["n"],
         "name": "temporal-tag-error-delay-not-convertible",
-        "description": "In a timeline table (a table with an onset column), a Delay tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the delayed onset cannot be placed on the timeline. Delay is never allowed in a descriptor table, so it can never carry a non-convertible unit. Appendix B TEMPORAL_TAG_ERROR. Implemented in hed-python PR #1399; hed-javascript issue #860.",
+        "description": "In a timeline table (a table with an onset column), a Delay tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the delayed onset cannot be placed on the timeline. Delay is never allowed in a descriptor table, so it can never carry a non-convertible unit.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
@@ -3003,7 +2936,7 @@
         ],
         "reason_letters": ["k"],
         "name": "temporal-tag-error-tag-appears-where-not-allowed",
-        "description": "A temporal tag appears appears in a tsv with no onset column",
+        "description": "A temporal tag appears in a tsv with no onset column",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "context",
@@ -3014,7 +2947,7 @@
             "Misunderstanding temporal tag file requirements",
             "Incorrect file format for temporal annotations"
         ],
-        "explanation": "Temporal tags (Onset, Offset, Inset) require proper temporal context with onset timing information. They cannot be used in files without temporal structure.",
+        "explanation": "Temporal tags (Onset, Offset, Inset, Delay) require proper temporal context with onset timing information. They cannot be used in files without temporal structure.",
         "correction_strategy": "Use temporal tags only in appropriate temporal contexts",
         "correction_examples": [
             {
@@ -3083,7 +3016,7 @@
                         ],
                         [
                             0,
-                            "(Def/MyColor, Yellow, Inset)"
+                            "(Def/MyColor, (Yellow), Inset)"
                         ],
                         [
                             0,
@@ -3216,11 +3149,9 @@
     },
     {
         "error_code": "TEMPORAL_TAG_ERROR",
-        "alt_codes": [
-            "TAG_GROUP_ERROR"
-        ],
+        "alt_codes": [],
         "reason_letters": ["o"],
-        "name": "na-in-onset column",
+        "name": "temporal-tag-error-na-in-onset-column",
         "description": "A row whose onset is not a number (n/a, an empty cell, or other text) uses a tag that needs a time.",
         "warning": false,
         "schema": "8.5.0",

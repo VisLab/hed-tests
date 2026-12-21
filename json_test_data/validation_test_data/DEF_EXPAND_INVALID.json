@@ -15,7 +15,7 @@
             "Mismatch between placeholder values and definition requirements",
             "Incorrect structure of Def-expand groups"
         ],
-        "explanation": "Def-expand tags must reference existing definitions and provide the correct structure and placeholder values. The name must exactly match a previously defined Definition, and any placeholders must be filled with appropriate values.",
+        "explanation": "Def-expand tags must reference existing definitions and provide the correct structure and placeholder values. The name must be that of a definition given for the dataset (names are compared without regard to case), and any placeholders must be filled with appropriate values.",
         "correction_strategy": "Ensure Def-expand references valid definitions with correct structure",
         "correction_examples": [
             {
@@ -203,9 +203,7 @@
     },
     {
         "error_code": "DEF_EXPAND_INVALID",
-        "alt_codes": [
-            "VALUE_INVALID"
-        ],
+        "alt_codes": [],
         "reason_letters": ["b"],
         "name": "def-expand-invalid-missing-placeholder",
         "description": "A `Def-expand` is missing an expected placeholder value or has an unexpected placeholder value.",
@@ -1046,9 +1044,7 @@
     },
     {
         "error_code": "DEF_EXPAND_INVALID",
-        "alt_codes": [
-            "DEFINITION_INVALID"
-        ],
+        "alt_codes": [],
         "reason_letters": ["f"],
         "name": "def-expand-has-extras",
         "description": "A Def-expand has extra tags or groups.",

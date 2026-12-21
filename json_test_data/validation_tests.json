@@ -3,15 +3,14 @@
         "error_code": "CHARACTER_INVALID",
         "alt_codes": [
             "TAG_INVALID",
-            "UNITS_INVALID",
-            "VALUE_INVALID"
+            "TAG_EXTENSION_INVALID"
         ],
         "reason_letters": [
             "a",
             "b"
         ],
         "name": "character-invalid-non-printing-appears",
-        "description": "The HED string contains a UTF-8 character.",
+        "description": "The HED string contains a character that no HED string may contain (a control character, a square bracket, a tilde or a double quote), or a curly brace outside a sidecar.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "validation",
@@ -214,9 +213,7 @@
     {
         "error_code": "CHARACTER_INVALID",
         "alt_codes": [
-            "TAG_INVALID",
-            "UNITS_INVALID",
-            "VALUE_INVALID"
+            "TAG_INVALID"
         ],
         "reason_letters": [
             "b"
@@ -339,10 +336,11 @@
             "TAG_EXTENSION_INVALID"
         ],
         "reason_letters": [
-            "a"
+            "a",
+            "d"
         ],
         "name": "invalid-character-name-value-class",
-        "description": "An invalid character was used in an 8.3.0 or greater style name value class.",
+        "description": "A value of a tag whose value class is nameClass (such as Label or Parameter-label) contains a character that nameClass does not allow, or a square bracket, which no HED string may contain.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "validation",
@@ -516,25 +514,26 @@
             "VALUE_INVALID"
         ],
         "reason_letters": [
-            "a"
+            "a",
+            "d"
         ],
         "name": "invalid-character-name-value-class-early-schema",
-        "description": "An invalid character was used in a value that replaces a placeholder.",
+        "description": "The entries of invalid-character-name-value-class under standard schema 8.2.0, to pin that a nameClass value allows the same characters under 8.2.0 as under 8.5.0. The one difference, a non-ASCII letter (allowed in a nameClass value only from 8.3.0), is pinned with Label/caf\u00e9 in character-invalid-text-value-before-8-5-0.",
         "warning": false,
         "schema": "8.2.0",
         "error_category": "validation",
         "common_causes": [
-            "Using special characters in older HED schema versions with stricter character restrictions",
-            "Including characters not supported in early HED 8.x versions",
-            "Using modern character sets with legacy schema versions"
+            "Using symbols such as $ or * in a Label or Parameter-label value",
+            "Using a blank in a Label value",
+            "Using a non-ASCII letter in a Label value under a standard schema earlier than 8.3.0"
         ],
-        "explanation": "Earlier HED schema versions (before 8.3.0) had more restrictive character sets and didn't support some modern characters.",
-        "correction_strategy": "Upgrade to newer schema version or use only characters supported in the target schema version",
+        "explanation": "A nameClass value, such as the value of Label, may contain only letters, digits, hyphens and underscores. Under standard schema 8.2.0 these are the same characters as under 8.5.0, except that non-ASCII letters are allowed only from 8.3.0. A value with other characters belongs in a tag whose value class allows them, such as Parameter-value or Description.",
+        "correction_strategy": "Remove the character or use a tag whose value class allows it",
         "correction_examples": [
             {
-                "wrong": "Label/30$ (in schema 8.2.0)",
-                "correct": "Parameter-value/30$ (upgrade to 8.3.0+) or Label/30-dollars",
-                "explanation": "Either upgrade schema or use text description instead of symbol"
+                "wrong": "Label/30$",
+                "correct": "Parameter-value/30$",
+                "explanation": "Parameter-value has textClass values, which may contain $; Label/30-dollars also works"
             },
             {
                 "wrong": "Parameter-label/[ (in schema 8.2.0)",
@@ -1227,9 +1226,9 @@
                 "explanation": "Square brackets are excluded from every HED string"
             },
             {
-                "wrong": "ID/left_hand.png",
-                "correct": "ID/left_hand.png",
-                "explanation": "Already valid: the underscore is allowed in a text value under every schema version (and in a nameClass value)"
+                "wrong": "Label/caf\u00e9",
+                "correct": "Description/caf\u00e9",
+                "explanation": "Under standard schema 8.2.0 a non-ASCII letter is allowed in a textClass value such as that of Description, but not in a nameClass value such as that of Label"
             }
         ],
         "correction_patterns": [
@@ -1448,13 +1447,13 @@
         "correction_examples": [
             {
                 "wrong": "(Red, Blue)(Green, Yellow)",
-                "correct": "(Red, Blue), (Green, Yellow), (((Black)))",
+                "correct": "(Red, Blue), (Green, Yellow)",
                 "explanation": "Added comma between the two tag groups"
             },
             {
-                "wrong": "Red(Def/Acc/3.5)",
-                "correct": "Red, (Def/Acc/3.5)",
-                "explanation": "Added comma between tag group and a tag"
+                "wrong": "(Red, Blue)(Def/Acc/3.5, Green)",
+                "correct": "(Red, Blue), (Def/Acc/3.5, Green)",
+                "explanation": "Added comma between the two tag groups"
             }
         ],
         "correction_patterns": [
@@ -1827,8 +1826,7 @@
     {
         "error_code": "DEFINITION_INVALID",
         "alt_codes": [
-            "TAG_GROUP_ERROR",
-            "TAG_INVALID"
+            "TAG_GROUP_ERROR"
         ],
         "reason_letters": [
             "a"
@@ -2015,8 +2013,8 @@
                 "explanation": "Separated multiple definitions into individual groups"
             },
             {
-                "wrong": "(Definition/Action, Definition/Response, (Movement))",
-                "correct": "(Definition/Action, (Movement)), (Definition/Response, (Movement))",
+                "wrong": "(Definition/Action, Definition/Response, (Move))",
+                "correct": "(Definition/Action, (Move)), (Definition/Response, (Move))",
                 "explanation": "Created separate definition groups with appropriate content"
             }
         ],
@@ -2154,7 +2152,7 @@
         "correction_examples": [
             {
                 "wrong": "(Definition/Event, (Red, Definition/Action, Blue))",
-                "correct": "(Definition/Event, (Red, Blue)), (Definition/Action, (Movement))",
+                "correct": "(Definition/Event, (Red, Blue)), (Definition/Action, (Move))",
                 "explanation": "Moved nested Definition to separate top-level definition"
             },
             {
@@ -2575,10 +2573,7 @@
     },
     {
         "error_code": "DEFINITION_INVALID",
-        "alt_codes": [
-            "TAG_INVALID",
-            "PLACEHOLDER_INVALID"
-        ],
+        "alt_codes": [],
         "reason_letters": [
             "g"
         ],
@@ -2599,7 +2594,7 @@
         "correction_examples": [
             {
                 "wrong": "(Definition/Apple, (Label/#)) and (Definition/Apple/#, (Red, #))",
-                "correct": "(Definition/Apple/#, (Label/#)) and (Definition/Other/#, (Red, #))",
+                "correct": "(Definition/Apple/#, (Label/#)) and (Definition/Other/#, (Red, Label/#))",
                 "explanation": "Made placeholder usage consistent or used different names"
             },
             {
@@ -2742,7 +2737,7 @@
         "correction_examples": [
             {
                 "wrong": "(Definition/Apple/#, (Label/#)) and (Definition/Apple/#, (Color/#))",
-                "correct": "(Definition/Apple/#, (Label/#)) and (Definition/AppleColor/#, (Color/#))",
+                "correct": "(Definition/Apple/#, (Label/#)) and (Definition/AppleColor/#, (Label/#))",
                 "explanation": "Renamed the second definition because its contents differ"
             },
             {
@@ -2872,15 +2867,14 @@
         "error_code": "DEFINITION_INVALID",
         "alt_codes": [
             "TAG_GROUP_ERROR",
-            "TEMPORAL_TAG_ERROR",
-            "DEF_INVALID"
+            "TEMPORAL_TAG_ERROR"
         ],
         "reason_letters": [
             "c",
             "i"
         ],
         "name": "definition-invalid-content-has-top-level-tag",
-        "description": "A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context) or a tag with the required or unique attribute.",
+        "description": "A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context) or a tag with the unique attribute. In standard schema 8.5.0 only Event-context has the unique attribute, and it is also a structural reserved tag, so reason i has no entry of its own here.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "content",
@@ -2893,17 +2887,17 @@
             "Putting an Onset, Offset, Inset, Delay, or Duration group inside a definition instead of in the annotation that uses it",
             "Referring to another definition with Def inside a definition"
         ],
-        "explanation": "Definition content should contain reusable, generic tags. The structural reserved tags and tags with the required or unique attribute may not appear anywhere in a definition's contents, at any depth: timing tags such as Onset, Delay, and Duration belong in the annotation that uses the definition, and definitions may not refer to other definitions.",
+        "explanation": "Definition content should contain reusable, generic tags. The structural reserved tags and tags with the unique attribute may not appear anywhere in a definition's contents, at any depth: timing tags such as Onset, Delay, and Duration belong in the annotation that uses the definition, and definitions may not refer to other definitions.",
         "correction_strategy": "Remove reserved, required, and unique tags from definition content; put timing tags in the annotation that uses the definition",
         "correction_examples": [
             {
                 "wrong": "(Definition/Apple, (Event-context, Red))",
                 "correct": "(Definition/Apple, (Red))",
-                "explanation": "Removed Event-context which is a required/unique tag"
+                "explanation": "Removed Event-context, a structural reserved tag with the unique attribute"
             },
             {
-                "wrong": "(Definition/Action, (Task-context, Movement))",
-                "correct": "(Definition/Action, (Movement))",
+                "wrong": "(Definition/Action, (Event-context, Move))",
+                "correct": "(Definition/Action, (Move))",
                 "explanation": "Kept only generic content without context requirements"
             },
             {
@@ -2924,7 +2918,7 @@
             "Focus on core descriptive content"
         ],
         "fix_instructions": [
-            "1. Identify required/unique tags in definition content",
+            "1. Identify structural reserved tags and tags with the unique attribute in definition content",
             "2. Remove Event-context and similar tags",
             "3. Keep only generic, reusable tags",
             "4. Verify definition contains appropriate content",
@@ -2932,7 +2926,7 @@
         ],
         "validation_hints": [
             "Check for Event-context in definitions",
-            "Remove required or unique attribute tags",
+            "Remove tags with the unique attribute",
             "Keep definition content generic and reusable",
             "Verify appropriate definition content"
         ],
@@ -3073,14 +3067,12 @@
     },
     {
         "error_code": "DEFINITION_INVALID",
-        "alt_codes": [
-            "TAG_INVALID"
-        ],
+        "alt_codes": [],
         "reason_letters": [
             "j"
         ],
         "name": "definition-not-allowed-here",
-        "description": "A definition appears in an unexpected place such as an events file or sidecar.",
+        "description": "A definition appears in an unexpected place: the HED column of a table, a categorical or value entry of a sidecar, or an annotation that holds anything besides definition groups.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "context",
@@ -3091,7 +3083,7 @@
             "Confusion about definition vs definition usage (Def/Name)",
             "Incorrect file structure for definition placement"
         ],
-        "explanation": "Definitions should only appear in designated definition sections or files, not mixed with regular event annotations. Use Def/Name to reference definitions, not Definition tags.",
+        "explanation": "Definitions go in a sidecar entry that holds only definitions, or in a definitions file, never in the HED column of a table or in an annotation of a categorical or value column. Use Def/Name to refer to a definition where it is used.",
         "correction_strategy": "Move definitions to appropriate sections or use Def references",
         "correction_examples": [
             {
@@ -3101,7 +3093,7 @@
             },
             {
                 "wrong": "Event HED with embedded definition",
-                "correct": "Move definition to defs section, use Def/Name in events",
+                "correct": "Move the definition to a sidecar entry that holds only definitions, and use Def/Name in the events file",
                 "explanation": "Separated definition declaration from usage"
             }
         ],
@@ -4633,7 +4625,7 @@
             "Mismatch between placeholder values and definition requirements",
             "Incorrect structure of Def-expand groups"
         ],
-        "explanation": "Def-expand tags must reference existing definitions and provide the correct structure and placeholder values. The name must exactly match a previously defined Definition, and any placeholders must be filled with appropriate values.",
+        "explanation": "Def-expand tags must reference existing definitions and provide the correct structure and placeholder values. The name must be that of a definition given for the dataset (names are compared without regard to case), and any placeholders must be filled with appropriate values.",
         "correction_strategy": "Ensure Def-expand references valid definitions with correct structure",
         "correction_examples": [
             {
@@ -4821,9 +4813,7 @@
     },
     {
         "error_code": "DEF_EXPAND_INVALID",
-        "alt_codes": [
-            "VALUE_INVALID"
-        ],
+        "alt_codes": [],
         "reason_letters": [
             "b"
         ],
@@ -5672,9 +5662,7 @@
     },
     {
         "error_code": "DEF_EXPAND_INVALID",
-        "alt_codes": [
-            "DEFINITION_INVALID"
-        ],
+        "alt_codes": [],
         "reason_letters": [
             "f"
         ],
@@ -6074,8 +6062,7 @@
         "error_code": "DEF_INVALID",
         "alt_codes": [],
         "reason_letters": [
-            "a",
-            "b"
+            "a"
         ],
         "name": "def-invalid-name",
         "description": "A `Def` tag's name does not correspond to a definition.",
@@ -6089,7 +6076,7 @@
             "Using outdated definition names from previous schema versions",
             "Missing definition parameters when required"
         ],
-        "explanation": "Def tags must reference definitions that actually exist in the current schema or have been previously declared. The definition name in the Def tag must exactly match a declared definition name.",
+        "explanation": "A Def tag must name a definition given for the dataset, in a sidecar or a definitions file; definitions are not part of the schema. Definition names are compared without regard to case, so Def/mycolor names the definition MyColor, but a misspelled name names no definition.",
         "correction_strategy": "Use only valid definition names that match existing definitions",
         "correction_examples": [
             {
@@ -6101,11 +6088,6 @@
                 "wrong": "Def/Acc2/4.5",
                 "correct": "Def/Acc/4.5",
                 "explanation": "Fixed definition name typo from 'Acc2' to 'Acc'"
-            },
-            {
-                "wrong": "Def/Acc",
-                "correct": "Def/Acc/4.5",
-                "explanation": "Added required parameter for parameterized definition"
             }
         ],
         "correction_patterns": [
@@ -6115,16 +6097,15 @@
             "Verify definition scope and availability in current context"
         ],
         "fix_instructions": [
-            "1. Check the list of available definitions in the current schema",
-            "2. Verify the Def tag name matches an existing definition exactly",
-            "3. Ensure proper case sensitivity in definition names",
-            "4. Add required parameters for parameterized definitions",
-            "5. Remove or replace invalid definition references"
+            "1. Check the list of definitions given for the dataset",
+            "2. Verify the Def tag name has the same spelling as an existing definition (case does not matter)",
+            "3. Add required parameters for parameterized definitions",
+            "4. Remove or replace invalid definition references"
         ],
         "validation_hints": [
             "Cross-reference with available definitions list",
             "Check definition parameter requirements",
-            "Verify spelling matches definition exactly",
+            "Verify the spelling matches the definition name; case does not matter",
             "Ensure definition scope availability"
         ],
         "specification_reference": "3.2.8.2. Def and Def-expand tags",
@@ -6141,8 +6122,7 @@
             "string_tests": {
                 "fails": [
                     "Def/Apple2, Green",
-                    "Def/Acc2/4.5",
-                    "Def/Acc"
+                    "Def/Acc2/4.5"
                 ],
                 "passes": [
                     "Def/Acc/4.5"
@@ -6295,7 +6275,7 @@
         "correction_examples": [
             {
                 "wrong": "Definition: (Definition/Event, (Action)) Usage: Def/Event/5",
-                "correct": "Definition: (Definition/Event/#, (Action/#)) Usage: Def/Event/5",
+                "correct": "Definition: (Definition/Event/#, (Label/#)) Usage: Def/Event/5",
                 "explanation": "Added placeholder to definition to support value usage"
             },
             {
@@ -7117,13 +7097,13 @@
         "correction_examples": [
             {
                 "wrong": "Gentalia",
-                "correct": "Property/Physical-property/Spatial-property/Position",
-                "explanation": "Replaced deprecated tag with current equivalent"
+                "correct": "Genitalia",
+                "explanation": "Gentalia is deprecated because of its spelling; its description names Genitalia as the replacement"
             },
             {
-                "wrong": "Sensory-event/Visual/Color",
-                "correct": "Sensory-event/Visual",
-                "explanation": "Used current tag hierarchy"
+                "wrong": "Clock-face/3",
+                "correct": "Clock-face-position/3",
+                "explanation": "Clock-face is deprecated; its description names Clock-face-position as the replacement"
             }
         ],
         "correction_patterns": [
@@ -8200,7 +8180,7 @@
             "b"
         ],
         "name": "parentheses-mismatch-incorrect-nesting",
-        "description": "The open and closed parentheses are not correctly nested in the HED string.",
+        "description": "A closing parenthesis has no opening parenthesis before it to match, so the parentheses are not correctly nested and their counts differ.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "syntax",
@@ -8210,13 +8190,13 @@
             "Manual editing that breaks proper group boundaries",
             "Misunderstanding of nested group requirements"
         ],
-        "explanation": "While parentheses counts may be balanced, their nesting order must be correct. Proper nesting means each opening parenthesis is matched with the closest unopened closing parenthesis.",
+        "explanation": "Every closing parenthesis must close the most recent opening parenthesis that is still open. A closing parenthesis with no open parenthesis before it, as in each entry here, leaves the string with more closing than opening parentheses. Parentheses whose counts are equal but whose order is wrong are the case parentheses-mismatch-equal-count-wrong-order.",
         "correction_strategy": "Reorganize parentheses to follow proper nesting rules",
         "correction_examples": [
             {
-                "wrong": "(Red, (Blue), (Green))",
-                "correct": "(Red, (Blue), (Green))",
-                "explanation": "Corrected improper interleaving to proper nested structure"
+                "wrong": "(Red, (Blue)), (Green))",
+                "correct": "(Red, (Blue)), (Green)",
+                "explanation": "Removed the closing parenthesis that had no opening parenthesis to match"
             },
             {
                 "wrong": ")(Red, Blue)(",
@@ -9277,8 +9257,7 @@
     {
         "error_code": "PLACEHOLDER_INVALID",
         "alt_codes": [
-            "TAG_EXTENSION_INVALID",
-            "VALUE_INVALID"
+            "TAG_EXTENSION_INVALID"
         ],
         "reason_letters": [
             "d"
@@ -9348,9 +9327,13 @@
                     {
                         "trial": {
                             "HED": "Sensory-event/#"
-                        },
+                        }
+                    },
+                    {
                         "defs": {
-                            "def1": "(Definition/Blech/#, (Red, Blue/#))"
+                            "HED": {
+                                "def1": "(Definition/Blech/#, (Red, Blue/#))"
+                            }
                         }
                     },
                     {
@@ -9379,7 +9362,9 @@
                                 "HED": "Sensory-event/#"
                             },
                             "defs": {
-                                "def1": "(Definition/Blech/#, (Red, Blue/#))"
+                                "HED": {
+                                    "def1": "(Definition/Blech/#, (Red, Blue/#))"
+                                }
                             }
                         },
                         "events": [
@@ -9411,7 +9396,9 @@
                                 "HED": "Sensory-event, Label/#"
                             },
                             "defs": {
-                                "def1": "(Definition/Blech/#, (Red, Label/#))"
+                                "HED": {
+                                    "def1": "(Definition/Blech/#, (Red, Label/#))"
+                                }
                             }
                         },
                         "events": [
@@ -13148,7 +13135,7 @@
             "Column reference without HED annotations",
             "Incorrect brace syntax in sidecars"
         ],
-        "explanation": "Curly braces in sidecars are reserved for column references. Only 'HED' or names of columns that have HED annotations can appear in braces. Braces must be properly matched and cannot be nested.",
+        "explanation": "Curly braces in sidecars are reserved for column references. Only 'HED' or names of columns that have HED annotations can appear in braces.",
         "correction_strategy": "Fix column references and brace usage in sidecars",
         "correction_examples": [
             {
@@ -13157,9 +13144,9 @@
                 "explanation": "Referenced existing HED-annotated column"
             },
             {
-                "wrong": "Label/{invalid{{nested}}}",
-                "correct": "Label/{event_type}",
-                "explanation": "Removed nested braces and used valid column reference"
+                "wrong": "Red, {HEDS}",
+                "correct": "Red, {HED}",
+                "explanation": "Only the word HED or the name of a HED-annotated column of the sidecar may appear in curly braces"
             },
             {
                 "wrong": "{column_without_hed}",
@@ -13318,9 +13305,7 @@
         "error_code": "SIDECAR_BRACES_INVALID",
         "alt_codes": [
             "VALUE_INVALID",
-            "CHARACTER_INVALID",
-            "UNITS_INVALID",
-            "DEF_INVALID"
+            "CHARACTER_INVALID"
         ],
         "reason_letters": [
             "d"
@@ -13882,8 +13867,7 @@
         "error_code": "SIDECAR_BRACES_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID",
-            "VALUE_INVALID",
-            "UNITS_INVALID"
+            "VALUE_INVALID"
         ],
         "reason_letters": [
             "d"
@@ -15300,7 +15284,7 @@
         "correction_examples": [
             {
                 "wrong": "Data has 'target' but sidecar only has 'face' and 'house'",
-                "correct": "Add 'target': {'HED': 'Sensory-event/Visual'} to sidecar",
+                "correct": "Add 'target': {'HED': 'Sensory-event, Visual-presentation'} to sidecar",
                 "explanation": "Added missing categorical value annotation"
             },
             {
@@ -15453,7 +15437,7 @@
             "b"
         ],
         "name": "sidecar-refers-to-missing-tsv-hed-column",
-        "description": "(Warning) A sidecar uses a {HED} column which does not appear in the corresponding tsv file.",
+        "description": "(Warning) A curly-brace reference in a sidecar, such as {HED} or {response_time}, names a column that the associated table does not have.",
         "warning": true,
         "schema": "8.5.0",
         "error_category": "reference",
@@ -15464,7 +15448,7 @@
             "Outdated sidecar referencing removed columns",
             "Copy-paste errors in column references"
         ],
-        "explanation": "Sidecars use {HED} placeholders to reference HED columns in TSV files. The referenced column must exist in the actual data file for proper validation and processing.",
+        "explanation": "A name in curly braces in a sidecar annotation refers to a column of the table the sidecar describes: {HED} to its HED column, or the name of another annotated column. When the table has no such column, nothing can be substituted for the reference, so validators warn. The table should have the column, or the reference should be removed.",
         "correction_strategy": "Add missing HED column to TSV or remove reference from sidecar",
         "correction_examples": [
             {
@@ -15539,6 +15523,36 @@
                                     "face": "{HED}",
                                     "ball": "Red"
                                 }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Red, {response_time}",
+                                    "ball": "Blue"
+                                }
+                            },
+                            "response_time": {
+                                "HED": "Label/#"
                             }
                         },
                         "events": [
@@ -18360,6 +18374,28 @@
                             0,
                             "(Blue, Red, Green)"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            0.5,
+                            0,
+                            "Blue"
+                        ]
                     ]
                 ],
                 "passes": [
@@ -18383,6 +18419,23 @@
                             4.5,
                             0,
                             "(Blue, (Red, Green))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            0.5,
+                            0,
+                            "Red"
                         ]
                     ]
                 ]
@@ -18474,49 +18527,40 @@
             "a"
         ],
         "name": "tags-with-duplicated-onsets-across-multiple-rows",
-        "description": "Tags are repeated because two rows have the same onset value.",
+        "description": "Two Onset groups with the same anchor in rows with the same onset repeat a tag group in one event marker.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal_logic",
         "common_causes": [
-            "Multiple Onset tags for same definition across events",
-            "Temporal boundary violations with repeated onsets",
-            "Missing Offset tags between repeated Onsets",
-            "Incorrect temporal sequence management",
-            "Overlapping temporal events without proper boundaries"
+            "The same Onset group written in two rows that have the same onset",
+            "An Onset group in a sidecar annotation and the same group in the HED column of a row with the same onset"
         ],
-        "explanation": "Temporal logic requires that Onset tags for the same definition be properly paired with Offset tags. Multiple Onsets without intervening Offsets violate temporal sequencing rules.",
-        "correction_strategy": "Ensure proper Onset/Offset pairing across events",
+        "explanation": "Rows with the same onset form one event marker, so a tag group that appears in two of them is repeated. Two Onset groups with the same anchor at the same time are such a repeat (TEMPORAL_TAG_ERROR i also fits). A later Onset with the same anchor at another time is allowed: it ends the ongoing event and starts a new one, so no Offset is needed between them.",
+        "correction_strategy": "Keep one Onset group for each anchor at any one time",
         "correction_examples": [
             {
-                "wrong": "Event 1: Onset, Def/Action\\nEvent 3: Onset, Def/Action (no Offset between)",
-                "correct": "Event 1: Onset, Def/Action\\nEvent 2: Offset, Def/Action\\nEvent 3: Onset, Def/Action",
-                "explanation": "Added required Offset between repeated Onsets"
+                "wrong": "Rows: 4.5 (Onset, Def/MyColor); 4.5 (Def/MyColor, Onset)",
+                "correct": "Rows: 4.5 (Onset, Def/MyColor); 5.5 (Onset, Def/MyColor)",
+                "explanation": "The second Onset is moved to its own time, where it ends the first event and starts a new one"
             },
             {
-                "wrong": "Multiple Onsets for same definition without boundaries",
-                "correct": "Proper Onset/Offset alternation for temporal boundaries",
-                "explanation": "Maintained temporal logic consistency"
+                "wrong": "Rows: 4.5 (Onset, Def/MyColor); 4.5 (Def/MyColor, Onset)",
+                "correct": "Rows: 4.5 (Onset, Def/MyColor)",
+                "explanation": "The repeated Onset group is removed"
             }
         ],
         "correction_patterns": [
-            "Add missing Offset tags between repeated Onsets",
-            "Ensure Onset/Offset alternation for same definitions",
-            "Verify temporal boundary consistency across events",
-            "Check temporal logic across entire event sequence"
+            "Write each Onset group once for each time",
+            "Check rows that share an onset for the same Onset group"
         ],
         "fix_instructions": [
-            "1. Identify repeated Onset tags for same definition",
-            "2. Check for missing Offset tags between them",
-            "3. Add required Offset tags to maintain proper sequence",
-            "4. Verify temporal logic across all events",
-            "5. Test temporal boundary consistency"
+            "1. Find the rows that have the same onset",
+            "2. Look for an Onset group with the same anchor in more than one of them",
+            "3. Remove the repeat, or move it to the time it belongs to"
         ],
         "validation_hints": [
-            "Onset tags for same definition need Offset between repetitions",
-            "Check temporal sequence: Onset \u2192 Offset \u2192 Onset",
-            "Verify temporal logic across entire event sequence",
-            "Look for missing temporal boundaries"
+            "Rows with the same onset are assembled into one event marker",
+            "A later Onset with the same anchor at another time needs no Offset before it"
         ],
         "specification_reference": "3.2.7.4. Repeated expressions; 3.2.10.4. Table-level processing",
         "related_errors": [
@@ -18560,28 +18604,6 @@
                             0,
                             "(Def/MyColor, Onset)"
                         ]
-                    ],
-                    [
-                        [
-                            "onset",
-                            "duration",
-                            "HED"
-                        ],
-                        [
-                            -1.0,
-                            0,
-                            "Red"
-                        ],
-                        [
-                            -1.0,
-                            0,
-                            "Red"
-                        ],
-                        [
-                            0.5,
-                            0,
-                            "Blue"
-                        ]
                     ]
                 ],
                 "passes": [
@@ -18605,23 +18627,6 @@
                             4.5,
                             0,
                             "(Blue, (Red, Green))"
-                        ]
-                    ],
-                    [
-                        [
-                            "onset",
-                            "duration",
-                            "HED"
-                        ],
-                        [
-                            -1.0,
-                            0,
-                            "Red"
-                        ],
-                        [
-                            0.5,
-                            0,
-                            "Red"
                         ]
                     ]
                 ]
@@ -20605,7 +20610,7 @@
         "correction_examples": [
             {
                 "wrong": "Item/MyCustomDevice",
-                "correct": "Item/Object/Device",
+                "correct": "Device",
                 "explanation": "Used existing schema tag instead of extension"
             },
             {
@@ -20814,8 +20819,8 @@
             },
             {
                 "wrong": "Sensory-presentation/Red/Redish",
-                "correct": "Sensory-presentation/Red-color",
-                "explanation": "Used proper schema hierarchy instead of invalid extension"
+                "correct": "Red/Redish",
+                "explanation": "Red is already a tag of the schema, so it cannot be an extension of Sensory-presentation; extend Red itself"
             }
         ],
         "correction_patterns": [
@@ -21145,7 +21150,8 @@
         "error_code": "TAG_EXTENSION_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID",
-            "PLACEHOLDER_INVALID"
+            "PLACEHOLDER_INVALID",
+            "TAG_INVALID"
         ],
         "reason_letters": [
             "b"
@@ -22448,8 +22454,7 @@
         "error_code": "TAG_GROUP_ERROR",
         "alt_codes": [
             "TEMPORAL_TAG_ERROR",
-            "TAG_INVALID",
-            "DEFINITION_INVALID"
+            "DEF_EXPAND_INVALID"
         ],
         "reason_letters": [
             "a"
@@ -22476,12 +22481,12 @@
             },
             {
                 "wrong": "Onset",
-                "correct": "(Onset, (Def/SomeDef))",
-                "explanation": "Put Onset in group with required definition"
+                "correct": "(Onset, Def/MyColor)",
+                "explanation": "Put Onset in a group with the Def tag of its definition"
             },
             {
                 "wrong": "Duration/5 s, Delay/2 s, Onset",
-                "correct": "(Duration/5 s, Delay/2 s), (Onset, (Def/SomeDef))",
+                "correct": "(Duration/5 s, Delay/2 s, (Red)), (Onset, Def/MyColor)",
                 "explanation": "Properly grouped temporal tags according to their requirements"
             }
         ],
@@ -23356,7 +23361,7 @@
             "c"
         ],
         "name": "multiple-top-level-tags-in-same-group",
-        "description": "Multiple tags with the topLevelTagGroup attribute appear in the same top-level tag group. (Delay and Duration are allowed to be in the same topLevelTagGroup).",
+        "description": "Multiple tags with the topLevelTagGroup attribute appear in the same top-level tag group. One Delay may share a group with one Duration, Onset, Offset or Inset.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "cardinality",
@@ -23367,7 +23372,7 @@
             "Misunderstanding top-level tag exclusivity rules",
             "Incorrect grouping of Event-context with temporal tags"
         ],
-        "explanation": "Most top-level tags are mutually exclusive within a group. Only Delay and Duration can coexist in the same top-level group. Other combinations violate cardinality constraints.",
+        "explanation": "A tag with the topLevelTagGroup attribute, such as Event-context, Onset or Duration, must be the only such tag in its top-level group. The one exception is Delay: one Delay may be paired with one Duration, Onset, Offset or Inset in the same group.",
         "correction_strategy": "Separate incompatible top-level tags into different groups",
         "correction_examples": [
             {
@@ -23377,25 +23382,25 @@
             },
             {
                 "wrong": "(Event-context, Duration/3.0 s, Offset)",
-                "correct": "(Event-context, (Label/Context)), (Duration/3.0 s, Offset)",
+                "correct": "(Event-context, (Label/Context)), (Duration/3.0 s, (Red))",
                 "explanation": "Moved Event-context to separate group from temporal tags"
             }
         ],
         "correction_patterns": [
             "Separate Event-context from temporal tags",
-            "Allow only Delay/Duration combinations",
+            "Pair Delay with at most one Duration, Onset, Offset or Inset",
             "Create separate groups for incompatible top-level tags",
             "Verify top-level tag cardinality rules"
         ],
         "fix_instructions": [
             "1. Identify groups with multiple top-level tags",
-            "2. Check if combination is allowed (only Delay+Duration)",
+            "2. Check if the combination is allowed (one Delay with one Duration, Onset, Offset or Inset)",
             "3. Separate incompatible tags into different groups",
             "4. Verify proper group structure",
             "5. Test cardinality compliance"
         ],
         "validation_hints": [
-            "Only one top-level tag per group (except Delay+Duration)",
+            "Only one topLevelTagGroup tag per group, except that one Delay may join one Duration, Onset, Offset or Inset",
             "Separate Event-context from temporal tags",
             "Check for multiple temporal tags in same group",
             "Verify cardinality constraints"
@@ -23829,9 +23834,7 @@
     },
     {
         "error_code": "TAG_GROUP_ERROR",
-        "alt_codes": [
-            "TEMPORAL_TAG_ERROR"
-        ],
+        "alt_codes": [],
         "reason_letters": [
             "d"
         ],
@@ -24700,9 +24703,7 @@
     },
     {
         "error_code": "TAG_INVALID",
-        "alt_codes": [
-            "CHARACTER_INVALID"
-        ],
+        "alt_codes": [],
         "reason_letters": [
             "b"
         ],
@@ -26002,9 +26003,9 @@
                 "explanation": "Merged duplicate Event-context tags into single occurrence"
             },
             {
-                "wrong": "Task-context/Face-viewing, Task-context/Word-reading",
-                "correct": "Task-context/Face-viewing",
-                "explanation": "Removed duplicate task context, keeping most relevant one"
+                "wrong": "(Event-context, (Red)), (Event-context)",
+                "correct": "(Event-context, (Red))",
+                "explanation": "Removed the second Event-context group, which added nothing"
             },
             {
                 "wrong": "Rows: 1.0 (Event-context, (Red)); 1.00 (Event-context, (Blue))",
@@ -26486,37 +26487,35 @@
             "DEF_INVALID"
         ],
         "reason_letters": [
-            "a"
+            "a",
+            "b"
         ],
         "name": "tag-requires-child-missing",
-        "description": "A tag has the requireChild schema attribute but does not have a child.",
+        "description": "A tag has the requireChild schema attribute but does not have a child. In standard schema 8.5.0 only Def, Def-expand, Definition, Delay and Duration have the attribute, and they are structural reserved tags that require a value, so each entry fits reasons a and b.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "structure",
         "common_causes": [
-            "Using parent tags without required children",
-            "Incomplete tag paths",
-            "Missing value or extension for placeholder tags",
-            "Forgetting required specificity",
-            "Using abstract concepts without concrete instances"
+            "Writing Def, Def-expand or Definition without the name of the definition",
+            "Writing Delay or Duration without the time value"
         ],
-        "explanation": "Some tags in the schema are marked with 'requireChild' attribute, meaning they must be followed by a more specific child tag or value. These tags represent abstract concepts that need concrete specification.",
-        "correction_strategy": "Add required child tags or values to complete the specification",
+        "explanation": "A tag with the requireChild attribute must be followed by a value or a child. In standard schema 8.5.0 these are Def, Def-expand and Definition, which need the name of a definition, and Delay and Duration, which need a time.",
+        "correction_strategy": "Add the definition name or the time value the tag needs",
         "correction_examples": [
             {
-                "wrong": "Item",
-                "correct": "Item/Object",
-                "explanation": "Added required child to specify type of item"
+                "wrong": "(Blue, Def)",
+                "correct": "(Blue, Def/MyColor)",
+                "explanation": "Def needs the name of the definition it refers to"
             },
             {
-                "wrong": "Property/Physical-property",
-                "correct": "Property/Physical-property/Color",
-                "explanation": "Extended to required child property"
+                "wrong": "(Duration, (Red))",
+                "correct": "(Duration/3 s, (Red))",
+                "explanation": "Duration needs a time value"
             },
             {
-                "wrong": "Label",
-                "correct": "Label/ButtonPress",
-                "explanation": "Added specific label value"
+                "wrong": "(Def-expand, (Label/Pie))",
+                "correct": "(Def-expand/MyColor, (Label/Pie))",
+                "explanation": "Def-expand needs the name of the definition it expands"
             }
         ],
         "correction_patterns": [
@@ -26566,7 +26565,7 @@
                         "event_code": {
                             "HED": {
                                 "face": "(Blue, Def)",
-                                "ball": "Label, Red"
+                                "ball": "Red"
                             }
                         }
                     }
@@ -26624,7 +26623,7 @@
                             "event_code": {
                                 "HED": {
                                     "face": "(Blue, Def)",
-                                    "ball": "Label, Red"
+                                    "ball": "Red"
                                 }
                             }
                         },
@@ -27004,13 +27003,13 @@
         "correction_examples": [
             {
                 "wrong": "Onset, Red",
-                "correct": "(Onset, (Def/MyEvent, (Red)))",
-                "explanation": "Enclosed Onset in group with required definition"
+                "correct": "(Onset, Def/MyColor, (Red))",
+                "explanation": "Put Onset in a group with the Def tag of its definition and an inner group for the other tags"
             },
             {
                 "wrong": "Offset, Def/Acc/5.4",
-                "correct": "(Offset, (Def/Acc/5.4))",
-                "explanation": "Properly grouped Offset with definition"
+                "correct": "(Offset, Def/Acc/5.4)",
+                "explanation": "Put Offset and the Def tag of its definition in one group"
             },
             {
                 "wrong": "(Duration/5 s, Red, Blue)",
@@ -27408,8 +27407,8 @@
             },
             {
                 "wrong": "(Offset, Red, Blue)",
-                "correct": "(Offset, (Def/MyEvent, (Red, Blue)))",
-                "explanation": "Added required definition for temporal tag"
+                "correct": "(Offset, Def/MyColor)",
+                "explanation": "An Offset group holds the Def tag of the event it ends and nothing else"
             }
         ],
         "correction_patterns": [
@@ -27602,18 +27601,18 @@
             "Incorrectly nesting additional content in Onset group",
             "Confusion about what belongs in temporal groups"
         ],
-        "explanation": "Onset groups should contain only the temporal tag and its required definition group. Additional groups create structural violations.",
+        "explanation": "An Onset group holds its Def tag or Def-expand group, optionally a Delay, and at most one inner tag group with other information about the event. A second inner group is an error: combine the groups, or move the extra one out of the Onset group.",
         "correction_strategy": "Remove extra groups from Onset or restructure properly",
         "correction_examples": [
             {
-                "wrong": "(Onset, Def/Event, (Red), (Blue))",
-                "correct": "(Onset, (Def/Event, (Red, Blue)))",
-                "explanation": "Combined extra groups into single definition content group"
+                "wrong": "(Onset, Def/MyColor, (Red), (Blue))",
+                "correct": "(Onset, Def/MyColor, (Red, Blue))",
+                "explanation": "Combined the two inner groups into one"
             },
             {
-                "wrong": "(Onset, Def/Action, (Extra, Group))",
-                "correct": "(Onset, Def/Action), (Extra, Group)",
-                "explanation": "Moved extra group outside Onset to top level"
+                "wrong": "(Onset, Def/Acc/4.5, (Red), (Blue))",
+                "correct": "(Onset, Def/Acc/4.5, (Red)), (Blue)",
+                "explanation": "Moved the second inner group out of the Onset group"
             }
         ],
         "correction_patterns": [
@@ -27801,18 +27800,18 @@
             "Including tags that belong outside the Offset group",
             "Confusion about Offset group structure"
         ],
-        "explanation": "Offset tags should appear alone in their groups without additional tags or nested groups. Extra content violates temporal structure requirements.",
+        "explanation": "An Offset group holds the Def tag or Def-expand group of the event it ends and may hold a Delay; nothing else. Tags or groups that describe what happens when the event ends go outside the Offset group.",
         "correction_strategy": "Remove extra content from Offset groups",
         "correction_examples": [
             {
-                "wrong": "(Offset, Red, Blue)",
-                "correct": "(Offset)",
+                "wrong": "(Offset, Def/MyColor, Red, Blue)",
+                "correct": "(Offset, Def/MyColor)",
                 "explanation": "Removed extra tags from Offset group"
             },
             {
-                "wrong": "(Offset, (Extra, Group))",
-                "correct": "(Offset), (Extra, Group)",
-                "explanation": "Moved extra group outside Offset to top level"
+                "wrong": "(Offset, Def/MyColor, (Red, Blue))",
+                "correct": "(Offset, Def/MyColor), (Red, Blue)",
+                "explanation": "Moved the inner group outside the Offset group"
             }
         ],
         "correction_patterns": [
@@ -28049,14 +28048,14 @@
         "correction_strategy": "Add corresponding Onset tag or remove orphaned Offset",
         "correction_examples": [
             {
-                "wrong": "(Offset)",
-                "correct": "(Onset, Def/MyEvent), (Offset)",
-                "explanation": "Added corresponding Onset to complete temporal pair"
+                "wrong": "(Offset, Def/MyColor)",
+                "correct": "Rows: 1.0 (Onset, Def/MyColor); 2.0 (Offset, Def/MyColor)",
+                "explanation": "Added an Onset of the same anchor in an earlier row"
             },
             {
-                "wrong": "Red, (Offset), Blue",
-                "correct": "(Onset, Def/MyEvent), Red, (Offset), Blue",
-                "explanation": "Added Onset before the temporal sequence"
+                "wrong": "Red, (Offset, Def/MyColor), Blue",
+                "correct": "Rows: 1.0 (Onset, Def/MyColor); 2.0 Red, (Offset, Def/MyColor), Blue",
+                "explanation": "Added the Onset in an earlier row; in the same row it would put an Onset and an Offset of one anchor at the same time"
             },
             {
                 "wrong": "Rows: 1.0 (Def/MyColor, Onset); 2.0 (Def/MyColor, Offset); 3.0 (Def/MyColor, Offset)",
@@ -28314,7 +28313,7 @@
         "reason_letters": [
             "h"
         ],
-        "name": "temporal-tag-error-extra tags",
+        "name": "temporal-tag-error-extra-tags",
         "description": "An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.",
         "warning": false,
         "schema": "8.5.0",
@@ -28325,18 +28324,18 @@
             "Incorrectly placing tags alongside definitions",
             "Confusion about what content belongs in temporal groups"
         ],
-        "explanation": "Temporal groups should contain only the temporal tag and its definition group. Extra tags must be properly grouped within the definition content.",
+        "explanation": "An Onset group holds its Def tag or Def-expand group, optionally a Delay, and at most one inner tag group. Other tags that describe the event go in that inner group; they are not added to the definition, and they may not stand at the top level of the Onset group.",
         "correction_strategy": "Group extra tags properly within definition content",
         "correction_examples": [
             {
                 "wrong": "(Def/MyColor, Blue, Green, Onset)",
-                "correct": "(Onset, (Def/MyColor, (Blue, Green)))",
-                "explanation": "Grouped extra tags within definition content and reordered properly"
+                "correct": "(Def/MyColor, (Blue, Green), Onset)",
+                "explanation": "Put the extra tags in the one inner group of the Onset group"
             },
             {
-                "wrong": "(Onset, Def/Action, Red, Blue)",
-                "correct": "(Onset, (Def/Action, (Red, Blue)))",
-                "explanation": "Grouped loose tags within definition content"
+                "wrong": "(Onset, Def/Acc/4.5, Red, Blue)",
+                "correct": "(Onset, Def/Acc/4.5, (Red, Blue))",
+                "explanation": "Put the loose tags in the one inner group of the Onset group"
             }
         ],
         "correction_patterns": [
@@ -28702,36 +28701,6 @@
                                 "(Def/MyColor, Offset)"
                             ]
                         ]
-                    },
-                    {
-                        "sidecar": {
-                            "event_code": {
-                                "HED": {
-                                    "face": "(Def/MyColor, (Green), Onset)",
-                                    "ball": "(Def/MyColor, Onset)"
-                                }
-                            }
-                        },
-                        "events": [
-                            [
-                                "onset",
-                                "duration",
-                                "event_code",
-                                "HED"
-                            ],
-                            [
-                                4.5,
-                                0,
-                                "face",
-                                "(Def/MyColor, Offset)"
-                            ],
-                            [
-                                5.0,
-                                0,
-                                "ball",
-                                "(Def/MyColor, Offset)"
-                            ]
-                        ]
                     }
                 ],
                 "passes": [
@@ -28790,14 +28759,14 @@
         "correction_strategy": "Ensure Inset appears within corresponding Onset temporal window",
         "correction_examples": [
             {
-                "wrong": "(Inset, Def/Event), (Onset, Def/Action)",
-                "correct": "(Onset, Def/Event), (Inset, Def/Event)",
-                "explanation": "Made Inset reference same definition as preceding Onset"
+                "wrong": "(Inset, Def/MyColor), (Onset, Def/Acc/4.5)",
+                "correct": "Rows: 1.0 (Onset, Def/MyColor); 2.0 (Inset, Def/MyColor)",
+                "explanation": "The Inset follows, in a later row, an Onset of the same definition"
             },
             {
-                "wrong": "(Offset, Def/Event), (Inset, Def/Event)",
-                "correct": "(Onset, Def/Event), (Inset, Def/Event), (Offset, Def/Event)",
-                "explanation": "Added missing Onset before Inset"
+                "wrong": "(Offset, Def/MyColor), (Inset, Def/MyColor)",
+                "correct": "Rows: 1.0 (Onset, Def/MyColor); 2.0 (Inset, Def/MyColor); 3.0 (Offset, Def/MyColor)",
+                "explanation": "Added the missing Onset, and put the Onset, Inset and Offset in rows at different times"
             }
         ],
         "correction_patterns": [
@@ -29132,43 +29101,6 @@
                             "event_code": {
                                 "HED": {
                                     "face": "(Def/MyColor, Onset)",
-                                    "ball": "(Def/MyColor, Offset)",
-                                    "snack": "(Def/MyColor, Inset)"
-                                }
-                            }
-                        },
-                        "events": [
-                            [
-                                "onset",
-                                "duration",
-                                "event_code",
-                                "HED"
-                            ],
-                            [
-                                4.5,
-                                0,
-                                "snack",
-                                "Red, Blue"
-                            ],
-                            [
-                                4.8,
-                                0,
-                                "face",
-                                "Red, Blue"
-                            ],
-                            [
-                                5.0,
-                                0,
-                                "face",
-                                "Green"
-                            ]
-                        ]
-                    },
-                    {
-                        "sidecar": {
-                            "event_code": {
-                                "HED": {
-                                    "face": "(Def/MyColor, Onset)",
                                     "snack": "(Def/MyColor, (Blue), (Green), Inset)"
                                 }
                             }
@@ -29262,18 +29194,18 @@
             "Including descriptive content that belongs elsewhere",
             "Confusion about temporal tag group structure"
         ],
-        "explanation": "Duration and Delay tags should appear alone in their groups with only their time values. Extra content violates temporal structure requirements.",
+        "explanation": "A Duration group, and a Delay group without Onset, Offset or Inset, holds its time value and exactly one inner tag group describing what happens; Delay and Duration may share one group. Other tags at the top level of the group, or a second inner group, are an error.",
         "correction_strategy": "Remove extra content from Duration/Delay groups",
         "correction_examples": [
             {
                 "wrong": "(Duration/3.0 s, (Green), (Blue))",
-                "correct": "(Duration/3.0 s), (Green), (Blue)",
-                "explanation": "Moved extra content outside Duration group"
+                "correct": "(Duration/3.0 s, (Green, Blue))",
+                "explanation": "Merged the two inner groups into the one inner group"
             },
             {
                 "wrong": "(Delay/2.0 s, Red, Blue)",
-                "correct": "(Delay/2.0 s), Red, Blue",
-                "explanation": "Separated Delay from descriptive content"
+                "correct": "(Delay/2.0 s, (Red, Blue))",
+                "explanation": "Put the delayed tags in one inner group"
             }
         ],
         "correction_patterns": [
@@ -29545,7 +29477,7 @@
             "n"
         ],
         "name": "temporal-tag-error-delay-not-convertible",
-        "description": "In a timeline table (a table with an onset column), a Delay tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the delayed onset cannot be placed on the timeline. Delay is never allowed in a descriptor table, so it can never carry a non-convertible unit. Appendix B TEMPORAL_TAG_ERROR. Implemented in hed-python PR #1399; hed-javascript issue #860.",
+        "description": "In a timeline table (a table with an onset column), a Delay tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the delayed onset cannot be placed on the timeline. Delay is never allowed in a descriptor table, so it can never carry a non-convertible unit.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
@@ -30013,7 +29945,7 @@
             "k"
         ],
         "name": "temporal-tag-error-tag-appears-where-not-allowed",
-        "description": "A temporal tag appears appears in a tsv with no onset column",
+        "description": "A temporal tag appears in a tsv with no onset column",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "context",
@@ -30024,7 +29956,7 @@
             "Misunderstanding temporal tag file requirements",
             "Incorrect file format for temporal annotations"
         ],
-        "explanation": "Temporal tags (Onset, Offset, Inset) require proper temporal context with onset timing information. They cannot be used in files without temporal structure.",
+        "explanation": "Temporal tags (Onset, Offset, Inset, Delay) require proper temporal context with onset timing information. They cannot be used in files without temporal structure.",
         "correction_strategy": "Use temporal tags only in appropriate temporal contexts",
         "correction_examples": [
             {
@@ -30093,7 +30025,7 @@
                         ],
                         [
                             0,
-                            "(Def/MyColor, Yellow, Inset)"
+                            "(Def/MyColor, (Yellow), Inset)"
                         ],
                         [
                             0,
@@ -30226,13 +30158,11 @@
     },
     {
         "error_code": "TEMPORAL_TAG_ERROR",
-        "alt_codes": [
-            "TAG_GROUP_ERROR"
-        ],
+        "alt_codes": [],
         "reason_letters": [
             "o"
         ],
-        "name": "na-in-onset column",
+        "name": "temporal-tag-error-na-in-onset-column",
         "description": "A row whose onset is not a number (n/a, an empty cell, or other text) uses a tag that needs a time.",
         "warning": false,
         "schema": "8.5.0",
@@ -31761,8 +31691,8 @@
         "correction_examples": [
             {
                 "wrong": "((Delay/5.0 s, Delay/7.0 s, (Def/MyColor)), Red)",
-                "correct": "(Delay/5.0 s, Delay/7.0 s, Def/MyColor), Red",
-                "explanation": "Removed extra parentheses to make Delay top-level"
+                "correct": "(Delay/5.0 s, Def/MyColor, Onset), Red",
+                "explanation": "Moved the Delay group to the top level, kept one Delay, and made it delay an Onset of Def/MyColor"
             },
             {
                 "wrong": "Red, ((Delay/3.0 s, Def/Response))",
@@ -32690,9 +32620,9 @@
         "correction_strategy": "Add missing Onset tags or remove extra Offset tags in delayed contexts",
         "correction_examples": [
             {
-                "wrong": "(Delay/2.0 s, Offset), (Delay/3.0 s, Offset)",
-                "correct": "(Delay/2.0 s, Offset), (Delay/3.0 s, Onset), (Delay/4.0 s, Offset)",
-                "explanation": "Added missing Onset between Offsets in delayed sequence"
+                "wrong": "(Delay/1.0 s, Def/MyColor, Onset), (Delay/2.0 s, Def/MyColor, Offset), (Delay/3.0 s, Def/MyColor, Offset)",
+                "correct": "(Delay/1.0 s, Def/MyColor, Onset), (Delay/2.0 s, Def/MyColor, Offset), (Delay/3.0 s, Def/MyColor, Onset), (Delay/4.0 s, Def/MyColor, Offset)",
+                "explanation": "Added the missing Onset between the two Offsets of Def/MyColor"
             },
             {
                 "wrong": "(Offset, Def/Event), (Delay/1.0 s, Offset, Def/Event)",
@@ -32865,7 +32795,7 @@
         "reason_letters": [
             "h"
         ],
-        "name": "temporal-tag-error-extra tags-delay",
+        "name": "temporal-tag-error-extra-tags-delay",
         "description": "An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.",
         "schema": "8.5.0",
         "error_category": "temporal",
@@ -33057,7 +32987,6 @@
     {
         "error_code": "TEMPORAL_TAG_ERROR",
         "alt_codes": [
-            "TAG_GROUP_ERROR",
             "TAG_EXPRESSION_REPEATED"
         ],
         "reason_letters": [
@@ -33165,36 +33094,6 @@
                                 0,
                                 "ball",
                                 "Green"
-                            ]
-                        ]
-                    },
-                    {
-                        "sidecar": {
-                            "event_code": {
-                                "HED": {
-                                    "face": "(Delay/5.0 s, Def/MyColor, (Green), Onset)",
-                                    "ball": "(Delay/5.0 s, Def/MyColor, Onset)"
-                                }
-                            }
-                        },
-                        "events": [
-                            [
-                                "onset",
-                                "duration",
-                                "event_code",
-                                "HED"
-                            ],
-                            [
-                                4.5,
-                                0,
-                                "face",
-                                "(Delay/5.0 s, Def/MyColor, Offset)"
-                            ],
-                            [
-                                5.0,
-                                0,
-                                "ball",
-                                "(Delay/5.0 s, Def/MyColor, Offset)"
                             ]
                         ]
                     },
@@ -33436,17 +33335,17 @@
                         [
                             4.5,
                             0,
-                            "(Delay/5.0 s, Inset, (Red))"
-                        ],
-                        [
-                            6.5,
-                            0,
-                            "Red, (Delay/5.0 s, Def/MyColor, Offset)"
+                            "(Delay/0.5 s, Def/MyColor, (Red), Inset)"
                         ],
                         [
                             5.5,
                             0,
-                            "(Delay/5.0 s, Def/MyColor, Offset)"
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            6.0,
+                            0,
+                            "(Def/MyColor, Offset)"
                         ]
                     ]
                 ],
@@ -33687,7 +33586,7 @@
                                 "HED": {
                                     "face": "(Delay/5.0 s, Def/MyColor, Onset)",
                                     "ball": "(Delay/5.0 s, Def/MyColor, Offset)",
-                                    "snack": "(Delay/5.0 s, Def/MyColor, Inset)"
+                                    "snack": "(Delay/5.0 s, Def/MyColor, Blue, Inset)"
                                 }
                             }
                         },
@@ -33701,20 +33600,20 @@
                             [
                                 4.5,
                                 0,
-                                "snack",
-                                "Red, Blue"
+                                "face",
+                                "Red"
                             ],
                             [
                                 4.8,
                                 0,
-                                "face",
-                                "Red, Blue"
+                                "snack",
+                                "Green"
                             ],
                             [
                                 5.0,
                                 0,
-                                "face",
-                                "Green"
+                                "ball",
+                                "Blue"
                             ]
                         ]
                     }
@@ -33851,7 +33750,7 @@
                         ],
                         [
                             0,
-                            "(Delay/5.0 s, Def/MyColor, Yellow, Inset)"
+                            "(Delay/5.0 s, Def/MyColor, (Yellow), Inset)"
                         ],
                         [
                             0,
@@ -34428,9 +34327,9 @@
                 "explanation": "Converted to proper SI unit with conversion"
             },
             {
-                "wrong": "Distance/3 kmeters",
-                "correct": "Distance/3 km",
-                "explanation": "Used proper SI abbreviation for kilometers"
+                "wrong": "Distance/3 kilofeet",
+                "correct": "Distance/3 kilometers",
+                "explanation": "The modifier kilo applies only to an SI unit; foot is not one, meter is"
             }
         ],
         "correction_patterns": [
@@ -34462,7 +34361,7 @@
             "string_tests": {
                 "fails": [
                     "Distance/3 kfeet",
-                    "Distance/3 kmeters"
+                    "Distance/3 kilofeet"
                 ],
                 "passes": [
                     "Distance/3 kilometres"
@@ -34474,7 +34373,7 @@
                         "event_code": {
                             "HED": {
                                 "face": "Distance/3 kfeet",
-                                "ball": "Distance/3 kmeters"
+                                "ball": "Distance/3 kilofeet"
                             }
                         }
                     }
@@ -34505,7 +34404,7 @@
                         [
                             5.0,
                             0,
-                            "Distance/3 kmeters"
+                            "Distance/3 kilofeet"
                         ]
                     ]
                 ],
@@ -34531,7 +34430,7 @@
                             "event_code": {
                                 "HED": {
                                     "face": "Distance/3 kfeet",
-                                    "ball": "Distance/3 kmeters"
+                                    "ball": "Distance/3 kilofeet"
                                 }
                             }
                         },
@@ -35614,8 +35513,7 @@
         "error_code": "VALUE_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID",
-            "DEF_INVALID",
-            "TAG_INVALID"
+            "UNITS_INVALID"
         ],
         "reason_letters": [
             "a",
@@ -35691,8 +35589,8 @@
         "tests": {
             "string_tests": {
                 "fails": [
-                    "Def/Acc/4.5//",
-                    "Def/Acc/4.5/"
+                    "Item-count/many",
+                    "Distance/4mxxx"
                 ],
                 "passes": []
             },
@@ -35701,7 +35599,6 @@
                     {
                         "event_code": {
                             "HED": {
-                                "face": "Def/Acc/MyMy",
                                 "ball": "Distance/4mxxx"
                             }
                         }
@@ -35813,7 +35710,7 @@
             },
             {
                 "wrong": "Duration/abc",
-                "correct": "Duration/3.5",
+                "correct": "(Duration/3.5 s, (Red))",
                 "explanation": "Replaced text with numeric value for numeric value class"
             }
         ],
@@ -36002,7 +35899,7 @@
             },
             {
                 "wrong": "Duration/3.5ms",
-                "correct": "Duration/3.5 ms",
+                "correct": "(Duration/3.5 ms, (Red))",
                 "explanation": "Added space between value and millisecond units"
             }
         ],
@@ -36213,7 +36110,7 @@
             "a"
         ],
         "name": "invalid-character-numeric-class",
-        "description": "An invalid character was used in an 8.3.0 or greater style numeric value class.",
+        "description": "A value of a tag whose value class is numericClass contains a character that a number cannot contain.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "validation",
@@ -36223,7 +36120,7 @@
             "Typos that introduce invalid characters into numbers",
             "Copy-paste errors that include formatting characters"
         ],
-        "explanation": "Numeric value classes in HED 8.3.0+ require strict numeric formatting. Only digits, decimal points, scientific notation, and proper unit separators are allowed.",
+        "explanation": "A numericClass value must be a valid floating-point number: digits, an optional sign, an optional decimal point and an optional exponent such as e10. A unit, when present, follows the number after a single blank. Any other character, such as $, % or a letter, makes the value invalid.",
         "correction_strategy": "Remove invalid characters and use proper numeric formatting",
         "correction_examples": [
             {

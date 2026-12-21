@@ -33,12 +33,10 @@
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
     "attribute-relatedTag-invalid": [
-        "SCHEMA_ATTRIBUTE_VALUE_INVALID",
-        "SCHEMA_ATTRIBUTE_INVALID"
+        "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
     "attribute-suggestedTag-invalid": [
-        "SCHEMA_ATTRIBUTE_VALUE_INVALID",
-        "SCHEMA_ATTRIBUTE_INVALID"
+        "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
     "attribute-invalid-unit-class": [
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
@@ -137,6 +135,10 @@
         "SCHEMA_LIBRARY_INVALID"
     ],
     "library-invalid-bad_with-standard-version": [
+        "SCHEMA_LIBRARY_INVALID",
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "library-invalid-with-standard-8-1-0": [
         "SCHEMA_LIBRARY_INVALID"
     ],
     "library-invalid-rooted-present": [

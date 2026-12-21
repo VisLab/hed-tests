@@ -352,6 +352,28 @@
                             0,
                             "(Blue, Red, Green)"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            0.5,
+                            0,
+                            "Blue"
+                        ]
                     ]
                 ],
                 "passes": [
@@ -375,6 +397,23 @@
                             4.5,
                             0,
                             "(Blue, (Red, Green))"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            -1.0,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            0.5,
+                            0,
+                            "Red"
                         ]
                     ]
                 ]
@@ -464,49 +503,40 @@
         ],
         "reason_letters": ["a"],
         "name": "tags-with-duplicated-onsets-across-multiple-rows",
-        "description": "Tags are repeated because two rows have the same onset value.",
+        "description": "Two Onset groups with the same anchor in rows with the same onset repeat a tag group in one event marker.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal_logic",
         "common_causes": [
-            "Multiple Onset tags for same definition across events",
-            "Temporal boundary violations with repeated onsets",
-            "Missing Offset tags between repeated Onsets",
-            "Incorrect temporal sequence management",
-            "Overlapping temporal events without proper boundaries"
+            "The same Onset group written in two rows that have the same onset",
+            "An Onset group in a sidecar annotation and the same group in the HED column of a row with the same onset"
         ],
-        "explanation": "Temporal logic requires that Onset tags for the same definition be properly paired with Offset tags. Multiple Onsets without intervening Offsets violate temporal sequencing rules.",
-        "correction_strategy": "Ensure proper Onset/Offset pairing across events",
+        "explanation": "Rows with the same onset form one event marker, so a tag group that appears in two of them is repeated. Two Onset groups with the same anchor at the same time are such a repeat (TEMPORAL_TAG_ERROR i also fits). A later Onset with the same anchor at another time is allowed: it ends the ongoing event and starts a new one, so no Offset is needed between them.",
+        "correction_strategy": "Keep one Onset group for each anchor at any one time",
         "correction_examples": [
             {
-                "wrong": "Event 1: Onset, Def/Action\\nEvent 3: Onset, Def/Action (no Offset between)",
-                "correct": "Event 1: Onset, Def/Action\\nEvent 2: Offset, Def/Action\\nEvent 3: Onset, Def/Action",
-                "explanation": "Added required Offset between repeated Onsets"
+                "wrong": "Rows: 4.5 (Onset, Def/MyColor); 4.5 (Def/MyColor, Onset)",
+                "correct": "Rows: 4.5 (Onset, Def/MyColor); 5.5 (Onset, Def/MyColor)",
+                "explanation": "The second Onset is moved to its own time, where it ends the first event and starts a new one"
             },
             {
-                "wrong": "Multiple Onsets for same definition without boundaries",
-                "correct": "Proper Onset/Offset alternation for temporal boundaries",
-                "explanation": "Maintained temporal logic consistency"
+                "wrong": "Rows: 4.5 (Onset, Def/MyColor); 4.5 (Def/MyColor, Onset)",
+                "correct": "Rows: 4.5 (Onset, Def/MyColor)",
+                "explanation": "The repeated Onset group is removed"
             }
         ],
         "correction_patterns": [
-            "Add missing Offset tags between repeated Onsets",
-            "Ensure Onset/Offset alternation for same definitions",
-            "Verify temporal boundary consistency across events",
-            "Check temporal logic across entire event sequence"
+            "Write each Onset group once for each time",
+            "Check rows that share an onset for the same Onset group"
         ],
         "fix_instructions": [
-            "1. Identify repeated Onset tags for same definition",
-            "2. Check for missing Offset tags between them",
-            "3. Add required Offset tags to maintain proper sequence",
-            "4. Verify temporal logic across all events",
-            "5. Test temporal boundary consistency"
+            "1. Find the rows that have the same onset",
+            "2. Look for an Onset group with the same anchor in more than one of them",
+            "3. Remove the repeat, or move it to the time it belongs to"
         ],
         "validation_hints": [
-            "Onset tags for same definition need Offset between repetitions",
-            "Check temporal sequence: Onset → Offset → Onset",
-            "Verify temporal logic across entire event sequence",
-            "Look for missing temporal boundaries"
+            "Rows with the same onset are assembled into one event marker",
+            "A later Onset with the same anchor at another time needs no Offset before it"
         ],
         "specification_reference": "3.2.7.4. Repeated expressions; 3.2.10.4. Table-level processing",
         "related_errors": [
@@ -550,28 +580,6 @@
                             0,
                             "(Def/MyColor, Onset)"
                         ]
-                    ],
-                    [
-                        [
-                            "onset",
-                            "duration",
-                            "HED"
-                        ],
-                        [
-                            -1.0,
-                            0,
-                            "Red"
-                        ],
-                        [
-                            -1.0,
-                            0,
-                            "Red"
-                        ],
-                        [
-                            0.5,
-                            0,
-                            "Blue"
-                        ]
                     ]
                 ],
                 "passes": [
@@ -595,23 +603,6 @@
                             4.5,
                             0,
                             "(Blue, (Red, Green))"
-                        ]
-                    ],
-                    [
-                        [
-                            "onset",
-                            "duration",
-                            "HED"
-                        ],
-                        [
-                            -1.0,
-                            0,
-                            "Red"
-                        ],
-                        [
-                            0.5,
-                            0,
-                            "Red"
                         ]
                     ]
                 ]

@@ -1535,19 +1535,16 @@
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
-            "Using invalid characters in allowedCharacter attribute values",
-            "Incorrect character specification format",
-            "Including forbidden characters in allowed character sets",
-            "Malformed character range specifications",
-            "Using deprecated character specification syntax"
+            "A value that is neither a character set name or alias nor a single character",
+            "Two character sets or characters written in one allowedCharacter value instead of in two attributes"
         ],
         "explanation": "The allowedCharacter attribute defines valid characters for specific schema elements. Invalid character specifications can cause parsing errors and validation failures.",
         "correction_strategy": "Use valid character specifications according to HED schema format",
         "correction_examples": [
             {
-                "wrong": "allowedCharacter=\"[invalid]\"",
-                "correct": "allowedCharacter=\"letters,digits\"",
-                "explanation": "Replaced invalid character specification with valid format"
+                "wrong": "* testValueClass {allowedCharacter=?d}",
+                "correct": "* testValueClass {allowedCharacter=?, allowedCharacter=d}",
+                "explanation": "Each allowedCharacter value is one character set name or alias, or one character; two are written as two attributes"
             }
         ],
         "correction_patterns": [
@@ -2129,40 +2126,32 @@
         ],
         "name": "attribute-invalid-in-library",
         "warning": false,
-        "description": "A schema element has an invalid inLibrary attribute (most other library errors are SCHEMA_LIBRARY_INVALID)",
+        "description": "A schema element has an inLibrary attribute whose value is not the name of the schema's own library (most other library errors are SCHEMA_LIBRARY_INVALID). The entries are an unpartnered library; no entry is a merged partnered library, the form in which inLibrary normally appears, because an inline merged schema would have to hold all of its standard schema partner.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
-            "Using inLibrary attribute in non-library schema contexts",
-            "Invalid library name specification in inLibrary attribute",
-            "Referencing non-existent library schemas",
-            "Incorrect inLibrary attribute syntax or format",
-            "Missing library schema dependencies for inLibrary references"
+            "An element copied from another library schema keeps that library's inLibrary value",
+            "The library was renamed and its inLibrary values were not updated",
+            "A misspelled library name in an inLibrary value"
         ],
-        "explanation": "The inLibrary attribute specifies which library schema contains an element. Invalid inLibrary specifications cause schema loading failures and prevent proper library schema integration.",
-        "correction_strategy": "Use valid library names and proper inLibrary attribute syntax",
+        "explanation": "The inLibrary attribute marks an element as belonging to a library schema; its value must be the library name in the schema's own header. A wrong value does not stop the schema from loading: it is a schema validation error.",
+        "correction_strategy": "Set every inLibrary value to the library name in the schema header",
         "correction_examples": [
             {
-                "wrong": "inLibrary=\"nonexistent\"",
-                "correct": "inLibrary=\"score\"",
-                "explanation": "Referenced valid existing library schema"
+                "wrong": "'''Tag''' {inLibrary=wrong} in a schema whose header has library=\"right\"",
+                "correct": "'''Tag''' {inLibrary=right}",
+                "explanation": "The inLibrary value now names the schema's own library"
             }
         ],
         "correction_patterns": [
-            "Reference only existing library schemas",
-            "Use correct case-sensitive library names",
-            "Verify library schema availability"
+            "Use the library name of the schema header as the inLibrary value"
         ],
         "fix_instructions": [
-            "1. Verify referenced library schema exists",
-            "2. Check library name spelling and case",
-            "3. Ensure library schema is available for loading",
-            "4. Remove inLibrary attributes where inappropriate"
+            "1. Read the library attribute of the schema header",
+            "2. Change each inLibrary value that differs from it"
         ],
         "validation_hints": [
-            "Check available library schema names",
-            "Verify library schema loading prerequisites",
-            "Ensure case-sensitive name matching"
+            "Compare each inLibrary value with the library attribute of the header"
         ],
         "specification_reference": "3.1.2.7. Schema attributes; 3.1.1.3. Unmerged loading",
         "related_errors": [
@@ -2219,9 +2208,6 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
-        "alt_codes": [
-            "SCHEMA_ATTRIBUTE_INVALID"
-        ],
         "reason_letters": [
             "a"
         ],
@@ -2273,10 +2259,10 @@
             "schema_tests": {
                 "fails": [
                     [
-                        "HED version=\"1.0.0\"",
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
                         "'''Prologue'''",
                         "!# start schema",
-                        "'''Tag-with-unknown''' {relatedTag=invalid}",
+                        "'''Tag-with-unknown''' {relatedTag=Not-a-real-tag}",
                         "!# end schema",
                         "'''Unit classes'''",
                         "'''Unit modifiers'''",
@@ -2290,10 +2276,10 @@
                         "!# end hed"
                     ],
                     [
-                        "HED version=\"1.0.0\"",
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
                         "'''Prologue'''",
                         "!# start schema",
-                        "'''Tag-with-unknown''' {relatedTag=Event, relatedTag=invalid}",
+                        "'''Tag-with-unknown''' {relatedTag=Event, relatedTag=Not-a-real-tag}",
                         "!# end schema",
                         "'''Unit classes'''",
                         "'''Unit modifiers'''",
@@ -2349,9 +2335,6 @@
     },
     {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
-        "alt_codes": [
-            "SCHEMA_ATTRIBUTE_INVALID"
-        ],
         "reason_letters": [
             "a"
         ],
@@ -2403,10 +2386,10 @@
             "schema_tests": {
                 "fails": [
                     [
-                        "HED version=\"1.0.0\"",
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
                         "'''Prologue'''",
                         "!# start schema",
-                        "'''Tag-with-unknown''' {suggestedTag=invalid}",
+                        "'''Tag-with-unknown''' {suggestedTag=Not-a-real-tag}",
                         "!# end schema",
                         "'''Unit classes'''",
                         "'''Unit modifiers'''",
@@ -2420,10 +2403,10 @@
                         "!# end hed"
                     ],
                     [
-                        "HED version=\"1.0.0\"",
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
                         "'''Prologue'''",
                         "!# start schema",
-                        "'''Tag-with-unknown''' {suggestedTag=Event, suggestedTag=invalid}",
+                        "'''Tag-with-unknown''' {suggestedTag=Event, suggestedTag=Not-a-real-tag}",
                         "!# end schema",
                         "'''Unit classes'''",
                         "'''Unit modifiers'''",
@@ -7274,14 +7257,10 @@
         "error_category": "schema_development",
         "common_causes": [
             "Library name contains invalid characters (non-alphabetic)",
-            "Library name not in lowercase",
-            "Missing withStandard attribute when library attribute present",
-            "Invalid withStandard version specification",
-            "Incorrect rooted attribute usage",
-            "Mismatched library schema structure"
+            "Library name not in lowercase"
         ],
-        "explanation": "Library schemas have specific naming and structural requirements. Library names must be alphabetic and lowercase, must specify compatible standard schema versions, and follow strict rules for rooted elements and attribute usage.",
-        "correction_strategy": "Fix library naming and structural requirements",
+        "explanation": "The value of the library attribute in the schema header names the library schema. It must contain only lowercase letters.",
+        "correction_strategy": "Change the library name to lowercase letters only",
         "correction_examples": [
             {
                 "wrong": "library=\"testconflict_invalidchar\"",
@@ -7292,32 +7271,17 @@
                 "wrong": "library=\"TESTCONFLICT\"",
                 "correct": "library=\"testconflict\"",
                 "explanation": "Converted to lowercase as required"
-            },
-            {
-                "wrong": "library=\"testconflict\"",
-                "correct": "library=\"testconflict\" withStandard=\"8.5.0\"",
-                "explanation": "Added required withStandard attribute"
             }
         ],
         "correction_patterns": [
-            "Use only lowercase alphabetic characters in library names",
-            "Include withStandard attribute with library attribute",
-            "Ensure rooted attribute only in unmerged libraries",
-            "Match rooted elements to standard schema",
-            "Remove inLibrary from unmerged schemas"
+            "Use only lowercase alphabetic characters in library names"
         ],
         "fix_instructions": [
-            "1. Check library name follows naming rules (lowercase, alphabetic)",
-            "2. Ensure withStandard attribute present with valid version",
-            "3. Verify rooted attribute usage matches requirements",
-            "4. Check library structure matches partnered standard",
-            "5. Remove inappropriate attributes for library type"
+            "1. Check that the library name in the header has only lowercase letters",
+            "2. Remove digits, underscores, hyphens and other characters, and lowercase any capital letters"
         ],
         "validation_hints": [
-            "Verify library name is lowercase and alphabetic only",
-            "Check withStandard version exists and is compatible",
-            "Ensure rooted elements match standard schema",
-            "Validate library-specific attribute usage"
+            "Verify library name is lowercase and alphabetic only"
         ],
         "specification_reference": "Appendix B SCHEMA_LIBRARY_INVALID; 7.4.1. General design rules",
         "related_errors": [
@@ -7468,12 +7432,15 @@
     },
     {
         "error_code": "SCHEMA_LIBRARY_INVALID",
+        "alt_codes": [
+            "SCHEMA_LOAD_FAILED"
+        ],
         "reason_letters": [
             "c"
         ],
         "name": "library-invalid-bad_with-standard-version",
         "warning": false,
-        "description": "A schema library issue, indicating it references a version of the standard that can't be found.",
+        "description": "A schema library issue, indicating it references a version of the standard that can't be found. An unmerged library whose partner cannot be found also fails to load (SCHEMA_LOAD_FAILED d), so that code is accepted too; an existing partner earlier than 8.2.0 is the case library-invalid-with-standard-8-1-0.",
         "schema": "",
         "specification_reference": "Appendix B SCHEMA_LIBRARY_INVALID; 3.1.1.2. Partnering",
         "definitions": [],
@@ -7516,6 +7483,40 @@
                 "passes": [
                     [
                         "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LIBRARY_INVALID",
+        "reason_letters": [
+            "c"
+        ],
+        "name": "library-invalid-with-standard-8-1-0",
+        "warning": false,
+        "description": "A partnered library schema names standard schema 8.1.0, which exists but is earlier than 8.2.0, as its partner. The library loads and merges with 8.1.0; schema validation reports it.",
+        "schema": "",
+        "specification_reference": "Appendix B SCHEMA_LIBRARY_INVALID; 3.1.1.2. Partnering",
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.1.0\" unmerged=\"True\"",
                         "'''Prologue'''",
                         "!# start schema",
                         "!# end schema",

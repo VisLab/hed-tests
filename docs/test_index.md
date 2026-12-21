@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 321 test cases in the HED test suite.
+Complete index of 322 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -21,7 +21,7 @@ Complete index of 321 test cases in the HED test suite.
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (4 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (4 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
-- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (26 tests)
+- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (27 tests)
 - [SCHEMA_LOAD_FAILED](#schema-load-failed) (71 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
@@ -74,7 +74,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### character-invalid-non-printing-appears (correction guidance) (examples)
 
-**Description**: The HED string contains a UTF-8 character.
+**Description**: The HED string contains a character that no HED string may contain (a control character, a square bracket, a tilde or a double quote), or a curly brace outside a sidecar.
 
 **Schema**: 8.5.0 **Category**: validation
 
@@ -138,7 +138,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### invalid-character-name-value-class (correction guidance) (examples)
 
-**Description**: An invalid character was used in an 8.3.0 or greater style name value class.
+**Description**: A value of a tag whose value class is nameClass (such as Label or Parameter-label) contains a character that nameClass does not allow, or a square bracket, which no HED string may contain.
 
 **Schema**: 8.5.0 **Category**: validation
 
@@ -151,7 +151,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### invalid-character-name-value-class-early-schema (correction guidance) (examples)
 
-**Description**: An invalid character was used in a value that replaces a placeholder.
+**Description**: The entries of invalid-character-name-value-class under standard schema 8.2.0, to pin that a nameClass value allows the same characters under 8.2.0 as under 8.5.0. The one difference, a non-ASCII letter (allowed in a nameClass value only from 8.3.0), is pinned with Label/café in character-invalid-text-value-before-8-5-0.
 
 **Schema**: 8.2.0 **Category**: validation
 
@@ -229,7 +229,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### definition-invalid-content-has-top-level-tag (correction guidance) (examples)
 
-**Description**: A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context) or a tag with the required or unique attribute.
+**Description**: A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context) or a tag with the unique attribute. In standard schema 8.5.0 only Event-context has the unique attribute, and it is also a structural reserved tag, so reason i has no entry of its own here.
 
 **Schema**: 8.5.0 **Category**: content
 
@@ -384,7 +384,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### definition-not-allowed-here (correction guidance) (examples)
 
-**Description**: A definition appears in an unexpected place such as an events file or sidecar.
+**Description**: A definition appears in an unexpected place: the HED column of a table, a categorical or value entry of a sidecar, or an annotation that holds anything besides definition groups.
 
 **Schema**: 8.5.0 **Category**: context
 
@@ -538,7 +538,7 @@ Complete index of 321 test cases in the HED test suite.
 
 **Tests**:
 
-- `string_tests`: 3 fail, 1 pass
+- `string_tests`: 2 fail, 1 pass
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
@@ -642,7 +642,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### parentheses-mismatch-incorrect-nesting (correction guidance) (examples)
 
-**Description**: The open and closed parentheses are not correctly nested in the HED string.
+**Description**: A closing parenthesis has no opening parenthesis before it to match, so the parentheses are not correctly nested and their counts differ.
 
 **Schema**: 8.5.0 **Category**: syntax
 
@@ -712,7 +712,7 @@ Complete index of 321 test cases in the HED test suite.
 
 **Tests**:
 
-- `sidecar_tests`: 2 fail, 1 pass
+- `sidecar_tests`: 3 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### placeholder-invalid-json-value-column (correction guidance) (examples)
@@ -867,7 +867,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### attribute-invalid-in-library (correction guidance) (examples)
 
-**Description**: A schema element has an invalid inLibrary attribute (most other library errors are SCHEMA_LIBRARY_INVALID)
+**Description**: A schema element has an inLibrary attribute whose value is not the name of the schema's own library (most other library errors are SCHEMA_LIBRARY_INVALID). The entries are an unpartnered library; no entry is a merged partnered library, the form in which inLibrary normally appears, because an inline merged schema would have to hold all of its standard schema partner.
 
 **Schema**: any **Category**: schema_development
 
@@ -1241,7 +1241,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### library-invalid-bad_with-standard-version
 
-**Description**: A schema library issue, indicating it references a version of the standard that can't be found.
+**Description**: A schema library issue, indicating it references a version of the standard that can't be found. An unmerged library whose partner cannot be found also fails to load (SCHEMA_LOAD_FAILED d), so that code is accepted too; an existing partner earlier than 8.2.0 is the case library-invalid-with-standard-8-1-0.
 
 **Schema**: any
 
@@ -1478,6 +1478,16 @@ Complete index of 321 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 0 fail, 1 pass
+
+### library-invalid-with-standard-8-1-0
+
+**Description**: A partnered library schema names standard schema 8.1.0, which exists but is earlier than 8.2.0, as its partner. The library loads and merges with 8.1.0; schema validation reports it.
+
+**Schema**: any
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 0 pass
 
 ## SCHEMA_LOAD_FAILED
 
@@ -2414,14 +2424,14 @@ Complete index of 321 test cases in the HED test suite.
 
 ### sidecar-refers-to-missing-tsv-hed-column (warning) (correction guidance) (examples)
 
-**Description**: (Warning) A sidecar uses a \{HED} column which does not appear in the corresponding tsv file.
+**Description**: (Warning) A curly-brace reference in a sidecar, such as \{HED} or \{response_time}, names a column that the associated table does not have.
 
 **Schema**: 8.5.0 **Category**: reference
 
 **Tests**:
 
 - `sidecar_tests`: 0 fail, 1 pass
-- `combo_tests`: 1 fail, 1 pass
+- `combo_tests`: 2 fail, 1 pass
 
 ## TABULAR_INVALID
 
@@ -2682,18 +2692,18 @@ Complete index of 321 test cases in the HED test suite.
 
 **Tests**:
 
-- `event_tests`: 1 fail, 1 pass
+- `event_tests`: 2 fail, 2 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### tags-with-duplicated-onsets-across-multiple-rows (correction guidance) (examples)
 
-**Description**: Tags are repeated because two rows have the same onset value.
+**Description**: Two Onset groups with the same anchor in rows with the same onset repeat a tag group in one event marker.
 
 **Schema**: 8.5.0 **Category**: temporal_logic
 
 **Tests**:
 
-- `event_tests`: 2 fail, 2 pass
+- `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ## TAG_EXTENDED
@@ -2848,7 +2858,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### multiple-top-level-tags-in-same-group (correction guidance) (examples)
 
-**Description**: Multiple tags with the topLevelTagGroup attribute appear in the same top-level tag group. (Delay and Duration are allowed to be in the same topLevelTagGroup).
+**Description**: Multiple tags with the topLevelTagGroup attribute appear in the same top-level tag group. One Delay may share a group with one Duration, Onset, Offset or Inset.
 
 **Schema**: 8.5.0 **Category**: cardinality
 
@@ -3114,7 +3124,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### tag-requires-child-missing (correction guidance) (examples)
 
-**Description**: A tag has the requireChild schema attribute but does not have a child.
+**Description**: A tag has the requireChild schema attribute but does not have a child. In standard schema 8.5.0 only Def, Def-expand, Definition, Delay and Duration have the attribute, and they are structural reserved tags that require a value, so each entry fits reasons a and b.
 
 **Schema**: 8.5.0 **Category**: structure
 
@@ -3152,18 +3162,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ## TEMPORAL_TAG_ERROR
 
-**File**: `json_test_data/validation_test_data/TEMPORAL_TAG_ERROR.json`
-
-### na-in-onset column (correction guidance) (examples)
-
-**Description**: A row whose onset is not a number (n/a, an empty cell, or other text) uses a tag that needs a time.
-
-**Schema**: 8.5.0 **Category**: data_format
-
-**Tests**:
-
-- `event_tests`: 4 fail, 4 pass
-- `combo_tests`: 6 fail, 4 pass
+**File**: `json_test_data/validation_test_data/TEMPORAL_TAG_ERROR_DELAY.json`
 
 ### temporal-tag-error-delay-missing-group (correction guidance) (examples)
 
@@ -3179,7 +3178,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### temporal-tag-error-delay-not-convertible (correction guidance) (examples)
 
-**Description**: In a timeline table (a table with an onset column), a Delay tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the delayed onset cannot be placed on the timeline. Delay is never allowed in a descriptor table, so it can never carry a non-convertible unit. Appendix B TEMPORAL_TAG_ERROR. Implemented in hed-python PR #1399; hed-javascript issue #860.
+**Description**: In a timeline table (a table with an onset column), a Delay tag has a value that cannot be converted to the default units of its unit class because the unit has no conversionFactor (month and year in HED 8.5.0), so the delayed onset cannot be placed on the timeline. Delay is never allowed in a descriptor table, so it can never carry a non-convertible unit.
 
 **Schema**: 8.5.0 **Category**: temporal
 
@@ -3209,7 +3208,7 @@ Complete index of 321 test cases in the HED test suite.
 **Tests**:
 
 - `event_tests`: 2 fail, 1 pass
-- `combo_tests`: 3 fail, 1 pass
+- `combo_tests`: 2 fail, 1 pass
 
 ### temporal-tag-error-duplicated-onset-or-offset-delay (correction guidance) (examples)
 
@@ -3219,7 +3218,7 @@ Complete index of 321 test cases in the HED test suite.
 
 **Tests**:
 
-- `combo_tests`: 4 fail, 3 pass
+- `combo_tests`: 3 fail, 3 pass
 
 ### temporal-tag-error-duration-group (correction guidance) (examples)
 
@@ -3256,7 +3255,7 @@ Complete index of 321 test cases in the HED test suite.
 - `string_tests`: 4 fail, 3 pass
 - `event_tests`: 1 fail, 1 pass
 
-### temporal-tag-error-extra tags (correction guidance) (examples)
+### temporal-tag-error-extra-tags (correction guidance) (examples)
 
 **Description**: An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.
 
@@ -3268,7 +3267,7 @@ Complete index of 321 test cases in the HED test suite.
 - `event_tests`: 2 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
-### temporal-tag-error-extra tags-delay (correction guidance) (examples)
+### temporal-tag-error-extra-tags-delay (correction guidance) (examples)
 
 **Description**: An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.
 
@@ -3289,7 +3288,7 @@ Complete index of 321 test cases in the HED test suite.
 **Tests**:
 
 - `event_tests`: 2 fail, 1 pass
-- `combo_tests`: 2 fail, 1 pass
+- `combo_tests`: 1 fail, 1 pass
 
 ### temporal-tag-error-inset-group-has-extras-delay (correction guidance) (examples)
 
@@ -3334,6 +3333,17 @@ Complete index of 321 test cases in the HED test suite.
 
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
+
+### temporal-tag-error-na-in-onset-column (correction guidance) (examples)
+
+**Description**: A row whose onset is not a number (n/a, an empty cell, or other text) uses a tag that needs a time.
+
+**Schema**: 8.5.0 **Category**: data_format
+
+**Tests**:
+
+- `event_tests`: 4 fail, 4 pass
+- `combo_tests`: 6 fail, 4 pass
 
 ### temporal-tag-error-negative-value (correction guidance) (examples)
 
@@ -3478,7 +3488,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### temporal-tag-error-tag-appears-where-not-allowed (correction guidance) (examples)
 
-**Description**: A temporal tag appears appears in a tsv with no onset column
+**Description**: A temporal tag appears in a tsv with no onset column
 
 **Schema**: 8.5.0 **Category**: context
 
@@ -3642,7 +3652,7 @@ Complete index of 321 test cases in the HED test suite.
 
 ### invalid-character-numeric-class (correction guidance) (examples)
 
-**Description**: An invalid character was used in an 8.3.0 or greater style numeric value class.
+**Description**: A value of a tag whose value class is numericClass contains a character that a number cannot contain.
 
 **Schema**: 8.5.0 **Category**: validation
 

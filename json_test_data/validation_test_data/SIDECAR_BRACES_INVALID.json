@@ -17,7 +17,7 @@
             "Column reference without HED annotations",
             "Incorrect brace syntax in sidecars"
         ],
-        "explanation": "Curly braces in sidecars are reserved for column references. Only 'HED' or names of columns that have HED annotations can appear in braces. Braces must be properly matched and cannot be nested.",
+        "explanation": "Curly braces in sidecars are reserved for column references. Only 'HED' or names of columns that have HED annotations can appear in braces.",
         "correction_strategy": "Fix column references and brace usage in sidecars",
         "correction_examples": [
             {
@@ -26,9 +26,9 @@
                 "explanation": "Referenced existing HED-annotated column"
             },
             {
-                "wrong": "Label/{invalid{{nested}}}",
-                "correct": "Label/{event_type}",
-                "explanation": "Removed nested braces and used valid column reference"
+                "wrong": "Red, {HEDS}",
+                "correct": "Red, {HED}",
+                "explanation": "Only the word HED or the name of a HED-annotated column of the sidecar may appear in curly braces"
             },
             {
                 "wrong": "{column_without_hed}",
@@ -187,9 +187,7 @@
         "error_code": "SIDECAR_BRACES_INVALID",
         "alt_codes": [
             "VALUE_INVALID",
-            "CHARACTER_INVALID",
-            "UNITS_INVALID",
-            "DEF_INVALID"
+            "CHARACTER_INVALID"
         ],
         "reason_letters": ["d"],
         "name": "sidecar-braces-invalid-spot",
@@ -745,8 +743,7 @@
         "error_code": "SIDECAR_BRACES_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID",
-            "VALUE_INVALID",
-            "UNITS_INVALID"
+            "VALUE_INVALID"
         ],
         "reason_letters": ["d"],
         "name": "sidecar-braces-appear-as-value-rather-than-tag",

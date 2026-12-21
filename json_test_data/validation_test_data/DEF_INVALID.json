@@ -2,7 +2,7 @@
     {
         "error_code": "DEF_INVALID",
         "alt_codes": [],
-        "reason_letters": ["a", "b"],
+        "reason_letters": ["a"],
         "name": "def-invalid-name",
         "description": "A `Def` tag's name does not correspond to a definition.",
         "warning": false,
@@ -15,7 +15,7 @@
             "Using outdated definition names from previous schema versions",
             "Missing definition parameters when required"
         ],
-        "explanation": "Def tags must reference definitions that actually exist in the current schema or have been previously declared. The definition name in the Def tag must exactly match a declared definition name.",
+        "explanation": "A Def tag must name a definition given for the dataset, in a sidecar or a definitions file; definitions are not part of the schema. Definition names are compared without regard to case, so Def/mycolor names the definition MyColor, but a misspelled name names no definition.",
         "correction_strategy": "Use only valid definition names that match existing definitions",
         "correction_examples": [
             {
@@ -27,11 +27,6 @@
                 "wrong": "Def/Acc2/4.5",
                 "correct": "Def/Acc/4.5",
                 "explanation": "Fixed definition name typo from 'Acc2' to 'Acc'"
-            },
-            {
-                "wrong": "Def/Acc",
-                "correct": "Def/Acc/4.5",
-                "explanation": "Added required parameter for parameterized definition"
             }
         ],
         "correction_patterns": [
@@ -41,16 +36,15 @@
             "Verify definition scope and availability in current context"
         ],
         "fix_instructions": [
-            "1. Check the list of available definitions in the current schema",
-            "2. Verify the Def tag name matches an existing definition exactly",
-            "3. Ensure proper case sensitivity in definition names",
-            "4. Add required parameters for parameterized definitions",
-            "5. Remove or replace invalid definition references"
+            "1. Check the list of definitions given for the dataset",
+            "2. Verify the Def tag name has the same spelling as an existing definition (case does not matter)",
+            "3. Add required parameters for parameterized definitions",
+            "4. Remove or replace invalid definition references"
         ],
         "validation_hints": [
             "Cross-reference with available definitions list",
             "Check definition parameter requirements",
-            "Verify spelling matches definition exactly",
+            "Verify the spelling matches the definition name; case does not matter",
             "Ensure definition scope availability"
         ],
         "specification_reference": "3.2.8.2. Def and Def-expand tags",
@@ -60,8 +54,7 @@
             "string_tests": {
                 "fails": [
                     "Def/Apple2, Green",
-                    "Def/Acc2/4.5",
-                    "Def/Acc"
+                    "Def/Acc2/4.5"
                 ],
                 "passes": [
                     "Def/Acc/4.5"
@@ -164,7 +157,7 @@
         "correction_examples": [
             {
                 "wrong": "Definition: (Definition/Event, (Action)) Usage: Def/Event/5",
-                "correct": "Definition: (Definition/Event/#, (Action/#)) Usage: Def/Event/5",
+                "correct": "Definition: (Definition/Event/#, (Label/#)) Usage: Def/Event/5",
                 "explanation": "Added placeholder to definition to support value usage"
             },
             {

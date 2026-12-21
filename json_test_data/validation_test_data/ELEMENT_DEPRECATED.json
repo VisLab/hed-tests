@@ -20,13 +20,13 @@
         "correction_examples": [
             {
                 "wrong": "Gentalia",
-                "correct": "Property/Physical-property/Spatial-property/Position",
-                "explanation": "Replaced deprecated tag with current equivalent"
+                "correct": "Genitalia",
+                "explanation": "Gentalia is deprecated because of its spelling; its description names Genitalia as the replacement"
             },
             {
-                "wrong": "Sensory-event/Visual/Color",
-                "correct": "Sensory-event/Visual",
-                "explanation": "Used current tag hierarchy"
+                "wrong": "Clock-face/3",
+                "correct": "Clock-face-position/3",
+                "explanation": "Clock-face is deprecated; its description names Clock-face-position as the replacement"
             }
         ],
         "correction_patterns": [

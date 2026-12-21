@@ -1,7 +1,7 @@
 HED version="2.1.1" library="testconflict" withStandard="8.5.0" unmerged="True"
 
 '''Prologue'''
-testconflict 2.1.1 partners with standard schema 8.5.0. Change from 2.1.0: revises the description of Measure-tag (patch bump: description revision). Not element-compatible with 2.1.0 because the shared Measure-tag descriptions differ.
+testconflict 2.1.1 partners with standard schema 8.5.0. Change from 2.1.0: revises the description of Measure-tag (patch bump: description revision). It cannot be in one namespace group with any other version of testconflict.
 
 !# start schema
 
