@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <HED version="2.1.0" library="testconflict" withStandard="8.5.0">
-   <prologue>testconflict 2.1.0 partners with standard schema 8.5.0. Change from 2.0.0: adds Object-four under Object-tag (minor bump: new tag). Element-compatible with 2.0.0, so the two versions can merge.</prologue>
+   <prologue>testconflict 2.1.0 partners with standard schema 8.5.0. Change from 2.0.0: adds Object-four under Object-tag (minor bump: new tag). It cannot be in one namespace group with any other version of testconflict.</prologue>
    <schema>
       <node>
          <name>Object-tag</name>

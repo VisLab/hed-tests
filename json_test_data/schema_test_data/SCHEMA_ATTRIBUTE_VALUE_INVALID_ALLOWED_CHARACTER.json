@@ -8,19 +8,16 @@
     "schema": "",
     "error_category": "schema_development",
     "common_causes": [
-      "Using invalid characters in allowedCharacter attribute values",
-      "Incorrect character specification format",
-      "Including forbidden characters in allowed character sets",
-      "Malformed character range specifications",
-      "Using deprecated character specification syntax"
+      "A value that is neither a character set name or alias nor a single character",
+      "Two character sets or characters written in one allowedCharacter value instead of in two attributes"
     ],
     "explanation": "The allowedCharacter attribute defines valid characters for specific schema elements. Invalid character specifications can cause parsing errors and validation failures.",
     "correction_strategy": "Use valid character specifications according to HED schema format",
     "correction_examples": [
       {
-        "wrong": "allowedCharacter=\"[invalid]\"",
-        "correct": "allowedCharacter=\"letters,digits\"",
-        "explanation": "Replaced invalid character specification with valid format"
+        "wrong": "* testValueClass {allowedCharacter=?d}",
+        "correct": "* testValueClass {allowedCharacter=?, allowedCharacter=d}",
+        "explanation": "Each allowedCharacter value is one character set name or alias, or one character; two are written as two attributes"
       }
     ],
     "correction_patterns": [

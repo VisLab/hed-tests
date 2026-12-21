@@ -20,7 +20,7 @@
         "correction_examples": [
             {
                 "wrong": "Data has 'target' but sidecar only has 'face' and 'house'",
-                "correct": "Add 'target': {'HED': 'Sensory-event/Visual'} to sidecar",
+                "correct": "Add 'target': {'HED': 'Sensory-event, Visual-presentation'} to sidecar",
                 "explanation": "Added missing categorical value annotation"
             },
             {
@@ -171,7 +171,7 @@
         "alt_codes": [],
         "reason_letters": ["b"],
         "name": "sidecar-refers-to-missing-tsv-hed-column",
-        "description": "(Warning) A sidecar uses a {HED} column which does not appear in the corresponding tsv file.",
+        "description": "(Warning) A curly-brace reference in a sidecar, such as {HED} or {response_time}, names a column that the associated table does not have.",
         "warning": true,
         "schema": "8.5.0",
         "error_category": "reference",
@@ -182,7 +182,7 @@
             "Outdated sidecar referencing removed columns",
             "Copy-paste errors in column references"
         ],
-        "explanation": "Sidecars use {HED} placeholders to reference HED columns in TSV files. The referenced column must exist in the actual data file for proper validation and processing.",
+        "explanation": "A name in curly braces in a sidecar annotation refers to a column of the table the sidecar describes: {HED} to its HED column, or the name of another annotated column. When the table has no such column, nothing can be substituted for the reference, so validators warn. The table should have the column, or the reference should be removed.",
         "correction_strategy": "Add missing HED column to TSV or remove reference from sidecar",
         "correction_examples": [
             {
@@ -257,6 +257,36 @@
                                     "face": "{HED}",
                                     "ball": "Red"
                                 }
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "event_code"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                "face"
+                            ],
+                            [
+                                5.0,
+                                0,
+                                "ball"
+                            ]
+                        ]
+                    },
+                    {
+                        "sidecar": {
+                            "event_code": {
+                                "HED": {
+                                    "face": "Red, {response_time}",
+                                    "ball": "Blue"
+                                }
+                            },
+                            "response_time": {
+                                "HED": "Label/#"
                             }
                         },
                         "events": [

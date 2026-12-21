@@ -25,8 +25,8 @@
             },
             {
                 "wrong": "Sensory-presentation/Red/Redish",
-                "correct": "Sensory-presentation/Red-color",
-                "explanation": "Used proper schema hierarchy instead of invalid extension"
+                "correct": "Red/Redish",
+                "explanation": "Red is already a tag of the schema, so it cannot be an extension of Sensory-presentation; extend Red itself"
             }
         ],
         "correction_patterns": [
@@ -354,7 +354,8 @@
         "error_code": "TAG_EXTENSION_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID",
-            "PLACEHOLDER_INVALID"
+            "PLACEHOLDER_INVALID",
+            "TAG_INVALID"
         ],
         "reason_letters": ["b"],
         "name": "tag-extension-invalid-bad-node-name",

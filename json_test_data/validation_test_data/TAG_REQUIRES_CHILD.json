@@ -4,36 +4,33 @@
         "alt_codes": [
             "DEF_INVALID"
         ],
-        "reason_letters": ["a"],
+        "reason_letters": ["a", "b"],
         "name": "tag-requires-child-missing",
-        "description": "A tag has the requireChild schema attribute but does not have a child.",
+        "description": "A tag has the requireChild schema attribute but does not have a child. In standard schema 8.5.0 only Def, Def-expand, Definition, Delay and Duration have the attribute, and they are structural reserved tags that require a value, so each entry fits reasons a and b.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "structure",
         "common_causes": [
-            "Using parent tags without required children",
-            "Incomplete tag paths",
-            "Missing value or extension for placeholder tags",
-            "Forgetting required specificity",
-            "Using abstract concepts without concrete instances"
+            "Writing Def, Def-expand or Definition without the name of the definition",
+            "Writing Delay or Duration without the time value"
         ],
-        "explanation": "Some tags in the schema are marked with 'requireChild' attribute, meaning they must be followed by a more specific child tag or value. These tags represent abstract concepts that need concrete specification.",
-        "correction_strategy": "Add required child tags or values to complete the specification",
+        "explanation": "A tag with the requireChild attribute must be followed by a value or a child. In standard schema 8.5.0 these are Def, Def-expand and Definition, which need the name of a definition, and Delay and Duration, which need a time.",
+        "correction_strategy": "Add the definition name or the time value the tag needs",
         "correction_examples": [
             {
-                "wrong": "Item",
-                "correct": "Item/Object",
-                "explanation": "Added required child to specify type of item"
+                "wrong": "(Blue, Def)",
+                "correct": "(Blue, Def/MyColor)",
+                "explanation": "Def needs the name of the definition it refers to"
             },
             {
-                "wrong": "Property/Physical-property",
-                "correct": "Property/Physical-property/Color",
-                "explanation": "Extended to required child property"
+                "wrong": "(Duration, (Red))",
+                "correct": "(Duration/3 s, (Red))",
+                "explanation": "Duration needs a time value"
             },
             {
-                "wrong": "Label",
-                "correct": "Label/ButtonPress",
-                "explanation": "Added specific label value"
+                "wrong": "(Def-expand, (Label/Pie))",
+                "correct": "(Def-expand/MyColor, (Label/Pie))",
+                "explanation": "Def-expand needs the name of the definition it expands"
             }
         ],
         "correction_patterns": [
@@ -83,7 +80,7 @@
                         "event_code": {
                             "HED": {
                                 "face": "(Blue, Def)",
-                                "ball": "Label, Red"
+                                "ball": "Red"
                             }
                         }
                     }
@@ -141,7 +138,7 @@
                             "event_code": {
                                 "HED": {
                                     "face": "(Blue, Def)",
-                                    "ball": "Label, Red"
+                                    "ball": "Red"
                                 }
                             }
                         },

@@ -94,7 +94,7 @@ this folder by cache-convention file name.
   `auxMod` (`deprecatedFrom=1.0.0`) and adds the SI unit `auxsiunit` for
   `auxMod` to modify; it is used by the ELEMENT_DEPRECATED case
   `element-deprecated-unit`, because no released standard schema has a
-  deprecated unit or unit modifier that an annotation can use. Version
+  deprecated unit modifier that an annotation can use. Version
   1.2.0, also partnered with 8.5.0 (minor change), adds one row to each
   extra section (the source `Testaux-source`, the prefix `tx:`, and the
   external annotation `tx:` `auxThing`), because no other test schema has
@@ -130,6 +130,13 @@ this folder by cache-convention file name.
 
 Each version's prologue states its role and the semver level of its change
 from the predecessor.
+
+Every test schema source passes schema validation (hed-python
+`check_compliance`) except these, each by design: testaux 1.1.0 and 1.2.0
+report SCHEMA_DEPRECATION_ERROR for `deprecatedFrom=1.0.0`, because a test
+library has no released version for the value to name; testclash 27.0.0
+reports SCHEMA_ATTRIBUTE_VALUE_INVALID for `suggestedTag=OBJECT-ONE`, as its
+prologue explains; and testaux 1.3.0 and testclash 28.0.0 do not load.
 
 ## Vendored standard schemas
 

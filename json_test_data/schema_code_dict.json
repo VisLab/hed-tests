@@ -6,9 +6,7 @@
         "attribute-invalid-unknown",
         "attribute-invalid-any-units-not-empty",
         "attribute-invalid-on-property",
-        "attribute-on-nonplaceholder-invalid",
-        "attribute-relatedTag-invalid",
-        "attribute-suggestedTag-invalid"
+        "attribute-on-nonplaceholder-invalid"
     ],
     "SCHEMA_ATTRIBUTE_VALUE_INVALID": [
         "attribute-invalid-allowed-character",
@@ -67,6 +65,7 @@
         "library-invalid-bad-name",
         "library-invalid-bad_with-standard",
         "library-invalid-bad_with-standard-version",
+        "library-invalid-with-standard-8-1-0",
         "library-invalid-rooted-present",
         "library-invalid-rooted-not-top-level",
         "library-invalid-rooted-not-in-base",
@@ -92,6 +91,7 @@
         "library-invalid-merged-standard-respelled"
     ],
     "SCHEMA_LOAD_FAILED": [
+        "library-invalid-bad_with-standard-version",
         "library-invalid-duplicate-unit",
         "library-invalid-duplicate-unit-class",
         "library-invalid-duplicate-standard-tag",

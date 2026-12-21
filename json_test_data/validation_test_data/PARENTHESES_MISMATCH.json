@@ -210,7 +210,7 @@
         "alt_codes": [],
         "reason_letters": ["a", "b"],
         "name": "parentheses-mismatch-incorrect-nesting",
-        "description": "The open and closed parentheses are not correctly nested in the HED string.",
+        "description": "A closing parenthesis has no opening parenthesis before it to match, so the parentheses are not correctly nested and their counts differ.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "syntax",
@@ -220,13 +220,13 @@
             "Manual editing that breaks proper group boundaries",
             "Misunderstanding of nested group requirements"
         ],
-        "explanation": "While parentheses counts may be balanced, their nesting order must be correct. Proper nesting means each opening parenthesis is matched with the closest unopened closing parenthesis.",
+        "explanation": "Every closing parenthesis must close the most recent opening parenthesis that is still open. A closing parenthesis with no open parenthesis before it, as in each entry here, leaves the string with more closing than opening parentheses. Parentheses whose counts are equal but whose order is wrong are the case parentheses-mismatch-equal-count-wrong-order.",
         "correction_strategy": "Reorganize parentheses to follow proper nesting rules",
         "correction_examples": [
             {
-                "wrong": "(Red, (Blue), (Green))",
-                "correct": "(Red, (Blue), (Green))",
-                "explanation": "Corrected improper interleaving to proper nested structure"
+                "wrong": "(Red, (Blue)), (Green))",
+                "correct": "(Red, (Blue)), (Green)",
+                "explanation": "Removed the closing parenthesis that had no opening parenthesis to match"
             },
             {
                 "wrong": ")(Red, Blue)(",

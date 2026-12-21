@@ -245,8 +245,8 @@
         "correction_examples": [
             {
                 "wrong": "((Delay/5.0 s, Delay/7.0 s, (Def/MyColor)), Red)",
-                "correct": "(Delay/5.0 s, Delay/7.0 s, Def/MyColor), Red",
-                "explanation": "Removed extra parentheses to make Delay top-level"
+                "correct": "(Delay/5.0 s, Def/MyColor, Onset), Red",
+                "explanation": "Moved the Delay group to the top level, kept one Delay, and made it delay an Onset of Def/MyColor"
             },
             {
                 "wrong": "Red, ((Delay/3.0 s, Def/Response))",
@@ -1165,9 +1165,9 @@
         "correction_strategy": "Add missing Onset tags or remove extra Offset tags in delayed contexts",
         "correction_examples": [
             {
-                "wrong": "(Delay/2.0 s, Offset), (Delay/3.0 s, Offset)",
-                "correct": "(Delay/2.0 s, Offset), (Delay/3.0 s, Onset), (Delay/4.0 s, Offset)",
-                "explanation": "Added missing Onset between Offsets in delayed sequence"
+                "wrong": "(Delay/1.0 s, Def/MyColor, Onset), (Delay/2.0 s, Def/MyColor, Offset), (Delay/3.0 s, Def/MyColor, Offset)",
+                "correct": "(Delay/1.0 s, Def/MyColor, Onset), (Delay/2.0 s, Def/MyColor, Offset), (Delay/3.0 s, Def/MyColor, Onset), (Delay/4.0 s, Def/MyColor, Offset)",
+                "explanation": "Added the missing Onset between the two Offsets of Def/MyColor"
             },
             {
                 "wrong": "(Offset, Def/Event), (Delay/1.0 s, Offset, Def/Event)",
@@ -1338,7 +1338,7 @@
             "TAG_GROUP_ERROR"
         ],
         "reason_letters": ["h"],
-        "name": "temporal-tag-error-extra tags-delay",
+        "name": "temporal-tag-error-extra-tags-delay",
         "description": "An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.",
         "schema": "8.5.0",
         "error_category": "temporal",
@@ -1530,7 +1530,6 @@
     {
         "error_code": "TEMPORAL_TAG_ERROR",
         "alt_codes": [
-            "TAG_GROUP_ERROR",
             "TAG_EXPRESSION_REPEATED"
         ],
         "reason_letters": ["i"],
@@ -1636,36 +1635,6 @@
                                 0,
                                 "ball",
                                 "Green"
-                            ]
-                        ]
-                    },
-                    {
-                        "sidecar": {
-                            "event_code": {
-                                "HED": {
-                                    "face": "(Delay/5.0 s, Def/MyColor, (Green), Onset)",
-                                    "ball": "(Delay/5.0 s, Def/MyColor, Onset)"
-                                }
-                            }
-                        },
-                        "events": [
-                            [
-                                "onset",
-                                "duration",
-                                "event_code",
-                                "HED"
-                            ],
-                            [
-                                4.5,
-                                0,
-                                "face",
-                                "(Delay/5.0 s, Def/MyColor, Offset)"
-                            ],
-                            [
-                                5.0,
-                                0,
-                                "ball",
-                                "(Delay/5.0 s, Def/MyColor, Offset)"
                             ]
                         ]
                     },
@@ -1905,17 +1874,17 @@
                         [
                             4.5,
                             0,
-                            "(Delay/5.0 s, Inset, (Red))"
-                        ],
-                        [
-                            6.5,
-                            0,
-                            "Red, (Delay/5.0 s, Def/MyColor, Offset)"
+                            "(Delay/0.5 s, Def/MyColor, (Red), Inset)"
                         ],
                         [
                             5.5,
                             0,
-                            "(Delay/5.0 s, Def/MyColor, Offset)"
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            6.0,
+                            0,
+                            "(Def/MyColor, Offset)"
                         ]
                     ]
                 ],
@@ -2154,7 +2123,7 @@
                                 "HED": {
                                     "face": "(Delay/5.0 s, Def/MyColor, Onset)",
                                     "ball": "(Delay/5.0 s, Def/MyColor, Offset)",
-                                    "snack": "(Delay/5.0 s, Def/MyColor, Inset)"
+                                    "snack": "(Delay/5.0 s, Def/MyColor, Blue, Inset)"
                                 }
                             }
                         },
@@ -2168,20 +2137,20 @@
                             [
                                 4.5,
                                 0,
-                                "snack",
-                                "Red, Blue"
+                                "face",
+                                "Red"
                             ],
                             [
                                 4.8,
                                 0,
-                                "face",
-                                "Red, Blue"
+                                "snack",
+                                "Green"
                             ],
                             [
                                 5.0,
                                 0,
-                                "face",
-                                "Green"
+                                "ball",
+                                "Blue"
                             ]
                         ]
                     }
@@ -2316,7 +2285,7 @@
                         ],
                         [
                             0,
-                            "(Delay/5.0 s, Def/MyColor, Yellow, Inset)"
+                            "(Delay/5.0 s, Def/MyColor, (Yellow), Inset)"
                         ],
                         [
                             0,

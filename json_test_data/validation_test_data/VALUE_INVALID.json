@@ -3,8 +3,7 @@
         "error_code": "VALUE_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID",
-            "DEF_INVALID",
-            "TAG_INVALID"
+            "UNITS_INVALID"
         ],
         "reason_letters": ["a", "d"],
         "name": "value-invalid-#-substitution",
@@ -77,8 +76,8 @@
         "tests": {
             "string_tests": {
                 "fails": [
-                    "Def/Acc/4.5//",
-                    "Def/Acc/4.5/"
+                    "Item-count/many",
+                    "Distance/4mxxx"
                 ],
                 "passes": []
             },
@@ -87,7 +86,6 @@
                     {
                         "event_code": {
                             "HED": {
-                                "face": "Def/Acc/MyMy",
                                 "ball": "Distance/4mxxx"
                             }
                         }
@@ -197,7 +195,7 @@
             },
             {
                 "wrong": "Duration/abc",
-                "correct": "Duration/3.5",
+                "correct": "(Duration/3.5 s, (Red))",
                 "explanation": "Replaced text with numeric value for numeric value class"
             }
         ],
@@ -380,7 +378,7 @@
             },
             {
                 "wrong": "Duration/3.5ms",
-                "correct": "Duration/3.5 ms",
+                "correct": "(Duration/3.5 ms, (Red))",
                 "explanation": "Added space between value and millisecond units"
             }
         ],
@@ -580,7 +578,7 @@
         ],
         "reason_letters": ["a"],
         "name": "invalid-character-numeric-class",
-        "description": "An invalid character was used in an 8.3.0 or greater style numeric value class.",
+        "description": "A value of a tag whose value class is numericClass contains a character that a number cannot contain.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "validation",
@@ -590,7 +588,7 @@
             "Typos that introduce invalid characters into numbers",
             "Copy-paste errors that include formatting characters"
         ],
-        "explanation": "Numeric value classes in HED 8.3.0+ require strict numeric formatting. Only digits, decimal points, scientific notation, and proper unit separators are allowed.",
+        "explanation": "A numericClass value must be a valid floating-point number: digits, an optional sign, an optional decimal point and an optional exponent such as e10. A unit, when present, follows the number after a single blank. Any other character, such as $, % or a letter, makes the value invalid.",
         "correction_strategy": "Remove invalid characters and use proper numeric formatting",
         "correction_examples": [
             {

@@ -18,13 +18,13 @@
         "correction_examples": [
             {
                 "wrong": "(Red, Blue)(Green, Yellow)",
-                "correct": "(Red, Blue), (Green, Yellow), (((Black)))",
+                "correct": "(Red, Blue), (Green, Yellow)",
                 "explanation": "Added comma between the two tag groups"
             },
             {
-                "wrong": "Red(Def/Acc/3.5)",
-                "correct": "Red, (Def/Acc/3.5)",
-                "explanation": "Added comma between tag group and a tag"
+                "wrong": "(Red, Blue)(Def/Acc/3.5, Green)",
+                "correct": "(Red, Blue), (Def/Acc/3.5, Green)",
+                "explanation": "Added comma between the two tag groups"
             }
         ],
         "correction_patterns": [

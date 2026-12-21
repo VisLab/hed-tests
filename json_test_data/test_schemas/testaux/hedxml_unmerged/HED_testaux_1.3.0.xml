@@ -15,6 +15,10 @@
                <name>unitClass</name>
                <value>auxUnits</value>
             </attribute>
+            <attribute>
+               <name>valueClass</name>
+               <value>numericClass</value>
+            </attribute>
          </node>
       </node>
       <node>

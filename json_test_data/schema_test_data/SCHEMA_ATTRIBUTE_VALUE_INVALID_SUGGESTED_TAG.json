@@ -1,7 +1,6 @@
 [
   {
     "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
-    "alt_codes": ["SCHEMA_ATTRIBUTE_INVALID"],
     "reason_letters": ["a"],
     "name": "attribute-suggestedTag-invalid",
     "warning": false,
@@ -48,10 +47,10 @@
       "schema_tests": {
         "fails": [
           [
-            "HED version=\"1.0.0\"",
+            "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
             "'''Prologue'''",
             "!# start schema",
-            "'''Tag-with-unknown''' {suggestedTag=invalid}",
+            "'''Tag-with-unknown''' {suggestedTag=Not-a-real-tag}",
             "!# end schema",
             "'''Unit classes'''",
             "'''Unit modifiers'''",
@@ -65,10 +64,10 @@
             "!# end hed"
           ],
           [
-            "HED version=\"1.0.0\"",
+            "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
             "'''Prologue'''",
             "!# start schema",
-            "'''Tag-with-unknown''' {suggestedTag=Event, suggestedTag=invalid}",
+            "'''Tag-with-unknown''' {suggestedTag=Event, suggestedTag=Not-a-real-tag}",
             "!# end schema",
             "'''Unit classes'''",
             "'''Unit modifiers'''",

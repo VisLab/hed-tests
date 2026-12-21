@@ -20,7 +20,7 @@
         "correction_examples": [
             {
                 "wrong": "Item/MyCustomDevice",
-                "correct": "Item/Object/Device",
+                "correct": "Device",
                 "explanation": "Used existing schema tag instead of extension"
             },
             {

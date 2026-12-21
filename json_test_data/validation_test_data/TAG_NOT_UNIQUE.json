@@ -24,9 +24,9 @@
                 "explanation": "Merged duplicate Event-context tags into single occurrence"
             },
             {
-                "wrong": "Task-context/Face-viewing, Task-context/Word-reading",
-                "correct": "Task-context/Face-viewing",
-                "explanation": "Removed duplicate task context, keeping most relevant one"
+                "wrong": "(Event-context, (Red)), (Event-context)",
+                "correct": "(Event-context, (Red))",
+                "explanation": "Removed the second Event-context group, which added nothing"
             },
             {
                 "wrong": "Rows: 1.0 (Event-context, (Red)); 1.00 (Event-context, (Blue))",

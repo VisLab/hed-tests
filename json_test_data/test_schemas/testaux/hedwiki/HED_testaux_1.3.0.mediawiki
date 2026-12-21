@@ -6,7 +6,7 @@ testaux 1.3.0 is the partner-key version of the testaux auxiliary-items library 
 !# start schema
 
 '''Aux-measure''' <nowiki>[A tag that takes a value with units of the auxUnits unit class.]</nowiki>
-* <nowiki># {takesValue, unitClass=auxUnits}[Value of Aux-measure.]</nowiki>
+* <nowiki># {takesValue, unitClass=auxUnits, valueClass=numericClass}[Value of Aux-measure.]</nowiki>
 
 '''Aux-value''' <nowiki>[A tag that takes a value of the auxClass value class.]</nowiki>
 * <nowiki># {takesValue, valueClass=auxClass}[Value of Aux-value.]</nowiki>

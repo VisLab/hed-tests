@@ -4,40 +4,32 @@
     "reason_letters": ["a"],
     "name": "attribute-invalid-in-library",
     "warning": false,
-    "description": "A schema element has an invalid inLibrary attribute (most other library errors are SCHEMA_LIBRARY_INVALID)",
+    "description": "A schema element has an inLibrary attribute whose value is not the name of the schema's own library (most other library errors are SCHEMA_LIBRARY_INVALID). The entries are an unpartnered library; no entry is a merged partnered library, the form in which inLibrary normally appears, because an inline merged schema would have to hold all of its standard schema partner.",
     "schema": "",
     "error_category": "schema_development",
     "common_causes": [
-      "Using inLibrary attribute in non-library schema contexts",
-      "Invalid library name specification in inLibrary attribute",
-      "Referencing non-existent library schemas",
-      "Incorrect inLibrary attribute syntax or format",
-      "Missing library schema dependencies for inLibrary references"
+      "An element copied from another library schema keeps that library's inLibrary value",
+      "The library was renamed and its inLibrary values were not updated",
+      "A misspelled library name in an inLibrary value"
     ],
-    "explanation": "The inLibrary attribute specifies which library schema contains an element. Invalid inLibrary specifications cause schema loading failures and prevent proper library schema integration.",
-    "correction_strategy": "Use valid library names and proper inLibrary attribute syntax",
+    "explanation": "The inLibrary attribute marks an element as belonging to a library schema; its value must be the library name in the schema's own header. A wrong value does not stop the schema from loading: it is a schema validation error.",
+    "correction_strategy": "Set every inLibrary value to the library name in the schema header",
     "correction_examples": [
       {
-        "wrong": "inLibrary=\"nonexistent\"",
-        "correct": "inLibrary=\"score\"",
-        "explanation": "Referenced valid existing library schema"
+        "wrong": "'''Tag''' {inLibrary=wrong} in a schema whose header has library=\"right\"",
+        "correct": "'''Tag''' {inLibrary=right}",
+        "explanation": "The inLibrary value now names the schema's own library"
       }
     ],
     "correction_patterns": [
-      "Reference only existing library schemas",
-      "Use correct case-sensitive library names",
-      "Verify library schema availability"
+      "Use the library name of the schema header as the inLibrary value"
     ],
     "fix_instructions": [
-      "1. Verify referenced library schema exists",
-      "2. Check library name spelling and case",
-      "3. Ensure library schema is available for loading",
-      "4. Remove inLibrary attributes where inappropriate"
+      "1. Read the library attribute of the schema header",
+      "2. Change each inLibrary value that differs from it"
     ],
     "validation_hints": [
-      "Check available library schema names",
-      "Verify library schema loading prerequisites",
-      "Ensure case-sensitive name matching"
+      "Compare each inLibrary value with the library attribute of the header"
     ],
     "specification_reference": "3.1.2.7. Schema attributes; 3.1.1.3. Unmerged loading",
     "related_errors": ["SCHEMA_LIBRARY_INVALID", "SCHEMA_LOAD_FAILED"],

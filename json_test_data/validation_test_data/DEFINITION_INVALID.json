@@ -2,8 +2,7 @@
     {
         "error_code": "DEFINITION_INVALID",
         "alt_codes": [
-            "TAG_GROUP_ERROR",
-            "TAG_INVALID"
+            "TAG_GROUP_ERROR"
         ],
         "reason_letters": ["a"],
         "name": "definition-invalid-tag-group",
@@ -186,8 +185,8 @@
                 "explanation": "Separated multiple definitions into individual groups"
             },
             {
-                "wrong": "(Definition/Action, Definition/Response, (Movement))",
-                "correct": "(Definition/Action, (Movement)), (Definition/Response, (Movement))",
+                "wrong": "(Definition/Action, Definition/Response, (Move))",
+                "correct": "(Definition/Action, (Move)), (Definition/Response, (Move))",
                 "explanation": "Created separate definition groups with appropriate content"
             }
         ],
@@ -323,7 +322,7 @@
         "correction_examples": [
             {
                 "wrong": "(Definition/Event, (Red, Definition/Action, Blue))",
-                "correct": "(Definition/Event, (Red, Blue)), (Definition/Action, (Movement))",
+                "correct": "(Definition/Event, (Red, Blue)), (Definition/Action, (Move))",
                 "explanation": "Moved nested Definition to separate top-level definition"
             },
             {
@@ -740,10 +739,7 @@
     },
     {
         "error_code": "DEFINITION_INVALID",
-        "alt_codes": [
-            "TAG_INVALID",
-            "PLACEHOLDER_INVALID"
-        ],
+        "alt_codes": [],
         "reason_letters": ["g"],
         "name": "definition-invalid-placeholder-conflict",
         "description": "Definitions of the same name appear with and without a `#`.",
@@ -762,7 +758,7 @@
         "correction_examples": [
             {
                 "wrong": "(Definition/Apple, (Label/#)) and (Definition/Apple/#, (Red, #))",
-                "correct": "(Definition/Apple/#, (Label/#)) and (Definition/Other/#, (Red, #))",
+                "correct": "(Definition/Apple/#, (Label/#)) and (Definition/Other/#, (Red, Label/#))",
                 "explanation": "Made placeholder usage consistent or used different names"
             },
             {
@@ -903,7 +899,7 @@
         "correction_examples": [
             {
                 "wrong": "(Definition/Apple/#, (Label/#)) and (Definition/Apple/#, (Color/#))",
-                "correct": "(Definition/Apple/#, (Label/#)) and (Definition/AppleColor/#, (Color/#))",
+                "correct": "(Definition/Apple/#, (Label/#)) and (Definition/AppleColor/#, (Label/#))",
                 "explanation": "Renamed the second definition because its contents differ"
             },
             {
@@ -1033,12 +1029,11 @@
         "error_code": "DEFINITION_INVALID",
         "alt_codes": [
             "TAG_GROUP_ERROR",
-            "TEMPORAL_TAG_ERROR",
-            "DEF_INVALID"
+            "TEMPORAL_TAG_ERROR"
         ],
         "reason_letters": ["c", "i"],
         "name": "definition-invalid-content-has-top-level-tag",
-        "description": "A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context) or a tag with the required or unique attribute.",
+        "description": "A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context) or a tag with the unique attribute. In standard schema 8.5.0 only Event-context has the unique attribute, and it is also a structural reserved tag, so reason i has no entry of its own here.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "content",
@@ -1051,17 +1046,17 @@
             "Putting an Onset, Offset, Inset, Delay, or Duration group inside a definition instead of in the annotation that uses it",
             "Referring to another definition with Def inside a definition"
         ],
-        "explanation": "Definition content should contain reusable, generic tags. The structural reserved tags and tags with the required or unique attribute may not appear anywhere in a definition's contents, at any depth: timing tags such as Onset, Delay, and Duration belong in the annotation that uses the definition, and definitions may not refer to other definitions.",
+        "explanation": "Definition content should contain reusable, generic tags. The structural reserved tags and tags with the unique attribute may not appear anywhere in a definition's contents, at any depth: timing tags such as Onset, Delay, and Duration belong in the annotation that uses the definition, and definitions may not refer to other definitions.",
         "correction_strategy": "Remove reserved, required, and unique tags from definition content; put timing tags in the annotation that uses the definition",
         "correction_examples": [
             {
                 "wrong": "(Definition/Apple, (Event-context, Red))",
                 "correct": "(Definition/Apple, (Red))",
-                "explanation": "Removed Event-context which is a required/unique tag"
+                "explanation": "Removed Event-context, a structural reserved tag with the unique attribute"
             },
             {
-                "wrong": "(Definition/Action, (Task-context, Movement))",
-                "correct": "(Definition/Action, (Movement))",
+                "wrong": "(Definition/Action, (Event-context, Move))",
+                "correct": "(Definition/Action, (Move))",
                 "explanation": "Kept only generic content without context requirements"
             },
             {
@@ -1082,7 +1077,7 @@
             "Focus on core descriptive content"
         ],
         "fix_instructions": [
-            "1. Identify required/unique tags in definition content",
+            "1. Identify structural reserved tags and tags with the unique attribute in definition content",
             "2. Remove Event-context and similar tags",
             "3. Keep only generic, reusable tags",
             "4. Verify definition contains appropriate content",
@@ -1090,7 +1085,7 @@
         ],
         "validation_hints": [
             "Check for Event-context in definitions",
-            "Remove required or unique attribute tags",
+            "Remove tags with the unique attribute",
             "Keep definition content generic and reusable",
             "Verify appropriate definition content"
         ],
@@ -1231,12 +1226,10 @@
     },
     {
         "error_code": "DEFINITION_INVALID",
-        "alt_codes": [
-            "TAG_INVALID"
-        ],
+        "alt_codes": [],
         "reason_letters": ["j"],
         "name": "definition-not-allowed-here",
-        "description": "A definition appears in an unexpected place such as an events file or sidecar.",
+        "description": "A definition appears in an unexpected place: the HED column of a table, a categorical or value entry of a sidecar, or an annotation that holds anything besides definition groups.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "context",
@@ -1247,7 +1240,7 @@
             "Confusion about definition vs definition usage (Def/Name)",
             "Incorrect file structure for definition placement"
         ],
-        "explanation": "Definitions should only appear in designated definition sections or files, not mixed with regular event annotations. Use Def/Name to reference definitions, not Definition tags.",
+        "explanation": "Definitions go in a sidecar entry that holds only definitions, or in a definitions file, never in the HED column of a table or in an annotation of a categorical or value column. Use Def/Name to refer to a definition where it is used.",
         "correction_strategy": "Move definitions to appropriate sections or use Def references",
         "correction_examples": [
             {
@@ -1257,7 +1250,7 @@
             },
             {
                 "wrong": "Event HED with embedded definition",
-                "correct": "Move definition to defs section, use Def/Name in events",
+                "correct": "Move the definition to a sidecar entry that holds only definitions, and use Def/Name in the events file",
                 "explanation": "Separated definition declaration from usage"
             }
         ],
