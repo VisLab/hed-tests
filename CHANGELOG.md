@@ -48,9 +48,9 @@
 
 - SCHEMA_DUPLICATE_NODE, a key of Sources, Prefixes or External annotations appears once in its section of a file, in any capitalization (hed-specification 3.1.1.3, 3.1.2.10; Appendix B SCHEMA_DUPLICATE_NODE f). New case duplicate-node-extra-section-key: nine failing schemas, among them keys repeated with other case, and two passing schemas with one prefix and two ids.
 
-- SCHEMA_LIBRARY_INVALID library-invalid-extra-row-partner-key: the failing rows now have the partner row's contents, so they are compliance errors and not load failures; a new failing schema repeats `Original` as `ORIGINAL`, and a new failing merged file has a row `Original` with `inLibrary` (provisional: a library row with a partner key is not compliant in a merged file either), with a matching passing merged file.
+- SCHEMA_LIBRARY_INVALID library-invalid-extra-row-partner-key: the failing rows now have the partner row's contents, so they are compliance errors and not load failures; a new failing schema repeats `Original` as `ORIGINAL`, and a new failing merged file has a row `Original` with `inLibrary` (a library row with a partner key is not compliant in a merged file either), with a matching passing merged file.
 
-- SCHEMA_ANNOTATION_INVALID, a reference to a prefix, an External annotations key or a source name matches its row without regard to case (provisional). Three new passing schemas.
+- SCHEMA_ANNOTATION_INVALID, a reference to a prefix, an External annotations key or a source name matches its row without regard to case. Three new passing schemas.
 
 - Schema cases: 43 failing inline schemas in 9 files of `json_test_data/schema_test_data/` now have the empty `'''Sources'''`, `'''Prefixes'''` and `'''External annotations'''` sections they lacked, so that each fails only for the reason its case is about (SCHEMA_SECTION_MISSING no longer fits them as well). In schema-section-missing each failing schema now lacks exactly one section. No expected result changes.
 
