@@ -216,6 +216,9 @@
     "library-invalid-merged-standard-respelled": [
         "SCHEMA_LIBRARY_INVALID"
     ],
+    "library-invalid-merged-standard-changed": [
+        "SCHEMA_LIBRARY_INVALID"
+    ],
     "schema-missing-extra": [
         "SCHEMA_MISSING_EXTRA"
     ],

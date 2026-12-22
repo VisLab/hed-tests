@@ -1,5 +1,9 @@
 # Unreleased
 
+- SCHEMA_LOAD_FAILED nonexistent-schema-version-in-group no longer accepts `FILE_NOT_FOUND`: a schema version that does not exist is SCHEMA_LOAD_FAILED in every validator. The explanation no longer names the other code.
+
+- SCHEMA_LIBRARY_INVALID: new case library-invalid-merged-standard-changed (reason p), a merged library schema whose copy of the standard tag `Event` has another description than in 8.5.0. It loads, and only schema validation reports the difference. The 12 reduced merged schemas of the other cases now have the 8.5.0 descriptions of `Event` and `Sensory-event`; their expected results do not change.
+
 - Three case names that contained a blank are renamed: TEMPORAL_TAG_ERROR `temporal-tag-error-extra tags` is now `temporal-tag-error-extra-tags`, TEMPORAL_TAG_ERROR `na-in-onset column` is now `temporal-tag-error-na-in-onset-column`, and TEMPORAL_TAG_ERROR `temporal-tag-error-extra tags-delay` is now `temporal-tag-error-extra-tags-delay`.
 
 - SCHEMA_LIBRARY_INVALID: new case library-invalid-with-standard-8-1-0, a partnered library whose partner, standard schema 8.1.0, exists but is earlier than 8.2.0. library-invalid-bad_with-standard-version now accepts SCHEMA_LOAD_FAILED, since an unmerged library whose partner cannot be found fails to load. library-invalid-bad-name's guidance covers only the library name.

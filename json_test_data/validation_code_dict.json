@@ -323,9 +323,6 @@
         "merged-file-changed-partner-copy-loads-with-partner",
         "merged-file-changed-partner-copy-loads-with-partner-after"
     ],
-    "FILE_NOT_FOUND": [
-        "nonexistent-schema-version-in-group"
-    ],
     "SIDECAR_BRACES_INVALID": [
         "sidecar-braces-contents-invalid",
         "sidecar-braces-invalid-spot",
