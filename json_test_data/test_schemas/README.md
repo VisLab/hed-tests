@@ -138,6 +138,15 @@ library has no released version for the value to name; testclash 27.0.0
 reports SCHEMA_ATTRIBUTE_VALUE_INVALID for `suggestedTag=OBJECT-ONE`, as its
 prologue explains; and testaux 1.3.0 and testclash 28.0.0 do not load.
 
+The merged inline schemas of
+`schema_test_data/SCHEMA_LIBRARY_INVALID.json` are reduced: each holds only a
+few of the standard items of 8.5.0. Each item it holds is an exact copy of the
+8.5.0 item, without the attributes that the reduced schema does not define
+(such as `hedId` and `suggestedTag`), unless the difference is what the case
+tests. hed-python `check_compliance` reports an item that differs, and not the
+items that are left out. It also reports the changed `Sensory-event` in the
+merged file of testaux 1.4.0, by design.
+
 ## Vendored standard schemas
 
 `hedxml/HED8.0.0.xml` through `hedxml/HED8.5.0.xml` (all released) are vendored

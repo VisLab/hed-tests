@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 322 test cases in the HED test suite.
+Complete index of 323 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -21,7 +21,7 @@ Complete index of 322 test cases in the HED test suite.
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (4 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (4 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
-- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (27 tests)
+- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (28 tests)
 - [SCHEMA_LOAD_FAILED](#schema-load-failed) (71 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
@@ -1348,6 +1348,16 @@ Complete index of 322 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 2 fail, 1 pass
+
+### library-invalid-merged-standard-changed (correction guidance) (examples)
+
+**Description**: A merged partnered library schema holds an item of its standard schema partner with another description.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
 
 ### library-invalid-merged-standard-respelled (correction guidance) (examples)
 
