@@ -23,9 +23,6 @@
     "attribute-conversion-factor-invalid": [
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
-    "attribute-conversion-format": [
-        "WIKI_DELIMITERS_INVALID"
-    ],
     "attribute-default-unit-invalid": [
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
@@ -219,6 +216,15 @@
     "library-invalid-merged-standard-changed": [
         "SCHEMA_LIBRARY_INVALID"
     ],
+    "schema-load-failed-required-section-missing": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "schema-load-failed-comma-in-extras-row": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "schema-load-failed-attribute-without-value": [
+        "SCHEMA_LOAD_FAILED"
+    ],
     "schema-missing-extra": [
         "SCHEMA_MISSING_EXTRA"
     ],
@@ -233,8 +239,5 @@
     ],
     "schema-section-missing": [
         "SCHEMA_SECTION_MISSING"
-    ],
-    "wiki-delimiters-invalid-comma-in-extras-row": [
-        "WIKI_DELIMITERS_INVALID"
     ]
 }

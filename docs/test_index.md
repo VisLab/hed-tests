@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 323 test cases in the HED test suite.
+Complete index of 328 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -22,7 +22,7 @@ Complete index of 323 test cases in the HED test suite.
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (4 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (28 tests)
-- [SCHEMA_LOAD_FAILED](#schema-load-failed) (71 tests)
+- [SCHEMA_LOAD_FAILED](#schema-load-failed) (78 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
@@ -43,7 +43,6 @@ Complete index of 323 test cases in the HED test suite.
 - [TEMPORAL_TAG_ERROR](#temporal-tag-error) (32 tests)
 - [UNITS_INVALID](#units-invalid) (8 tests)
 - [VALUE_INVALID](#value-invalid) (7 tests)
-- [WIKI_DELIMITERS_INVALID](#wiki-delimiters-invalid) (2 tests)
 
 ## CHARACTER_INVALID
 
@@ -1933,6 +1932,16 @@ Complete index of 323 test cases in the HED test suite.
 
 - `string_tests`: 2 fail, 0 pass
 
+### namespace-without-version (correction guidance) (examples)
+
+**Description**: A version specification with a namespace and no version after the colon fails to load.
+
+**Schema**: ts: **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 1 fail, 0 pass
+
 ### namespaced-groups-load-independently (correction guidance) (examples)
 
 **Description**: Schemas with different namespace prefixes form independent namespace groups whose partners need not match.
@@ -2062,6 +2071,36 @@ Complete index of 323 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 2 fail, 0 pass
+
+### schema-load-failed-attribute-without-value (correction guidance) (examples)
+
+**Description**: A unit line has an attribute with no value (conversionFactor=), so the line cannot be read and the schema does not load.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 0 pass
+
+### schema-load-failed-comma-in-extras-row (correction guidance) (examples)
+
+**Description**: A comma in a value other than description splits a Sources, Prefixes, or External annotations row into a piece that is not a name=value pair. The description value, the last pair, may contain commas. The row cannot be read, so the schema does not load.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 2 fail, 2 pass
+
+### schema-load-failed-required-section-missing (correction guidance) (examples)
+
+**Description**: A schema file does not have a section that loading requires, so it does not load.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 8 fail, 1 pass
 
 ### shared-element-compatible-across-libraries (correction guidance) (examples)
 
@@ -2213,6 +2252,36 @@ Complete index of 323 test cases in the HED test suite.
 
 - `string_tests`: 2 fail, 0 pass
 
+### version-not-semantic (correction guidance) (examples)
+
+**Description**: A version specification whose version is not a semantic version fails to load.
+
+**Schema**: 8.5 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 1 fail, 0 pass
+
+### version-specification-empty (correction guidance) (examples)
+
+**Description**: An empty version specification fails to load: no schema is chosen by default.
+
+**Schema**: **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 1 fail, 0 pass
+
+### version-specification-empty-entry (correction guidance) (examples)
+
+**Description**: A version specification with an empty entry fails to load, even when its other entries can be loaded.
+
+**Schema**: 8.5.0, **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 1 fail, 0 pass
+
 ## SCHEMA_MISSING_EXTRA
 
 **File**: `json_test_data/schema_test_data/SCHEMA_MISSING_EXTRA.json`
@@ -2271,13 +2340,13 @@ Complete index of 323 test cases in the HED test suite.
 
 ### schema-section-missing (correction guidance) (examples)
 
-**Description**: A required schema section is missing from the schema file.
+**Description**: A schema file does not have the prologue, the epilogue, or the Sources, Prefixes, or External annotations section. The schema loads without it.
 
 **Schema**: any **Category**: schema_development
 
 **Tests**:
 
-- `schema_tests`: 12 fail, 1 pass
+- `schema_tests`: 5 fail, 1 pass
 
 ## SIDECAR_BRACES_INVALID
 
@@ -3731,27 +3800,3 @@ Complete index of 323 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 1 fail, 1 pass
-
-## WIKI_DELIMITERS_INVALID
-
-**File**: `json_test_data/schema_test_data/SCHEMA_ATTRIBUTE_VALUE_INVALID_CONVERSION_FACTOR.json`
-
-### attribute-conversion-format (correction guidance) (examples)
-
-**Description**: A schema unit has an invalid conversion factor due to bad formatting
-
-**Schema**: any **Category**: schema_development
-
-**Tests**:
-
-- `schema_tests`: 1 fail, 0 pass
-
-### wiki-delimiters-invalid-comma-in-extras-row (correction guidance) (examples)
-
-**Description**: A comma in a value other than description splits a Sources, Prefixes, or External annotations row into a piece that is not a name=value pair. The description value, the last pair, may contain commas.
-
-**Schema**: any **Category**: schema_development
-
-**Tests**:
-
-- `schema_tests`: 2 fail, 2 pass

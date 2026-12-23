@@ -1173,9 +1173,8 @@ Tests are organized by error code, mapping to validation rules in the HED specif
 - `SCHEMA_DUPLICATE_NODE` - Duplicate schema nodes
 - `SCHEMA_HEADER_INVALID` - Invalid schema headers
 - `SCHEMA_LIBRARY_INVALID` - Invalid library references
-- `SCHEMA_LOAD_FAILED` - Schema loading failures
-- `SCHEMA_SECTION_MISSING` - Missing required schema sections
-- `WIKI_DELIMITERS_INVALID` - Invalid wiki delimiters in schema
+- `SCHEMA_LOAD_FAILED` - Schema loading failures, including a schema file whose format is invalid or that has no section needed to load it
+- `SCHEMA_SECTION_MISSING` - A schema without its prologue, epilogue, or Sources, Prefixes, or External annotations section
 
 ### Temporal errors
 

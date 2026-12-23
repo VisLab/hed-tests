@@ -1,10 +1,191 @@
 [
     {
-        "error_code": "WIKI_DELIMITERS_INVALID",
-        "reason_letters": ["e"],
-        "name": "wiki-delimiters-invalid-comma-in-extras-row",
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "reason_letters": ["k"],
+        "name": "schema-load-failed-required-section-missing",
         "warning": false,
-        "description": "A comma in a value other than description splits a Sources, Prefixes, or External annotations row into a piece that is not a name=value pair. The description value, the last pair, may contain commas.",
+        "description": "A schema file does not have a section that loading requires, so it does not load.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "A section separator deleted or misspelled",
+            "The start schema, end schema, or end hed marker left out",
+            "Incomplete schema template usage"
+        ],
+        "explanation": "Every section other than the prologue, the epilogue, and the Sources, Prefixes, and External annotations sections is needed to load a schema, even if it is empty: the schema section, Unit classes, Unit modifiers, Value classes, Schema attributes, and Properties. In the MediaWiki format the start schema, end schema, and end hed markers are needed too. A schema file without one of them does not load.",
+        "correction_strategy": "Add the missing section or marker, empty if it has no content",
+        "correction_examples": [
+            {
+                "wrong": "A schema file with no '''Unit modifiers''' section",
+                "correct": "Add '''Unit modifiers''' after '''Unit classes''', with no rows if there are none",
+                "explanation": "An empty section is allowed; a missing one stops the load"
+            }
+        ],
+        "specification_reference": "3.1.2. Schema layout",
+        "related_errors": [
+            "SCHEMA_SECTION_MISSING"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag''' {suggestedTag=Tag}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "reason_letters": ["f"],
+        "name": "schema-load-failed-comma-in-extras-row",
+        "warning": false,
+        "description": "A comma in a value other than description splits a Sources, Prefixes, or External annotations row into a piece that is not a name=value pair. The description value, the last pair, may contain commas. The row cannot be read, so the schema does not load.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
@@ -26,7 +207,7 @@
                 "explanation": "The stray text after the namespace was moved into the description, where commas are allowed"
             }
         ],
-        "specification_reference": "A.2.5.7. Schema sources; A.2.5.8. Schema prefixes; A.2.5.9. External annotations; Appendix B WIKI_DELIMITERS_INVALID",
+        "specification_reference": "A.2.5.7. Schema sources; A.2.5.8. Schema prefixes; A.2.5.9. External annotations",
         "definitions": [],
         "tests": {
             "schema_tests": {
@@ -220,6 +401,85 @@
                         "!# end hed"
                     ]
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "reason_letters": ["f"],
+        "name": "schema-load-failed-attribute-without-value",
+        "warning": false,
+        "description": "A unit line has an attribute with no value (conversionFactor=), so the line cannot be read and the schema does not load.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Missing conversionFactor value after attribute name",
+            "Incomplete conversionFactor specification",
+            "Malformed attribute syntax in schema definition",
+            "Missing equals sign or value in conversionFactor attribute"
+        ],
+        "explanation": "Conversion factor attributes must include both the attribute name and a valid numeric value. Missing values or incomplete syntax cause schema parsing failures.",
+        "correction_strategy": "Complete the conversionFactor attribute with proper value",
+        "correction_examples": [
+            {
+                "wrong": "conversionFactor}",
+                "correct": "conversionFactor=1000}",
+                "explanation": "Added missing value to conversionFactor attribute"
+            },
+            {
+                "wrong": "conversionFactor",
+                "correct": "conversionFactor=1.0",
+                "explanation": "Added equals sign and value to complete attribute"
+            }
+        ],
+        "correction_patterns": [
+            "Ensure conversionFactor includes =value",
+            "Use proper attribute=value syntax",
+            "Complete incomplete attribute specifications",
+            "Check for missing closing braces"
+        ],
+        "fix_instructions": [
+            "1. Identify incomplete conversionFactor attributes",
+            "2. Add missing equals sign and numeric value",
+            "3. Verify proper attribute syntax",
+            "4. Test schema parsing after completion"
+        ],
+        "validation_hints": [
+            "Check for complete attribute=value pairs",
+            "Verify proper brace closure",
+            "Ensure numeric values are provided"
+        ],
+        "specification_reference": "A.2.5.1. Unit classes and units",
+        "related_errors": [
+            "SCHEMA_ATTRIBUTE_INVALID",
+            "SCHEMA_ATTRIBUTE_VALUE_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes''' ",
+                        "* testUnitClass ",
+                        "** testUnit1{SIUnit, conversionFactor=}",
+                        "** testUnit2",
+                        "** testUnit3",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": []
             }
         }
     }

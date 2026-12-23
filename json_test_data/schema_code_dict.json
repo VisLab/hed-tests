@@ -21,10 +21,6 @@
         "attribute-invalid-unit-class-without-numeric-value-class",
         "attribute-invalid-value-class"
     ],
-    "WIKI_DELIMITERS_INVALID": [
-        "attribute-conversion-format",
-        "wiki-delimiters-invalid-comma-in-extras-row"
-    ],
     "SCHEMA_CHARACTER_INVALID": [
         "schema-character-invalid-prologue",
         "schema-character-invalid-tag",
@@ -98,7 +94,10 @@
         "library-invalid-duplicate-standard-tag",
         "library-invalid-duplicate-value-class",
         "library-invalid-duplicate-schema-attribute",
-        "library-invalid-duplicate-unit-modifier"
+        "library-invalid-duplicate-unit-modifier",
+        "schema-load-failed-required-section-missing",
+        "schema-load-failed-comma-in-extras-row",
+        "schema-load-failed-attribute-without-value"
     ],
     "SCHEMA_MISSING_EXTRA": [
         "schema-missing-extra"

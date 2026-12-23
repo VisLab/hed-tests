@@ -425,6 +425,18 @@
     "merged-file-changed-partner-copy-loads-with-partner-after": [
         "SCHEMA_LOAD_FAILED"
     ],
+    "version-not-semantic": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "version-specification-empty": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "namespace-without-version": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "version-specification-empty-entry": [
+        "SCHEMA_LOAD_FAILED"
+    ],
     "sidecar-braces-contents-invalid": [
         "SIDECAR_BRACES_INVALID",
         "CHARACTER_INVALID"
