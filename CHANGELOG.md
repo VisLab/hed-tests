@@ -1,5 +1,9 @@
 # Unreleased
 
+- Schema loading codes: a schema file that cannot be loaded is SCHEMA_LOAD_FAILED in every format, and WIKI_DELIMITERS_INVALID is no longer a code. New file `json_test_data/schema_test_data/SCHEMA_LOAD_FAILED.json` with three cases: schema-load-failed-required-section-missing (reason k; the eight failing schemas of SCHEMA_SECTION_MISSING schema-section-missing that leave out a section or marker needed to load), schema-load-failed-comma-in-extras-row (reason f; formerly WIKI_DELIMITERS_INVALID wiki-delimiters-invalid-comma-in-extras-row), and schema-load-failed-attribute-without-value (reason f; formerly SCHEMA_ATTRIBUTE_VALUE_INVALID_CONVERSION_FACTOR.json attribute-conversion-format, whose code was WIKI_DELIMITERS_INVALID). `WIKI_DELIMITERS_INVALID.json` is removed. SCHEMA_SECTION_MISSING schema-section-missing keeps the schemas without the prologue and without the Sources, Prefixes, or External annotations section, adds one without the epilogue, and its text now names those five sections only.
+
+- SCHEMA_LOAD_FAILED (validation): new cases version-not-semantic (`["8.5"]`), version-specification-empty (`[""]`), namespace-without-version (`["ts:"]`), and version-specification-empty-entry (`["8.5.0", ""]`), reason m: no schema version is chosen by default.
+
 - SCHEMA_LOAD_FAILED nonexistent-schema-version-in-group no longer accepts `FILE_NOT_FOUND`: a schema version that does not exist is SCHEMA_LOAD_FAILED in every validator. The explanation no longer names the other code.
 
 - SCHEMA_LIBRARY_INVALID: new case library-invalid-merged-standard-changed (reason p), a merged library schema whose copy of the standard tag `Event` has another description than in 8.5.0. It loads, and only schema validation reports the difference. The 12 reduced merged schemas of the other cases now have the 8.5.0 descriptions of `Event` and `Sensory-event`; their expected results do not change.

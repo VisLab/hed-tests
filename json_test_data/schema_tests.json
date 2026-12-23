@@ -1941,88 +1941,6 @@
         }
     },
     {
-        "error_code": "WIKI_DELIMITERS_INVALID",
-        "reason_letters": [
-            "d"
-        ],
-        "name": "attribute-conversion-format",
-        "warning": false,
-        "description": "A schema unit has an invalid conversion factor due to bad formatting",
-        "schema": "",
-        "error_category": "schema_development",
-        "common_causes": [
-            "Missing conversionFactor value after attribute name",
-            "Incomplete conversionFactor specification",
-            "Malformed attribute syntax in schema definition",
-            "Missing equals sign or value in conversionFactor attribute"
-        ],
-        "explanation": "Conversion factor attributes must include both the attribute name and a valid numeric value. Missing values or incomplete syntax cause schema parsing failures.",
-        "correction_strategy": "Complete the conversionFactor attribute with proper value",
-        "correction_examples": [
-            {
-                "wrong": "conversionFactor}",
-                "correct": "conversionFactor=1000}",
-                "explanation": "Added missing value to conversionFactor attribute"
-            },
-            {
-                "wrong": "conversionFactor",
-                "correct": "conversionFactor=1.0",
-                "explanation": "Added equals sign and value to complete attribute"
-            }
-        ],
-        "correction_patterns": [
-            "Ensure conversionFactor includes =value",
-            "Use proper attribute=value syntax",
-            "Complete incomplete attribute specifications",
-            "Check for missing closing braces"
-        ],
-        "fix_instructions": [
-            "1. Identify incomplete conversionFactor attributes",
-            "2. Add missing equals sign and numeric value",
-            "3. Verify proper attribute syntax",
-            "4. Test schema parsing after completion"
-        ],
-        "validation_hints": [
-            "Check for complete attribute=value pairs",
-            "Verify proper brace closure",
-            "Ensure numeric values are provided"
-        ],
-        "specification_reference": "A.2.5.1. Unit classes and units",
-        "related_errors": [
-            "SCHEMA_ATTRIBUTE_INVALID",
-            "SCHEMA_ATTRIBUTE_VALUE_INVALID",
-            "SCHEMA_LOAD_FAILED"
-        ],
-        "definitions": [],
-        "tests": {
-            "schema_tests": {
-                "fails": [
-                    [
-                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "!# end schema",
-                        "'''Unit classes''' ",
-                        "* testUnitClass ",
-                        "** testUnit1{SIUnit, conversionFactor=}",
-                        "** testUnit2",
-                        "** testUnit3",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ]
-                ],
-                "passes": []
-            }
-        }
-    },
-    {
         "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
         "reason_letters": [
             "a"
@@ -9723,6 +9641,496 @@
         }
     },
     {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "reason_letters": [
+            "k"
+        ],
+        "name": "schema-load-failed-required-section-missing",
+        "warning": false,
+        "description": "A schema file does not have a section that loading requires, so it does not load.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "A section separator deleted or misspelled",
+            "The start schema, end schema, or end hed marker left out",
+            "Incomplete schema template usage"
+        ],
+        "explanation": "Every section other than the prologue, the epilogue, and the Sources, Prefixes, and External annotations sections is needed to load a schema, even if it is empty: the schema section, Unit classes, Unit modifiers, Value classes, Schema attributes, and Properties. In the MediaWiki format the start schema, end schema, and end hed markers are needed too. A schema file without one of them does not load.",
+        "correction_strategy": "Add the missing section or marker, empty if it has no content",
+        "correction_examples": [
+            {
+                "wrong": "A schema file with no '''Unit modifiers''' section",
+                "correct": "Add '''Unit modifiers''' after '''Unit classes''', with no rows if there are none",
+                "explanation": "An empty section is allowed; a missing one stops the load"
+            }
+        ],
+        "specification_reference": "3.1.2. Schema layout",
+        "related_errors": [
+            "SCHEMA_SECTION_MISSING"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag''' {suggestedTag=Tag}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "reason_letters": [
+            "f"
+        ],
+        "name": "schema-load-failed-comma-in-extras-row",
+        "warning": false,
+        "description": "A comma in a value other than description splits a Sources, Prefixes, or External annotations row into a piece that is not a name=value pair. The description value, the last pair, may contain commas. The row cannot be read, so the schema does not load.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "A link, namespace, or IRI that contains a comma was pasted into an extras row",
+            "A source or prefix name was written as a comma-separated list",
+            "Text meant for the description was put in an earlier pair"
+        ],
+        "explanation": "In the MediaWiki format, a row of the Sources, Prefixes, or External annotations section is a comma-separated list of name=value pairs ending with the description pair. The row is split at commas only before description, so the description value may contain commas and equals signs. A comma in any other value splits that value, and the piece after the comma is not a name=value pair.",
+        "correction_strategy": "Remove the comma from the value before description, encode it (for example %2C in a link), or move the text into the description",
+        "correction_examples": [
+            {
+                "wrong": "* <nowiki>source=Mine,link=https://x.org/a,b,description=Definitions, see a=b.</nowiki>",
+                "correct": "* <nowiki>source=Mine,link=https://x.org/a%2Cb,description=Definitions, see a=b.</nowiki>",
+                "explanation": "The comma in the link made the piece 'b' that is not a name=value pair; it is percent-encoded. The commas in the description are allowed."
+            },
+            {
+                "wrong": "* <nowiki>prefix=foodonto:,namespace=http://purl.obolibrary.org/obo/foodon.owl,more,description=Food Ontology, FOODON</nowiki>",
+                "correct": "* <nowiki>prefix=foodonto:,namespace=http://purl.obolibrary.org/obo/foodon.owl,description=Food Ontology, FOODON, more</nowiki>",
+                "explanation": "The stray text after the namespace was moved into the description, where commas are allowed"
+            }
+        ],
+        "specification_reference": "A.2.5.7. Schema sources; A.2.5.8. Schema prefixes; A.2.5.9. External annotations",
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"8.5.0\"",
+                        "'''Prologue'''",
+                        "A standard schema for testing commas in a Sources row.",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "'''Property'''",
+                        "* Data-property",
+                        "** Data-marker",
+                        "*** Temporal-marker",
+                        "**** Inset {reserved, topLevelTagGroup}",
+                        "**** Offset {reserved, topLevelTagGroup}",
+                        "**** Onset {reserved, topLevelTagGroup}",
+                        "** Data-value",
+                        "*** Spatiotemporal-value",
+                        "**** Temporal-value",
+                        "***** Delay {reserved, topLevelTagGroup}",
+                        "***** Duration {reserved, topLevelTagGroup}",
+                        "* Organizational-property",
+                        "** Collection {reserved}",
+                        "** Condition-variable {reserved}",
+                        "** Control-variable {reserved}",
+                        "** Def {reserved}",
+                        "** Def-expand {reserved}",
+                        "** Definition {reserved, topLevelTagGroup}",
+                        "** Event-context {reserved, topLevelTagGroup}",
+                        "** Event-stream {reserved}",
+                        "** Experimental-intertrial {reserved}",
+                        "** Experimental-trial {reserved}",
+                        "** Indicator-variable {reserved}",
+                        "** Recording {reserved}",
+                        "** Task {reserved}",
+                        "** Time-block {reserved}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* reserved {tagDomain, boolRange}",
+                        "* topLevelTagGroup {tagDomain, boolRange}",
+                        "'''Properties'''",
+                        "* tagDomain",
+                        "* boolRange",
+                        "'''Epilogue'''",
+                        "This is a valid prologue.\n",
+                        "'''Sources'''",
+                        "* <nowiki>source=Mine,link=https://x.org/a,b,description=Definitions, see a=b.</nowiki>",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testpart\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "",
+                        "'''Prologue'''",
+                        "A library partnered with the 8.5.0 standard schema, for testing commas in extras rows.",
+                        "",
+                        "!# start schema",
+                        "",
+                        "'''Fruit-food''' <nowiki>[Fruit stuff.]</nowiki>",
+                        "* Apple-food <nowiki>{annotation=dc:source Mine fruit table} [Apple stuff]</nowiki>",
+                        "** Honey-crisp <nowiki>[Type of apple]</nowiki>",
+                        "",
+                        "'''Vegetable-food''' <nowiki>[Vegetable stuff.]</nowiki>",
+                        "* Carrot-food <nowiki>[Carrot stuff]</nowiki>",
+                        "",
+                        "!# end schema",
+                        "",
+                        "'''Unit classes'''",
+                        "",
+                        "'''Unit modifiers'''",
+                        "",
+                        "'''Value classes'''",
+                        "",
+                        "'''Schema attributes'''",
+                        "",
+                        "'''Properties'''",
+                        "",
+                        "'''Epilogue'''",
+                        "A final section.",
+                        "",
+                        "'''Sources'''",
+                        "* <nowiki>source=Mine,link=https://x.org,description=Definitions, see a=b.</nowiki>",
+                        "",
+                        "'''Prefixes'''",
+                        "* <nowiki>prefix=foodonto:,namespace=http://purl.obolibrary.org/obo/foodon.owl,more,description=Food Ontology, FOODON</nowiki>",
+                        "",
+                        "'''External annotations'''",
+                        "* <nowiki>prefix=foodonto:,id=has_botanical_name,iri=http://purl.obolibrary.org/obo/FOODON_00001234,description=The botanical or scientific name of a food item.</nowiki>",
+                        "",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"8.5.0\"",
+                        "'''Prologue'''",
+                        "A standard schema for testing commas in a Sources row.",
+                        "!# start schema",
+                        "'''BaseTag'''",
+                        "* Extension",
+                        "'''Property'''",
+                        "* Data-property",
+                        "** Data-marker",
+                        "*** Temporal-marker",
+                        "**** Inset {reserved, topLevelTagGroup}",
+                        "**** Offset {reserved, topLevelTagGroup}",
+                        "**** Onset {reserved, topLevelTagGroup}",
+                        "** Data-value",
+                        "*** Spatiotemporal-value",
+                        "**** Temporal-value",
+                        "***** Delay {reserved, topLevelTagGroup}",
+                        "***** Duration {reserved, topLevelTagGroup}",
+                        "* Organizational-property",
+                        "** Collection {reserved}",
+                        "** Condition-variable {reserved}",
+                        "** Control-variable {reserved}",
+                        "** Def {reserved}",
+                        "** Def-expand {reserved}",
+                        "** Definition {reserved, topLevelTagGroup}",
+                        "** Event-context {reserved, topLevelTagGroup}",
+                        "** Event-stream {reserved}",
+                        "** Experimental-intertrial {reserved}",
+                        "** Experimental-trial {reserved}",
+                        "** Indicator-variable {reserved}",
+                        "** Recording {reserved}",
+                        "** Task {reserved}",
+                        "** Time-block {reserved}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* reserved {tagDomain, boolRange}",
+                        "* topLevelTagGroup {tagDomain, boolRange}",
+                        "'''Properties'''",
+                        "* tagDomain",
+                        "* boolRange",
+                        "'''Epilogue'''",
+                        "This is a valid prologue.\n",
+                        "'''Sources'''",
+                        "* <nowiki>source=Mine,link=https://x.org,description=Definitions, see a=b.</nowiki>",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testpart\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "",
+                        "'''Prologue'''",
+                        "A library partnered with the 8.5.0 standard schema, for testing commas in extras rows.",
+                        "",
+                        "!# start schema",
+                        "",
+                        "'''Fruit-food''' <nowiki>[Fruit stuff.]</nowiki>",
+                        "* Apple-food <nowiki>{annotation=dc:source Mine fruit table} [Apple stuff]</nowiki>",
+                        "** Honey-crisp <nowiki>[Type of apple]</nowiki>",
+                        "",
+                        "'''Vegetable-food''' <nowiki>[Vegetable stuff.]</nowiki>",
+                        "* Carrot-food <nowiki>[Carrot stuff]</nowiki>",
+                        "",
+                        "!# end schema",
+                        "",
+                        "'''Unit classes'''",
+                        "",
+                        "'''Unit modifiers'''",
+                        "",
+                        "'''Value classes'''",
+                        "",
+                        "'''Schema attributes'''",
+                        "",
+                        "'''Properties'''",
+                        "",
+                        "'''Epilogue'''",
+                        "A final section.",
+                        "",
+                        "'''Sources'''",
+                        "* <nowiki>source=Mine,link=https://x.org,description=Definitions, see a=b.</nowiki>",
+                        "",
+                        "'''Prefixes'''",
+                        "* <nowiki>prefix=foodonto:,namespace=http://purl.obolibrary.org/obo/foodon.owl,description=Food Ontology (FOODON)</nowiki>",
+                        "",
+                        "'''External annotations'''",
+                        "* <nowiki>prefix=foodonto:,id=has_botanical_name,iri=http://purl.obolibrary.org/obo/FOODON_00001234,description=The botanical or scientific name of a food item.</nowiki>",
+                        "",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "reason_letters": [
+            "f"
+        ],
+        "name": "schema-load-failed-attribute-without-value",
+        "warning": false,
+        "description": "A unit line has an attribute with no value (conversionFactor=), so the line cannot be read and the schema does not load.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Missing conversionFactor value after attribute name",
+            "Incomplete conversionFactor specification",
+            "Malformed attribute syntax in schema definition",
+            "Missing equals sign or value in conversionFactor attribute"
+        ],
+        "explanation": "Conversion factor attributes must include both the attribute name and a valid numeric value. Missing values or incomplete syntax cause schema parsing failures.",
+        "correction_strategy": "Complete the conversionFactor attribute with proper value",
+        "correction_examples": [
+            {
+                "wrong": "conversionFactor}",
+                "correct": "conversionFactor=1000}",
+                "explanation": "Added missing value to conversionFactor attribute"
+            },
+            {
+                "wrong": "conversionFactor",
+                "correct": "conversionFactor=1.0",
+                "explanation": "Added equals sign and value to complete attribute"
+            }
+        ],
+        "correction_patterns": [
+            "Ensure conversionFactor includes =value",
+            "Use proper attribute=value syntax",
+            "Complete incomplete attribute specifications",
+            "Check for missing closing braces"
+        ],
+        "fix_instructions": [
+            "1. Identify incomplete conversionFactor attributes",
+            "2. Add missing equals sign and numeric value",
+            "3. Verify proper attribute syntax",
+            "4. Test schema parsing after completion"
+        ],
+        "validation_hints": [
+            "Check for complete attribute=value pairs",
+            "Verify proper brace closure",
+            "Ensure numeric values are provided"
+        ],
+        "specification_reference": "A.2.5.1. Unit classes and units",
+        "related_errors": [
+            "SCHEMA_ATTRIBUTE_INVALID",
+            "SCHEMA_ATTRIBUTE_VALUE_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"score\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes''' ",
+                        "* testUnitClass ",
+                        "** testUnit1{SIUnit, conversionFactor=}",
+                        "** testUnit2",
+                        "** testUnit3",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
         "error_code": "SCHEMA_MISSING_EXTRA",
         "reason_letters": [
             "a"
@@ -12664,54 +13072,43 @@
         ],
         "name": "schema-section-missing",
         "warning": false,
-        "description": "A required schema section is missing from the schema file.",
+        "description": "A schema file does not have the prologue, the epilogue, or the Sources, Prefixes, or External annotations section. The schema loads without it.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
-            "Missing required schema sections",
-            "Sections not in correct order",
-            "Incorrect section markers or delimiters",
-            "Incomplete schema template usage",
-            "Copy-paste errors in schema creation"
+            "A schema file written by a tool that left out an empty section",
+            "A schema file written before the Sources, Prefixes, and External annotations sections existed",
+            "A section deleted together with its contents"
         ],
-        "explanation": "HED schemas must contain all eleven required sections in the correct order: Prologue, Schema, Unit classes, Unit modifiers, Value classes, Schema attributes, Properties, Epilogue, Sources, Prefixes, and External annotations. Every section may be empty. Missing or misplaced sections prevent proper schema validation; a schema without the Sources, Prefixes, or External annotations section loads but is not compliant.",
-        "correction_strategy": "Add missing sections in correct order with proper delimiters",
+        "explanation": "Every section of a schema is written, even when it is empty. A schema file without the prologue, the epilogue, or the Sources, Prefixes, or External annotations section loads with that section empty and is reported here. A schema file without any other section does not load: that is SCHEMA_LOAD_FAILED.",
+        "correction_strategy": "Add the missing section, empty if it has no content",
         "correction_examples": [
             {
-                "wrong": "Missing '''Unit classes''' section",
-                "correct": "Add '''Unit classes''' after schema section",
-                "explanation": "Added required section with proper MediaWiki formatting"
+                "wrong": "A schema file with no '''Sources''' section",
+                "correct": "Add '''Sources''' after the epilogue, with no rows if the schema cites no sources",
+                "explanation": "An empty section is allowed; a missing one is reported"
             },
             {
-                "wrong": "Sections in wrong order",
-                "correct": "Reorder to: Prologue, Schema, Unit classes, Unit modifiers, Value classes, Schema attributes, Properties, Epilogue, Sources, Prefixes, External annotations",
-                "explanation": "Arranged sections in required sequence"
+                "wrong": "A schema file whose epilogue was deleted with its separator",
+                "correct": "Add '''Epilogue''' after '''Properties''', with no text if there is no epilogue",
+                "explanation": "The epilogue may be empty but is written"
             }
         ],
         "correction_patterns": [
-            "Include all required sections even if empty",
-            "Use proper section delimiters (''' for MediaWiki)",
-            "Follow exact section ordering requirements",
-            "Check section names match required format",
-            "Ensure proper start/end schema markers"
+            "Include every section even if empty",
+            "Use proper section separators (''' for MediaWiki)"
         ],
         "fix_instructions": [
-            "1. Check for all required sections",
-            "2. Verify sections are in correct order",
-            "3. Add missing sections with proper delimiters",
-            "4. Ensure section names match requirements exactly",
-            "5. Validate schema structure completeness"
+            "1. Check that the prologue, the epilogue, and the Sources, Prefixes, and External annotations sections are present",
+            "2. Add each missing one, empty if it has no content"
         ],
         "validation_hints": [
             "Empty sections are allowed but must be present",
-            "Section order is strictly enforced",
-            "Use exact section names and formatting",
-            "Check both start and end markers"
+            "A missing section that holds schema elements or attributes is SCHEMA_LOAD_FAILED"
         ],
         "specification_reference": "3.1.2. Schema layout",
         "related_errors": [
-            "SCHEMA_HEADER_INVALID",
-            "WIKI_SEPARATOR_INVALID"
+            "SCHEMA_LOAD_FAILED"
         ],
         "definitions": [],
         "tests": {
@@ -12734,134 +13131,6 @@
                         "!# end hed"
                     ],
                     [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''"
-                    ],
-                    [
                         "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
                         "'''Prologue'''",
                         "!# start schema",
@@ -12907,6 +13176,22 @@
                         "'''Epilogue'''",
                         "'''Sources'''",
                         "'''Prefixes'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag''' {suggestedTag=Tag}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ]
                 ],
@@ -12926,232 +13211,6 @@
                         "'''Sources'''",
                         "'''Prefixes'''",
                         "'''External annotations'''",
-                        "!# end hed"
-                    ]
-                ]
-            }
-        }
-    },
-    {
-        "error_code": "WIKI_DELIMITERS_INVALID",
-        "reason_letters": [
-            "e"
-        ],
-        "name": "wiki-delimiters-invalid-comma-in-extras-row",
-        "warning": false,
-        "description": "A comma in a value other than description splits a Sources, Prefixes, or External annotations row into a piece that is not a name=value pair. The description value, the last pair, may contain commas.",
-        "schema": "",
-        "error_category": "schema_development",
-        "common_causes": [
-            "A link, namespace, or IRI that contains a comma was pasted into an extras row",
-            "A source or prefix name was written as a comma-separated list",
-            "Text meant for the description was put in an earlier pair"
-        ],
-        "explanation": "In the MediaWiki format, a row of the Sources, Prefixes, or External annotations section is a comma-separated list of name=value pairs ending with the description pair. The row is split at commas only before description, so the description value may contain commas and equals signs. A comma in any other value splits that value, and the piece after the comma is not a name=value pair.",
-        "correction_strategy": "Remove the comma from the value before description, encode it (for example %2C in a link), or move the text into the description",
-        "correction_examples": [
-            {
-                "wrong": "* <nowiki>source=Mine,link=https://x.org/a,b,description=Definitions, see a=b.</nowiki>",
-                "correct": "* <nowiki>source=Mine,link=https://x.org/a%2Cb,description=Definitions, see a=b.</nowiki>",
-                "explanation": "The comma in the link made the piece 'b' that is not a name=value pair; it is percent-encoded. The commas in the description are allowed."
-            },
-            {
-                "wrong": "* <nowiki>prefix=foodonto:,namespace=http://purl.obolibrary.org/obo/foodon.owl,more,description=Food Ontology, FOODON</nowiki>",
-                "correct": "* <nowiki>prefix=foodonto:,namespace=http://purl.obolibrary.org/obo/foodon.owl,description=Food Ontology, FOODON, more</nowiki>",
-                "explanation": "The stray text after the namespace was moved into the description, where commas are allowed"
-            }
-        ],
-        "specification_reference": "A.2.5.7. Schema sources; A.2.5.8. Schema prefixes; A.2.5.9. External annotations; Appendix B WIKI_DELIMITERS_INVALID",
-        "definitions": [],
-        "tests": {
-            "schema_tests": {
-                "fails": [
-                    [
-                        "HED version=\"8.5.0\"",
-                        "'''Prologue'''",
-                        "A standard schema for testing commas in a Sources row.",
-                        "!# start schema",
-                        "'''BaseTag'''",
-                        "* Extension",
-                        "'''Property'''",
-                        "* Data-property",
-                        "** Data-marker",
-                        "*** Temporal-marker",
-                        "**** Inset {reserved, topLevelTagGroup}",
-                        "**** Offset {reserved, topLevelTagGroup}",
-                        "**** Onset {reserved, topLevelTagGroup}",
-                        "** Data-value",
-                        "*** Spatiotemporal-value",
-                        "**** Temporal-value",
-                        "***** Delay {reserved, topLevelTagGroup}",
-                        "***** Duration {reserved, topLevelTagGroup}",
-                        "* Organizational-property",
-                        "** Collection {reserved}",
-                        "** Condition-variable {reserved}",
-                        "** Control-variable {reserved}",
-                        "** Def {reserved}",
-                        "** Def-expand {reserved}",
-                        "** Definition {reserved, topLevelTagGroup}",
-                        "** Event-context {reserved, topLevelTagGroup}",
-                        "** Event-stream {reserved}",
-                        "** Experimental-intertrial {reserved}",
-                        "** Experimental-trial {reserved}",
-                        "** Indicator-variable {reserved}",
-                        "** Recording {reserved}",
-                        "** Task {reserved}",
-                        "** Time-block {reserved}",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "* reserved {tagDomain, boolRange}",
-                        "* topLevelTagGroup {tagDomain, boolRange}",
-                        "'''Properties'''",
-                        "* tagDomain",
-                        "* boolRange",
-                        "'''Epilogue'''",
-                        "This is a valid prologue.\n",
-                        "'''Sources'''",
-                        "* <nowiki>source=Mine,link=https://x.org/a,b,description=Definitions, see a=b.</nowiki>",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\" library=\"testpart\" withStandard=\"8.5.0\" unmerged=\"True\"",
-                        "",
-                        "'''Prologue'''",
-                        "A library partnered with the 8.5.0 standard schema, for testing commas in extras rows.",
-                        "",
-                        "!# start schema",
-                        "",
-                        "'''Fruit-food''' <nowiki>[Fruit stuff.]</nowiki>",
-                        "* Apple-food <nowiki>{annotation=dc:source Mine fruit table} [Apple stuff]</nowiki>",
-                        "** Honey-crisp <nowiki>[Type of apple]</nowiki>",
-                        "",
-                        "'''Vegetable-food''' <nowiki>[Vegetable stuff.]</nowiki>",
-                        "* Carrot-food <nowiki>[Carrot stuff]</nowiki>",
-                        "",
-                        "!# end schema",
-                        "",
-                        "'''Unit classes'''",
-                        "",
-                        "'''Unit modifiers'''",
-                        "",
-                        "'''Value classes'''",
-                        "",
-                        "'''Schema attributes'''",
-                        "",
-                        "'''Properties'''",
-                        "",
-                        "'''Epilogue'''",
-                        "A final section.",
-                        "",
-                        "'''Sources'''",
-                        "* <nowiki>source=Mine,link=https://x.org,description=Definitions, see a=b.</nowiki>",
-                        "",
-                        "'''Prefixes'''",
-                        "* <nowiki>prefix=foodonto:,namespace=http://purl.obolibrary.org/obo/foodon.owl,more,description=Food Ontology, FOODON</nowiki>",
-                        "",
-                        "'''External annotations'''",
-                        "* <nowiki>prefix=foodonto:,id=has_botanical_name,iri=http://purl.obolibrary.org/obo/FOODON_00001234,description=The botanical or scientific name of a food item.</nowiki>",
-                        "",
-                        "!# end hed"
-                    ]
-                ],
-                "passes": [
-                    [
-                        "HED version=\"8.5.0\"",
-                        "'''Prologue'''",
-                        "A standard schema for testing commas in a Sources row.",
-                        "!# start schema",
-                        "'''BaseTag'''",
-                        "* Extension",
-                        "'''Property'''",
-                        "* Data-property",
-                        "** Data-marker",
-                        "*** Temporal-marker",
-                        "**** Inset {reserved, topLevelTagGroup}",
-                        "**** Offset {reserved, topLevelTagGroup}",
-                        "**** Onset {reserved, topLevelTagGroup}",
-                        "** Data-value",
-                        "*** Spatiotemporal-value",
-                        "**** Temporal-value",
-                        "***** Delay {reserved, topLevelTagGroup}",
-                        "***** Duration {reserved, topLevelTagGroup}",
-                        "* Organizational-property",
-                        "** Collection {reserved}",
-                        "** Condition-variable {reserved}",
-                        "** Control-variable {reserved}",
-                        "** Def {reserved}",
-                        "** Def-expand {reserved}",
-                        "** Definition {reserved, topLevelTagGroup}",
-                        "** Event-context {reserved, topLevelTagGroup}",
-                        "** Event-stream {reserved}",
-                        "** Experimental-intertrial {reserved}",
-                        "** Experimental-trial {reserved}",
-                        "** Indicator-variable {reserved}",
-                        "** Recording {reserved}",
-                        "** Task {reserved}",
-                        "** Time-block {reserved}",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "* reserved {tagDomain, boolRange}",
-                        "* topLevelTagGroup {tagDomain, boolRange}",
-                        "'''Properties'''",
-                        "* tagDomain",
-                        "* boolRange",
-                        "'''Epilogue'''",
-                        "This is a valid prologue.\n",
-                        "'''Sources'''",
-                        "* <nowiki>source=Mine,link=https://x.org,description=Definitions, see a=b.</nowiki>",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\" library=\"testpart\" withStandard=\"8.5.0\" unmerged=\"True\"",
-                        "",
-                        "'''Prologue'''",
-                        "A library partnered with the 8.5.0 standard schema, for testing commas in extras rows.",
-                        "",
-                        "!# start schema",
-                        "",
-                        "'''Fruit-food''' <nowiki>[Fruit stuff.]</nowiki>",
-                        "* Apple-food <nowiki>{annotation=dc:source Mine fruit table} [Apple stuff]</nowiki>",
-                        "** Honey-crisp <nowiki>[Type of apple]</nowiki>",
-                        "",
-                        "'''Vegetable-food''' <nowiki>[Vegetable stuff.]</nowiki>",
-                        "* Carrot-food <nowiki>[Carrot stuff]</nowiki>",
-                        "",
-                        "!# end schema",
-                        "",
-                        "'''Unit classes'''",
-                        "",
-                        "'''Unit modifiers'''",
-                        "",
-                        "'''Value classes'''",
-                        "",
-                        "'''Schema attributes'''",
-                        "",
-                        "'''Properties'''",
-                        "",
-                        "'''Epilogue'''",
-                        "A final section.",
-                        "",
-                        "'''Sources'''",
-                        "* <nowiki>source=Mine,link=https://x.org,description=Definitions, see a=b.</nowiki>",
-                        "",
-                        "'''Prefixes'''",
-                        "* <nowiki>prefix=foodonto:,namespace=http://purl.obolibrary.org/obo/foodon.owl,description=Food Ontology (FOODON)</nowiki>",
-                        "",
-                        "'''External annotations'''",
-                        "* <nowiki>prefix=foodonto:,id=has_botanical_name,iri=http://purl.obolibrary.org/obo/FOODON_00001234,description=The botanical or scientific name of a food item.</nowiki>",
-                        "",
                         "!# end hed"
                     ]
                 ]

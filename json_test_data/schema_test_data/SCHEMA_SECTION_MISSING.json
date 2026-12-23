@@ -4,54 +4,43 @@
         "reason_letters": ["a"],
         "name": "schema-section-missing",
         "warning": false,
-        "description": "A required schema section is missing from the schema file.",
+        "description": "A schema file does not have the prologue, the epilogue, or the Sources, Prefixes, or External annotations section. The schema loads without it.",
         "schema": "",
         "error_category": "schema_development",
         "common_causes": [
-            "Missing required schema sections",
-            "Sections not in correct order",
-            "Incorrect section markers or delimiters",
-            "Incomplete schema template usage",
-            "Copy-paste errors in schema creation"
+            "A schema file written by a tool that left out an empty section",
+            "A schema file written before the Sources, Prefixes, and External annotations sections existed",
+            "A section deleted together with its contents"
         ],
-        "explanation": "HED schemas must contain all eleven required sections in the correct order: Prologue, Schema, Unit classes, Unit modifiers, Value classes, Schema attributes, Properties, Epilogue, Sources, Prefixes, and External annotations. Every section may be empty. Missing or misplaced sections prevent proper schema validation; a schema without the Sources, Prefixes, or External annotations section loads but is not compliant.",
-        "correction_strategy": "Add missing sections in correct order with proper delimiters",
+        "explanation": "Every section of a schema is written, even when it is empty. A schema file without the prologue, the epilogue, or the Sources, Prefixes, or External annotations section loads with that section empty and is reported here. A schema file without any other section does not load: that is SCHEMA_LOAD_FAILED.",
+        "correction_strategy": "Add the missing section, empty if it has no content",
         "correction_examples": [
             {
-                "wrong": "Missing '''Unit classes''' section",
-                "correct": "Add '''Unit classes''' after schema section",
-                "explanation": "Added required section with proper MediaWiki formatting"
+                "wrong": "A schema file with no '''Sources''' section",
+                "correct": "Add '''Sources''' after the epilogue, with no rows if the schema cites no sources",
+                "explanation": "An empty section is allowed; a missing one is reported"
             },
             {
-                "wrong": "Sections in wrong order",
-                "correct": "Reorder to: Prologue, Schema, Unit classes, Unit modifiers, Value classes, Schema attributes, Properties, Epilogue, Sources, Prefixes, External annotations",
-                "explanation": "Arranged sections in required sequence"
+                "wrong": "A schema file whose epilogue was deleted with its separator",
+                "correct": "Add '''Epilogue''' after '''Properties''', with no text if there is no epilogue",
+                "explanation": "The epilogue may be empty but is written"
             }
         ],
         "correction_patterns": [
-            "Include all required sections even if empty",
-            "Use proper section delimiters (''' for MediaWiki)",
-            "Follow exact section ordering requirements",
-            "Check section names match required format",
-            "Ensure proper start/end schema markers"
+            "Include every section even if empty",
+            "Use proper section separators (''' for MediaWiki)"
         ],
         "fix_instructions": [
-            "1. Check for all required sections",
-            "2. Verify sections are in correct order",
-            "3. Add missing sections with proper delimiters",
-            "4. Ensure section names match requirements exactly",
-            "5. Validate schema structure completeness"
+            "1. Check that the prologue, the epilogue, and the Sources, Prefixes, and External annotations sections are present",
+            "2. Add each missing one, empty if it has no content"
         ],
         "validation_hints": [
             "Empty sections are allowed but must be present",
-            "Section order is strictly enforced",
-            "Use exact section names and formatting",
-            "Check both start and end markers"
+            "A missing section that holds schema elements or attributes is SCHEMA_LOAD_FAILED"
         ],
         "specification_reference": "3.1.2. Schema layout",
         "related_errors": [
-            "SCHEMA_HEADER_INVALID",
-            "WIKI_SEPARATOR_INVALID"
+            "SCHEMA_LOAD_FAILED"
         ],
         "definitions": [],
         "tests": {
@@ -74,134 +63,6 @@
                         "!# end hed"
                     ],
                     [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''",
-                        "!# end hed"
-                    ],
-                    [
-                        "HED version=\"1.0.0\"",
-                        "'''Prologue'''",
-                        "!# start schema",
-                        "'''Tag'''",
-                        "!# end schema",
-                        "'''Unit classes'''",
-                        "'''Unit modifiers'''",
-                        "'''Value classes'''",
-                        "'''Schema attributes'''",
-                        "'''Properties'''",
-                        "'''Epilogue'''",
-                        "'''Sources'''",
-                        "'''Prefixes'''",
-                        "'''External annotations'''"
-                    ],
-                    [
                         "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
                         "'''Prologue'''",
                         "!# start schema",
@@ -247,6 +108,22 @@
                         "'''Epilogue'''",
                         "'''Sources'''",
                         "'''Prefixes'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag''' {suggestedTag=Tag}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
                         "!# end hed"
                     ]
                 ],

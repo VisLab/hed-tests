@@ -2864,5 +2864,150 @@
                 ]
             }
         }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": ["m"],
+        "name": "version-not-semantic",
+        "description": "A version specification whose version is not a semantic version fails to load.",
+        "warning": false,
+        "schema": [
+            "8.5"
+        ],
+        "error_category": "schema",
+        "explanation": "A schema version has three numbers, major.minor.patch. 8.5 is not a semantic version, so the version specification fails to load; it is not read as 8.5.0 or as the latest 8.5 release.",
+        "common_causes": [
+            "A HEDVersion left empty or cut short in dataset_description.json",
+            "Building a version specification from a variable that was not set"
+        ],
+        "correction_strategy": "Give the full version of every schema in the version specification.",
+        "correction_examples": [
+            {
+                "wrong": "[\"8.5\"]",
+                "correct": "[\"8.5.0\"]",
+                "explanation": "8.5.0 is the full version."
+            }
+        ],
+        "specification_reference": "3.1.1. Version specification",
+        "related_errors": [],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": ["m"],
+        "name": "version-specification-empty",
+        "description": "An empty version specification fails to load: no schema is chosen by default.",
+        "warning": false,
+        "schema": [
+            ""
+        ],
+        "error_category": "schema",
+        "explanation": "A validator never chooses a schema version for the user. An empty version specification fails to load; it does not load the latest standard schema.",
+        "common_causes": [
+            "A HEDVersion left empty or cut short in dataset_description.json",
+            "Building a version specification from a variable that was not set"
+        ],
+        "correction_strategy": "Give the full version of every schema in the version specification.",
+        "correction_examples": [
+            {
+                "wrong": "[\"\"]",
+                "correct": "[\"8.5.0\"]",
+                "explanation": "The schema version is given."
+            }
+        ],
+        "specification_reference": "3.1.1. Version specification",
+        "related_errors": [],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": ["m"],
+        "name": "namespace-without-version",
+        "description": "A version specification with a namespace and no version after the colon fails to load.",
+        "warning": false,
+        "schema": [
+            "ts:"
+        ],
+        "error_category": "schema",
+        "explanation": "ts: names a namespace but no schema. It fails to load; it does not load the latest standard schema into the namespace.",
+        "common_causes": [
+            "A HEDVersion left empty or cut short in dataset_description.json",
+            "Building a version specification from a variable that was not set"
+        ],
+        "correction_strategy": "Give the full version of every schema in the version specification.",
+        "correction_examples": [
+            {
+                "wrong": "[\"ts:\"] with the tag ts:Red",
+                "correct": "[\"ts:8.5.0\"] with the tag ts:Red",
+                "explanation": "The schema version follows the namespace."
+            }
+        ],
+        "specification_reference": "3.1.1. Version specification",
+        "related_errors": [],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": ["m"],
+        "name": "version-specification-empty-entry",
+        "description": "A version specification with an empty entry fails to load, even when its other entries can be loaded.",
+        "warning": false,
+        "schema": [
+            "8.5.0",
+            ""
+        ],
+        "error_category": "schema",
+        "explanation": "Every entry of a version specification names a schema. An empty entry is not ignored and does not stand for a default schema: the whole specification fails to load.",
+        "common_causes": [
+            "A HEDVersion left empty or cut short in dataset_description.json",
+            "Building a version specification from a variable that was not set"
+        ],
+        "correction_strategy": "Give the full version of every schema in the version specification.",
+        "correction_examples": [
+            {
+                "wrong": "[\"8.5.0\", \"\"]",
+                "correct": "[\"8.5.0\"]",
+                "explanation": "The empty entry is removed."
+            }
+        ],
+        "specification_reference": "3.1.1. Version specification",
+        "related_errors": [],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red"
+                ],
+                "passes": []
+            }
+        }
     }
 ]

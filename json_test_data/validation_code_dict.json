@@ -321,7 +321,11 @@
         "extra-rows-partner-key-other-contents-library-alone",
         "merged-file-changed-partner-copy-loads-alone",
         "merged-file-changed-partner-copy-loads-with-partner",
-        "merged-file-changed-partner-copy-loads-with-partner-after"
+        "merged-file-changed-partner-copy-loads-with-partner-after",
+        "version-not-semantic",
+        "version-specification-empty",
+        "namespace-without-version",
+        "version-specification-empty-entry"
     ],
     "SIDECAR_BRACES_INVALID": [
         "sidecar-braces-contents-invalid",
