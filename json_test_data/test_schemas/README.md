@@ -139,8 +139,13 @@ reports SCHEMA_ATTRIBUTE_VALUE_INVALID for `suggestedTag=OBJECT-ONE`, as its
 prologue explains; and testaux 1.3.0 and testclash 28.0.0 do not load.
 
 The merged inline schemas of
-`schema_test_data/SCHEMA_LIBRARY_INVALID.json` are reduced: each holds only a
-few of the standard items of 8.5.0. Each item it holds is an exact copy of the
+`schema_test_data/SCHEMA_LIBRARY_INVALID.json` are reduced on purpose, to keep
+the file small and its tests fast: each holds only a few of the standard items
+of 8.5.0. A merged library schema that leaves out items of its standard schema
+partner loads, but it is not compliant (SCHEMA_LIBRARY_INVALID). These cases do
+not test that rule: a schema under `passes` there has no issue other than the
+items it leaves out. Do not fill these schemas out, and do not treat them as a
+defect of the tests. Each item a reduced schema holds is an exact copy of the
 8.5.0 item, without the attributes that the reduced schema does not define
 (such as `hedId` and `suggestedTag`), unless the difference is what the case
 tests. hed-python `check_compliance` reports an item that differs, and not the
