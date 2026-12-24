@@ -49,7 +49,7 @@
       "Validate version format compliance"
     ],
     "specification_reference": "3.1.2.1. The header",
-    "related_errors": ["SCHEMA_VERSION_INVALID", "SCHEMA_LIBRARY_INVALID"],
+    "related_errors": ["SCHEMA_LOAD_FAILED", "SCHEMA_LIBRARY_INVALID"],
     "definitions": [],
     "tests": {
       "schema_tests": {

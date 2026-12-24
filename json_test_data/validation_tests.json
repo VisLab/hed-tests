@@ -562,7 +562,7 @@
         "related_errors": [
             "TAG_INVALID",
             "VALUE_INVALID",
-            "SCHEMA_VERSION_INVALID"
+            "SCHEMA_LOAD_FAILED"
         ],
         "definitions": [
             "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",
@@ -10075,8 +10075,7 @@
         ],
         "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
-            "SCHEMA_LIBRARY_INVALID",
-            "SCHEMA_VERSION_INVALID"
+            "SCHEMA_LIBRARY_INVALID"
         ],
         "definitions": [],
         "tests": {
@@ -10114,8 +10113,7 @@
         ],
         "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
-            "SCHEMA_LIBRARY_INVALID",
-            "SCHEMA_VERSION_INVALID"
+            "SCHEMA_LIBRARY_INVALID"
         ],
         "definitions": [],
         "tests": {
@@ -10153,8 +10151,7 @@
         ],
         "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
-            "SCHEMA_LIBRARY_INVALID",
-            "SCHEMA_VERSION_INVALID"
+            "SCHEMA_LIBRARY_INVALID"
         ],
         "definitions": [],
         "tests": {
@@ -10201,8 +10198,7 @@
         ],
         "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
-            "SCHEMA_LIBRARY_INVALID",
-            "SCHEMA_VERSION_INVALID"
+            "SCHEMA_LIBRARY_INVALID"
         ],
         "definitions": [],
         "tests": {
@@ -10249,8 +10245,7 @@
         ],
         "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
-            "SCHEMA_LIBRARY_INVALID",
-            "SCHEMA_VERSION_INVALID"
+            "SCHEMA_LIBRARY_INVALID"
         ],
         "definitions": [],
         "tests": {
@@ -10289,7 +10284,6 @@
         ],
         "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
-            "SCHEMA_VERSION_INVALID",
             "TAG_NAMESPACE_PREFIX_INVALID"
         ],
         "definitions": [],
@@ -10338,8 +10332,7 @@
         ],
         "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
-            "SCHEMA_LIBRARY_INVALID",
-            "SCHEMA_VERSION_INVALID"
+            "SCHEMA_LIBRARY_INVALID"
         ],
         "definitions": [],
         "tests": {
@@ -10379,8 +10372,7 @@
         ],
         "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
-            "SCHEMA_LIBRARY_INVALID",
-            "SCHEMA_VERSION_INVALID"
+            "SCHEMA_LIBRARY_INVALID"
         ],
         "definitions": [],
         "tests": {
@@ -10419,8 +10411,7 @@
         ],
         "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
         "related_errors": [
-            "SCHEMA_LIBRARY_INVALID",
-            "SCHEMA_VERSION_INVALID"
+            "SCHEMA_LIBRARY_INVALID"
         ],
         "definitions": [],
         "tests": {
@@ -10458,8 +10449,7 @@
         ],
         "specification_reference": "3.1.1.2. Partnering; 7.3.6. Lazy partnering",
         "related_errors": [
-            "SCHEMA_LIBRARY_INVALID",
-            "SCHEMA_VERSION_INVALID"
+            "SCHEMA_LIBRARY_INVALID"
         ],
         "definitions": [],
         "tests": {
@@ -10546,9 +10536,7 @@
             }
         ],
         "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
-        "related_errors": [
-            "SCHEMA_VERSION_INVALID"
-        ],
+        "related_errors": [],
         "definitions": [],
         "tests": {
             "string_tests": {
@@ -10594,9 +10582,7 @@
             }
         ],
         "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
-        "related_errors": [
-            "SCHEMA_VERSION_INVALID"
-        ],
+        "related_errors": [],
         "definitions": [],
         "tests": {
             "string_tests": {
@@ -10642,9 +10628,7 @@
             }
         ],
         "specification_reference": "3.1.1.4. Namespace groups; 7.3.6. Lazy partnering",
-        "related_errors": [
-            "SCHEMA_VERSION_INVALID"
-        ],
+        "related_errors": [],
         "definitions": [],
         "tests": {
             "string_tests": {
@@ -10689,9 +10673,7 @@
             }
         ],
         "specification_reference": "3.1.1.1. Namespaces; 3.1.1.4. Namespace groups",
-        "related_errors": [
-            "SCHEMA_VERSION_INVALID"
-        ],
+        "related_errors": [],
         "definitions": [],
         "tests": {
             "string_tests": {
@@ -10872,7 +10854,6 @@
         ],
         "specification_reference": "3.1.1. Version specification",
         "related_errors": [
-            "SCHEMA_VERSION_INVALID",
             "SCHEMA_LIBRARY_INVALID"
         ],
         "definitions": [],
@@ -10913,9 +10894,7 @@
             }
         ],
         "specification_reference": "3.1.1. Version specification",
-        "related_errors": [
-            "SCHEMA_VERSION_INVALID"
-        ],
+        "related_errors": [],
         "definitions": [],
         "tests": {
             "string_tests": {
@@ -10955,7 +10934,6 @@
         ],
         "specification_reference": "3.1.1.1. Namespaces",
         "related_errors": [
-            "SCHEMA_VERSION_INVALID",
             "TAG_NAMESPACE_PREFIX_INVALID"
         ],
         "definitions": [],
@@ -11002,7 +10980,6 @@
         ],
         "specification_reference": "3.1.1.1. Namespaces",
         "related_errors": [
-            "SCHEMA_VERSION_INVALID",
             "TAG_NAMESPACE_PREFIX_INVALID"
         ],
         "definitions": [],
@@ -11047,9 +11024,7 @@
             }
         ],
         "specification_reference": "3.1.1. Version specification",
-        "related_errors": [
-            "SCHEMA_VERSION_INVALID"
-        ],
+        "related_errors": [],
         "definitions": [],
         "tests": {
             "string_tests": {
@@ -11089,8 +11064,7 @@
         ],
         "specification_reference": "3.1.1.4. Namespace groups",
         "related_errors": [
-            "SCHEMA_LIBRARY_INVALID",
-            "SCHEMA_VERSION_INVALID"
+            "SCHEMA_LIBRARY_INVALID"
         ],
         "definitions": [],
         "tests": {
@@ -12775,9 +12749,7 @@
             }
         ],
         "specification_reference": "3.1.1. Version specification",
-        "related_errors": [
-            "SCHEMA_VERSION_INVALID"
-        ],
+        "related_errors": [],
         "definitions": [],
         "tests": {
             "string_tests": {
@@ -12817,9 +12789,7 @@
             }
         ],
         "specification_reference": "3.1.1. Version specification; 3.1.1.4. Namespace groups",
-        "related_errors": [
-            "SCHEMA_VERSION_INVALID"
-        ],
+        "related_errors": [],
         "definitions": [],
         "tests": {
             "string_tests": {
@@ -12859,9 +12829,7 @@
             }
         ],
         "specification_reference": "3.1.1. Version specification; 3.1.1.4. Namespace groups",
-        "related_errors": [
-            "SCHEMA_VERSION_INVALID"
-        ],
+        "related_errors": [],
         "definitions": [],
         "tests": {
             "string_tests": {

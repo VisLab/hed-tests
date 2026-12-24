@@ -411,7 +411,7 @@
             "Use only basic ASCII characters for maximum compatibility"
         ],
         "specification_reference": "2.2. Character sets and restrictions; Appendix B.3. Differences for earlier schema versions",
-        "related_errors": ["TAG_INVALID", "VALUE_INVALID", "SCHEMA_VERSION_INVALID"],
+        "related_errors": ["TAG_INVALID", "VALUE_INVALID", "SCHEMA_LOAD_FAILED"],
         "definitions": ["(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))", "(Definition/MyColor, (Label/Pie))"],
         "tests": {
             "string_tests": {
