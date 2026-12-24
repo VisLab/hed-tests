@@ -482,5 +482,239 @@
                 "passes": []
             }
         }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "reason_letters": [
+            "l"
+        ],
+        "name": "schema-load-failed-with-standard-not-semantic-merged",
+        "warning": false,
+        "description": "The header of a merged library schema has a withStandard value that is not a semantic version, so the schema does not load, although the file holds its own copy of its standard schema partner.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "The patch number left out of the withStandard version",
+            "A 'v' written before the withStandard version"
+        ],
+        "explanation": "The withStandard value names the version of the standard schema partner and must be a semantic version, like the version of the schema itself. A library schema file with another value does not load, even when it is merged and its partner is not needed to read it.",
+        "correction_strategy": "Write the withStandard value as a released standard schema version of three numbers, with no prefix",
+        "correction_examples": [
+            {
+                "wrong": "withStandard=\"8.5\"",
+                "correct": "withStandard=\"8.5.0\"",
+                "explanation": "A semantic version has three numbers"
+            },
+            {
+                "wrong": "withStandard=\"v8.5.0\"",
+                "correct": "withStandard=\"8.5.0\"",
+                "explanation": "A semantic version has no 'v' before it"
+            }
+        ],
+        "specification_reference": "3.1.1.2. Partnering",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Event''' <nowiki>[Something that happens at a given time and (typically) place. Elements of this tag subtree designate the general category in which an event falls.]</nowiki>",
+                        "* Rooted-tag <nowiki>{rooted=Event, inLibrary=testconflict}[A library subtree rooted under Event.]</nowiki>",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* rooted <nowiki>{tagDomain, tagRange, annotationProperty} [This top-level library schema node should have a parent which is the indicated node in the partnered standard schema.]</nowiki>",
+                        "* inLibrary <nowiki>{elementDomain, stringRange} [The named library schema that this schema element is from. This attribute is added by tools when a library schema is merged into its partnered standard schema.]</nowiki>",
+                        "'''Properties'''",
+                        "* annotationProperty <nowiki>[The value is not inherited by child nodes.]</nowiki>",
+                        "* boolRange <nowiki>[This schema attribute's value can be true or false. This property was formerly named boolProperty.]</nowiki>",
+                        "* elementDomain <nowiki>[This schema attribute can apply to any type of element class (i.e., tag, unit, unit class, unit modifier, or value class). This property was formerly named elementProperty.]</nowiki>",
+                        "* tagDomain <nowiki>[This schema attribute can apply to node (tag-term) elements. This was added so attributes could apply to multiple types of elements. This property was formerly named nodeProperty.]</nowiki>",
+                        "* tagRange <nowiki>[This schema attribute's value can be a node. This property was formerly named nodeProperty.]</nowiki>",
+                        "* numericRange <nowiki>[This schema attribute's value can be numeric.]</nowiki>",
+                        "* stringRange <nowiki>[This schema attribute's value can be a string.]</nowiki>",
+                        "* unitClassDomain <nowiki>[This schema attribute can apply to unit classes. This property was formerly named unitClassProperty.]</nowiki>",
+                        "* unitClassRange <nowiki>[This schema attribute's value can be a unit class.]</nowiki>",
+                        "* unitModifierDomain <nowiki>[This schema attribute can apply to unit modifiers. This property was formerly named unitModifierProperty.]</nowiki>",
+                        "* unitDomain <nowiki>[This schema attribute can apply to units. This property was formerly named unitProperty.]</nowiki>",
+                        "* unitRange <nowiki>[This schema attribute's value can be units.]</nowiki>",
+                        "* valueClassDomain <nowiki>[This schema attribute can apply to value classes. This property was formerly named valueClassProperty.]</nowiki>",
+                        "* valueClassRange <nowiki>[This schema attribute's value can be a value class.]</nowiki>",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"v8.5.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Event''' <nowiki>[Something that happens at a given time and (typically) place. Elements of this tag subtree designate the general category in which an event falls.]</nowiki>",
+                        "* Rooted-tag <nowiki>{rooted=Event, inLibrary=testconflict}[A library subtree rooted under Event.]</nowiki>",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* rooted <nowiki>{tagDomain, tagRange, annotationProperty} [This top-level library schema node should have a parent which is the indicated node in the partnered standard schema.]</nowiki>",
+                        "* inLibrary <nowiki>{elementDomain, stringRange} [The named library schema that this schema element is from. This attribute is added by tools when a library schema is merged into its partnered standard schema.]</nowiki>",
+                        "'''Properties'''",
+                        "* annotationProperty <nowiki>[The value is not inherited by child nodes.]</nowiki>",
+                        "* boolRange <nowiki>[This schema attribute's value can be true or false. This property was formerly named boolProperty.]</nowiki>",
+                        "* elementDomain <nowiki>[This schema attribute can apply to any type of element class (i.e., tag, unit, unit class, unit modifier, or value class). This property was formerly named elementProperty.]</nowiki>",
+                        "* tagDomain <nowiki>[This schema attribute can apply to node (tag-term) elements. This was added so attributes could apply to multiple types of elements. This property was formerly named nodeProperty.]</nowiki>",
+                        "* tagRange <nowiki>[This schema attribute's value can be a node. This property was formerly named nodeProperty.]</nowiki>",
+                        "* numericRange <nowiki>[This schema attribute's value can be numeric.]</nowiki>",
+                        "* stringRange <nowiki>[This schema attribute's value can be a string.]</nowiki>",
+                        "* unitClassDomain <nowiki>[This schema attribute can apply to unit classes. This property was formerly named unitClassProperty.]</nowiki>",
+                        "* unitClassRange <nowiki>[This schema attribute's value can be a unit class.]</nowiki>",
+                        "* unitModifierDomain <nowiki>[This schema attribute can apply to unit modifiers. This property was formerly named unitModifierProperty.]</nowiki>",
+                        "* unitDomain <nowiki>[This schema attribute can apply to units. This property was formerly named unitProperty.]</nowiki>",
+                        "* unitRange <nowiki>[This schema attribute's value can be units.]</nowiki>",
+                        "* valueClassDomain <nowiki>[This schema attribute can apply to value classes. This property was formerly named valueClassProperty.]</nowiki>",
+                        "* valueClassRange <nowiki>[This schema attribute's value can be a value class.]</nowiki>",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Event''' <nowiki>[Something that happens at a given time and (typically) place. Elements of this tag subtree designate the general category in which an event falls.]</nowiki>",
+                        "* Rooted-tag <nowiki>{rooted=Event, inLibrary=testconflict}[A library subtree rooted under Event.]</nowiki>",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* rooted <nowiki>{tagDomain, tagRange, annotationProperty} [This top-level library schema node should have a parent which is the indicated node in the partnered standard schema.]</nowiki>",
+                        "* inLibrary <nowiki>{elementDomain, stringRange} [The named library schema that this schema element is from. This attribute is added by tools when a library schema is merged into its partnered standard schema.]</nowiki>",
+                        "'''Properties'''",
+                        "* annotationProperty <nowiki>[The value is not inherited by child nodes.]</nowiki>",
+                        "* boolRange <nowiki>[This schema attribute's value can be true or false. This property was formerly named boolProperty.]</nowiki>",
+                        "* elementDomain <nowiki>[This schema attribute can apply to any type of element class (i.e., tag, unit, unit class, unit modifier, or value class). This property was formerly named elementProperty.]</nowiki>",
+                        "* tagDomain <nowiki>[This schema attribute can apply to node (tag-term) elements. This was added so attributes could apply to multiple types of elements. This property was formerly named nodeProperty.]</nowiki>",
+                        "* tagRange <nowiki>[This schema attribute's value can be a node. This property was formerly named nodeProperty.]</nowiki>",
+                        "* numericRange <nowiki>[This schema attribute's value can be numeric.]</nowiki>",
+                        "* stringRange <nowiki>[This schema attribute's value can be a string.]</nowiki>",
+                        "* unitClassDomain <nowiki>[This schema attribute can apply to unit classes. This property was formerly named unitClassProperty.]</nowiki>",
+                        "* unitClassRange <nowiki>[This schema attribute's value can be a unit class.]</nowiki>",
+                        "* unitModifierDomain <nowiki>[This schema attribute can apply to unit modifiers. This property was formerly named unitModifierProperty.]</nowiki>",
+                        "* unitDomain <nowiki>[This schema attribute can apply to units. This property was formerly named unitProperty.]</nowiki>",
+                        "* unitRange <nowiki>[This schema attribute's value can be units.]</nowiki>",
+                        "* valueClassDomain <nowiki>[This schema attribute can apply to value classes. This property was formerly named valueClassProperty.]</nowiki>",
+                        "* valueClassRange <nowiki>[This schema attribute's value can be a value class.]</nowiki>",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "reason_letters": [
+            "l"
+        ],
+        "name": "schema-load-failed-with-standard-not-semantic-unmerged",
+        "warning": false,
+        "description": "The header of an unmerged library schema has a withStandard value that is not a semantic version, so the schema does not load.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "The patch number left out of the withStandard version",
+            "A 'v' written before the withStandard version"
+        ],
+        "explanation": "The withStandard value names the version of the standard schema partner and must be a semantic version, like the version of the schema itself. A library schema file with another value does not load.",
+        "correction_strategy": "Write the withStandard value as a released standard schema version of three numbers, with no prefix",
+        "correction_examples": [
+            {
+                "wrong": "withStandard=\"8.5\"",
+                "correct": "withStandard=\"8.5.0\"",
+                "explanation": "A semantic version has three numbers"
+            },
+            {
+                "wrong": "withStandard=\"v8.5.0\"",
+                "correct": "withStandard=\"8.5.0\"",
+                "explanation": "A semantic version has no 'v' before it"
+            }
+        ],
+        "specification_reference": "3.1.1.2. Partnering",
+        "related_errors": [
+            "SCHEMA_LIBRARY_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"v8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
     }
 ]

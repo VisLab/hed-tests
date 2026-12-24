@@ -97,7 +97,9 @@
         "library-invalid-duplicate-unit-modifier",
         "schema-load-failed-required-section-missing",
         "schema-load-failed-comma-in-extras-row",
-        "schema-load-failed-attribute-without-value"
+        "schema-load-failed-attribute-without-value",
+        "schema-load-failed-with-standard-not-semantic-merged",
+        "schema-load-failed-with-standard-not-semantic-unmerged"
     ],
     "SCHEMA_MISSING_EXTRA": [
         "schema-missing-extra"
@@ -110,6 +112,7 @@
         "schema-reserved-invalid-child-node"
     ],
     "SCHEMA_SECTION_MISSING": [
-        "schema-section-missing"
+        "schema-section-missing",
+        "schema-section-out-of-order"
     ]
 }

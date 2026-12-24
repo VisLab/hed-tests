@@ -225,6 +225,12 @@
     "schema-load-failed-attribute-without-value": [
         "SCHEMA_LOAD_FAILED"
     ],
+    "schema-load-failed-with-standard-not-semantic-merged": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "schema-load-failed-with-standard-not-semantic-unmerged": [
+        "SCHEMA_LOAD_FAILED"
+    ],
     "schema-missing-extra": [
         "SCHEMA_MISSING_EXTRA"
     ],
@@ -238,6 +244,9 @@
         "SCHEMA_RESERVED_INVALID"
     ],
     "schema-section-missing": [
+        "SCHEMA_SECTION_MISSING"
+    ],
+    "schema-section-out-of-order": [
         "SCHEMA_SECTION_MISSING"
     ]
 }
