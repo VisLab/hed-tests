@@ -148,5 +148,129 @@
                 ]
             }
         }
+    },
+    {
+        "error_code": "SCHEMA_SECTION_MISSING",
+        "reason_letters": [
+            "b"
+        ],
+        "name": "schema-section-out-of-order",
+        "warning": false,
+        "description": "A schema file has every section, but the sections are not in the required order. The schema loads.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "A section moved while the schema file was edited by hand",
+            "A schema file written by a tool that uses another order"
+        ],
+        "explanation": "The sections of a schema file in the MediaWiki or XML format have a required order. In the MediaWiki format it is the prologue, the schema section, Unit classes, Unit modifiers, Value classes, Schema attributes, Properties, the epilogue, Sources, Prefixes, and External annotations. A file with its sections in another order loads and is reported here.",
+        "correction_strategy": "Move the section to its place in the required order",
+        "correction_examples": [
+            {
+                "wrong": "A schema file with '''Prologue''' after !# end schema",
+                "correct": "Put '''Prologue''' and its text after the header line, before !# start schema",
+                "explanation": "The prologue comes before the schema section"
+            },
+            {
+                "wrong": "A schema file with '''Unit modifiers''' before '''Unit classes'''",
+                "correct": "Put '''Unit modifiers''' and its rows after the rows of '''Unit classes'''",
+                "explanation": "Unit classes come before unit modifiers"
+            }
+        ],
+        "specification_reference": "3.1.2. Schema layout",
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "!# start schema",
+                        "'''Tag''' {suggestedTag=Tag}",
+                        "!# end schema",
+                        "'''Prologue'''",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag''' {suggestedTag=Tag}",
+                        "!# end schema",
+                        "'''Unit modifiers'''",
+                        "'''Unit classes'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag''' {suggestedTag=Tag}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Epilogue'''",
+                        "'''Properties'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag''' {suggestedTag=Tag}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Prefixes'''",
+                        "'''Sources'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Tag''' {suggestedTag=Tag}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
     }
 ]

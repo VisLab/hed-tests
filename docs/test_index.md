@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 328 test cases in the HED test suite.
+Complete index of 331 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -21,12 +21,12 @@ Complete index of 328 test cases in the HED test suite.
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (4 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (4 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
-- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (28 tests)
-- [SCHEMA_LOAD_FAILED](#schema-load-failed) (78 tests)
+- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (27 tests)
+- [SCHEMA_LOAD_FAILED](#schema-load-failed) (81 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
-- [SCHEMA_SECTION_MISSING](#schema-section-missing) (1 test)
+- [SCHEMA_SECTION_MISSING](#schema-section-missing) (2 tests)
 - [SIDECAR_BRACES_INVALID](#sidecar-braces-invalid) (6 tests)
 - [SIDECAR_INVALID](#sidecar-invalid) (6 tests)
 - [SIDECAR_KEY_MISSING](#sidecar-key-missing) (2 tests)
@@ -1238,16 +1238,6 @@ Complete index of 328 test cases in the HED test suite.
 
 - `schema_tests`: 2 fail, 1 pass
 
-### library-invalid-bad_with-standard-version
-
-**Description**: A schema library issue, indicating it references a version of the standard that can't be found. An unmerged library whose partner cannot be found also fails to load (SCHEMA_LOAD_FAILED d), so that code is accepted too; an existing partner earlier than 8.2.0 is the case library-invalid-with-standard-8-1-0.
-
-**Schema**: any
-
-**Tests**:
-
-- `schema_tests`: 2 fail, 1 pass
-
 ### library-invalid-duplicate-schema-attribute (correction guidance) (examples)
 
 **Description**: An unmerged partnered library schema declares a schema attribute whose name already exists in its standard schema partner.
@@ -2092,6 +2082,16 @@ Complete index of 328 test cases in the HED test suite.
 
 - `schema_tests`: 2 fail, 2 pass
 
+### schema-load-failed-partner-not-found (correction guidance) (examples)
+
+**Description**: The header of an unmerged library schema names a standard schema partner version that cannot be found, so the schema does not load.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 2 fail, 1 pass
+
 ### schema-load-failed-required-section-missing (correction guidance) (examples)
 
 **Description**: A schema file does not have a section that loading requires, so it does not load.
@@ -2101,6 +2101,26 @@ Complete index of 328 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 8 fail, 1 pass
+
+### schema-load-failed-with-standard-not-semantic-merged (correction guidance) (examples)
+
+**Description**: The header of a merged library schema has a withStandard value that is not a semantic version, so the schema does not load, although the file holds its own copy of its standard schema partner.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 2 fail, 1 pass
+
+### schema-load-failed-with-standard-not-semantic-unmerged (correction guidance) (examples)
+
+**Description**: The header of an unmerged library schema has a withStandard value that is not a semantic version, so the schema does not load.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 2 fail, 1 pass
 
 ### shared-element-compatible-across-libraries (correction guidance) (examples)
 
@@ -2347,6 +2367,16 @@ Complete index of 328 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 5 fail, 1 pass
+
+### schema-section-out-of-order (correction guidance) (examples)
+
+**Description**: A schema file has every section, but the sections are not in the required order. The schema loads.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 4 fail, 1 pass
 
 ## SIDECAR_BRACES_INVALID
 

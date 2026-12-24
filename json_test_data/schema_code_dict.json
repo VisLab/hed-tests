@@ -60,7 +60,6 @@
     "SCHEMA_LIBRARY_INVALID": [
         "library-invalid-bad-name",
         "library-invalid-bad_with-standard",
-        "library-invalid-bad_with-standard-version",
         "library-invalid-with-standard-8-1-0",
         "library-invalid-rooted-present",
         "library-invalid-rooted-not-top-level",
@@ -88,7 +87,6 @@
         "library-invalid-merged-standard-changed"
     ],
     "SCHEMA_LOAD_FAILED": [
-        "library-invalid-bad_with-standard-version",
         "library-invalid-duplicate-unit",
         "library-invalid-duplicate-unit-class",
         "library-invalid-duplicate-standard-tag",
@@ -97,7 +95,10 @@
         "library-invalid-duplicate-unit-modifier",
         "schema-load-failed-required-section-missing",
         "schema-load-failed-comma-in-extras-row",
-        "schema-load-failed-attribute-without-value"
+        "schema-load-failed-attribute-without-value",
+        "schema-load-failed-with-standard-not-semantic-merged",
+        "schema-load-failed-with-standard-not-semantic-unmerged",
+        "schema-load-failed-partner-not-found"
     ],
     "SCHEMA_MISSING_EXTRA": [
         "schema-missing-extra"
@@ -110,6 +111,7 @@
         "schema-reserved-invalid-child-node"
     ],
     "SCHEMA_SECTION_MISSING": [
-        "schema-section-missing"
+        "schema-section-missing",
+        "schema-section-out-of-order"
     ]
 }
