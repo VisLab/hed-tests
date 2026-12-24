@@ -48,7 +48,7 @@
       "Test with different schema version combinations"
     ],
     "specification_reference": "3.1.1.6. Version updates",
-    "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "SCHEMA_VERSION_INVALID"],
+    "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "SCHEMA_LOAD_FAILED"],
     "definitions": [],
     "tests": {
       "schema_tests": {
