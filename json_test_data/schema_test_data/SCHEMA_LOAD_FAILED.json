@@ -716,5 +716,86 @@
                 ]
             }
         }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "reason_letters": ["d"],
+        "name": "schema-load-failed-partner-not-found",
+        "warning": false,
+        "description": "The header of an unmerged library schema names a standard schema partner version that cannot be found, so the schema does not load.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "A mistyped withStandard version",
+            "A withStandard version that has not been released"
+        ],
+        "explanation": "An unmerged library schema file holds only its own items, so loading it requires its standard schema partner. When the partner version named by withStandard cannot be found, the library schema does not load. A partner that exists but is earlier than 8.2.0 is another matter: that schema loads and is reported when it is validated (the case library-invalid-with-standard-8-1-0).",
+        "correction_strategy": "Write the withStandard value as a released standard schema version",
+        "correction_examples": [
+            {
+                "wrong": "withStandard=\"8.9.9\"",
+                "correct": "withStandard=\"8.5.0\"",
+                "explanation": "8.5.0 is a released standard schema version; 8.9.9 is not"
+            }
+        ],
+        "specification_reference": "3.1.1.3. Unmerged loading",
+        "related_errors": ["SCHEMA_LIBRARY_INVALID"],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.9.9\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"7.9.9\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
     }
 ]

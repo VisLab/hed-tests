@@ -21,8 +21,8 @@ Complete index of 331 test cases in the HED test suite.
 - [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (4 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (4 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
-- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (28 tests)
-- [SCHEMA_LOAD_FAILED](#schema-load-failed) (80 tests)
+- [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (27 tests)
+- [SCHEMA_LOAD_FAILED](#schema-load-failed) (81 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
@@ -1238,16 +1238,6 @@ Complete index of 331 test cases in the HED test suite.
 
 - `schema_tests`: 2 fail, 1 pass
 
-### library-invalid-bad_with-standard-version
-
-**Description**: A schema library issue, indicating it references a version of the standard that can't be found. An unmerged library whose partner cannot be found also fails to load (SCHEMA_LOAD_FAILED d), so that code is accepted too; an existing partner earlier than 8.2.0 is the case library-invalid-with-standard-8-1-0.
-
-**Schema**: any
-
-**Tests**:
-
-- `schema_tests`: 2 fail, 1 pass
-
 ### library-invalid-duplicate-schema-attribute (correction guidance) (examples)
 
 **Description**: An unmerged partnered library schema declares a schema attribute whose name already exists in its standard schema partner.
@@ -2091,6 +2081,16 @@ Complete index of 331 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 2 fail, 2 pass
+
+### schema-load-failed-partner-not-found (correction guidance) (examples)
+
+**Description**: The header of an unmerged library schema names a standard schema partner version that cannot be found, so the schema does not load.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 2 fail, 1 pass
 
 ### schema-load-failed-required-section-missing (correction guidance) (examples)
 
