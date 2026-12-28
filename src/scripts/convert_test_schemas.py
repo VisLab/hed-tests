@@ -53,6 +53,10 @@ HAND_MAINTAINED = {
     ("testaux", "1.3.0"): "repeats the standard source Original with another link, so it does not load",
     ("testaux", "1.4.0"): "a merged file whose copy of the standard tag Sensory-event has another description",
     ("testclash", "28.0.0"): "repeats the standard source Original with another link, so it does not load",
+    ("testdamage", "1.1.0"): "the root element of the XML is not HED, so it does not load",
+    ("testdamage", "1.2.0"): "a node of the XML has an empty name, so it does not load",
+    ("testdamage", "1.3.0"): "an attribute of the XML has an empty name, so it does not load",
+    ("testdamage", "1.4.0"): "a node of the XML has no name element, so it does not load",
 }
 
 # The vendored standard schema snapshots kept in hedxml/ so schema loading is

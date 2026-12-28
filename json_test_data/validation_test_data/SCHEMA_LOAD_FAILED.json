@@ -2997,5 +2997,195 @@
                 "passes": []
             }
         }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "xml-small-library-loads",
+        "description": "A small unpartnered library schema in XML loads. The cases xml-root-element-not-hed, xml-node-name-empty, xml-attribute-name-empty and xml-node-without-name load copies of it with one defect each.",
+        "warning": false,
+        "schema": [
+            "testdamage_1.0.0"
+        ],
+        "error_category": "schema",
+        "common_causes": [
+            "Refusing a schema because it is small or has empty sections"
+        ],
+        "explanation": "testdamage_1.0.0 has the root element HED, and each of its nodes and attributes has a name. It loads, so its copies fail only because of their defects.",
+        "correction_strategy": "None needed: the schema is correct.",
+        "correction_examples": [
+            {
+                "wrong": "Refusing testdamage_1.0.0",
+                "correct": "Loading testdamage_1.0.0",
+                "explanation": "An unpartnered library schema loads alone"
+            }
+        ],
+        "specification_reference": "A.3.2. XML header; A.3.4. XML schema section",
+        "related_errors": [
+            "SCHEMA_SECTION_MISSING"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Damage-one",
+                    "Damage-two"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": ["l"],
+        "name": "xml-root-element-not-hed",
+        "description": "A schema XML file whose root element is not HED does not load.",
+        "warning": false,
+        "schema": [
+            "testdamage_1.1.0"
+        ],
+        "error_category": "schema",
+        "common_causes": [
+            "Renaming the root element",
+            "Giving a validator an XML file that is not a HED schema"
+        ],
+        "explanation": "The root element of a schema XML file is HED, and its XML attributes are the header of the schema. testdamage_1.1.0 is a copy of testdamage_1.0.0 with the root element HEDX, so it has no header. The load fails.",
+        "correction_strategy": "Name the root element HED.",
+        "correction_examples": [
+            {
+                "wrong": "<HEDX version=\"1.1.0\" library=\"testdamage\">",
+                "correct": "<HED version=\"1.1.0\" library=\"testdamage\">",
+                "explanation": "HED is the header element of a schema XML file"
+            }
+        ],
+        "specification_reference": "A.3.2. XML header; Appendix B SCHEMA_LOAD_FAILED",
+        "related_errors": [
+            "SCHEMA_SECTION_MISSING"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Damage-one",
+                    "Damage-two"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "xml-node-name-empty",
+        "description": "A schema XML file with a node whose name element is empty does not load.",
+        "warning": false,
+        "schema": [
+            "testdamage_1.2.0"
+        ],
+        "error_category": "schema",
+        "common_causes": [
+            "Deleting a tag name but not its node",
+            "A tool that writes a node before its name is known"
+        ],
+        "explanation": "The name element of a node holds the tag name and may not be empty. testdamage_1.2.0 is a copy of testdamage_1.0.0 in which one node has the element <name></name>, so the node has no tag name. The load fails.",
+        "correction_strategy": "Write the tag name in the name element, or remove the node.",
+        "correction_examples": [
+            {
+                "wrong": "<node><name></name></node>",
+                "correct": "<node><name>Damage-two</name></node>",
+                "explanation": "The node has a tag name"
+            }
+        ],
+        "specification_reference": "A.3.4. XML schema section",
+        "related_errors": [
+            "SCHEMA_CHARACTER_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Damage-one",
+                    "Damage-two"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "xml-attribute-name-empty",
+        "description": "A schema XML file with an attribute whose name element is empty does not load.",
+        "warning": false,
+        "schema": [
+            "testdamage_1.3.0"
+        ],
+        "error_category": "schema",
+        "common_causes": [
+            "Deleting an attribute name but not the attribute",
+            "A tool that writes an attribute before its name is known"
+        ],
+        "explanation": "The name element of an attribute names a schema attribute and may not be empty. testdamage_1.3.0 is a copy of testdamage_1.0.0 in which the attribute of one node has the element <name></name>, so its value belongs to no schema attribute. The load fails.",
+        "correction_strategy": "Write the name of the schema attribute in the name element, or remove the attribute.",
+        "correction_examples": [
+            {
+                "wrong": "<attribute><name></name><value>Damage-one</value></attribute>",
+                "correct": "<attribute><name>suggestedTag</name><value>Damage-one</value></attribute>",
+                "explanation": "The attribute has a name"
+            }
+        ],
+        "specification_reference": "A.3.4. XML schema section",
+        "related_errors": [
+            "SCHEMA_CHARACTER_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Damage-one",
+                    "Damage-two"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "xml-node-without-name",
+        "description": "A schema XML file with a node that has no name element does not load.",
+        "warning": false,
+        "schema": [
+            "testdamage_1.4.0"
+        ],
+        "error_category": "schema",
+        "common_causes": [
+            "Deleting the name element of a node but not the node",
+            "Reading a missing name as an empty string"
+        ],
+        "explanation": "Every node has a name element that holds its tag name. testdamage_1.4.0 is a copy of testdamage_1.0.0 in which one node has a description and no name element. The load fails, as it does for an empty name.",
+        "correction_strategy": "Add a name element with the tag name, or remove the node.",
+        "correction_examples": [
+            {
+                "wrong": "<node><description>The second child of Damage-tag.</description></node>",
+                "correct": "<node><name>Damage-two</name><description>The second child of Damage-tag.</description></node>",
+                "explanation": "The node has a tag name"
+            }
+        ],
+        "specification_reference": "A.3.4. XML schema section",
+        "related_errors": [
+            "SCHEMA_CHARACTER_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Damage-one",
+                    "Damage-two"
+                ],
+                "passes": []
+            }
+        }
     }
 ]

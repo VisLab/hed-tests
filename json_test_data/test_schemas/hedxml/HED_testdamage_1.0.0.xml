@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<HED version="1.0.0" library="testdamage">
+   <prologue>testdamage 1.0.0 is the undamaged version of the testdamage library, a small unpartnered library of the hed-tests test schema set whose later versions are XML files with one defect each. It loads, so a later version that does not load fails because of its defect. It has no predecessor.</prologue>
+   <schema>
+      <node>
+         <name>Damage-tag</name>
+         <description>The testdamage scaffold tag.</description>
+         <attribute>
+            <name>suggestedTag</name>
+            <value>Damage-one</value>
+         </attribute>
+         <node>
+            <name>Damage-one</name>
+            <description>The first child of Damage-tag.</description>
+         </node>
+         <node>
+            <name>Damage-two</name>
+            <description>The second child of Damage-tag.</description>
+         </node>
+      </node>
+   </schema>
+   <unitClassDefinitions/>
+   <unitModifierDefinitions/>
+   <valueClassDefinitions/>
+   <schemaAttributeDefinitions>
+      <schemaAttributeDefinition>
+         <name>suggestedTag</name>
+         <description>A schema attribute that indicates another tag that is often associated with this tag. This attribute is used by tagging tools to provide tagging suggestions.</description>
+      </schemaAttributeDefinition>
+   </schemaAttributeDefinitions>
+   <propertyDefinitions/>
+   <epilogue>Part of the hed-tests test schema set. See json_test_data/test_schemas/README.md for the loading convention.</epilogue>
+   <schemaSources/>
+   <schemaPrefixes/>
+   <externalAnnotations/>
+</HED>

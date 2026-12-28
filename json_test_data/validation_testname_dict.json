@@ -111,6 +111,9 @@
     "definition-invalid-in-column-entry": [
         "DEFINITION_INVALID"
     ],
+    "definition-invalid-entry-also-has-annotation": [
+        "DEFINITION_INVALID"
+    ],
     "def-expand-invalid-name-not-definition": [
         "DEF_EXPAND_INVALID"
     ],
@@ -133,6 +136,10 @@
     ],
     "def-expand-tags-in-any-order": [
         "DEF_EXPAND_INVALID"
+    ],
+    "def-expand-invalid-placeholder-in-one-place": [
+        "DEF_EXPAND_INVALID",
+        "PLACEHOLDER_INVALID"
     ],
     "def-invalid-name": [
         "DEF_INVALID"
@@ -211,6 +218,9 @@
         "PLACEHOLDER_INVALID",
         "VALUE_INVALID",
         "CHARACTER_INVALID"
+    ],
+    "placeholder-invalid-beside-def-expand": [
+        "PLACEHOLDER_INVALID"
     ],
     "different-standard-schemas-in-same-namespace-group": [
         "SCHEMA_LOAD_FAILED"
@@ -437,6 +447,21 @@
     "version-specification-empty-entry": [
         "SCHEMA_LOAD_FAILED"
     ],
+    "xml-small-library-loads": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "xml-root-element-not-hed": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "xml-node-name-empty": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "xml-attribute-name-empty": [
+        "SCHEMA_LOAD_FAILED"
+    ],
+    "xml-node-without-name": [
+        "SCHEMA_LOAD_FAILED"
+    ],
     "sidecar-braces-contents-invalid": [
         "SIDECAR_BRACES_INVALID",
         "CHARACTER_INVALID"
@@ -461,6 +486,9 @@
         "SIDECAR_BRACES_INVALID",
         "CHARACTER_INVALID"
     ],
+    "sidecar-braces-empty": [
+        "SIDECAR_BRACES_INVALID"
+    ],
     "sidecar-invalid-key-at-wrong-level": [
         "SIDECAR_INVALID"
     ],
@@ -477,6 +505,12 @@
         "SIDECAR_INVALID"
     ],
     "sidecar-invalid-annotation-empty": [
+        "SIDECAR_INVALID"
+    ],
+    "sidecar-invalid-hed-as-categorical-value": [
+        "SIDECAR_INVALID"
+    ],
+    "sidecar-invalid-hed-value-type": [
         "SIDECAR_INVALID"
     ],
     "sidecar-key-missing": [
@@ -627,6 +661,10 @@
     ],
     "tag-group-error-event-context-no-timeline": [
         "TAG_GROUP_ERROR"
+    ],
+    "tag-group-error-braces-substitution": [
+        "TAG_GROUP_ERROR",
+        "TEMPORAL_TAG_ERROR"
     ],
     "tag-invalid-in-schema": [
         "TAG_INVALID"

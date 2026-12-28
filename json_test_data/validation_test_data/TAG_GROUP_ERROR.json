@@ -2030,5 +2030,120 @@
                 ]
             }
         }
+    },
+    {
+        "error_code": "TAG_GROUP_ERROR",
+        "alt_codes": [
+            "TEMPORAL_TAG_ERROR"
+        ],
+        "reason_letters": ["c"],
+        "name": "tag-group-error-braces-substitution",
+        "description": "An annotation of a column referenced in curly braces puts a tag directly in a Duration or an Onset group, where a tag group is needed. The sidecar is invalid by itself, whether or not a table uses the annotation.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Annotating a referenced column with a bare tag when the reference stands where a tag group is needed",
+            "Checking only the annotation that has the curly braces, not the annotations that replace them"
+        ],
+        "explanation": "A sidecar annotation with curly braces is valid only if it is valid when each annotation of the referenced column replaces the reference. With the annotation Red for the column stim, (Duration/#, {stim}) becomes (Duration/#, Red), but a Duration group needs one inner tag group. With the annotation Red for the column b, (Onset, Def/MyDef, {b}) becomes (Onset, Def/MyDef, Red), but the tags that describe the event go in an inner group. The rule for tags in these groups is also a TEMPORAL_TAG_ERROR rule, so a validator may report either code.",
+        "correction_strategy": "Put parentheses around the annotation of the referenced column, or around the curly braces",
+        "correction_examples": [
+            {
+                "wrong": "dur -> \"(Duration/#, {stim})\", stim -> {\"x\": \"Red\"}",
+                "correct": "dur -> \"(Duration/#, {stim})\", stim -> {\"x\": \"(Red)\"}",
+                "explanation": "The annotation of stim is now a tag group, which Duration needs"
+            },
+            {
+                "wrong": "a -> {\"x\": \"(Onset, Def/MyDef, {b})\"}, b -> {\"p\": \"Red\"}",
+                "correct": "a -> {\"x\": \"(Onset, Def/MyDef, {b})\"}, b -> {\"p\": \"(Red)\"}",
+                "explanation": "The annotation of b is now the inner group of the Onset group"
+            }
+        ],
+        "correction_patterns": [
+            "Give every annotation of the referenced column the form that its place needs",
+            "Write ({column}) when the referenced annotations are bare tags"
+        ],
+        "fix_instructions": [
+            "1. Find the annotations with curly braces inside a Duration, Delay, Onset, Offset or Inset group",
+            "2. Replace the reference with each annotation of the referenced column in turn",
+            "3. Put the annotations that give a bare tag in parentheses"
+        ],
+        "validation_hints": [
+            "When an annotation references a single column, each substitution gets every check, not only the check for repeated expressions",
+            "The check needs no table"
+        ],
+        "specification_reference": "3.2.9.3. Sidecar curly braces (rule 10); 3.2.8. Reserved tags",
+        "related_errors": [
+            "TEMPORAL_TAG_ERROR",
+            "SIDECAR_BRACES_INVALID"
+        ],
+        "definitions": [
+            "(Definition/MyDef, (Red))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "dur": {
+                            "HED": "(Duration/#, {stim})"
+                        },
+                        "stim": {
+                            "HED": {
+                                "x": "Red"
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "(Onset, Def/MyDef, {b})"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "Red"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "dur": {
+                            "HED": "(Duration/#, {stim})"
+                        },
+                        "stim": {
+                            "HED": {
+                                "x": "(Red)"
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "(Onset, Def/MyDef, {b})"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "(Red)"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
     }
 ]

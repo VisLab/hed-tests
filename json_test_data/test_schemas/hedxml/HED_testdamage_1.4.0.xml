@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<HED version="1.4.0" library="testdamage">
+   <prologue>testdamage 1.4.0 is a copy of testdamage 1.0.0 with one defect. In its XML files the node Damage-two has no name element, so they do not load (SCHEMA_LOAD_FAILED). The defect can be written only in XML, so this source does not have it. The XML files are edited by hand (HAND_MAINTAINED in src/scripts/convert_test_schemas.py), since a schema that does not load cannot be converted.</prologue>
+   <schema>
+      <node>
+         <name>Damage-tag</name>
+         <description>The testdamage scaffold tag.</description>
+         <attribute>
+            <name>suggestedTag</name>
+            <value>Damage-one</value>
+         </attribute>
+         <node>
+            <name>Damage-one</name>
+            <description>The first child of Damage-tag.</description>
+         </node>
+         <node>
+            <description>The second child of Damage-tag.</description>
+         </node>
+      </node>
+   </schema>
+   <unitClassDefinitions/>
+   <unitModifierDefinitions/>
+   <valueClassDefinitions/>
+   <schemaAttributeDefinitions>
+      <schemaAttributeDefinition>
+         <name>suggestedTag</name>
+         <description>A schema attribute that indicates another tag that is often associated with this tag. This attribute is used by tagging tools to provide tagging suggestions.</description>
+      </schemaAttributeDefinition>
+   </schemaAttributeDefinitions>
+   <propertyDefinitions/>
+   <epilogue>Part of the hed-tests test schema set. See json_test_data/test_schemas/README.md for the loading convention.</epilogue>
+   <schemaSources/>
+   <schemaPrefixes/>
+   <externalAnnotations/>
+</HED>

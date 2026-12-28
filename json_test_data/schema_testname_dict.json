@@ -230,6 +230,9 @@
     "schema-load-failed-partner-not-found": [
         "SCHEMA_LOAD_FAILED"
     ],
+    "schema-load-failed-tags-after-end-schema": [
+        "SCHEMA_LOAD_FAILED"
+    ],
     "schema-missing-extra": [
         "SCHEMA_MISSING_EXTRA"
     ],

@@ -1,18 +1,18 @@
 # HED test suite index
 
-Complete index of 331 test cases in the HED test suite.
+Complete index of 344 test cases in the HED test suite.
 
 ## Quick navigation
 
 - [CHARACTER_INVALID](#character-invalid) (9 tests)
 - [COMMA_MISSING](#comma-missing) (2 tests)
-- [DEFINITION_INVALID](#definition-invalid) (18 tests)
-- [DEF_EXPAND_INVALID](#def-expand-invalid) (7 tests)
+- [DEFINITION_INVALID](#definition-invalid) (19 tests)
+- [DEF_EXPAND_INVALID](#def-expand-invalid) (8 tests)
 - [DEF_INVALID](#def-invalid) (5 tests)
 - [ELEMENT_DEPRECATED](#element-deprecated) (3 tests)
 - [ONSETS_UNORDERED](#onsets-unordered) (1 test)
 - [PARENTHESES_MISMATCH](#parentheses-mismatch) (4 tests)
-- [PLACEHOLDER_INVALID](#placeholder-invalid) (8 tests)
+- [PLACEHOLDER_INVALID](#placeholder-invalid) (9 tests)
 - [SCHEMA_ANNOTATION_INVALID](#schema-annotation-invalid) (1 test)
 - [SCHEMA_ATTRIBUTE_INVALID](#schema-attribute-invalid) (4 tests)
 - [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (11 tests)
@@ -22,20 +22,20 @@ Complete index of 331 test cases in the HED test suite.
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (4 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (27 tests)
-- [SCHEMA_LOAD_FAILED](#schema-load-failed) (81 tests)
+- [SCHEMA_LOAD_FAILED](#schema-load-failed) (87 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
 - [SCHEMA_SECTION_MISSING](#schema-section-missing) (2 tests)
-- [SIDECAR_BRACES_INVALID](#sidecar-braces-invalid) (6 tests)
-- [SIDECAR_INVALID](#sidecar-invalid) (6 tests)
+- [SIDECAR_BRACES_INVALID](#sidecar-braces-invalid) (7 tests)
+- [SIDECAR_INVALID](#sidecar-invalid) (8 tests)
 - [SIDECAR_KEY_MISSING](#sidecar-key-missing) (2 tests)
 - [TABULAR_INVALID](#tabular-invalid) (6 tests)
 - [TAG_EMPTY](#tag-empty) (4 tests)
 - [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (13 tests)
 - [TAG_EXTENDED](#tag-extended) (1 test)
 - [TAG_EXTENSION_INVALID](#tag-extension-invalid) (10 tests)
-- [TAG_GROUP_ERROR](#tag-group-error) (10 tests)
+- [TAG_GROUP_ERROR](#tag-group-error) (11 tests)
 - [TAG_INVALID](#tag-invalid) (4 tests)
 - [TAG_NAMESPACE_PREFIX_INVALID](#tag-namespace-prefix-invalid) (4 tests)
 - [TAG_NOT_UNIQUE](#tag-not-unique) (2 tests)
@@ -248,6 +248,16 @@ Complete index of 331 test cases in the HED test suite.
 - `sidecar_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
+### definition-invalid-entry-also-has-annotation (correction guidance) (examples)
+
+**Description**: A sidecar entry has a definition in one annotation and an ordinary annotation, with no definition, in another.
+
+**Schema**: 8.5.0 **Category**: context
+
+**Tests**:
+
+- `sidecar_tests`: 1 fail, 2 pass
+
 ### definition-invalid-identical-in-one-string (correction guidance) (examples)
 
 **Description**: Identical definitions of one name in the same HED string are one definition, not a repeated expression; the same name with different contents in one string is an error.
@@ -449,6 +459,16 @@ Complete index of 331 test cases in the HED test suite.
 - `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
+
+### def-expand-invalid-placeholder-in-one-place (correction guidance) (examples)
+
+**Description**: In a sidecar value entry, a Def-expand group has the placeholder # on the Def-expand tag or in the inner group, but not in both.
+
+**Schema**: 8.5.0 **Category**: semantic
+
+**Tests**:
+
+- `sidecar_tests`: 2 fail, 1 pass
 
 ### def-expand-invalid-tags-not-in-definition (correction guidance) (examples)
 
@@ -692,6 +712,16 @@ Complete index of 331 test cases in the HED test suite.
 - `sidecar_tests`: 3 fail, 2 pass
 - `event_tests`: 2 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
+
+### placeholder-invalid-beside-def-expand (correction guidance) (examples)
+
+**Description**: A sidecar value entry has a second placeholder beside a Def-expand group. The # of the Def-expand tag and the # in its inner group are one placeholder, so the group by itself is valid.
+
+**Schema**: 8.5.0 **Category**: syntax
+
+**Tests**:
+
+- `sidecar_tests`: 1 fail, 1 pass
 
 ### placeholder-invalid-in-value-column (correction guidance) (examples)
 
@@ -2102,6 +2132,16 @@ Complete index of 331 test cases in the HED test suite.
 
 - `schema_tests`: 8 fail, 1 pass
 
+### schema-load-failed-tags-after-end-schema (correction guidance) (examples)
+
+**Description**: In a MediaWiki schema file the tag lines follow the !# end schema line instead of standing before it, so the schema does not load.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
+
 ### schema-load-failed-with-standard-not-semantic-merged (correction guidance) (examples)
 
 **Description**: The header of a merged library schema has a withStandard value that is not a semantic version, so the schema does not load, although the file holds its own copy of its standard schema partner.
@@ -2302,6 +2342,56 @@ Complete index of 331 test cases in the HED test suite.
 
 - `string_tests`: 1 fail, 0 pass
 
+### xml-attribute-name-empty (correction guidance) (examples)
+
+**Description**: A schema XML file with an attribute whose name element is empty does not load.
+
+**Schema**: testdamage_1.3.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
+### xml-node-name-empty (correction guidance) (examples)
+
+**Description**: A schema XML file with a node whose name element is empty does not load.
+
+**Schema**: testdamage_1.2.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
+### xml-node-without-name (correction guidance) (examples)
+
+**Description**: A schema XML file with a node that has no name element does not load.
+
+**Schema**: testdamage_1.4.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
+### xml-root-element-not-hed (correction guidance) (examples)
+
+**Description**: A schema XML file whose root element is not HED does not load.
+
+**Schema**: testdamage_1.1.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 2 fail, 0 pass
+
+### xml-small-library-loads (correction guidance) (examples)
+
+**Description**: A small unpartnered library schema in XML loads. The cases xml-root-element-not-hed, xml-node-name-empty, xml-attribute-name-empty and xml-node-without-name load copies of it with one defect each.
+
+**Schema**: testdamage_1.0.0 **Category**: schema
+
+**Tests**:
+
+- `string_tests`: 0 fail, 2 pass
+
 ## SCHEMA_MISSING_EXTRA
 
 **File**: `json_test_data/schema_test_data/SCHEMA_MISSING_EXTRA.json`
@@ -2426,6 +2516,16 @@ Complete index of 331 test cases in the HED test suite.
 - `sidecar_tests`: 2 fail, 2 pass
 - `combo_tests`: 0 fail, 1 pass
 
+### sidecar-braces-empty (correction guidance) (examples)
+
+**Description**: A pair of curly braces in a sidecar annotation has nothing between the braces.
+
+**Schema**: 8.5.0 **Category**: structure
+
+**Tests**:
+
+- `sidecar_tests`: 1 fail, 1 pass
+
 ### sidecar-braces-invalid-spot (correction guidance) (examples)
 
 **Description**: A curly brace reference must only appear where a tag could.
@@ -2462,6 +2562,16 @@ Complete index of 331 test cases in the HED test suite.
 - `sidecar_tests`: 3 fail, 2 pass
 - `combo_tests`: 1 fail, 1 pass
 
+### sidecar-invalid-hed-as-categorical-value (correction guidance) (examples)
+
+**Description**: The dictionary under a HED key has HED as one of its keys.
+
+**Schema**: 8.5.0 **Category**: structure
+
+**Tests**:
+
+- `sidecar_tests`: 1 fail, 1 pass
+
 ### sidecar-invalid-hed-key-nested-beside-valid (correction guidance) (examples)
 
 **Description**: A sidecar entry has a valid second-level HED key and also a HED key at a deeper level.
@@ -2472,6 +2582,16 @@ Complete index of 331 test cases in the HED test suite.
 
 - `sidecar_tests`: 2 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
+
+### sidecar-invalid-hed-value-type (correction guidance) (examples)
+
+**Description**: The value of a HED key in a sidecar is not a string or a dictionary whose values are strings. A number, true, null and a list fail, as the value of the HED key and as the annotation of a column value, and so does a dictionary as the annotation of a column value. An empty dictionary is allowed.
+
+**Schema**: 8.5.0 **Category**: structure
+
+**Tests**:
+
+- `sidecar_tests`: 10 fail, 3 pass
 
 ### sidecar-invalid-key-at-wrong-level (correction guidance) (examples)
 
@@ -2976,6 +3096,16 @@ Complete index of 331 test cases in the HED test suite.
 - `sidecar_tests`: 2 fail, 1 pass
 - `event_tests`: 3 fail, 2 pass
 - `combo_tests`: 1 fail, 1 pass
+
+### tag-group-error-braces-substitution (correction guidance) (examples)
+
+**Description**: An annotation of a column referenced in curly braces puts a tag directly in a Duration or an Onset group, where a tag group is needed. The sidecar is invalid by itself, whether or not a table uses the annotation.
+
+**Schema**: 8.5.0 **Category**: structure
+
+**Tests**:
+
+- `sidecar_tests`: 2 fail, 2 pass
 
 ### tag-group-error-deferred-in-splice (correction guidance) (examples)
 
