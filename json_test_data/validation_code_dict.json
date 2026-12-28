@@ -86,6 +86,7 @@
         "definition-invalid-placeholder-incorrect-of-positions",
         "definition-invalid-second-part-not-placeholder",
         "definition-invalid-in-value-entry",
+        "def-expand-invalid-placeholder-in-one-place",
         "placeholder-invalid-misplaced",
         "placeholder-invalid-#-in-categorical-column",
         "placeholder-invalid-json-value-column",
@@ -94,6 +95,7 @@
         "placeholder-invalid-after-extension",
         "placeholder-invalid-units-after-extension",
         "placeholder-invalid-not-whole-value",
+        "placeholder-invalid-beside-def-expand",
         "tag-extension-invalid-bad-node-name",
         "tag-extension-invalid-reserved-tag-placeholder"
     ],
@@ -121,7 +123,8 @@
         "definition-invalid-identical-in-one-string",
         "definition-invalid-name-case",
         "definition-invalid-value-case",
-        "definition-invalid-in-column-entry"
+        "definition-invalid-in-column-entry",
+        "definition-invalid-entry-also-has-annotation"
     ],
     "TAG_GROUP_ERROR": [
         "definition-invalid-tag-group",
@@ -139,6 +142,7 @@
         "tag-group-error-event-context-braces",
         "tag-group-error-event-context-def-expand",
         "tag-group-error-event-context-no-timeline",
+        "tag-group-error-braces-substitution",
         "temporal-tag-error-not-tag-group",
         "temporal-tag-error-nested-group",
         "temporal-tag-error-wrong-number-of-defs",
@@ -171,6 +175,7 @@
         "tag-group-error-not-top-level",
         "tag-group-error-deferred-in-splice",
         "multiple-top-level-tags-in-same-group",
+        "tag-group-error-braces-substitution",
         "tag-requires-child-reserved-value-in-8-2-0",
         "temporal-tag-error-not-tag-group",
         "temporal-tag-error-nested-group",
@@ -213,6 +218,7 @@
         "def-expand-missing-inner-group",
         "def-expand-has-extras",
         "def-expand-tags-in-any-order",
+        "def-expand-invalid-placeholder-in-one-place",
         "tag-group-error-missing"
     ],
     "UNITS_INVALID": [
@@ -325,7 +331,12 @@
         "version-not-semantic",
         "version-specification-empty",
         "namespace-without-version",
-        "version-specification-empty-entry"
+        "version-specification-empty-entry",
+        "xml-small-library-loads",
+        "xml-root-element-not-hed",
+        "xml-node-name-empty",
+        "xml-attribute-name-empty",
+        "xml-node-without-name"
     ],
     "SIDECAR_BRACES_INVALID": [
         "sidecar-braces-contents-invalid",
@@ -334,6 +345,7 @@
         "sidecar-braces-self-reference",
         "sidecar-braces-appear-as-value-rather-than-tag",
         "sidecar-braces-column-name-with-period",
+        "sidecar-braces-empty",
         "tag-group-error-event-context-braces"
     ],
     "SIDECAR_INVALID": [
@@ -342,7 +354,9 @@
         "sidecar-invalid-key-whitespace",
         "sidecar-invalid-value-key-whitespace",
         "sidecar-invalid-hed-key-nested-beside-valid",
-        "sidecar-invalid-annotation-empty"
+        "sidecar-invalid-annotation-empty",
+        "sidecar-invalid-hed-as-categorical-value",
+        "sidecar-invalid-hed-value-type"
     ],
     "SIDECAR_KEY_MISSING": [
         "sidecar-key-missing",

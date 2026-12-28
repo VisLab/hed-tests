@@ -1435,5 +1435,89 @@
                 ]
             }
         }
+    },
+    {
+        "error_code": "DEF_EXPAND_INVALID",
+        "alt_codes": [
+            "PLACEHOLDER_INVALID"
+        ],
+        "reason_letters": ["d"],
+        "name": "def-expand-invalid-placeholder-in-one-place",
+        "description": "In a sidecar value entry, a Def-expand group has the placeholder # on the Def-expand tag or in the inner group, but not in both.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "semantic",
+        "common_causes": [
+            "Replacing only one of the two # of a Def-expand group with a value",
+            "Writing the inner group of a Def-expand by hand"
+        ],
+        "explanation": "The inner group of a Def-expand must be the contents of the definition with the value of the Def-expand tag in place of the #. If the value is #, the inner group has a # in that place; if the value is 4.5, it has 4.5. A group with # in one place and 4.5 in the other does not match its definition. A validator may report a # in the inner group only as PLACEHOLDER_INVALID instead.",
+        "correction_strategy": "Use the same value, # or a number, on the Def-expand tag and in the inner group; a sidecar value entry needs the #",
+        "correction_examples": [
+            {
+                "wrong": "a -> \"(Def-expand/Acc/#, (Acceleration/4.5 m-per-s^2, Red))\"",
+                "correct": "a -> \"(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red))\"",
+                "explanation": "The inner group has the # of the Def-expand tag"
+            },
+            {
+                "wrong": "a -> \"(Def-expand/Acc/4.5, (Acceleration/# m-per-s^2, Red))\"",
+                "correct": "a -> \"(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red))\"",
+                "explanation": "The Def-expand tag has the # of the inner group"
+            }
+        ],
+        "correction_patterns": [
+            "Write Def/Acc/# in place of the Def-expand group, and let tools expand it"
+        ],
+        "fix_instructions": [
+            "1. Compare the value of the Def-expand tag with the value in the inner group",
+            "2. Make them the same"
+        ],
+        "validation_hints": [
+            "Put the value of the Def-expand tag, also when it is #, in the definition and compare the result with the inner group"
+        ],
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
+        "related_errors": [
+            "PLACEHOLDER_INVALID"
+        ],
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": "(Def-expand/Acc/#, (Acceleration/4.5 m-per-s^2, Red))"
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": "(Def-expand/Acc/4.5, (Acceleration/# m-per-s^2, Red))"
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": {
+                                "go": "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red))"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
     }
 ]

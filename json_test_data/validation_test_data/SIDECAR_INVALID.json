@@ -1036,5 +1036,233 @@
                 ]
             }
         }
+    },
+    {
+        "error_code": "SIDECAR_INVALID",
+        "alt_codes": [],
+        "reason_letters": ["a"],
+        "name": "sidecar-invalid-hed-as-categorical-value",
+        "description": "The dictionary under a HED key has HED as one of its keys.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Writing the HED key twice",
+            "Leaving out the column value that the annotation is for"
+        ],
+        "explanation": "HED may be a key only at the second level of a sidecar. In {\"a\": {\"HED\": {\"HED\": \"Red\"}}} the inner HED stands where a value of the column a belongs, so it is at the third level.",
+        "correction_strategy": "Replace the inner HED key with the column value that the annotation is for",
+        "correction_examples": [
+            {
+                "wrong": "a -> {\"HED\": {\"HED\": \"Red\"}}",
+                "correct": "a -> {\"HED\": {\"x\": \"Red\"}}",
+                "explanation": "x is a value of the column a"
+            }
+        ],
+        "correction_patterns": [
+            "The keys under HED are values of the column"
+        ],
+        "fix_instructions": [
+            "1. Find each HED key that is inside the dictionary of another HED key",
+            "2. Replace it with a value of the column, or remove it"
+        ],
+        "validation_hints": [
+            "Check the keys of the HED dictionary itself, not only the other keys of the entry"
+        ],
+        "specification_reference": "3.2.9.2. Sidecar validation",
+        "related_errors": [
+            "SIDECAR_KEY_MISSING"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": {
+                                "HED": "Red"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "Red"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SIDECAR_INVALID",
+        "alt_codes": [],
+        "name": "sidecar-invalid-hed-value-type",
+        "description": "The value of a HED key in a sidecar is not a string or a dictionary whose values are strings. A number, true, null and a list fail, as the value of the HED key and as the annotation of a column value, and so does a dictionary as the annotation of a column value. An empty dictionary is allowed.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Leaving out the quotation marks around an annotation",
+            "Writing null for a column value that has no annotation",
+            "Writing the tags as a JSON list",
+            "Nesting a dictionary inside the HED dictionary"
+        ],
+        "explanation": "The value of a HED key is one annotation string, for a value column, or a dictionary that gives an annotation string for each column value, for a categorical column. Any other JSON value cannot be read as an annotation. An empty dictionary annotates nothing and is allowed, like an entry with no HED key.",
+        "correction_strategy": "Write each annotation as a string",
+        "correction_examples": [
+            {
+                "wrong": "a -> {\"HED\": {\"go\": [\"Red\"]}}",
+                "correct": "a -> {\"HED\": {\"go\": \"Red\"}}",
+                "explanation": "The annotation is a string; several tags are separated by commas inside one string"
+            },
+            {
+                "wrong": "a -> {\"HED\": {\"go\": null}}",
+                "correct": "a -> {\"HED\": {\"go\": \"n/a\"}}",
+                "explanation": "A column value with no annotation is given n/a"
+            },
+            {
+                "wrong": "a -> {\"HED\": 3}",
+                "correct": "a -> {\"HED\": \"Label/#\"}",
+                "explanation": "A value column has one annotation string with a # for the column's value"
+            }
+        ],
+        "correction_patterns": [
+            "Put quotation marks around each annotation",
+            "Join a list of tags into one string with commas",
+            "Use n/a, not null, for a value with no annotation"
+        ],
+        "fix_instructions": [
+            "1. Find the HED keys whose value is not a string or a dictionary",
+            "2. In each HED dictionary, find the values that are not strings",
+            "3. Rewrite each one as an annotation string"
+        ],
+        "validation_hints": [
+            "Check the JSON type before parsing the annotation",
+            "An empty dictionary under HED is not an error"
+        ],
+        "specification_reference": "3.2.9.2. Sidecar validation",
+        "related_errors": [
+            "PLACEHOLDER_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": 3
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": true
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": null
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": [
+                                "Red"
+                            ]
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": []
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "go": 3
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "go": true
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "go": null
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "go": [
+                                    "Red"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "go": {
+                                    "x": "Red"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": {}
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "go": "Red"
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": "Label/#"
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
     }
 ]

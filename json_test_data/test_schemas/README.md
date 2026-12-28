@@ -39,13 +39,15 @@ this folder by cache-convention file name.
 - `<library>/hedwiki/` - hand-edited unmerged `.mediawiki` sources, the
   source of truth for each library.
 - `<library>/hedxml_unmerged/` - generated unmerged XML.
-- Hand-maintained versions - testaux 1.3.0, testaux 1.4.0 and testclash
-  28.0.0 are listed in `HAND_MAINTAINED` in
+- Hand-maintained versions - testaux 1.3.0, testaux 1.4.0, testclash
+  28.0.0, and testdamage 1.1.0 through 1.4.0 are listed in
+  `HAND_MAINTAINED` in
   `src/scripts/convert_test_schemas.py`, which does not regenerate their
   XML: each is a schema that must not load, or a merged file that a save
   never writes, so loading its source and saving it cannot make it. Their
   `.mediawiki` sources stay; after editing one, edit both XML files to
-  match.
+  match. The sources of the testdamage versions do not have the defects of
+  their XML files, which only XML can have.
 - `manifest.json` - machine-readable inventory: libraries, versions, each
   version's `withStandard` partner, and the hed-schemas commit each vendored
   standard snapshot came from.
@@ -128,6 +130,15 @@ this folder by cache-convention file name.
   `tag-extension-invalid-require-child`, because no released standard
   schema has `requireChild` on a tag without a `#` child.
 
+- **testdamage** - the damaged-file library: a small unpartnered schema
+  (`Damage-tag` with children `Damage-one` and `Damage-two`) whose later
+  versions are XML files with one defect each, for the SCHEMA_LOAD_FAILED
+  cases `xml-*`. Version 1.0.0 has no defect and loads. In 1.1.0 the root
+  element is `HEDX`; in 1.2.0 the `<name>` of the node `Damage-two` is empty;
+  in 1.3.0 the `<name>` of the attribute `suggestedTag` of `Damage-tag` is
+  empty; in 1.4.0 the node `Damage-two` has no `<name>`. None of the four
+  loads, and all four are hand-maintained.
+
 Each version's prologue states its role and the semver level of its change
 from the predecessor.
 
@@ -136,7 +147,9 @@ Every test schema source passes schema validation (hed-python
 report SCHEMA_DEPRECATION_ERROR for `deprecatedFrom=1.0.0`, because a test
 library has no released version for the value to name; testclash 27.0.0
 reports SCHEMA_ATTRIBUTE_VALUE_INVALID for `suggestedTag=OBJECT-ONE`, as its
-prologue explains; and testaux 1.3.0 and testclash 28.0.0 do not load.
+prologue explains; and testaux 1.3.0 and testclash 28.0.0 do not load. The
+testdamage sources pass; the XML files of testdamage 1.1.0 through 1.4.0 do
+not load.
 
 The merged inline schemas of
 `schema_test_data/SCHEMA_LIBRARY_INVALID.json` are reduced on purpose, to keep

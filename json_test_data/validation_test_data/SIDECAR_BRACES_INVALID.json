@@ -1079,5 +1079,83 @@
                 ]
             }
         }
+    },
+    {
+        "error_code": "SIDECAR_BRACES_INVALID",
+        "alt_codes": [],
+        "reason_letters": ["a"],
+        "name": "sidecar-braces-empty",
+        "description": "A pair of curly braces in a sidecar annotation has nothing between the braces.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Leaving out the column name when writing a reference",
+            "Deleting a column name but not its curly braces"
+        ],
+        "explanation": "The item in curly braces must be the word HED or the name of another HED-annotated column of the sidecar. Empty curly braces name no column.",
+        "correction_strategy": "Write the name of the column in the curly braces, or remove the braces",
+        "correction_examples": [
+            {
+                "wrong": "a -> {\"x\": \"(Red, {})\"}, b -> \"Label/#\"",
+                "correct": "a -> {\"x\": \"(Red, {b})\"}, b -> \"Label/#\"",
+                "explanation": "The braces name the annotated column b"
+            }
+        ],
+        "correction_patterns": [
+            "Every pair of curly braces holds one column name"
+        ],
+        "fix_instructions": [
+            "1. Find the empty curly braces",
+            "2. Write the name of an annotated column in them, or remove them with the comma beside them"
+        ],
+        "validation_hints": [
+            "Search for pairs of curly braces, including empty ones, not only for names in curly braces"
+        ],
+        "specification_reference": "3.2.9.3. Sidecar curly braces (rule 1)",
+        "related_errors": [
+            "SIDECAR_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "(Red, {})"
+                            }
+                        },
+                        "b": {
+                            "HED": "Label/#"
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "(Red, {b})"
+                            }
+                        },
+                        "b": {
+                            "HED": "Label/#"
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
     }
 ]

@@ -4608,6 +4608,95 @@
         }
     },
     {
+        "error_code": "DEFINITION_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "j"
+        ],
+        "name": "definition-invalid-entry-also-has-annotation",
+        "description": "A sidecar entry has a definition in one annotation and an ordinary annotation, with no definition, in another.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "context",
+        "common_causes": [
+            "Adding an ordinary annotation to the sidecar entry that holds the definitions",
+            "Putting a definition in the entry of a column that is annotated"
+        ],
+        "explanation": "A sidecar entry that holds definitions must hold only definitions. Here each annotation is correct by itself, but the entry defs has the definition X in one annotation and the ordinary tag Blue in the other.",
+        "correction_strategy": "Move the ordinary annotation to the entry of its own column, or move the definition to an entry that holds only definitions",
+        "correction_examples": [
+            {
+                "wrong": "defs -> {\"d1\": \"(Definition/X, (Red))\", \"d2\": \"Blue\"}",
+                "correct": "defs -> {\"d1\": \"(Definition/X, (Red))\"}, color -> {\"d2\": \"Blue\"}",
+                "explanation": "The definition and the ordinary annotation are in entries of their own"
+            }
+        ],
+        "correction_patterns": [
+            "Keep all definitions in one sidecar entry that has nothing else"
+        ],
+        "fix_instructions": [
+            "1. Find the sidecar entries with definitions",
+            "2. Check every annotation of those entries",
+            "3. Move each annotation that is not a definition to another entry"
+        ],
+        "validation_hints": [
+            "Compare the annotations of an entry with each other; checking each annotation by itself does not find this error"
+        ],
+        "specification_reference": "3.2.8.1. The Definition tag; Appendix B DEFINITION_INVALID",
+        "related_errors": [
+            "SIDECAR_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "d1": "(Definition/X, (Red))",
+                                "d2": "Blue"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "d1": "(Definition/X, (Red))",
+                                "d2": "(Definition/Y, (Blue))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "d1": "(Definition/X, (Red))"
+                            }
+                        },
+                        "color": {
+                            "HED": {
+                                "d2": "Blue"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
         "error_code": "DEF_EXPAND_INVALID",
         "alt_codes": [],
         "reason_letters": [
@@ -6055,6 +6144,92 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "DEF_EXPAND_INVALID",
+        "alt_codes": [
+            "PLACEHOLDER_INVALID"
+        ],
+        "reason_letters": [
+            "d"
+        ],
+        "name": "def-expand-invalid-placeholder-in-one-place",
+        "description": "In a sidecar value entry, a Def-expand group has the placeholder # on the Def-expand tag or in the inner group, but not in both.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "semantic",
+        "common_causes": [
+            "Replacing only one of the two # of a Def-expand group with a value",
+            "Writing the inner group of a Def-expand by hand"
+        ],
+        "explanation": "The inner group of a Def-expand must be the contents of the definition with the value of the Def-expand tag in place of the #. If the value is #, the inner group has a # in that place; if the value is 4.5, it has 4.5. A group with # in one place and 4.5 in the other does not match its definition. A validator may report a # in the inner group only as PLACEHOLDER_INVALID instead.",
+        "correction_strategy": "Use the same value, # or a number, on the Def-expand tag and in the inner group; a sidecar value entry needs the #",
+        "correction_examples": [
+            {
+                "wrong": "a -> \"(Def-expand/Acc/#, (Acceleration/4.5 m-per-s^2, Red))\"",
+                "correct": "a -> \"(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red))\"",
+                "explanation": "The inner group has the # of the Def-expand tag"
+            },
+            {
+                "wrong": "a -> \"(Def-expand/Acc/4.5, (Acceleration/# m-per-s^2, Red))\"",
+                "correct": "a -> \"(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red))\"",
+                "explanation": "The Def-expand tag has the # of the inner group"
+            }
+        ],
+        "correction_patterns": [
+            "Write Def/Acc/# in place of the Def-expand group, and let tools expand it"
+        ],
+        "fix_instructions": [
+            "1. Compare the value of the Def-expand tag with the value in the inner group",
+            "2. Make them the same"
+        ],
+        "validation_hints": [
+            "Put the value of the Def-expand tag, also when it is #, in the definition and compare the result with the inner group"
+        ],
+        "specification_reference": "3.2.8.2. Def and Def-expand tags",
+        "related_errors": [
+            "PLACEHOLDER_INVALID"
+        ],
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": "(Def-expand/Acc/#, (Acceleration/4.5 m-per-s^2, Red))"
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": "(Def-expand/Acc/4.5, (Acceleration/# m-per-s^2, Red))"
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": {
+                                "go": "(Def-expand/Acc/4.5, (Acceleration/4.5 m-per-s^2, Red))"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },
@@ -10024,6 +10199,80 @@
         }
     },
     {
+        "error_code": "PLACEHOLDER_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "c",
+            "e"
+        ],
+        "name": "placeholder-invalid-beside-def-expand",
+        "description": "A sidecar value entry has a second placeholder beside a Def-expand group. The # of the Def-expand tag and the # in its inner group are one placeholder, so the group by itself is valid.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "syntax",
+        "common_causes": [
+            "Adding another tag with a # beside a Def-expand group that already takes the column's value",
+            "Counting the two # of a Def-expand group as two placeholders"
+        ],
+        "explanation": "A value entry must have exactly one placeholder. (Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red)) is the expanded form of Def/Acc/#: its two # receive the same value and count as one placeholder. The # of Label/# beside the group is a second one.",
+        "correction_strategy": "Keep one placeholder: remove the other tag, or give it a fixed value",
+        "correction_examples": [
+            {
+                "wrong": "a -> \"(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red)), Label/#\"",
+                "correct": "a -> \"(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red))\"",
+                "explanation": "The Def-expand group holds the one placeholder"
+            }
+        ],
+        "correction_patterns": [
+            "Count a Def-expand group with a # as one placeholder",
+            "Use the # once in each value entry"
+        ],
+        "fix_instructions": [
+            "1. Count the placeholders of the value entry, with each Def-expand group as one",
+            "2. Remove or fill in the extra ones"
+        ],
+        "validation_hints": [
+            "Def/Acc/# and its expanded form must give the same result"
+        ],
+        "specification_reference": "3.2.9.2. Sidecar validation; 3.2.8.2. Def and Def-expand tags",
+        "related_errors": [
+            "DEF_EXPAND_INVALID"
+        ],
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": "(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red)), Label/#"
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": "(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red))"
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
         "reason_letters": [
@@ -13234,6 +13483,198 @@
         }
     },
     {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "xml-small-library-loads",
+        "description": "A small unpartnered library schema in XML loads. The cases xml-root-element-not-hed, xml-node-name-empty, xml-attribute-name-empty and xml-node-without-name load copies of it with one defect each.",
+        "warning": false,
+        "schema": [
+            "testdamage_1.0.0"
+        ],
+        "error_category": "schema",
+        "common_causes": [
+            "Refusing a schema because it is small or has empty sections"
+        ],
+        "explanation": "testdamage_1.0.0 has the root element HED, and each of its nodes and attributes has a name. It loads, so its copies fail only because of their defects.",
+        "correction_strategy": "None needed: the schema is correct.",
+        "correction_examples": [
+            {
+                "wrong": "Refusing testdamage_1.0.0",
+                "correct": "Loading testdamage_1.0.0",
+                "explanation": "An unpartnered library schema loads alone"
+            }
+        ],
+        "specification_reference": "A.3.2. XML header; A.3.4. XML schema section",
+        "related_errors": [
+            "SCHEMA_SECTION_MISSING"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": [
+                    "Damage-one",
+                    "Damage-two"
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": [
+            "l"
+        ],
+        "name": "xml-root-element-not-hed",
+        "description": "A schema XML file whose root element is not HED does not load.",
+        "warning": false,
+        "schema": [
+            "testdamage_1.1.0"
+        ],
+        "error_category": "schema",
+        "common_causes": [
+            "Renaming the root element",
+            "Giving a validator an XML file that is not a HED schema"
+        ],
+        "explanation": "The root element of a schema XML file is HED, and its XML attributes are the header of the schema. testdamage_1.1.0 is a copy of testdamage_1.0.0 with the root element HEDX, so it has no header. The load fails.",
+        "correction_strategy": "Name the root element HED.",
+        "correction_examples": [
+            {
+                "wrong": "<HEDX version=\"1.1.0\" library=\"testdamage\">",
+                "correct": "<HED version=\"1.1.0\" library=\"testdamage\">",
+                "explanation": "HED is the header element of a schema XML file"
+            }
+        ],
+        "specification_reference": "A.3.2. XML header; Appendix B SCHEMA_LOAD_FAILED",
+        "related_errors": [
+            "SCHEMA_SECTION_MISSING"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Damage-one",
+                    "Damage-two"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "xml-node-name-empty",
+        "description": "A schema XML file with a node whose name element is empty does not load.",
+        "warning": false,
+        "schema": [
+            "testdamage_1.2.0"
+        ],
+        "error_category": "schema",
+        "common_causes": [
+            "Deleting a tag name but not its node",
+            "A tool that writes a node before its name is known"
+        ],
+        "explanation": "The name element of a node holds the tag name and may not be empty. testdamage_1.2.0 is a copy of testdamage_1.0.0 in which one node has the element <name></name>, so the node has no tag name. The load fails.",
+        "correction_strategy": "Write the tag name in the name element, or remove the node.",
+        "correction_examples": [
+            {
+                "wrong": "<node><name></name></node>",
+                "correct": "<node><name>Damage-two</name></node>",
+                "explanation": "The node has a tag name"
+            }
+        ],
+        "specification_reference": "A.3.4. XML schema section",
+        "related_errors": [
+            "SCHEMA_CHARACTER_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Damage-one",
+                    "Damage-two"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "xml-attribute-name-empty",
+        "description": "A schema XML file with an attribute whose name element is empty does not load.",
+        "warning": false,
+        "schema": [
+            "testdamage_1.3.0"
+        ],
+        "error_category": "schema",
+        "common_causes": [
+            "Deleting an attribute name but not the attribute",
+            "A tool that writes an attribute before its name is known"
+        ],
+        "explanation": "The name element of an attribute names a schema attribute and may not be empty. testdamage_1.3.0 is a copy of testdamage_1.0.0 in which the attribute of one node has the element <name></name>, so its value belongs to no schema attribute. The load fails.",
+        "correction_strategy": "Write the name of the schema attribute in the name element, or remove the attribute.",
+        "correction_examples": [
+            {
+                "wrong": "<attribute><name></name><value>Damage-one</value></attribute>",
+                "correct": "<attribute><name>suggestedTag</name><value>Damage-one</value></attribute>",
+                "explanation": "The attribute has a name"
+            }
+        ],
+        "specification_reference": "A.3.4. XML schema section",
+        "related_errors": [
+            "SCHEMA_CHARACTER_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Damage-one",
+                    "Damage-two"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "name": "xml-node-without-name",
+        "description": "A schema XML file with a node that has no name element does not load.",
+        "warning": false,
+        "schema": [
+            "testdamage_1.4.0"
+        ],
+        "error_category": "schema",
+        "common_causes": [
+            "Deleting the name element of a node but not the node",
+            "Reading a missing name as an empty string"
+        ],
+        "explanation": "Every node has a name element that holds its tag name. testdamage_1.4.0 is a copy of testdamage_1.0.0 in which one node has a description and no name element. The load fails, as it does for an empty name.",
+        "correction_strategy": "Add a name element with the tag name, or remove the node.",
+        "correction_examples": [
+            {
+                "wrong": "<node><description>The second child of Damage-tag.</description></node>",
+                "correct": "<node><name>Damage-two</name><description>The second child of Damage-tag.</description></node>",
+                "explanation": "The node has a tag name"
+            }
+        ],
+        "specification_reference": "A.3.4. XML schema section",
+        "related_errors": [
+            "SCHEMA_CHARACTER_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Damage-one",
+                    "Damage-two"
+                ],
+                "passes": []
+            }
+        }
+    },
+    {
         "error_code": "SIDECAR_BRACES_INVALID",
         "alt_codes": [
             "CHARACTER_INVALID"
@@ -14327,6 +14768,86 @@
         }
     },
     {
+        "error_code": "SIDECAR_BRACES_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "a"
+        ],
+        "name": "sidecar-braces-empty",
+        "description": "A pair of curly braces in a sidecar annotation has nothing between the braces.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Leaving out the column name when writing a reference",
+            "Deleting a column name but not its curly braces"
+        ],
+        "explanation": "The item in curly braces must be the word HED or the name of another HED-annotated column of the sidecar. Empty curly braces name no column.",
+        "correction_strategy": "Write the name of the column in the curly braces, or remove the braces",
+        "correction_examples": [
+            {
+                "wrong": "a -> {\"x\": \"(Red, {})\"}, b -> \"Label/#\"",
+                "correct": "a -> {\"x\": \"(Red, {b})\"}, b -> \"Label/#\"",
+                "explanation": "The braces name the annotated column b"
+            }
+        ],
+        "correction_patterns": [
+            "Every pair of curly braces holds one column name"
+        ],
+        "fix_instructions": [
+            "1. Find the empty curly braces",
+            "2. Write the name of an annotated column in them, or remove them with the comma beside them"
+        ],
+        "validation_hints": [
+            "Search for pairs of curly braces, including empty ones, not only for names in curly braces"
+        ],
+        "specification_reference": "3.2.9.3. Sidecar curly braces (rule 1)",
+        "related_errors": [
+            "SIDECAR_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "(Red, {})"
+                            }
+                        },
+                        "b": {
+                            "HED": "Label/#"
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "(Red, {b})"
+                            }
+                        },
+                        "b": {
+                            "HED": "Label/#"
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
         "error_code": "SIDECAR_INVALID",
         "alt_codes": [],
         "reason_letters": [
@@ -15376,6 +15897,236 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "SIDECAR_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "a"
+        ],
+        "name": "sidecar-invalid-hed-as-categorical-value",
+        "description": "The dictionary under a HED key has HED as one of its keys.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Writing the HED key twice",
+            "Leaving out the column value that the annotation is for"
+        ],
+        "explanation": "HED may be a key only at the second level of a sidecar. In {\"a\": {\"HED\": {\"HED\": \"Red\"}}} the inner HED stands where a value of the column a belongs, so it is at the third level.",
+        "correction_strategy": "Replace the inner HED key with the column value that the annotation is for",
+        "correction_examples": [
+            {
+                "wrong": "a -> {\"HED\": {\"HED\": \"Red\"}}",
+                "correct": "a -> {\"HED\": {\"x\": \"Red\"}}",
+                "explanation": "x is a value of the column a"
+            }
+        ],
+        "correction_patterns": [
+            "The keys under HED are values of the column"
+        ],
+        "fix_instructions": [
+            "1. Find each HED key that is inside the dictionary of another HED key",
+            "2. Replace it with a value of the column, or remove it"
+        ],
+        "validation_hints": [
+            "Check the keys of the HED dictionary itself, not only the other keys of the entry"
+        ],
+        "specification_reference": "3.2.9.2. Sidecar validation",
+        "related_errors": [
+            "SIDECAR_KEY_MISSING"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": {
+                                "HED": "Red"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "Red"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SIDECAR_INVALID",
+        "alt_codes": [],
+        "name": "sidecar-invalid-hed-value-type",
+        "description": "The value of a HED key in a sidecar is not a string or a dictionary whose values are strings. A number, true, null and a list fail, as the value of the HED key and as the annotation of a column value, and so does a dictionary as the annotation of a column value. An empty dictionary is allowed.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Leaving out the quotation marks around an annotation",
+            "Writing null for a column value that has no annotation",
+            "Writing the tags as a JSON list",
+            "Nesting a dictionary inside the HED dictionary"
+        ],
+        "explanation": "The value of a HED key is one annotation string, for a value column, or a dictionary that gives an annotation string for each column value, for a categorical column. Any other JSON value cannot be read as an annotation. An empty dictionary annotates nothing and is allowed, like an entry with no HED key.",
+        "correction_strategy": "Write each annotation as a string",
+        "correction_examples": [
+            {
+                "wrong": "a -> {\"HED\": {\"go\": [\"Red\"]}}",
+                "correct": "a -> {\"HED\": {\"go\": \"Red\"}}",
+                "explanation": "The annotation is a string; several tags are separated by commas inside one string"
+            },
+            {
+                "wrong": "a -> {\"HED\": {\"go\": null}}",
+                "correct": "a -> {\"HED\": {\"go\": \"n/a\"}}",
+                "explanation": "A column value with no annotation is given n/a"
+            },
+            {
+                "wrong": "a -> {\"HED\": 3}",
+                "correct": "a -> {\"HED\": \"Label/#\"}",
+                "explanation": "A value column has one annotation string with a # for the column's value"
+            }
+        ],
+        "correction_patterns": [
+            "Put quotation marks around each annotation",
+            "Join a list of tags into one string with commas",
+            "Use n/a, not null, for a value with no annotation"
+        ],
+        "fix_instructions": [
+            "1. Find the HED keys whose value is not a string or a dictionary",
+            "2. In each HED dictionary, find the values that are not strings",
+            "3. Rewrite each one as an annotation string"
+        ],
+        "validation_hints": [
+            "Check the JSON type before parsing the annotation",
+            "An empty dictionary under HED is not an error"
+        ],
+        "specification_reference": "3.2.9.2. Sidecar validation",
+        "related_errors": [
+            "PLACEHOLDER_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": 3
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": true
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": null
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": [
+                                "Red"
+                            ]
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": []
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "go": 3
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "go": true
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "go": null
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "go": [
+                                    "Red"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "go": {
+                                    "x": "Red"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": {}
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "go": "Red"
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": "Label/#"
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },
@@ -24619,6 +25370,123 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_GROUP_ERROR",
+        "alt_codes": [
+            "TEMPORAL_TAG_ERROR"
+        ],
+        "reason_letters": [
+            "c"
+        ],
+        "name": "tag-group-error-braces-substitution",
+        "description": "An annotation of a column referenced in curly braces puts a tag directly in a Duration or an Onset group, where a tag group is needed. The sidecar is invalid by itself, whether or not a table uses the annotation.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Annotating a referenced column with a bare tag when the reference stands where a tag group is needed",
+            "Checking only the annotation that has the curly braces, not the annotations that replace them"
+        ],
+        "explanation": "A sidecar annotation with curly braces is valid only if it is valid when each annotation of the referenced column replaces the reference. With the annotation Red for the column stim, (Duration/#, {stim}) becomes (Duration/#, Red), but a Duration group needs one inner tag group. With the annotation Red for the column b, (Onset, Def/MyDef, {b}) becomes (Onset, Def/MyDef, Red), but the tags that describe the event go in an inner group. The rule for tags in these groups is also a TEMPORAL_TAG_ERROR rule, so a validator may report either code.",
+        "correction_strategy": "Put parentheses around the annotation of the referenced column, or around the curly braces",
+        "correction_examples": [
+            {
+                "wrong": "dur -> \"(Duration/#, {stim})\", stim -> {\"x\": \"Red\"}",
+                "correct": "dur -> \"(Duration/#, {stim})\", stim -> {\"x\": \"(Red)\"}",
+                "explanation": "The annotation of stim is now a tag group, which Duration needs"
+            },
+            {
+                "wrong": "a -> {\"x\": \"(Onset, Def/MyDef, {b})\"}, b -> {\"p\": \"Red\"}",
+                "correct": "a -> {\"x\": \"(Onset, Def/MyDef, {b})\"}, b -> {\"p\": \"(Red)\"}",
+                "explanation": "The annotation of b is now the inner group of the Onset group"
+            }
+        ],
+        "correction_patterns": [
+            "Give every annotation of the referenced column the form that its place needs",
+            "Write ({column}) when the referenced annotations are bare tags"
+        ],
+        "fix_instructions": [
+            "1. Find the annotations with curly braces inside a Duration, Delay, Onset, Offset or Inset group",
+            "2. Replace the reference with each annotation of the referenced column in turn",
+            "3. Put the annotations that give a bare tag in parentheses"
+        ],
+        "validation_hints": [
+            "When an annotation references a single column, each substitution gets every check, not only the check for repeated expressions",
+            "The check needs no table"
+        ],
+        "specification_reference": "3.2.9.3. Sidecar curly braces (rule 10); 3.2.8. Reserved tags",
+        "related_errors": [
+            "TEMPORAL_TAG_ERROR",
+            "SIDECAR_BRACES_INVALID"
+        ],
+        "definitions": [
+            "(Definition/MyDef, (Red))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "dur": {
+                            "HED": "(Duration/#, {stim})"
+                        },
+                        "stim": {
+                            "HED": {
+                                "x": "Red"
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "(Onset, Def/MyDef, {b})"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "Red"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "dur": {
+                            "HED": "(Duration/#, {stim})"
+                        },
+                        "stim": {
+                            "HED": {
+                                "x": "(Red)"
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "(Onset, Def/MyDef, {b})"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "(Red)"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },

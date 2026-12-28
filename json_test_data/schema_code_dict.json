@@ -98,7 +98,8 @@
         "schema-load-failed-attribute-without-value",
         "schema-load-failed-with-standard-not-semantic-merged",
         "schema-load-failed-with-standard-not-semantic-unmerged",
-        "schema-load-failed-partner-not-found"
+        "schema-load-failed-partner-not-found",
+        "schema-load-failed-tags-after-end-schema"
     ],
     "SCHEMA_MISSING_EXTRA": [
         "schema-missing-extra"

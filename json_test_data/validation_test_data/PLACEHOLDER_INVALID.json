@@ -1287,5 +1287,76 @@
                 ]
             }
         }
+    },
+    {
+        "error_code": "PLACEHOLDER_INVALID",
+        "alt_codes": [],
+        "reason_letters": ["c", "e"],
+        "name": "placeholder-invalid-beside-def-expand",
+        "description": "A sidecar value entry has a second placeholder beside a Def-expand group. The # of the Def-expand tag and the # in its inner group are one placeholder, so the group by itself is valid.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "syntax",
+        "common_causes": [
+            "Adding another tag with a # beside a Def-expand group that already takes the column's value",
+            "Counting the two # of a Def-expand group as two placeholders"
+        ],
+        "explanation": "A value entry must have exactly one placeholder. (Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red)) is the expanded form of Def/Acc/#: its two # receive the same value and count as one placeholder. The # of Label/# beside the group is a second one.",
+        "correction_strategy": "Keep one placeholder: remove the other tag, or give it a fixed value",
+        "correction_examples": [
+            {
+                "wrong": "a -> \"(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red)), Label/#\"",
+                "correct": "a -> \"(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red))\"",
+                "explanation": "The Def-expand group holds the one placeholder"
+            }
+        ],
+        "correction_patterns": [
+            "Count a Def-expand group with a # as one placeholder",
+            "Use the # once in each value entry"
+        ],
+        "fix_instructions": [
+            "1. Count the placeholders of the value entry, with each Def-expand group as one",
+            "2. Remove or fill in the extra ones"
+        ],
+        "validation_hints": [
+            "Def/Acc/# and its expanded form must give the same result"
+        ],
+        "specification_reference": "3.2.9.2. Sidecar validation; 3.2.8.2. Def and Def-expand tags",
+        "related_errors": [
+            "DEF_EXPAND_INVALID"
+        ],
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": "(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red)), Label/#"
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": "(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red))"
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
     }
 ]

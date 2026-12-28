@@ -1,0 +1,34 @@
+HED library="testdamage" version="1.2.0"
+
+'''Prologue'''
+testdamage 1.2.0 is a copy of testdamage 1.0.0 with one defect. In its XML files the name element of the node Damage-two is empty, so they do not load (SCHEMA_LOAD_FAILED). The defect can be written only in XML, so this source does not have it. The XML files are edited by hand (HAND_MAINTAINED in src/scripts/convert_test_schemas.py), since a schema that does not load cannot be converted.
+
+!# start schema
+
+'''Damage-tag''' <nowiki>{suggestedTag=Damage-one}[The testdamage scaffold tag.]</nowiki>
+* Damage-one <nowiki>[The first child of Damage-tag.]</nowiki>
+* Damage-two <nowiki>[The second child of Damage-tag.]</nowiki>
+
+!# end schema
+
+'''Unit classes'''
+
+'''Unit modifiers'''
+
+'''Value classes'''
+
+'''Schema attributes'''
+* suggestedTag <nowiki>[A schema attribute that indicates another tag that is often associated with this tag. This attribute is used by tagging tools to provide tagging suggestions.]</nowiki>
+
+'''Properties'''
+
+'''Epilogue'''
+Part of the hed-tests test schema set. See json_test_data/test_schemas/README.md for the loading convention.
+
+'''Sources'''
+
+'''Prefixes'''
+
+'''External annotations'''
+
+!# end hed

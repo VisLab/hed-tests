@@ -2742,5 +2742,92 @@
                 ]
             }
         }
+    },
+    {
+        "error_code": "DEFINITION_INVALID",
+        "alt_codes": [],
+        "reason_letters": ["j"],
+        "name": "definition-invalid-entry-also-has-annotation",
+        "description": "A sidecar entry has a definition in one annotation and an ordinary annotation, with no definition, in another.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "context",
+        "common_causes": [
+            "Adding an ordinary annotation to the sidecar entry that holds the definitions",
+            "Putting a definition in the entry of a column that is annotated"
+        ],
+        "explanation": "A sidecar entry that holds definitions must hold only definitions. Here each annotation is correct by itself, but the entry defs has the definition X in one annotation and the ordinary tag Blue in the other.",
+        "correction_strategy": "Move the ordinary annotation to the entry of its own column, or move the definition to an entry that holds only definitions",
+        "correction_examples": [
+            {
+                "wrong": "defs -> {\"d1\": \"(Definition/X, (Red))\", \"d2\": \"Blue\"}",
+                "correct": "defs -> {\"d1\": \"(Definition/X, (Red))\"}, color -> {\"d2\": \"Blue\"}",
+                "explanation": "The definition and the ordinary annotation are in entries of their own"
+            }
+        ],
+        "correction_patterns": [
+            "Keep all definitions in one sidecar entry that has nothing else"
+        ],
+        "fix_instructions": [
+            "1. Find the sidecar entries with definitions",
+            "2. Check every annotation of those entries",
+            "3. Move each annotation that is not a definition to another entry"
+        ],
+        "validation_hints": [
+            "Compare the annotations of an entry with each other; checking each annotation by itself does not find this error"
+        ],
+        "specification_reference": "3.2.8.1. The Definition tag; Appendix B DEFINITION_INVALID",
+        "related_errors": [
+            "SIDECAR_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "d1": "(Definition/X, (Red))",
+                                "d2": "Blue"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "d1": "(Definition/X, (Red))",
+                                "d2": "(Definition/Y, (Blue))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "d1": "(Definition/X, (Red))"
+                            }
+                        },
+                        "color": {
+                            "HED": {
+                                "d2": "Blue"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
     }
 ]

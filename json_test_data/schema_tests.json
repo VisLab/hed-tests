@@ -10379,6 +10379,80 @@
         }
     },
     {
+        "error_code": "SCHEMA_LOAD_FAILED",
+        "alt_codes": [],
+        "reason_letters": [
+            "f"
+        ],
+        "name": "schema-load-failed-tags-after-end-schema",
+        "description": "In a MediaWiki schema file the tag lines follow the !# end schema line instead of standing before it, so the schema does not load.",
+        "warning": false,
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Writing !# end schema directly after !# start schema",
+            "Adding tags below the !# end schema line"
+        ],
+        "explanation": "The tags of a schema stand between !# start schema and !# end schema. After !# end schema, the next line that is not blank begins a section, such as '''Unit classes'''. A tag line there belongs to no section, and a reader that skips it would lose the tag without a message.",
+        "correction_strategy": "Move the !# end schema line below the last tag line",
+        "correction_examples": [
+            {
+                "wrong": "!# start schema / !# end schema / '''Object-tag''' / * Object-one",
+                "correct": "!# start schema / '''Object-tag''' / * Object-one / !# end schema",
+                "explanation": "The tag lines are between the two separators"
+            }
+        ],
+        "specification_reference": "A.2.4. MediaWiki schema section",
+        "related_errors": [
+            "SCHEMA_SECTION_MISSING"
+        ],
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Object-tag''' <nowiki>[An ordinary hierarchy of items used for annotations in load tests.]</nowiki>",
+                        "* Object-one <nowiki>[The first object item.]</nowiki>",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''Object-tag''' <nowiki>[An ordinary hierarchy of items used for annotations in load tests.]</nowiki>",
+                        "* Object-one <nowiki>[The first object item.]</nowiki>",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
         "error_code": "SCHEMA_MISSING_EXTRA",
         "reason_letters": [
             "a"
