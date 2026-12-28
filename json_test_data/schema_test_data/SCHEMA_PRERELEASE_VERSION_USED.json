@@ -1,0 +1,187 @@
+[
+    {
+        "error_code": "SCHEMA_PRERELEASE_VERSION_USED",
+        "reason_letters": ["a"],
+        "name": "prerelease-version-used-schema-not-released",
+        "warning": true,
+        "description": "The version in the header of a schema is not a released version of that schema: it is later than every released version, it lies between released versions, or the library has no released version at all. This is a warning: the schema loads. The passing entries have the headers of the released LANG library schemas 1.2.0 and 1.1.0. A released version is one that the file schema_versions.json of the hed-schemas repository lists as released.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "The schema is a prerelease: its version is the next one, which has not been released yet",
+            "The version in the header was typed wrong, giving a version that was never released",
+            "The library is new or is used only for testing, so no version of it has been released",
+            "A schema file was edited by hand after its release and given a version of its own"
+        ],
+        "explanation": "Schema compliance checking reports a warning when the version of a schema is not a released version. For a library schema the released versions are those of that library; for a standard schema they are the released standard schema versions. The schema still loads and can be used, so a schema under development can be checked before its release. The warning tells the user that the vocabulary may still change. A version is released or it is not: a version that lies between two released versions (1.1.5 when 1.1.0 and 1.2.0 are released) is not a released version, and a library that has no released version has none that pass. Most schemas in this test suite belong to test libraries that are never released, so a test runner must not count this warning in the cases of other codes.",
+        "correction_strategy": "Use a released version of the schema for annotation that is to be shared, or release the schema; while the schema is under development the warning is expected",
+        "correction_examples": [
+            {
+                "wrong": "HED version=\"99.0.0\" library=\"lang\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                "correct": "HED version=\"1.2.0\" library=\"lang\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                "explanation": "Version 99.0.0 of the LANG library schema is later than every released version; 1.2.0 is a released version"
+            },
+            {
+                "wrong": "HED version=\"1.1.5\" library=\"lang\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                "correct": "HED version=\"1.1.0\" library=\"lang\" withStandard=\"8.4.0\" unmerged=\"True\"",
+                "explanation": "Version 1.1.5 lies between the released versions 1.1.0 and 1.2.0 and was never released; 1.1.0 is a released version"
+            }
+        ],
+        "specification_reference": "3.1.1.2. Partnering; Appendix B SCHEMA_PRERELEASE_VERSION_USED",
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"99.0.0\" library=\"lang\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.1.5\" library=\"lang\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.2.0\" library=\"lang\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.1.0\" library=\"lang\" withStandard=\"8.4.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_PRERELEASE_VERSION_USED",
+        "reason_letters": ["b"],
+        "name": "prerelease-version-used-partner-not-released",
+        "warning": true,
+        "description": "The withStandard value in the header of a library schema is not a released standard schema version. This is a warning: the schema loads. The failing entry has the released LANG library version 1.2.0 with the partner 99.0.0, so the partner is the only thing that is not released; it is in merged form because an unmerged schema cannot be loaded when its partner cannot be found. The passing entry has the header of the released LANG library schema 1.2.0. A released version is one that the file schema_versions.json of the hed-schemas repository lists as released.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "A library schema under development is partnered with a prerelease standard schema",
+            "The withStandard value was typed wrong, giving a standard schema version that was never released",
+            "The library was prepared for a standard schema version that is planned but not yet released",
+            "The partner version was raised in the header before the standard schema was released"
+        ],
+        "explanation": "A library schema under development may be partnered with a prerelease standard schema: the library loads and merges, and schema compliance checking reports a warning. The warning is reported when the withStandard value is a semantic version that is not a released standard schema version. A withStandard value that is not a semantic version is a different problem, and so is a partner earlier than 8.2.0. The warning says nothing about the library's own version, which has its own reason under this code.",
+        "correction_strategy": "Partner the library with a released standard schema version before the library is released; while the library is under development the warning is expected",
+        "correction_examples": [
+            {
+                "wrong": "HED version=\"1.2.0\" library=\"lang\" withStandard=\"99.0.0\"",
+                "correct": "HED version=\"1.2.0\" library=\"lang\" withStandard=\"8.5.0\"",
+                "explanation": "Standard schema version 99.0.0 is not released; 8.5.0 is a released standard schema version"
+            }
+        ],
+        "specification_reference": "3.1.1.2. Partnering; Appendix B SCHEMA_PRERELEASE_VERSION_USED",
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.2.0\" library=\"lang\" withStandard=\"99.0.0\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.2.0\" library=\"lang\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    }
+]

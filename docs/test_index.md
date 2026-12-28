@@ -1,6 +1,6 @@
 # HED test suite index
 
-Complete index of 345 test cases in the HED test suite.
+Complete index of 347 test cases in the HED test suite.
 
 ## Quick navigation
 
@@ -25,6 +25,7 @@ Complete index of 345 test cases in the HED test suite.
 - [SCHEMA_LOAD_FAILED](#schema-load-failed) (87 tests)
 - [SCHEMA_MISSING_EXTRA](#schema-missing-extra) (1 test)
 - [SCHEMA_PLACEHOLDER_INVALID](#schema-placeholder-invalid) (1 test)
+- [SCHEMA_PRERELEASE_VERSION_USED](#schema-prerelease-version-used) (2 tests)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
 - [SCHEMA_SECTION_MISSING](#schema-section-missing) (2 tests)
 - [SIDECAR_BRACES_INVALID](#sidecar-braces-invalid) (7 tests)
@@ -2430,6 +2431,30 @@ Complete index of 345 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 4 fail, 1 pass
+
+## SCHEMA_PRERELEASE_VERSION_USED
+
+**File**: `json_test_data/schema_test_data/SCHEMA_PRERELEASE_VERSION_USED.json`
+
+### prerelease-version-used-partner-not-released (warning) (correction guidance) (examples)
+
+**Description**: The withStandard value in the header of a library schema is not a released standard schema version. This is a warning: the schema loads. The failing entry has the released LANG library version 1.2.0 with the partner 99.0.0, so the partner is the only thing that is not released; it is in merged form because an unmerged schema cannot be loaded when its partner cannot be found. The passing entry has the header of the released LANG library schema 1.2.0. A released version is one that the file schema_versions.json of the hed-schemas repository lists as released.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
+
+### prerelease-version-used-schema-not-released (warning) (correction guidance) (examples)
+
+**Description**: The version in the header of a schema is not a released version of that schema: it is later than every released version, it lies between released versions, or the library has no released version at all. This is a warning: the schema loads. The passing entries have the headers of the released LANG library schemas 1.2.0 and 1.1.0. A released version is one that the file schema_versions.json of the hed-schemas repository lists as released.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 3 fail, 2 pass
 
 ## SCHEMA_RESERVED_INVALID
 
