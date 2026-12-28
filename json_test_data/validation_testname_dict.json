@@ -114,6 +114,9 @@
     "definition-invalid-entry-also-has-annotation": [
         "DEFINITION_INVALID"
     ],
+    "definition-invalid-entry-referenced-in-braces": [
+        "DEFINITION_INVALID"
+    ],
     "def-expand-invalid-name-not-definition": [
         "DEF_EXPAND_INVALID"
     ],

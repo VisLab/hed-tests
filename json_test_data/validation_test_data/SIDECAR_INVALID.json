@@ -1112,6 +1112,7 @@
     {
         "error_code": "SIDECAR_INVALID",
         "alt_codes": [],
+        "reason_letters": ["f"],
         "name": "sidecar-invalid-hed-value-type",
         "description": "The value of a HED key in a sidecar is not a string or a dictionary whose values are strings. A number, true, null and a list fail, as the value of the HED key and as the annotation of a column value, and so does a dictionary as the annotation of a column value. An empty dictionary is allowed.",
         "warning": false,

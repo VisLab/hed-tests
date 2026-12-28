@@ -1,12 +1,12 @@
 # HED test suite index
 
-Complete index of 344 test cases in the HED test suite.
+Complete index of 345 test cases in the HED test suite.
 
 ## Quick navigation
 
 - [CHARACTER_INVALID](#character-invalid) (9 tests)
 - [COMMA_MISSING](#comma-missing) (2 tests)
-- [DEFINITION_INVALID](#definition-invalid) (19 tests)
+- [DEFINITION_INVALID](#definition-invalid) (20 tests)
 - [DEF_EXPAND_INVALID](#def-expand-invalid) (8 tests)
 - [DEF_INVALID](#def-invalid) (5 tests)
 - [ELEMENT_DEPRECATED](#element-deprecated) (3 tests)
@@ -250,13 +250,23 @@ Complete index of 344 test cases in the HED test suite.
 
 ### definition-invalid-entry-also-has-annotation (correction guidance) (examples)
 
-**Description**: A sidecar entry has a definition in one annotation and an ordinary annotation, with no definition, in another.
+**Description**: A sidecar entry has a definition in one annotation and an ordinary annotation, with no definition, in another. The annotation n/a is not a definition either.
 
 **Schema**: 8.5.0 **Category**: context
 
 **Tests**:
 
-- `sidecar_tests`: 1 fail, 2 pass
+- `sidecar_tests`: 2 fail, 2 pass
+
+### definition-invalid-entry-referenced-in-braces (correction guidance) (examples)
+
+**Description**: A sidecar annotation references, in curly braces, an entry that holds a definition. The item in curly braces is the name of a column, so the referenced entry is a column entry and may not hold a definition; no table is needed to know this.
+
+**Schema**: 8.5.0 **Category**: context
+
+**Tests**:
+
+- `sidecar_tests`: 4 fail, 2 pass
 
 ### definition-invalid-identical-in-one-string (correction guidance) (examples)
 
@@ -715,13 +725,14 @@ Complete index of 344 test cases in the HED test suite.
 
 ### placeholder-invalid-beside-def-expand (correction guidance) (examples)
 
-**Description**: A sidecar value entry has a second placeholder beside a Def-expand group. The # of the Def-expand tag and the # in its inner group are one placeholder, so the group by itself is valid.
+**Description**: A sidecar value entry has a second placeholder beside a Def-expand group. The # of the Def-expand tag and the # in its inner group are one placeholder, so the group by itself is valid. A row's value replaces both, so a row with the value 4.5 is valid.
 
 **Schema**: 8.5.0 **Category**: syntax
 
 **Tests**:
 
 - `sidecar_tests`: 1 fail, 1 pass
+- `combo_tests`: 0 fail, 1 pass
 
 ### placeholder-invalid-in-value-column (correction guidance) (examples)
 
@@ -3461,14 +3472,14 @@ Complete index of 344 test cases in the HED test suite.
 
 ### temporal-tag-error-duration-group (correction guidance) (examples)
 
-**Description**: A Duration or Delay has extra tags or groups, or a Duration is missing its required group. The group rules are checked on the assembled row (rule 9 of the sidecar curly-brace rules): the value template (Duration/# s, \{stim_desc}) is valid when the annotations of stim_desc supply the group, and a row whose stim_desc is n/a fails; (Duration/# s, \{HED}) is valid in the sidecar, and a row whose HED cell is Red (no group) fails.
+**Description**: A Duration or Delay has extra tags or groups, or a Duration is missing its required group. The group rules are checked on the assembled row (rule 9 of the sidecar curly-brace rules): the value template (Duration/# s, \{stim_desc}) is valid when every annotation of stim_desc supplies the group, so the sidecar is in error when one of them is the annotation n/a; a row whose stim_desc cell is n/a also fails; (Duration/# s, \{HED}) is valid in the sidecar, and a row whose HED cell is Red (no group) fails.
 
 **Schema**: 8.5.0 **Category**: structure
 
 **Tests**:
 
 - `string_tests`: 1 fail, 1 pass
-- `sidecar_tests`: 0 fail, 2 pass
+- `sidecar_tests`: 2 fail, 2 pass
 - `event_tests`: 2 fail, 1 pass
 - `combo_tests`: 2 fail, 3 pass
 

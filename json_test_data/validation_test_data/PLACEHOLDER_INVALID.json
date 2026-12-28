@@ -1293,7 +1293,7 @@
         "alt_codes": [],
         "reason_letters": ["c", "e"],
         "name": "placeholder-invalid-beside-def-expand",
-        "description": "A sidecar value entry has a second placeholder beside a Def-expand group. The # of the Def-expand tag and the # in its inner group are one placeholder, so the group by itself is valid.",
+        "description": "A sidecar value entry has a second placeholder beside a Def-expand group. The # of the Def-expand tag and the # in its inner group are one placeholder, so the group by itself is valid. A row's value replaces both, so a row with the value 4.5 is valid.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "syntax",
@@ -1355,7 +1355,27 @@
             },
             "combo_tests": {
                 "fails": [],
-                "passes": []
+                "passes": [
+                    {
+                        "sidecar": {
+                            "a": {
+                                "HED": "(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red))"
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "a"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                4.5
+                            ]
+                        ]
+                    }
+                ]
             }
         }
     }

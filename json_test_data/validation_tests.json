@@ -4614,7 +4614,7 @@
             "j"
         ],
         "name": "definition-invalid-entry-also-has-annotation",
-        "description": "A sidecar entry has a definition in one annotation and an ordinary annotation, with no definition, in another.",
+        "description": "A sidecar entry has a definition in one annotation and an ordinary annotation, with no definition, in another. The annotation n/a is not a definition either.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "context",
@@ -4661,6 +4661,14 @@
                                 "d2": "Blue"
                             }
                         }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "d1": "(Definition/X, (Red))",
+                                "d2": "n/a"
+                            }
+                        }
                     }
                 ],
                 "passes": [
@@ -4681,6 +4689,140 @@
                         "color": {
                             "HED": {
                                 "d2": "Blue"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "DEFINITION_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "j"
+        ],
+        "name": "definition-invalid-entry-referenced-in-braces",
+        "description": "A sidecar annotation references, in curly braces, an entry that holds a definition. The item in curly braces is the name of a column, so the referenced entry is a column entry and may not hold a definition; no table is needed to know this.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "context",
+        "common_causes": [
+            "Referencing the definitions entry in curly braces where a Def tag was meant",
+            "Putting a definition in the entry of a column that another annotation references"
+        ],
+        "explanation": "Curly braces in a sidecar annotation name another column of the table, and the annotation of that column is put in their place when a row is assembled. A definition may not be in the entry of a column, so an entry that is referenced in curly braces may not hold a definition. The error does not depend on where the braces are: alone, beside a tag, or in a value entry.",
+        "correction_strategy": "Use the definition with a Def tag, and reference in curly braces only entries that annotate columns",
+        "correction_examples": [
+            {
+                "wrong": "a -> {\"x\": \"Blue, {b}\"}, b -> {\"p\": \"(Definition/New, (Red))\"}",
+                "correct": "a -> {\"x\": \"Blue, Def/New\"}, b -> {\"p\": \"(Definition/New, (Red))\"}",
+                "explanation": "The annotation uses the definition with Def, and the definitions entry is not referenced in curly braces"
+            }
+        ],
+        "correction_patterns": [
+            "Use a definition through Def or Def-expand, never through curly braces"
+        ],
+        "fix_instructions": [
+            "1. Find the names in curly braces in the sidecar",
+            "2. Check that none of them is the key of an entry with a definition",
+            "3. Replace such a reference by a Def tag, or move the definition to an entry that is not referenced"
+        ],
+        "validation_hints": [
+            "The sidecar is checked without a table: the reference itself says that the entry belongs to a column"
+        ],
+        "specification_reference": "3.2.8.1. The Definition tag; 3.2.9.3. Sidecar curly braces",
+        "related_errors": [
+            "SIDECAR_BRACES_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "{b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "(Definition/New, (Red))"
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "Blue, {b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "(Definition/New, (Red))"
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "Blue, {b}"
+                            }
+                        },
+                        "b": {
+                            "HED": "(Definition/New, (Red))"
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": "Label/#, {b}"
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "(Definition/New, (Red))"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "Blue, {c}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "(Definition/New, (Red))"
+                            }
+                        },
+                        "c": {
+                            "HED": {
+                                "q": "Red"
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "Blue, Def/New"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "(Definition/New, (Red))"
                             }
                         }
                     }
@@ -10206,7 +10348,7 @@
             "e"
         ],
         "name": "placeholder-invalid-beside-def-expand",
-        "description": "A sidecar value entry has a second placeholder beside a Def-expand group. The # of the Def-expand tag and the # in its inner group are one placeholder, so the group by itself is valid.",
+        "description": "A sidecar value entry has a second placeholder beside a Def-expand group. The # of the Def-expand tag and the # in its inner group are one placeholder, so the group by itself is valid. A row's value replaces both, so a row with the value 4.5 is valid.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "syntax",
@@ -10268,7 +10410,27 @@
             },
             "combo_tests": {
                 "fails": [],
-                "passes": []
+                "passes": [
+                    {
+                        "sidecar": {
+                            "a": {
+                                "HED": "(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red))"
+                            }
+                        },
+                        "events": [
+                            [
+                                "onset",
+                                "duration",
+                                "a"
+                            ],
+                            [
+                                4.5,
+                                0,
+                                4.5
+                            ]
+                        ]
+                    }
+                ]
             }
         }
     },
@@ -13563,6 +13725,9 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
+        "reason_letters": [
+            "n"
+        ],
         "name": "xml-node-name-empty",
         "description": "A schema XML file with a node whose name element is empty does not load.",
         "warning": false,
@@ -13601,6 +13766,9 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
+        "reason_letters": [
+            "n"
+        ],
         "name": "xml-attribute-name-empty",
         "description": "A schema XML file with an attribute whose name element is empty does not load.",
         "warning": false,
@@ -13639,6 +13807,9 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
+        "reason_letters": [
+            "n"
+        ],
         "name": "xml-node-without-name",
         "description": "A schema XML file with a node that has no name element does not load.",
         "warning": false,
@@ -15977,6 +16148,9 @@
     {
         "error_code": "SIDECAR_INVALID",
         "alt_codes": [],
+        "reason_letters": [
+            "f"
+        ],
         "name": "sidecar-invalid-hed-value-type",
         "description": "The value of a HED key in a sidecar is not a string or a dictionary whose values are strings. A number, true, null and a list fail, as the value of the HED key and as the annotation of a column value, and so does a dictionary as the annotation of a column value. An empty dictionary is allowed.",
         "warning": false,
@@ -30170,7 +30344,7 @@
             "l"
         ],
         "name": "temporal-tag-error-duration-group",
-        "description": "A Duration or Delay has extra tags or groups, or a Duration is missing its required group. The group rules are checked on the assembled row (rule 9 of the sidecar curly-brace rules): the value template (Duration/# s, {stim_desc}) is valid when the annotations of stim_desc supply the group, and a row whose stim_desc is n/a fails; (Duration/# s, {HED}) is valid in the sidecar, and a row whose HED cell is Red (no group) fails.",
+        "description": "A Duration or Delay has extra tags or groups, or a Duration is missing its required group. The group rules are checked on the assembled row (rule 9 of the sidecar curly-brace rules): the value template (Duration/# s, {stim_desc}) is valid when every annotation of stim_desc supplies the group, so the sidecar is in error when one of them is the annotation n/a; a row whose stim_desc cell is n/a also fails; (Duration/# s, {HED}) is valid in the sidecar, and a row whose HED cell is Red (no group) fails.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "structure",
@@ -30178,7 +30352,8 @@
             "Adding extra content to Duration or Delay groups",
             "Misunderstanding that Duration/Delay should be standalone",
             "Including descriptive content that belongs elsewhere",
-            "Confusion about temporal tag group structure"
+            "Confusion about temporal tag group structure",
+            "Giving a column value the annotation n/a when its column is referenced inside a Duration group"
         ],
         "explanation": "A Duration group, and a Delay group without Onset, Offset or Inset, holds its time value and exactly one inner tag group describing what happens; Delay and Duration may share one group. Other tags at the top level of the group, or a second inner group, are an error.",
         "correction_strategy": "Remove extra content from Duration/Delay groups",
@@ -30230,7 +30405,32 @@
                 ]
             },
             "sidecar_tests": {
-                "fails": [],
+                "fails": [
+                    {
+                        "dur": {
+                            "HED": "(Duration/# s, {stim_desc})"
+                        },
+                        "stim_desc": {
+                            "HED": {
+                                "a": "(Red)",
+                                "b": "n/a"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Duration/3.0 s, {stim_desc})"
+                            }
+                        },
+                        "stim_desc": {
+                            "HED": {
+                                "a": "(Red)",
+                                "b": "n/a"
+                            }
+                        }
+                    }
+                ],
                 "passes": [
                     {
                         "dur": {
