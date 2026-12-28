@@ -239,6 +239,12 @@
     "schema-placeholder-invalid-sibling-or-child": [
         "SCHEMA_PLACEHOLDER_INVALID"
     ],
+    "prerelease-version-used-schema-not-released": [
+        "SCHEMA_PRERELEASE_VERSION_USED"
+    ],
+    "prerelease-version-used-partner-not-released": [
+        "SCHEMA_PRERELEASE_VERSION_USED"
+    ],
     "schema-reserved-invalid-missing-or-unmarked": [
         "SCHEMA_RESERVED_INVALID"
     ],

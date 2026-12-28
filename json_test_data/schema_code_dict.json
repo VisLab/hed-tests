@@ -107,6 +107,10 @@
     "SCHEMA_PLACEHOLDER_INVALID": [
         "schema-placeholder-invalid-sibling-or-child"
     ],
+    "SCHEMA_PRERELEASE_VERSION_USED": [
+        "prerelease-version-used-schema-not-released",
+        "prerelease-version-used-partner-not-released"
+    ],
     "SCHEMA_RESERVED_INVALID": [
         "schema-reserved-invalid-missing-or-unmarked",
         "schema-reserved-invalid-child-node"
