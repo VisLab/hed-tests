@@ -3077,6 +3077,7 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
+        "reason_letters": ["n"],
         "name": "xml-node-name-empty",
         "description": "A schema XML file with a node whose name element is empty does not load.",
         "warning": false,
@@ -3115,6 +3116,7 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
+        "reason_letters": ["n"],
         "name": "xml-attribute-name-empty",
         "description": "A schema XML file with an attribute whose name element is empty does not load.",
         "warning": false,
@@ -3153,6 +3155,7 @@
     {
         "error_code": "SCHEMA_LOAD_FAILED",
         "alt_codes": [],
+        "reason_letters": ["n"],
         "name": "xml-node-without-name",
         "description": "A schema XML file with a node that has no name element does not load.",
         "warning": false,

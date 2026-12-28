@@ -2748,7 +2748,7 @@
         "alt_codes": [],
         "reason_letters": ["j"],
         "name": "definition-invalid-entry-also-has-annotation",
-        "description": "A sidecar entry has a definition in one annotation and an ordinary annotation, with no definition, in another.",
+        "description": "A sidecar entry has a definition in one annotation and an ordinary annotation, with no definition, in another. The annotation n/a is not a definition either.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "context",
@@ -2795,6 +2795,14 @@
                                 "d2": "Blue"
                             }
                         }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "d1": "(Definition/X, (Red))",
+                                "d2": "n/a"
+                            }
+                        }
                     }
                 ],
                 "passes": [
@@ -2815,6 +2823,138 @@
                         "color": {
                             "HED": {
                                 "d2": "Blue"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "DEFINITION_INVALID",
+        "alt_codes": [],
+        "reason_letters": ["j"],
+        "name": "definition-invalid-entry-referenced-in-braces",
+        "description": "A sidecar annotation references, in curly braces, an entry that holds a definition. The item in curly braces is the name of a column, so the referenced entry is a column entry and may not hold a definition; no table is needed to know this.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "context",
+        "common_causes": [
+            "Referencing the definitions entry in curly braces where a Def tag was meant",
+            "Putting a definition in the entry of a column that another annotation references"
+        ],
+        "explanation": "Curly braces in a sidecar annotation name another column of the table, and the annotation of that column is put in their place when a row is assembled. A definition may not be in the entry of a column, so an entry that is referenced in curly braces may not hold a definition. The error does not depend on where the braces are: alone, beside a tag, or in a value entry.",
+        "correction_strategy": "Use the definition with a Def tag, and reference in curly braces only entries that annotate columns",
+        "correction_examples": [
+            {
+                "wrong": "a -> {\"x\": \"Blue, {b}\"}, b -> {\"p\": \"(Definition/New, (Red))\"}",
+                "correct": "a -> {\"x\": \"Blue, Def/New\"}, b -> {\"p\": \"(Definition/New, (Red))\"}",
+                "explanation": "The annotation uses the definition with Def, and the definitions entry is not referenced in curly braces"
+            }
+        ],
+        "correction_patterns": [
+            "Use a definition through Def or Def-expand, never through curly braces"
+        ],
+        "fix_instructions": [
+            "1. Find the names in curly braces in the sidecar",
+            "2. Check that none of them is the key of an entry with a definition",
+            "3. Replace such a reference by a Def tag, or move the definition to an entry that is not referenced"
+        ],
+        "validation_hints": [
+            "The sidecar is checked without a table: the reference itself says that the entry belongs to a column"
+        ],
+        "specification_reference": "3.2.8.1. The Definition tag; 3.2.9.3. Sidecar curly braces",
+        "related_errors": [
+            "SIDECAR_BRACES_INVALID"
+        ],
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "{b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "(Definition/New, (Red))"
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "Blue, {b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "(Definition/New, (Red))"
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "Blue, {b}"
+                            }
+                        },
+                        "b": {
+                            "HED": "(Definition/New, (Red))"
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": "Label/#, {b}"
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "(Definition/New, (Red))"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "Blue, {c}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "(Definition/New, (Red))"
+                            }
+                        },
+                        "c": {
+                            "HED": {
+                                "q": "Red"
+                            }
+                        }
+                    },
+                    {
+                        "a": {
+                            "HED": {
+                                "x": "Blue, Def/New"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "p": "(Definition/New, (Red))"
                             }
                         }
                     }

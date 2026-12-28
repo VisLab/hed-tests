@@ -2181,7 +2181,7 @@
         ],
         "reason_letters": ["l"],
         "name": "temporal-tag-error-duration-group",
-        "description": "A Duration or Delay has extra tags or groups, or a Duration is missing its required group. The group rules are checked on the assembled row (rule 9 of the sidecar curly-brace rules): the value template (Duration/# s, {stim_desc}) is valid when the annotations of stim_desc supply the group, and a row whose stim_desc is n/a fails; (Duration/# s, {HED}) is valid in the sidecar, and a row whose HED cell is Red (no group) fails.",
+        "description": "A Duration or Delay has extra tags or groups, or a Duration is missing its required group. The group rules are checked on the assembled row (rule 9 of the sidecar curly-brace rules): the value template (Duration/# s, {stim_desc}) is valid when every annotation of stim_desc supplies the group, so the sidecar is in error when one of them is the annotation n/a; a row whose stim_desc cell is n/a also fails; (Duration/# s, {HED}) is valid in the sidecar, and a row whose HED cell is Red (no group) fails.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "structure",
@@ -2189,7 +2189,8 @@
             "Adding extra content to Duration or Delay groups",
             "Misunderstanding that Duration/Delay should be standalone",
             "Including descriptive content that belongs elsewhere",
-            "Confusion about temporal tag group structure"
+            "Confusion about temporal tag group structure",
+            "Giving a column value the annotation n/a when its column is referenced inside a Duration group"
         ],
         "explanation": "A Duration group, and a Delay group without Onset, Offset or Inset, holds its time value and exactly one inner tag group describing what happens; Delay and Duration may share one group. Other tags at the top level of the group, or a second inner group, are an error.",
         "correction_strategy": "Remove extra content from Duration/Delay groups",
@@ -2241,7 +2242,32 @@
                 ]
             },
             "sidecar_tests": {
-                "fails": [],
+                "fails": [
+                    {
+                        "dur": {
+                            "HED": "(Duration/# s, {stim_desc})"
+                        },
+                        "stim_desc": {
+                            "HED": {
+                                "a": "(Red)",
+                                "b": "n/a"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Duration/3.0 s, {stim_desc})"
+                            }
+                        },
+                        "stim_desc": {
+                            "HED": {
+                                "a": "(Red)",
+                                "b": "n/a"
+                            }
+                        }
+                    }
+                ],
                 "passes": [
                     {
                         "dur": {

@@ -124,7 +124,8 @@
         "definition-invalid-name-case",
         "definition-invalid-value-case",
         "definition-invalid-in-column-entry",
-        "definition-invalid-entry-also-has-annotation"
+        "definition-invalid-entry-also-has-annotation",
+        "definition-invalid-entry-referenced-in-braces"
     ],
     "TAG_GROUP_ERROR": [
         "definition-invalid-tag-group",
