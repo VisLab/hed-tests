@@ -10,7 +10,6 @@
     "common_causes": [
       "Referencing non-existent tags in relatedTag attributes",
       "Incorrect tag path specifications in relatedTag",
-      "Circular relatedTag references",
       "Misspelled tag names in relatedTag attributes",
       "Using deprecated tags in relatedTag references"
     ],
@@ -25,9 +24,8 @@
     ],
     "correction_patterns": [
       "Verify tag exists in current schema",
-      "Use complete tag paths for relatedTag references",
-      "Check tag spelling and case sensitivity",
-      "Avoid circular tag references"
+      "Write the tag in any valid form: short, long or intermediate",
+      "Check tag spelling and case sensitivity"
     ],
     "fix_instructions": [
       "1. Verify referenced tags exist in schema",
@@ -37,8 +35,7 @@
     ],
     "validation_hints": [
       "Cross-reference with available schema tags",
-      "Verify complete tag paths",
-      "Check for circular references"
+      "Verify that each value names an existing tag, in any form"
     ],
     "specification_reference": "3.1.2.7. Schema attributes",
     "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "TAG_INVALID"],

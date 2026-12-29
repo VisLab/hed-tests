@@ -1,5 +1,17 @@
 # Unreleased
 
+- Definitions: new DEFINITION_INVALID cases definition-invalid-content-has-unique-tag (reason i), a tag with the `unique` attribute that is not a reserved tag in the contents of a definition; definition-invalid-curly-braces (reason d); and definition-invalid-lower-case-and-long-form (reason h), a `Definition` tag written in lower case or in long form. Five cases have new failing sidecar entries with one defect each, beside the entries that hold several.
+
+- Reserved tags: new TEMPORAL_TAG_ERROR cases temporal-tag-error-several-markers-in-group (reason m), two of `Onset`, `Offset` and `Inset` in one group; temporal-tag-error-lower-case-and-long-form; and temporal-tag-error-reserved-tag-with-namespace. temporal-tag-error-tag-appears-where-not-allowed has one entry for each tag, and a passing entry with `Duration`.
+
+- Other new validation cases: TAG_EXPRESSION_REPEATED tag-expression-repeated-long-and-short-form (reason a), SIDECAR_BRACES_INVALID sidecar-braces-nested-or-unmatched (reason c), CHARACTER_INVALID character-invalid-braces-inside-sidecar-tag (reason c), TAG_INVALID tag-invalid-character-in-tag-name (reason d), and VALUE_INVALID value-invalid-not-a-number (reason a) and value-invalid-text-without-value-class (reason b).
+
+- New schema cases: SCHEMA_ATTRIBUTE_INVALID attribute-invalid-unknown-property (reason e), SCHEMA_CHARACTER_INVALID schema-character-invalid-blank-in-unit (reason c), SCHEMA_DUPLICATE_NODE attribute-duplicate-node-listed-derived-unit (reason b), and SCHEMA_ATTRIBUTE_VALUE_INVALID attribute-isPartOf-invalid (reason a) in the new file `json_test_data/schema_test_data/SCHEMA_ATTRIBUTE_VALUE_INVALID_IS_PART_OF.json`.
+
+- Corrected guidance: examples and advice that were themselves invalid or contradicted the rule of their case, in TEMPORAL_TAG_ERROR, PLACEHOLDER_INVALID, TAG_GROUP_ERROR, CHARACTER_INVALID, DEFINITION_INVALID and the `relatedTag` and `suggestedTag` cases. The expected results do not change.
+
+- Corrected entries: `Item/new*` moved from CHARACTER_INVALID to TAG_EXTENSION_INVALID; all annotations of the failing PARENTHESES_MISMATCH sidecar and table are now unbalanced; two repeated passing entries removed; and the ten `-delay` cases state `"warning": false`.
+
 - SCHEMA_PRERELEASE_VERSION_USED (warning): new file `json_test_data/schema_test_data/SCHEMA_PRERELEASE_VERSION_USED.json` with two cases, prerelease-version-used-schema-not-released (reason a), the version of a schema is not a released version, and prerelease-version-used-partner-not-released (reason b), the `withStandard` value of a library schema is not a released standard schema version. A released version is one that `schema_versions.json` of hed-schemas lists as released. The schema loads.
 
 - Definitions in sidecars: new DEFINITION_INVALID cases definition-invalid-entry-also-has-annotation, a sidecar entry with a definition in one annotation and an ordinary annotation or `n/a` in another, and definition-invalid-entry-referenced-in-braces, an entry that holds a definition and is named in curly braces, which is an error without a table (both reason j).

@@ -41,7 +41,7 @@
         ],
         "correction_patterns": [
             "Remove control characters (codes <= 31 or 127-159)",
-            "Replace square brackets [] with parentheses () or remove",
+            "Remove square brackets []; use parentheses () only to group tags, not inside a value",
             "Replace tildes ~ with commas for grouping",
             "Remove double quotes or replace with single quotes in descriptions",
             "Remove curly braces {} unless in sidecar column references",
@@ -240,6 +240,108 @@
     },
     {
         "error_code": "CHARACTER_INVALID",
+        "alt_codes": [
+            "SIDECAR_BRACES_INVALID",
+            "TAG_INVALID",
+            "TAG_EXTENSION_INVALID",
+            "VALUE_INVALID"
+        ],
+        "reason_letters": ["c"],
+        "name": "character-invalid-braces-inside-sidecar-tag",
+        "description": "Curly braces in a sidecar annotation are part of another tag. A column reference takes the place of a whole tag or group and cannot supply a part of one.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "validation",
+        "common_causes": [
+            "Trying to put the value of a column into the middle of a tag value or an extension"
+        ],
+        "explanation": "In a sidecar, curly braces refer to the annotation of another column, which takes the place of the reference. The reference must stand where a tag could stand. To put a value into a tag, use a placeholder (#) in the annotation of the column that holds the value.",
+        "correction_strategy": "Put the reference where a tag could stand, or use a placeholder in the other column",
+        "correction_examples": [
+            {
+                "wrong": "Description/See {b}",
+                "correct": "Description/See the other column, {b}",
+                "explanation": "Wrote the reference as an item of its own"
+            },
+            {
+                "wrong": "Item/a{b}",
+                "correct": "Item/a, {b}",
+                "explanation": "Separated the extension and the reference"
+            }
+        ],
+        "specification_reference": "3.2.9.3. Sidecar curly braces; Appendix B CHARACTER_INVALID",
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Description/See {b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Item/a{b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Description/See the other column, {b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Item/a, {b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "CHARACTER_INVALID",
         "alt_codes": ["TAG_INVALID", "VALUE_INVALID", "TAG_EXTENSION_INVALID"],
         "reason_letters": ["a", "d"],
         "name": "invalid-character-name-value-class",
@@ -299,7 +401,7 @@
                     "Parameter-label/Taco*",
                     "Label/30$",
                     "Label/30db kg",
-                    "Item/new*"
+                    "Label/a/b"
                 ],
                 "passes": [
                     "Parameter-label/Words",
@@ -482,7 +584,7 @@
             "COMMA_MISSING",
             "TAG_INVALID"
         ],
-        "reason_letters": ["a"],
+        "reason_letters": ["a", "d"],
         "name": "character-invalid-structural-in-text-value",
         "description": "From HED 8.5.0 a textClass value may not contain a parenthesis, the number sign, or the tilde, the characters that change the structure of the HED string the value is substituted into.",
         "warning": false,
@@ -1020,7 +1122,7 @@
             "Applying the 8.5.0 value-text restrictions to a dataset annotated with an earlier schema",
             "Applying the character list the 8.0.0 to 8.2.0 schemas declare for textClass, which omits the underscore and the apostrophe"
         ],
-        "explanation": "Before standard schema 8.5.0 a textClass value may contain any printable or non-ASCII character except the comma, square brackets, and curly braces (the text set of section 2.2), and the double quote and tilde that no HED string may contain. The text set includes the non-ASCII characters under every standard schema version; a nameClass value, such as the value of Label, may hold a non-ASCII character only from 8.3.0, so Label/caf\u00e9 is invalid under 8.2.0. Both validators have always applied the text set there, also under 8.0.0 to 8.2.0, whose schemas declare an explicit list without the underscore and the apostrophe; the specification's character_sets.json records text as the default for those versions, so file names and contractions remain valid. From 8.5.0 the value-text set also excludes parentheses, the number sign, and the tilde.",
+        "explanation": "Before standard schema 8.5.0 a textClass value may contain any printable or non-ASCII character except the comma, square brackets, and curly braces (the text set of section 2.2), and the double quote and tilde that no HED string may contain. The text set includes the non-ASCII characters under every standard schema version; a nameClass value, such as the value of Label, may hold a non-ASCII character only from 8.3.0, so Label/caf\u00e9 is invalid under 8.2.0. The validators have always applied the text set there, also under 8.0.0 to 8.2.0, whose schemas declare an explicit list without the underscore and the apostrophe; the specification's character_sets.json records text as the default for those versions, so file names and contractions remain valid. From 8.5.0 the value-text set also excludes parentheses, the number sign, and the tilde.",
         "correction_strategy": "Remove the square bracket, curly brace, or double quote from the value, or rephrase",
         "correction_examples": [
             {

@@ -11,6 +11,9 @@
     "attribute-invalid-on-property": [
         "SCHEMA_ATTRIBUTE_INVALID"
     ],
+    "attribute-invalid-unknown-property": [
+        "SCHEMA_ATTRIBUTE_INVALID"
+    ],
     "attribute-on-nonplaceholder-invalid": [
         "SCHEMA_ATTRIBUTE_INVALID"
     ],
@@ -27,6 +30,9 @@
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
     "attribute-invalid-in-library": [
+        "SCHEMA_ATTRIBUTE_VALUE_INVALID"
+    ],
+    "attribute-isPartOf-invalid": [
         "SCHEMA_ATTRIBUTE_VALUE_INVALID"
     ],
     "attribute-relatedTag-invalid": [
@@ -62,6 +68,9 @@
     "schema-character-allowed-character-unit": [
         "SCHEMA_CHARACTER_INVALID"
     ],
+    "schema-character-invalid-blank-in-unit": [
+        "SCHEMA_CHARACTER_INVALID"
+    ],
     "schema-character-invalid-description": [
         "SCHEMA_CHARACTER_INVALID"
     ],
@@ -90,6 +99,9 @@
         "SCHEMA_DUPLICATE_NODE"
     ],
     "attribute-duplicate-node-unit": [
+        "SCHEMA_DUPLICATE_NODE"
+    ],
+    "attribute-duplicate-node-listed-derived-unit": [
         "SCHEMA_DUPLICATE_NODE"
     ],
     "attribute-duplicate-node-derived-in-two-classes": [

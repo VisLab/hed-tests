@@ -1157,5 +1157,120 @@
                 "passes": []
             }
         }
+    },
+    {
+        "error_code": "SIDECAR_BRACES_INVALID",
+        "alt_codes": [],
+        "reason_letters": ["c"],
+        "name": "sidecar-braces-nested-or-unmatched",
+        "description": "The curly braces in a sidecar annotation are nested, or an opening or closing brace has no partner.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Typing two braces instead of one",
+            "Deleting a column reference but not both of its braces"
+        ],
+        "explanation": "A column reference is one opening brace, the name of a column and one closing brace: {response}. Braces cannot be inside other braces, and each brace needs its partner.",
+        "correction_strategy": "Write each column reference with one opening and one closing brace",
+        "correction_examples": [
+            {
+                "wrong": "(Red, {{b}})",
+                "correct": "(Red, {b})",
+                "explanation": "Removed the second pair of braces"
+            },
+            {
+                "wrong": "Red, {b",
+                "correct": "Red, {b}",
+                "explanation": "Added the missing closing brace"
+            },
+            {
+                "wrong": "Red, b}",
+                "correct": "Red, {b}",
+                "explanation": "Added the missing opening brace"
+            }
+        ],
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Red, {{b}})"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Red, {b"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Red, b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Red, {b})"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Red, {b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
     }
 ]

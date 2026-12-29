@@ -2205,7 +2205,7 @@
             "testclash_26.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Unit class names are case-insensitive (3.1.5), so testaux_1.0.0's auxUnits and testclash_26.0.0's AuxUnits are the same unit class, with the same units auxunit and bigauxunit and the same attributes and description. A difference only in capitalization is not a conflict, and the units are in the same unit class in both libraries. The merged result uses the spelling of the first schema in the version specification that declares the unit class.",
+        "explanation": "Unit class names are case-insensitive, so testaux_1.0.0's auxUnits and testclash_26.0.0's AuxUnits are the same unit class, with the same units auxunit and bigauxunit and the same attributes and description. A difference only in capitalization is not a conflict, and the units are in the same unit class in both libraries. The merged result uses the spelling of the first schema in the version specification that declares the unit class.",
         "common_causes": [
             "Believing a shared element must be spelled with the same capitalization in every library",
             "Comparing unit class names with their case when checking that a shared unit is in the same unit class"
@@ -2244,7 +2244,7 @@
             "testaux_1.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Unit class names are case-insensitive (3.1.5), so testaux_1.0.0's auxUnits and testclash_26.0.0's AuxUnits are the same unit class, with the same units auxunit and bigauxunit and the same attributes and description. A difference only in capitalization is not a conflict, and the units are in the same unit class in both libraries. The merged result uses the spelling of the first schema in the version specification that declares the unit class.",
+        "explanation": "Unit class names are case-insensitive, so testaux_1.0.0's auxUnits and testclash_26.0.0's AuxUnits are the same unit class, with the same units auxunit and bigauxunit and the same attributes and description. A difference only in capitalization is not a conflict, and the units are in the same unit class in both libraries. The merged result uses the spelling of the first schema in the version specification that declares the unit class.",
         "common_causes": [
             "Believing a shared element must be spelled with the same capitalization in every library",
             "Comparing unit class names with their case when checking that a shared unit is in the same unit class"

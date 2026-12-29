@@ -142,6 +142,75 @@
     {
         "error_code": "TAG_INVALID",
         "alt_codes": [],
+        "reason_letters": ["d"],
+        "name": "tag-invalid-character-in-tag-name",
+        "description": "The name of a tag contains a character that a tag name cannot contain.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "validation",
+        "common_causes": [
+            "A typing error in the name of a tag",
+            "Punctuation that belongs to the text around the tag"
+        ],
+        "explanation": "The name of a tag has only letters, digits, hyphens and underscores. No schema has a tag whose name contains another character.",
+        "correction_strategy": "Remove the character from the name of the tag",
+        "correction_examples": [
+            {
+                "wrong": "Re$d",
+                "correct": "Red",
+                "explanation": "Removed the dollar sign"
+            },
+            {
+                "wrong": "Red!",
+                "correct": "Red",
+                "explanation": "Removed the exclamation mark"
+            }
+        ],
+        "specification_reference": "3.2.2. Tag forms; 2.2. Character sets and restrictions",
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Re$d",
+                    "Red!"
+                ],
+                "passes": [
+                    "Red"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Re$d"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Red"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "TAG_INVALID",
+        "alt_codes": [],
         "reason_letters": ["b"],
         "name": "tag-has-extra-whitespace",
         "description": "A HED tag has extra internal whitespace, including directly before or after a slash of the tag path or the slash that begins a value. Blanks inside a value, such as the two in Description/This is  text, are judged by the value class and are not this error.",

@@ -1,0 +1,70 @@
+[
+    {
+        "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "reason_letters": [
+            "a"
+        ],
+        "name": "attribute-isPartOf-invalid",
+        "warning": false,
+        "description": "The value of the isPartOf attribute is not a tag of the schema.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Misspelling the name of the tag",
+            "Naming a tag that was removed or renamed"
+        ],
+        "explanation": "The isPartOf attribute names another tag, the tag of the thing that this one is a part of. It must be an existing tag of the schema or, for a partnered library, of the merged schema.",
+        "correction_strategy": "Name an existing tag",
+        "correction_examples": [
+            {
+                "wrong": "'''NewTag''' {isPartOf=Not-a-real-tag}",
+                "correct": "'''NewTag''' {isPartOf=Human}",
+                "explanation": "Replaced the unknown tag with an existing one"
+            }
+        ],
+        "specification_reference": "3.1.2.7. Schema attributes",
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag''' {isPartOf=Not-a-real-tag}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag''' {isPartOf=Human}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    }
+]

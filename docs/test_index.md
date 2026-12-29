@@ -1,12 +1,12 @@
 # HED test suite index
 
-Complete index of 347 test cases in the HED test suite.
+Complete index of 363 test cases in the HED test suite.
 
 ## Quick navigation
 
-- [CHARACTER_INVALID](#character-invalid) (9 tests)
+- [CHARACTER_INVALID](#character-invalid) (10 tests)
 - [COMMA_MISSING](#comma-missing) (2 tests)
-- [DEFINITION_INVALID](#definition-invalid) (20 tests)
+- [DEFINITION_INVALID](#definition-invalid) (23 tests)
 - [DEF_EXPAND_INVALID](#def-expand-invalid) (8 tests)
 - [DEF_INVALID](#def-invalid) (5 tests)
 - [ELEMENT_DEPRECATED](#element-deprecated) (3 tests)
@@ -14,11 +14,11 @@ Complete index of 347 test cases in the HED test suite.
 - [PARENTHESES_MISMATCH](#parentheses-mismatch) (4 tests)
 - [PLACEHOLDER_INVALID](#placeholder-invalid) (9 tests)
 - [SCHEMA_ANNOTATION_INVALID](#schema-annotation-invalid) (1 test)
-- [SCHEMA_ATTRIBUTE_INVALID](#schema-attribute-invalid) (4 tests)
-- [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (11 tests)
-- [SCHEMA_CHARACTER_INVALID](#schema-character-invalid) (6 tests)
+- [SCHEMA_ATTRIBUTE_INVALID](#schema-attribute-invalid) (5 tests)
+- [SCHEMA_ATTRIBUTE_VALUE_INVALID](#schema-attribute-value-invalid) (12 tests)
+- [SCHEMA_CHARACTER_INVALID](#schema-character-invalid) (7 tests)
 - [SCHEMA_DEPRECATION_ERROR](#schema-deprecation-error) (7 tests)
-- [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (4 tests)
+- [SCHEMA_DUPLICATE_NODE](#schema-duplicate-node) (5 tests)
 - [SCHEMA_HEADER_INVALID](#schema-header-invalid) (4 tests)
 - [SCHEMA_HED_ID_INVALID](#schema-hed-id-invalid) (5 tests)
 - [SCHEMA_LIBRARY_INVALID](#schema-library-invalid) (27 tests)
@@ -28,22 +28,22 @@ Complete index of 347 test cases in the HED test suite.
 - [SCHEMA_PRERELEASE_VERSION_USED](#schema-prerelease-version-used) (2 tests)
 - [SCHEMA_RESERVED_INVALID](#schema-reserved-invalid) (2 tests)
 - [SCHEMA_SECTION_MISSING](#schema-section-missing) (2 tests)
-- [SIDECAR_BRACES_INVALID](#sidecar-braces-invalid) (7 tests)
+- [SIDECAR_BRACES_INVALID](#sidecar-braces-invalid) (8 tests)
 - [SIDECAR_INVALID](#sidecar-invalid) (8 tests)
 - [SIDECAR_KEY_MISSING](#sidecar-key-missing) (2 tests)
 - [TABULAR_INVALID](#tabular-invalid) (6 tests)
 - [TAG_EMPTY](#tag-empty) (4 tests)
-- [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (13 tests)
+- [TAG_EXPRESSION_REPEATED](#tag-expression-repeated) (14 tests)
 - [TAG_EXTENDED](#tag-extended) (1 test)
 - [TAG_EXTENSION_INVALID](#tag-extension-invalid) (10 tests)
 - [TAG_GROUP_ERROR](#tag-group-error) (11 tests)
-- [TAG_INVALID](#tag-invalid) (4 tests)
+- [TAG_INVALID](#tag-invalid) (5 tests)
 - [TAG_NAMESPACE_PREFIX_INVALID](#tag-namespace-prefix-invalid) (4 tests)
 - [TAG_NOT_UNIQUE](#tag-not-unique) (2 tests)
 - [TAG_REQUIRES_CHILD](#tag-requires-child) (3 tests)
-- [TEMPORAL_TAG_ERROR](#temporal-tag-error) (32 tests)
+- [TEMPORAL_TAG_ERROR](#temporal-tag-error) (35 tests)
 - [UNITS_INVALID](#units-invalid) (8 tests)
-- [VALUE_INVALID](#value-invalid) (7 tests)
+- [VALUE_INVALID](#value-invalid) (9 tests)
 
 ## CHARACTER_INVALID
 
@@ -58,6 +58,16 @@ Complete index of 347 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 2 fail, 2 pass
+
+### character-invalid-braces-inside-sidecar-tag (correction guidance) (examples)
+
+**Description**: Curly braces in a sidecar annotation are part of another tag. A column reference takes the place of a whole tag or group and cannot supply a part of one.
+
+**Schema**: 8.5.0 **Category**: validation
+
+**Tests**:
+
+- `sidecar_tests`: 2 fail, 2 pass
 
 ### character-invalid-double-quote (correction guidance) (examples)
 
@@ -203,7 +213,7 @@ Complete index of 347 test cases in the HED test suite.
 
 **Tests**:
 
-- `sidecar_tests`: 1 fail, 1 pass
+- `sidecar_tests`: 3 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### definition-invalid-beside-other-tags (correction guidance) (examples)
@@ -229,7 +239,7 @@ Complete index of 347 test cases in the HED test suite.
 
 ### definition-invalid-content-has-top-level-tag (correction guidance) (examples)
 
-**Description**: A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context) or a tag with the unique attribute. In standard schema 8.5.0 only Event-context has the unique attribute, and it is also a structural reserved tag, so reason i has no entry of its own here.
+**Description**: A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context). The case definition-invalid-content-has-unique-tag tests a tag that has the unique attribute and is not reserved.
 
 **Schema**: 8.5.0 **Category**: content
 
@@ -237,6 +247,26 @@ Complete index of 347 test cases in the HED test suite.
 
 - `sidecar_tests`: 7 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
+
+### definition-invalid-content-has-unique-tag (correction guidance) (examples)
+
+**Description**: A definition's contents contain, at any level, a tag with the unique attribute that is not a reserved tag. The test library testinherit supplies such a tag, Uniq-thing. The attribute is inherited, so its child Uniq-child may not be in a definition either; its sibling Uniq-thing-other may.
+
+**Schema**: testinherit_1.0.0 **Category**: content
+
+**Tests**:
+
+- `sidecar_tests`: 3 fail, 1 pass
+
+### definition-invalid-curly-braces (correction guidance) (examples)
+
+**Description**: A definition uses curly braces to refer to another column of the sidecar.
+
+**Schema**: 8.5.0 **Category**: content
+
+**Tests**:
+
+- `sidecar_tests`: 3 fail, 2 pass
 
 ### definition-invalid-duplicate-definitions-differ (correction guidance) (examples)
 
@@ -310,9 +340,19 @@ Complete index of 347 test cases in the HED test suite.
 
 **Tests**:
 
-- `sidecar_tests`: 2 fail, 0 pass
+- `sidecar_tests`: 4 fail, 0 pass
 - `event_tests`: 0 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
+
+### definition-invalid-lower-case-and-long-form (correction guidance) (examples)
+
+**Description**: The Definition tag is written in lower case or in long form. It is the same tag, so every rule for definitions applies: two definitions of one name with different contents are an error.
+
+**Schema**: 8.5.0 **Category**: uniqueness
+
+**Tests**:
+
+- `sidecar_tests`: 2 fail, 2 pass
 
 ### definition-invalid-multiple-definition-tags (correction guidance) (examples)
 
@@ -322,7 +362,7 @@ Complete index of 347 test cases in the HED test suite.
 
 **Tests**:
 
-- `sidecar_tests`: 1 fail, 1 pass
+- `sidecar_tests`: 4 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### definition-invalid-multiple-definitions (correction guidance) (examples)
@@ -333,7 +373,7 @@ Complete index of 347 test cases in the HED test suite.
 
 **Tests**:
 
-- `sidecar_tests`: 1 fail, 1 pass
+- `sidecar_tests`: 3 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### definition-invalid-name-case (correction guidance) (examples)
@@ -366,7 +406,7 @@ Complete index of 347 test cases in the HED test suite.
 
 **Tests**:
 
-- `sidecar_tests`: 1 fail, 1 pass
+- `sidecar_tests`: 3 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### definition-invalid-second-part-not-placeholder (correction guidance) (examples)
@@ -852,6 +892,16 @@ Complete index of 347 test cases in the HED test suite.
 
 - `schema_tests`: 3 fail, 4 pass
 
+### attribute-invalid-unknown-property (correction guidance) (examples)
+
+**Description**: A schema attribute is defined with a schema property that the schema does not define.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
+
 ### attribute-on-nonplaceholder-invalid (correction guidance) (examples)
 
 **Description**: A non placeholder tag has takes value, unit class, or value class
@@ -956,6 +1006,16 @@ Complete index of 347 test cases in the HED test suite.
 
 - `schema_tests`: 1 fail, 2 pass
 
+### attribute-isPartOf-invalid (correction guidance) (examples)
+
+**Description**: The value of the isPartOf attribute is not a tag of the schema.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
+
 ### attribute-relatedTag-invalid (correction guidance) (examples)
 
 **Description**: A related tag points to an unknown tag
@@ -989,6 +1049,16 @@ Complete index of 347 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 1 fail, 2 pass
+
+### schema-character-invalid-blank-in-unit (correction guidance) (examples)
+
+**Description**: The name of a unit contains a blank.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 1 pass
 
 ### schema-character-invalid-description
 
@@ -1137,6 +1207,16 @@ Complete index of 347 test cases in the HED test suite.
 **Tests**:
 
 - `schema_tests`: 1 fail, 1 pass
+
+### attribute-duplicate-node-listed-derived-unit (correction guidance) (examples)
+
+**Description**: A unit class lists a unit that is an SI unit modifier applied to another unit of the same class.
+
+**Schema**: any **Category**: schema_development
+
+**Tests**:
+
+- `schema_tests`: 1 fail, 2 pass
 
 ### attribute-duplicate-node-unit
 
@@ -2572,6 +2652,16 @@ Complete index of 347 test cases in the HED test suite.
 
 - `sidecar_tests`: 1 fail, 1 pass
 
+### sidecar-braces-nested-or-unmatched (correction guidance) (examples)
+
+**Description**: The curly braces in a sidecar annotation are nested, or an opening or closing brace has no partner.
+
+**Schema**: 8.5.0 **Category**: structure
+
+**Tests**:
+
+- `sidecar_tests`: 3 fail, 2 pass
+
 ### sidecar-braces-self-reference (correction guidance) (examples)
 
 **Description**: The item in curly braces has a HED annotation that contains itself.
@@ -2856,7 +2946,7 @@ Complete index of 347 test cases in the HED test suite.
 
 **Tests**:
 
-- `event_tests`: 3 fail, 3 pass
+- `event_tests`: 3 fail, 4 pass
 
 ### tag-expression-repeated-hed-column-reference (correction guidance) (examples)
 
@@ -2868,6 +2958,17 @@ Complete index of 347 test cases in the HED test suite.
 
 - `sidecar_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
+
+### tag-expression-repeated-long-and-short-form (correction guidance) (examples)
+
+**Description**: The long, intermediate and short forms of a tag are the same tag, so a tag written in two of these forms is repeated.
+
+**Schema**: 8.5.0 **Category**: duplication
+
+**Tests**:
+
+- `string_tests`: 4 fail, 2 pass
+- `event_tests`: 1 fail, 1 pass
 
 ### tag-expression-repeated-na-onset-row (correction guidance) (examples)
 
@@ -3000,7 +3101,7 @@ Complete index of 347 test cases in the HED test suite.
 
 **Tests**:
 
-- `string_tests`: 7 fail, 3 pass
+- `string_tests`: 8 fail, 3 pass
 - `sidecar_tests`: 6 fail, 1 pass
 - `event_tests`: 6 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
@@ -3295,6 +3396,17 @@ Complete index of 347 test cases in the HED test suite.
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
+### tag-invalid-character-in-tag-name (correction guidance) (examples)
+
+**Description**: The name of a tag contains a character that a tag name cannot contain.
+
+**Schema**: 8.5.0 **Category**: validation
+
+**Tests**:
+
+- `string_tests`: 2 fail, 1 pass
+- `sidecar_tests`: 1 fail, 1 pass
+
 ### tag-invalid-in-schema (correction guidance) (examples)
 
 **Description**: The tag is not valid in the schema it is associated with.
@@ -3532,7 +3644,7 @@ Complete index of 347 test cases in the HED test suite.
 
 ### temporal-tag-error-extra-tags (correction guidance) (examples)
 
-**Description**: An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.
+**Description**: An Onset tag group has tags besides the anchor Def or Def-expand that are not in a tag group.
 
 **Schema**: 8.5.0 **Category**: structure
 
@@ -3584,7 +3696,7 @@ Complete index of 347 test cases in the HED test suite.
 
 **Tests**:
 
-- `event_tests`: 2 fail, 1 pass
+- `event_tests`: 2 fail, 2 pass
 - `combo_tests`: 1 fail, 1 pass
 
 ### temporal-tag-error-inset-outside-its-event-delay (correction guidance) (examples)
@@ -3597,6 +3709,17 @@ Complete index of 347 test cases in the HED test suite.
 
 - `event_tests`: 1 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
+
+### temporal-tag-error-lower-case-and-long-form (correction guidance) (examples)
+
+**Description**: A reserved tag written in lower case, in upper case or in long form is the same tag, and the rules for its group apply.
+
+**Schema**: 8.5.0 **Category**: structure
+
+**Tests**:
+
+- `string_tests`: 2 fail, 2 pass
+- `event_tests`: 4 fail, 2 pass
 
 ### temporal-tag-error-mismatch-delay (correction guidance) (examples)
 
@@ -3618,7 +3741,7 @@ Complete index of 347 test cases in the HED test suite.
 **Tests**:
 
 - `event_tests`: 4 fail, 4 pass
-- `combo_tests`: 6 fail, 4 pass
+- `combo_tests`: 6 fail, 3 pass
 
 ### temporal-tag-error-negative-value (correction guidance) (examples)
 
@@ -3674,7 +3797,7 @@ Complete index of 347 test cases in the HED test suite.
 
 **Tests**:
 
-- `sidecar_tests`: 0 fail, 1 pass
+- `sidecar_tests`: 1 fail, 1 pass
 - `event_tests`: 2 fail, 1 pass
 - `combo_tests`: 1 fail, 1 pass
 
@@ -3749,6 +3872,17 @@ Complete index of 347 test cases in the HED test suite.
 - `event_tests`: 2 fail, 1 pass
 - `combo_tests`: 3 fail, 1 pass
 
+### temporal-tag-error-reserved-tag-with-namespace (correction guidance) (examples)
+
+**Description**: The schema is used with a namespace prefix, and the group of a reserved tag that has the prefix breaks the rules for that tag.
+
+**Schema**: ts:8.5.0 **Category**: structure
+
+**Tests**:
+
+- `string_tests`: 1 fail, 1 pass
+- `event_tests`: 2 fail, 1 pass
+
 ### temporal-tag-error-rules-apply-in-8-1-0 (correction guidance) (examples)
 
 **Description**: The reserved-tag rules for Delay and Duration apply in every standard schema version, including 8.1.0, whose schema gives these tags none of the reserved, topLevelTagGroup, or requireChild attributes: a nested or ungrouped Delay or Duration, one without a value, and a Delay in a descriptor table all fail; (Delay/2 s, (Blue)) and (Onset, Def/MyColor, Delay/3 s) in a timeline table pass.
@@ -3761,6 +3895,16 @@ Complete index of 347 test cases in the HED test suite.
 - `sidecar_tests`: 2 fail, 1 pass
 - `event_tests`: 4 fail, 1 pass
 
+### temporal-tag-error-several-markers-in-group (correction guidance) (examples)
+
+**Description**: More than one of the tags Onset, Offset, Inset, Duration and Delay appears in the same group. One Delay may be with one Duration, Onset, Offset or Inset.
+
+**Schema**: 8.5.0 **Category**: structure
+
+**Tests**:
+
+- `event_tests`: 3 fail, 2 pass
+
 ### temporal-tag-error-tag-appears-where-not-allowed (correction guidance) (examples)
 
 **Description**: A temporal tag appears in a tsv with no onset column
@@ -3769,7 +3913,7 @@ Complete index of 347 test cases in the HED test suite.
 
 **Tests**:
 
-- `event_tests`: 1 fail, 1 pass
+- `event_tests`: 5 fail, 2 pass
 - `combo_tests`: 2 fail, 1 pass
 
 ### temporal-tag-error-tag-appears-where-not-allowed-delay (correction guidance) (examples)
@@ -3933,7 +4077,7 @@ Complete index of 347 test cases in the HED test suite.
 
 **Tests**:
 
-- `string_tests`: 8 fail, 10 pass
+- `string_tests`: 8 fail, 9 pass
 - `sidecar_tests`: 1 fail, 1 pass
 
 ### value-invalid-#-substitution (correction guidance) (examples)
@@ -3996,3 +4140,24 @@ Complete index of 347 test cases in the HED test suite.
 **Tests**:
 
 - `string_tests`: 1 fail, 1 pass
+
+### value-invalid-not-a-number (correction guidance) (examples)
+
+**Description**: The value of a tag whose value class is numericClass is a form that some programming languages read as a number but HED does not: nan, inf, a hexadecimal number, or digits grouped with an underscore.
+
+**Schema**: 8.5.0 **Category**: validation
+
+**Tests**:
+
+- `string_tests`: 10 fail, 6 pass
+
+### value-invalid-text-without-value-class (correction guidance) (examples)
+
+**Description**: The value of a tag that takes a value but has no value class is text. The value contains a character that text cannot contain.
+
+**Schema**: 8.5.0 **Category**: validation
+
+**Tests**:
+
+- `string_tests`: 1 fail, 2 pass
+- `sidecar_tests`: 1 fail, 1 pass

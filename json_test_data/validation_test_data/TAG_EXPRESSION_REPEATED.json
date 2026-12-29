@@ -927,6 +927,23 @@
                             0,
                             "(Blue)"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ],
+                        [
+                            "3.000000002",
+                            0,
+                            "(Red)"
+                        ]
                     ]
                 ]
             }
@@ -1782,6 +1799,92 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_EXPRESSION_REPEATED",
+        "alt_codes": [],
+        "reason_letters": ["a"],
+        "name": "tag-expression-repeated-long-and-short-form",
+        "description": "The long, intermediate and short forms of a tag are the same tag, so a tag written in two of these forms is repeated.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "duplication",
+        "common_causes": [
+            "Combining annotations written in short form with annotations written in long form"
+        ],
+        "explanation": "A tag may be written in long form, in short form or with part of its path. All of these are the same tag, so two of them at the same level repeat the tag.",
+        "correction_strategy": "Keep one of the two tags",
+        "correction_examples": [
+            {
+                "wrong": "Red, Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Red-color/Red",
+                "correct": "Red",
+                "explanation": "Both are the tag Red"
+            },
+            {
+                "wrong": "Red, Red-color/Red",
+                "correct": "Red",
+                "explanation": "Red-color/Red is an intermediate form of Red"
+            }
+        ],
+        "specification_reference": "3.2.2. Tag forms; 3.2.7. HED annotations",
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red, Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Red-color/Red",
+                    "Red, Red-color/Red",
+                    "(Red, Blue), (Blue, Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Red-color/Red)",
+                    "Item/Object/Man-made-object/Blech, Man-made-object/Blech"
+                ],
+                "passes": [
+                    "Blue, Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Red-color/Red",
+                    "Red, Blue-color/Blue"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Red, Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Red-color/Red"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Red-color/Red"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },

@@ -8,6 +8,13 @@
         "CHARACTER_INVALID",
         "TAG_INVALID"
     ],
+    "character-invalid-braces-inside-sidecar-tag": [
+        "CHARACTER_INVALID",
+        "SIDECAR_BRACES_INVALID",
+        "TAG_INVALID",
+        "TAG_EXTENSION_INVALID",
+        "VALUE_INVALID"
+    ],
     "invalid-character-name-value-class": [
         "CHARACTER_INVALID",
         "TAG_INVALID",
@@ -76,6 +83,12 @@
         "TAG_GROUP_ERROR",
         "TEMPORAL_TAG_ERROR"
     ],
+    "definition-invalid-content-has-unique-tag": [
+        "DEFINITION_INVALID"
+    ],
+    "definition-invalid-curly-braces": [
+        "DEFINITION_INVALID"
+    ],
     "definition-not-allowed-here": [
         "DEFINITION_INVALID"
     ],
@@ -103,6 +116,9 @@
         "DEFINITION_INVALID"
     ],
     "definition-invalid-name-case": [
+        "DEFINITION_INVALID"
+    ],
+    "definition-invalid-lower-case-and-long-form": [
         "DEFINITION_INVALID"
     ],
     "definition-invalid-value-case": [
@@ -492,6 +508,9 @@
     "sidecar-braces-empty": [
         "SIDECAR_BRACES_INVALID"
     ],
+    "sidecar-braces-nested-or-unmatched": [
+        "SIDECAR_BRACES_INVALID"
+    ],
     "sidecar-invalid-key-at-wrong-level": [
         "SIDECAR_INVALID"
     ],
@@ -575,6 +594,9 @@
         "TAG_EXPRESSION_REPEATED"
     ],
     "tag-expression-repeated-value-case": [
+        "TAG_EXPRESSION_REPEATED"
+    ],
+    "tag-expression-repeated-long-and-short-form": [
         "TAG_EXPRESSION_REPEATED"
     ],
     "tag-expression-repeated-namespace-case": [
@@ -672,6 +694,9 @@
     "tag-invalid-in-schema": [
         "TAG_INVALID"
     ],
+    "tag-invalid-character-in-tag-name": [
+        "TAG_INVALID"
+    ],
     "tag-has-extra-whitespace": [
         "TAG_INVALID"
     ],
@@ -748,6 +773,18 @@
         "TAG_GROUP_ERROR"
     ],
     "temporal-tag-error-duration-group": [
+        "TEMPORAL_TAG_ERROR",
+        "TAG_GROUP_ERROR"
+    ],
+    "temporal-tag-error-several-markers-in-group": [
+        "TEMPORAL_TAG_ERROR",
+        "TAG_GROUP_ERROR"
+    ],
+    "temporal-tag-error-lower-case-and-long-form": [
+        "TEMPORAL_TAG_ERROR",
+        "TAG_GROUP_ERROR"
+    ],
+    "temporal-tag-error-reserved-tag-with-namespace": [
         "TEMPORAL_TAG_ERROR",
         "TAG_GROUP_ERROR"
     ],
@@ -865,6 +902,10 @@
         "VALUE_INVALID",
         "CHARACTER_INVALID"
     ],
+    "value-invalid-text-without-value-class": [
+        "VALUE_INVALID",
+        "CHARACTER_INVALID"
+    ],
     "value-invalid-blank-missing-before-units": [
         "VALUE_INVALID",
         "CHARACTER_INVALID",
@@ -877,6 +918,9 @@
     "invalid-character-numeric-class": [
         "VALUE_INVALID",
         "UNITS_INVALID"
+    ],
+    "value-invalid-not-a-number": [
+        "VALUE_INVALID"
     ],
     "bad-value-in-curly-column": [
         "VALUE_INVALID",

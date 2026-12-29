@@ -11,8 +11,7 @@
       "Referencing non-existent tags in suggestedTag attributes",
       "Incorrect tag path specifications in suggestedTag",
       "Misspelled tag names in suggestedTag attributes",
-      "Using deprecated tags in suggestedTag references",
-      "Self-referencing suggestedTag attributes"
+      "Using deprecated tags in suggestedTag references"
     ],
     "explanation": "SuggestedTag attributes must reference valid, existing tags in the schema. Invalid references cause schema validation failures and break tag suggestion functionality.",
     "correction_strategy": "Use valid tag references in suggestedTag attributes",
@@ -25,9 +24,8 @@
     ],
     "correction_patterns": [
       "Verify tag exists in current schema",
-      "Use complete tag paths for suggestedTag references",
-      "Check tag spelling and case sensitivity",
-      "Avoid self-references in suggestedTag"
+      "Write the tag in any valid form: short, long or intermediate",
+      "Check tag spelling and case sensitivity"
     ],
     "fix_instructions": [
       "1. Verify referenced tags exist in schema",
@@ -37,8 +35,7 @@
     ],
     "validation_hints": [
       "Cross-reference with available schema tags",
-      "Verify complete tag paths",
-      "Check that suggestedTag doesn't reference itself"
+      "Verify that each value names an existing tag, in any form"
     ],
     "specification_reference": "3.1.2.7. Schema attributes",
     "related_errors": ["SCHEMA_ATTRIBUTE_INVALID", "TAG_INVALID"],

@@ -121,7 +121,7 @@
       "Listing two unit classes on one placeholder to accept two kinds of units",
       "Copying a unitClass attribute that was meant for a different placeholder"
     ],
-    "explanation": "A # placeholder has at most one unit class (specification 4.0.0, section 3.1.4.4). Every unit in a class converts to that class's default unit, so one placeholder corresponds to one physical dimension, and a unit string is always checked against exactly one class.",
+    "explanation": "A # placeholder has at most one unit class. Every unit in a class converts to that class's default unit, so one placeholder corresponds to one physical dimension, and a unit string is always checked against exactly one class.",
     "correction_strategy": "Keep one unit class per placeholder; use separate tags for values measured in different dimensions",
     "correction_examples": [
       {
@@ -206,7 +206,7 @@
       "Giving a text-valued placeholder a unit class so that units can follow the text",
       "Forgetting the valueClass attribute on a placeholder that takes a unit class"
     ],
-    "explanation": "A value with units is a number that is converted to the default units of its unit class, so a # placeholder with a unit class must have valueClass=numericClass (specification 4.0.0, section 3.1.4.4). The rule applies to standard schemas 8.5.0 and later and to libraries partnered with them; 8.3.0 and earlier have Sampling-rate/# with a unit class and no value class.",
+    "explanation": "A value with units is a number that is converted to the default units of its unit class, so a # placeholder with a unit class must have valueClass=numericClass. The rule applies to standard schemas 8.5.0 and later and to libraries partnered with them; 8.3.0 and earlier have Sampling-rate/# with a unit class and no value class.",
     "correction_strategy": "Add valueClass=numericClass to the placeholder, or remove the unit class if the value is not a number",
     "correction_examples": [
       {

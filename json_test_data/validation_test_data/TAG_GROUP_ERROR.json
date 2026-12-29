@@ -40,7 +40,7 @@
         "correction_patterns": [
             "Enclose tagGroup tags in parentheses",
             "Ensure topLevelTagGroup tags are at top level",
-            "Limit to one topLevelTagGroup per group (except Duration+Delay)",
+            "Limit to one topLevelTagGroup per group (except one Delay with one Duration, Onset, Offset or Inset)",
             "Group temporal tags with required companions",
             "Structure Definition tags properly"
         ],
@@ -580,7 +580,7 @@
             "Sidecar substitution breaking top-level requirements",
             "Complex column dependencies affecting tag hierarchy"
         ],
-        "explanation": "When columns are spliced together in sidecar processing, tags with topLevelTagGroup attribute must still end up at the top level of the final assembled annotation. The group rules of a reserved tag are checked on the assembled annotation, so (Duration/3 s, {other}) and (Onset, {other}) are valid when the other column supplies the inner group or the anchor,.",
+        "explanation": "When columns are spliced together in sidecar processing, tags with topLevelTagGroup attribute must still end up at the top level of the final assembled annotation. The group rules of a reserved tag are checked on the assembled annotation, so (Duration/3 s, {other}) and (Onset, {other}) are valid when the other column supplies the inner group or the anchor.",
         "correction_strategy": "Restructure sidecar to maintain top-level positioning",
         "correction_examples": [
             {
@@ -772,19 +772,22 @@
                                 "onset",
                                 "duration",
                                 "event_code",
-                                "HED"
+                                "HED",
+                                "ball_type"
                             ],
                             [
                                 4.5,
                                 0,
                                 "face",
-                                "Red, Def/MyColor"
+                                "Red, Def/MyColor",
+                                "large"
                             ],
                             [
                                 5.0,
                                 0,
                                 "ball",
-                                "Green"
+                                "Green",
+                                "small"
                             ]
                         ]
                     }
@@ -811,19 +814,22 @@
                                 "onset",
                                 "duration",
                                 "event_code",
-                                "HED"
+                                "HED",
+                                "ball_type"
                             ],
                             [
                                 4.5,
                                 0,
                                 "face",
-                                "Blue"
+                                "Blue",
+                                "large"
                             ],
                             [
                                 5.0,
                                 0,
                                 "ball",
-                                "Green, Def/MyColor"
+                                "Green, Def/MyColor",
+                                "small"
                             ]
                         ]
                     },

@@ -423,7 +423,8 @@
                     "Item/a+b",
                     "Item/a^b",
                     "Item/a b",
-                    "Item/a:b"
+                    "Item/a:b",
+                    "Item/new*"
                 ],
                 "passes": [
                     "Red-color/Red",

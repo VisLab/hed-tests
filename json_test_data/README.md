@@ -11,7 +11,7 @@ Every test file must conform to the JSON schema in `src/schemas/test_schema.json
 
 ## Generated: the consolidated files validators consume
 
-`consolidate_tests.py` combines the per-error-code files into six files at this directory's root. Validator implementations (hed-python, hed-javascript, and others) read these, not the individual files:
+`consolidate_tests.py` combines the per-error-code files into six files at this directory's root. hed-javascript and hed-typescript read `validation_tests.json`; hed-python reads the individual files. All three therefore run the same cases only when the consolidated files are up to date:
 
 - `validation_tests.json` - every validation test case in one array. The primary input for a validator's conformance run.
 - `schema_tests.json` - every schema test case in one array.

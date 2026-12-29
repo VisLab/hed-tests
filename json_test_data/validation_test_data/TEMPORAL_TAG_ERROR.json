@@ -72,7 +72,15 @@
                 "passes": []
             },
             "sidecar_tests": {
-                "fails": [],
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Onset, Red"
+                            }
+                        }
+                    }
+                ],
                 "passes": [
                     {
                         "event_code": {
@@ -629,19 +637,19 @@
             }
         ],
         "correction_patterns": [
-            "Combine extra groups into definition content",
+            "Combine the extra groups into the one inner group",
             "Move unrelated groups outside temporal groups",
-            "Ensure Onset contains only required elements"
+            "Ensure the Onset group holds only its Def tag or Def-expand group, an optional Delay and one inner group"
         ],
         "fix_instructions": [
             "1. Identify extra groups in Onset",
-            "2. Determine if they belong to the definition or are separate",
-            "3. Combine into definition content or move to top level",
+            "2. Determine if they describe the event that starts or are separate",
+            "3. Combine them into the one inner group or move them out of the Onset group",
             "4. Verify Onset group structure compliance"
         ],
         "validation_hints": [
             "Check Onset groups for extra nested groups",
-            "Ensure proper definition content grouping",
+            "Ensure the Onset group has at most one inner group besides a Def-expand group",
             "Verify temporal group simplicity"
         ],
         "specification_reference": "3.2.8. Reserved tags (table column Max groups)",
@@ -807,7 +815,7 @@
         "error_category": "structure",
         "common_causes": [
             "Adding extra content to Offset groups",
-            "Misunderstanding that Offset should be standalone",
+            "Not knowing that an Offset group holds only its Def tag or Def-expand group and an optional Delay",
             "Including tags that belong outside the Offset group",
             "Confusion about Offset group structure"
         ],
@@ -826,19 +834,19 @@
             }
         ],
         "correction_patterns": [
-            "Keep Offset groups simple and standalone",
+            "Keep only the Def tag or Def-expand group and an optional Delay with the Offset",
             "Move extra content outside Offset groups",
-            "Ensure Offset appears alone"
+            "Ensure the Offset still has its Def tag or Def-expand group"
         ],
         "fix_instructions": [
             "1. Identify extra content in Offset groups",
             "2. Remove or move extra tags/groups to appropriate locations",
-            "3. Ensure Offset stands alone in its group",
+            "3. Ensure the group holds the Offset, its Def tag or Def-expand group and at most a Delay",
             "4. Verify proper temporal structure"
         ],
         "validation_hints": [
             "Check Offset groups for extra content",
-            "Ensure Offset appears without companions",
+            "Ensure the Offset is with exactly one Def tag or Def-expand group",
             "Verify proper temporal sequence"
         ],
         "specification_reference": "3.2.8. Reserved tags",
@@ -982,7 +990,7 @@
                             [
                                 5.5,
                                 0,
-                                "((Def-expand/MyColor, (Label/Pie)), Offset, Blue)",
+                                "circle",
                                 "Orange"
                             ]
                         ]
@@ -1320,7 +1328,7 @@
         ],
         "reason_letters": ["h"],
         "name": "temporal-tag-error-extra-tags",
-        "description": "An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.",
+        "description": "An Onset tag group has tags besides the anchor Def or Def-expand that are not in a tag group.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "structure",
@@ -1331,7 +1339,7 @@
             "Confusion about what content belongs in temporal groups"
         ],
         "explanation": "An Onset group holds its Def tag or Def-expand group, optionally a Delay, and at most one inner tag group. Other tags that describe the event go in that inner group; they are not added to the definition, and they may not stand at the top level of the Onset group.",
-        "correction_strategy": "Group extra tags properly within definition content",
+        "correction_strategy": "Put the extra tags in the one inner group of the Onset group",
         "correction_examples": [
             {
                 "wrong": "(Def/MyColor, Blue, Green, Onset)",
@@ -1345,19 +1353,19 @@
             }
         ],
         "correction_patterns": [
-            "Group extra tags within definition content",
+            "Group the extra tags in one inner group",
             "Ensure proper temporal tag ordering",
             "Remove loose tags from temporal groups"
         ],
         "fix_instructions": [
             "1. Identify loose tags in temporal groups",
-            "2. Group them within the definition content",
+            "2. Put them in the one inner group of the Onset group",
             "3. Ensure proper temporal tag structure",
             "4. Verify temporal group compliance"
         ],
         "validation_hints": [
             "Check for ungrouped tags in temporal groups",
-            "Ensure definition content is properly grouped",
+            "Ensure the extra tags are in one inner group",
             "Verify temporal tag order and structure"
         ],
         "specification_reference": "3.2.8. Reserved tags (table column Other tags)",
@@ -1864,6 +1872,28 @@
                             0,
                             "Red"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(Def/MyColor, Inset)"
+                        ],
+                        [
+                            5.5,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ]
                     ]
                 ]
             },
@@ -2187,7 +2217,7 @@
         "error_category": "structure",
         "common_causes": [
             "Adding extra content to Duration or Delay groups",
-            "Misunderstanding that Duration/Delay should be standalone",
+            "Not knowing that a Duration or Delay group holds exactly one inner group",
             "Including descriptive content that belongs elsewhere",
             "Confusion about temporal tag group structure",
             "Giving a column value the annotation n/a when its column is referenced inside a Duration group"
@@ -2207,19 +2237,19 @@
             }
         ],
         "correction_patterns": [
-            "Keep Duration/Delay groups simple and standalone",
+            "Put everything the Duration or Delay applies to in one inner group",
             "Move extra content outside temporal groups",
-            "Ensure temporal tags contain only time values"
+            "Move tags that the time does not apply to out of the group"
         ],
         "fix_instructions": [
             "1. Identify extra content in Duration/Delay groups",
-            "2. Move extra tags/groups to appropriate locations",
-            "3. Ensure Duration/Delay stand alone with time values only",
+            "2. Put the extra tags and groups in the one inner group, or move them out of the Duration/Delay group",
+            "3. Ensure the group holds the Duration, the Delay or both, and exactly one inner group",
             "4. Verify proper temporal structure"
         ],
         "validation_hints": [
             "Check Duration/Delay groups for extra content",
-            "Ensure temporal tags appear with time values only",
+            "Ensure the group has exactly one inner group",
             "Verify proper separation of temporal and descriptive content",
             "A curly-brace reference that supplies the inner group is not checked for the group in the sidecar; the row is checked after assembly (TEMPORAL_TAG_ERROR or TAG_GROUP_ERROR)"
         ],
@@ -2490,6 +2520,371 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "TEMPORAL_TAG_ERROR",
+        "alt_codes": [
+            "TAG_GROUP_ERROR"
+        ],
+        "reason_letters": ["m"],
+        "name": "temporal-tag-error-several-markers-in-group",
+        "description": "More than one of the tags Onset, Offset, Inset, Duration and Delay appears in the same group. One Delay may be with one Duration, Onset, Offset or Inset.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Writing the start and the end of an event in one group",
+            "Adding an Inset to the group that starts the event"
+        ],
+        "explanation": "An Onset, Offset or Inset group marks one point of an event with temporal extent. The start, the end and a point between them are at different times, so each needs its own group in the row of its time. Only a Delay may be added to such a group.",
+        "correction_strategy": "Give each marker its own group in the row of its time",
+        "correction_examples": [
+            {
+                "wrong": "(Def/MyColor, Onset, Offset)",
+                "correct": "(Def/MyColor, Onset) in the first row and (Def/MyColor, Offset) in a later row",
+                "explanation": "Separated the start and the end of the event"
+            }
+        ],
+        "specification_reference": "3.2.8. Reserved tags; Appendix B TEMPORAL_TAG_ERROR",
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Def/MyColor, Onset, Offset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Def/MyColor, Onset, Inset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(Def/MyColor, Offset, Inset)"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(Def/MyColor, Inset)"
+                        ],
+                        [
+                            5.5,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Def/MyColor, Onset, Delay/1.0 s)"
+                        ],
+                        [
+                            6.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "TEMPORAL_TAG_ERROR",
+        "alt_codes": [
+            "TAG_GROUP_ERROR"
+        ],
+        "reason_letters": ["f", "h", "k", "l"],
+        "name": "temporal-tag-error-lower-case-and-long-form",
+        "description": "A reserved tag written in lower case, in upper case or in long form is the same tag, and the rules for its group apply.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Recognizing a reserved tag only when it is written exactly as in the schema"
+        ],
+        "explanation": "Tag names are matched without regard to case, and the long form of a tag is the same tag as its short form. onset, ONSET and the long form of Onset all start an event, and their groups must follow the rules for Onset.",
+        "correction_strategy": "Correct the group; the form in which the tag is written does not matter",
+        "correction_examples": [
+            {
+                "wrong": "(duration/3 s, Red)",
+                "correct": "(duration/3 s, (Red))",
+                "explanation": "A Duration group needs one inner group, also when the tag is written duration"
+            },
+            {
+                "wrong": "(Property/Data-property/Data-marker/Temporal-marker/Onset, Def/MyColor, Red)",
+                "correct": "(Property/Data-property/Data-marker/Temporal-marker/Onset, Def/MyColor, (Red))",
+                "explanation": "Put the extra tag in the inner group of the Onset group"
+            }
+        ],
+        "specification_reference": "3.2.2. Tag forms; 3.2.8. Reserved tags",
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "(duration/3 s, Red)",
+                    "(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/Duration/3 s, Red)"
+                ],
+                "passes": [
+                    "(duration/3 s, (Red))",
+                    "(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/Duration/3 s, (Red))"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(onset, def/mycolor, Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Property/Data-property/Data-marker/Temporal-marker/Onset, Def/MyColor, Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(offset, Def/MyColor)"
+                        ]
+                    ],
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "(onset, Def/MyColor)"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(onset, def/mycolor)"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(OFFSET, DEF/MyColor)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Property/Data-property/Data-marker/Temporal-marker/Onset, Def/MyColor)"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(Offset, Def/MyColor)"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "TEMPORAL_TAG_ERROR",
+        "alt_codes": [
+            "TAG_GROUP_ERROR"
+        ],
+        "reason_letters": ["f", "h", "l"],
+        "name": "temporal-tag-error-reserved-tag-with-namespace",
+        "description": "The schema is used with a namespace prefix, and the group of a reserved tag that has the prefix breaks the rules for that tag.",
+        "warning": false,
+        "schema": [
+            "ts:8.5.0"
+        ],
+        "error_category": "structure",
+        "common_causes": [
+            "Recognizing a reserved tag only when it has no namespace prefix"
+        ],
+        "explanation": "A namespace prefix says which schema a tag comes from. ts:Onset is the tag Onset of the schema with the prefix ts:, and its group must follow the rules for Onset.",
+        "correction_strategy": "Correct the group; the prefix does not change the rules",
+        "correction_examples": [
+            {
+                "wrong": "(ts:Duration/3 s, ts:Red)",
+                "correct": "(ts:Duration/3 s, (ts:Red))",
+                "explanation": "A Duration group needs one inner group, with or without a prefix"
+            }
+        ],
+        "specification_reference": "3.2.8. Reserved tags; 3.1.1.1. Namespaces",
+        "definitions": [
+            "(ts:Definition/MyColor, (ts:Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "(ts:Duration/3 s, ts:Red)"
+                ],
+                "passes": [
+                    "(ts:Duration/3 s, (ts:Red))"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(ts:Onset, ts:Def/MyColor, ts:Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(ts:Offset, ts:Def/MyColor)"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(ts:Onset, ts:Def/MyColor)"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(ts:Offset, ts:Def/MyColor)"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },
@@ -3052,6 +3447,46 @@
                             0,
                             "(Def/MyColor, Offset)"
                         ]
+                    ],
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "(Def/MyColor, Inset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ]
                     ]
                 ],
                 "passes": [
@@ -3075,6 +3510,16 @@
                         [
                             0,
                             "Red"
+                        ]
+                    ],
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "(Duration/5 s, (Red))"
                         ]
                     ]
                 ]
@@ -3189,7 +3634,7 @@
             "Confusion about required vs optional temporal data"
         ],
         "explanation": "A row whose onset is not a number has no time. Onset, Offset, Inset and Delay place the annotation on the timeline, so they cannot appear in such a row; Duration can, because it does not need the row's time.",
-        "correction_strategy": "Replace n/a with valid onset time or leave empty",
+        "correction_strategy": "Give the row an onset time, or remove the tags that need one",
         "correction_examples": [
             {
                 "wrong": "onset: n/a",
@@ -3198,19 +3643,19 @@
             },
             {
                 "wrong": "onset: n/a",
-                "correct": "onset: (empty)",
-                "explanation": "Left onset empty if no temporal relationship"
+                "correct": "onset: n/a, with no Onset, Offset, Inset or Delay in the annotation of the row",
+                "explanation": "Without a time the row can have other tags, but not the four that need a time; an empty cell means the same as n/a"
             }
         ],
         "correction_patterns": [
             "Provide actual onset times when temporal relationship exists",
-            "Leave onset empty rather than using n/a",
+            "Remove Onset, Offset, Inset and Delay from a row that has no time",
             "Ensure temporal data consistency"
         ],
         "fix_instructions": [
-            "1. Identify n/a values in onset columns",
+            "1. Identify rows whose onset is n/a, empty or not a number",
             "2. Determine if onset time is available",
-            "3. Replace with actual time or leave empty",
+            "3. Write the time, or remove the tags that need one from the annotation of the row",
             "4. Verify temporal sequence consistency"
         ],
         "validation_hints": [
@@ -3562,36 +4007,6 @@
                     }
                 ],
                 "passes": [
-                    {
-                        "sidecar": {
-                            "event_code": {
-                                "HED": {
-                                    "face": "Acceleration/5",
-                                    "ball": "(Black, White)"
-                                }
-                            }
-                        },
-                        "events": [
-                            [
-                                "onset",
-                                "duration",
-                                "event_code",
-                                "HED"
-                            ],
-                            [
-                                5.0,
-                                0,
-                                "face",
-                                "Red, Blue"
-                            ],
-                            [
-                                "n/a",
-                                0,
-                                "ball",
-                                "(Duration/5.0, (Red))"
-                            ]
-                        ]
-                    },
                     {
                         "sidecar": {
                             "event_code": {

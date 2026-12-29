@@ -47,7 +47,7 @@
         ],
         "correction_patterns": [
             "Remove control characters (codes <= 31 or 127-159)",
-            "Replace square brackets [] with parentheses () or remove",
+            "Remove square brackets []; use parentheses () only to group tags, not inside a value",
             "Replace tildes ~ with commas for grouping",
             "Remove double quotes or replace with single quotes in descriptions",
             "Remove curly braces {} unless in sidecar column references",
@@ -331,6 +331,110 @@
     {
         "error_code": "CHARACTER_INVALID",
         "alt_codes": [
+            "SIDECAR_BRACES_INVALID",
+            "TAG_INVALID",
+            "TAG_EXTENSION_INVALID",
+            "VALUE_INVALID"
+        ],
+        "reason_letters": [
+            "c"
+        ],
+        "name": "character-invalid-braces-inside-sidecar-tag",
+        "description": "Curly braces in a sidecar annotation are part of another tag. A column reference takes the place of a whole tag or group and cannot supply a part of one.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "validation",
+        "common_causes": [
+            "Trying to put the value of a column into the middle of a tag value or an extension"
+        ],
+        "explanation": "In a sidecar, curly braces refer to the annotation of another column, which takes the place of the reference. The reference must stand where a tag could stand. To put a value into a tag, use a placeholder (#) in the annotation of the column that holds the value.",
+        "correction_strategy": "Put the reference where a tag could stand, or use a placeholder in the other column",
+        "correction_examples": [
+            {
+                "wrong": "Description/See {b}",
+                "correct": "Description/See the other column, {b}",
+                "explanation": "Wrote the reference as an item of its own"
+            },
+            {
+                "wrong": "Item/a{b}",
+                "correct": "Item/a, {b}",
+                "explanation": "Separated the extension and the reference"
+            }
+        ],
+        "specification_reference": "3.2.9.3. Sidecar curly braces; Appendix B CHARACTER_INVALID",
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Description/See {b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Item/a{b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Description/See the other column, {b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Item/a, {b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "CHARACTER_INVALID",
+        "alt_codes": [
             "TAG_INVALID",
             "VALUE_INVALID",
             "TAG_EXTENSION_INVALID"
@@ -402,7 +506,7 @@
                     "Parameter-label/Taco*",
                     "Label/30$",
                     "Label/30db kg",
-                    "Item/new*"
+                    "Label/a/b"
                 ],
                 "passes": [
                     "Parameter-label/Words",
@@ -670,7 +774,8 @@
             "TAG_INVALID"
         ],
         "reason_letters": [
-            "a"
+            "a",
+            "d"
         ],
         "name": "character-invalid-structural-in-text-value",
         "description": "From HED 8.5.0 a textClass value may not contain a parenthesis, the number sign, or the tilde, the characters that change the structure of the HED string the value is substituted into.",
@@ -1217,7 +1322,7 @@
             "Applying the 8.5.0 value-text restrictions to a dataset annotated with an earlier schema",
             "Applying the character list the 8.0.0 to 8.2.0 schemas declare for textClass, which omits the underscore and the apostrophe"
         ],
-        "explanation": "Before standard schema 8.5.0 a textClass value may contain any printable or non-ASCII character except the comma, square brackets, and curly braces (the text set of section 2.2), and the double quote and tilde that no HED string may contain. The text set includes the non-ASCII characters under every standard schema version; a nameClass value, such as the value of Label, may hold a non-ASCII character only from 8.3.0, so Label/caf\u00e9 is invalid under 8.2.0. Both validators have always applied the text set there, also under 8.0.0 to 8.2.0, whose schemas declare an explicit list without the underscore and the apostrophe; the specification's character_sets.json records text as the default for those versions, so file names and contractions remain valid. From 8.5.0 the value-text set also excludes parentheses, the number sign, and the tilde.",
+        "explanation": "Before standard schema 8.5.0 a textClass value may contain any printable or non-ASCII character except the comma, square brackets, and curly braces (the text set of section 2.2), and the double quote and tilde that no HED string may contain. The text set includes the non-ASCII characters under every standard schema version; a nameClass value, such as the value of Label, may hold a non-ASCII character only from 8.3.0, so Label/caf\u00e9 is invalid under 8.2.0. The validators have always applied the text set there, also under 8.0.0 to 8.2.0, whose schemas declare an explicit list without the underscore and the apostrophe; the specification's character_sets.json records text as the default for those versions, so file names and contractions remain valid. From 8.5.0 the value-text set also excludes parentheses, the number sign, and the tilde.",
         "correction_strategy": "Remove the square bracket, curly brace, or double quote from the value, or rephrase",
         "correction_examples": [
             {
@@ -2058,6 +2163,27 @@
                                 "def3": "(Definition/Blech1, (Red), Blue)"
                             }
                         }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, Definition/Banana, (Blue))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Blech, (Red), Definition/Banana1)"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Blech1, (Red), Blue)"
+                            }
+                        }
                     }
                 ],
                 "passes": [
@@ -2205,6 +2331,20 @@
                         "defs": {
                             "HED": {
                                 "def2": "(Definition/Blech, (Red, Def/MyColor))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Definition/Banana, (Blue)))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Blech, (Red, (Def-expand/MyColor, (Label/Pie))))"
                             }
                         }
                     }
@@ -2355,6 +2495,20 @@
                                 "def2": "(Definition/Blech/#, (Red))"
                             }
                         }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple/#, (Label/#, Description/#))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Blech/#, (Red))"
+                            }
+                        }
                     }
                 ],
                 "passes": [
@@ -2500,6 +2654,20 @@
                             "HED": {
                                 "def1": "(Definition/Apple/#, (Label/#x))",
                                 "def2": "(Definition/Blech/#, (Red, #))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple/#, (Label/#x))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Blech/#, (Red, #))"
                             }
                         }
                     }
@@ -2787,6 +2955,21 @@
                                 "def3": "(Definition/MyColor, (Blue))"
                             }
                         }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple/#, (Label/#))",
+                                "def2": "(Definition/Apple/#, (Description/#))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/MyColor, (Blue))"
+                            }
+                        }
                     }
                 ],
                 "passes": [
@@ -2870,17 +3053,16 @@
             "TEMPORAL_TAG_ERROR"
         ],
         "reason_letters": [
-            "c",
-            "i"
+            "c"
         ],
         "name": "definition-invalid-content-has-top-level-tag",
-        "description": "A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context) or a tag with the unique attribute. In standard schema 8.5.0 only Event-context has the unique attribute, and it is also a structural reserved tag, so reason i has no entry of its own here.",
+        "description": "A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context). The case definition-invalid-content-has-unique-tag tests a tag that has the unique attribute and is not reserved.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "content",
         "common_causes": [
             "Using top-level or unique tags within definition content",
-            "Including Event-context or other required tags in definitions",
+            "Including Event-context in a definition",
             "Misunderstanding that definitions should contain reusable content",
             "Adding context-specific tags to generic definitions",
             "Confusion about what content is appropriate in definitions",
@@ -2888,7 +3070,7 @@
             "Referring to another definition with Def inside a definition"
         ],
         "explanation": "Definition content should contain reusable, generic tags. The structural reserved tags and tags with the unique attribute may not appear anywhere in a definition's contents, at any depth: timing tags such as Onset, Delay, and Duration belong in the annotation that uses the definition, and definitions may not refer to other definitions.",
-        "correction_strategy": "Remove reserved, required, and unique tags from definition content; put timing tags in the annotation that uses the definition",
+        "correction_strategy": "Remove structural reserved tags and unique tags from definition content; put timing tags in the annotation that uses the definition",
         "correction_examples": [
             {
                 "wrong": "(Definition/Apple, (Event-context, Red))",
@@ -2912,7 +3094,7 @@
             }
         ],
         "correction_patterns": [
-            "Remove Event-context and similar required tags",
+            "Remove Event-context and the other structural reserved tags",
             "Keep only generic, reusable content in definitions",
             "Avoid context-specific or unique tags in definitions",
             "Focus on core descriptive content"
@@ -3062,6 +3244,203 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "DEFINITION_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "i"
+        ],
+        "name": "definition-invalid-content-has-unique-tag",
+        "description": "A definition's contents contain, at any level, a tag with the unique attribute that is not a reserved tag. The test library testinherit supplies such a tag, Uniq-thing. The attribute is inherited, so its child Uniq-child may not be in a definition either; its sibling Uniq-thing-other may.",
+        "warning": false,
+        "schema": [
+            "testinherit_1.0.0"
+        ],
+        "error_category": "content",
+        "common_causes": [
+            "Putting a tag that a library schema marks as unique into a definition",
+            "Not knowing that the children of a unique tag are unique too"
+        ],
+        "explanation": "A tag with the unique attribute may appear only once in the annotation of an event. A definition can be used several times in one annotation, so a unique tag may not be part of its contents, at any depth.",
+        "correction_strategy": "Take the unique tag out of the definition and write it in the annotation of the event",
+        "correction_examples": [
+            {
+                "wrong": "(Definition/Apple, (Uniq-thing))",
+                "correct": "(Definition/Apple, (Red))",
+                "explanation": "Removed the tag with the unique attribute from the contents"
+            },
+            {
+                "wrong": "(Definition/Apple, (Red, (Uniq-child)))",
+                "correct": "(Definition/Apple, (Red, (Uniq-thing-other)))",
+                "explanation": "Uniq-child inherits the unique attribute from Uniq-thing; Uniq-thing-other does not have it"
+            }
+        ],
+        "specification_reference": "3.2.8.1. The Definition tag; Appendix B DEFINITION_INVALID",
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Uniq-thing))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Red, (Uniq-thing)))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Uniq-child))"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Uniq-thing-other))"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "DEFINITION_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "d"
+        ],
+        "name": "definition-invalid-curly-braces",
+        "description": "A definition uses curly braces to refer to another column of the sidecar.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "content",
+        "common_causes": [
+            "Trying to build a definition from the annotation of another column",
+            "Using curly braces where a placeholder is meant"
+        ],
+        "explanation": "The contents of a definition are the same wherever the definition is used, so they cannot depend on the values of a column. Curly braces are not allowed anywhere in a definition. A definition that needs a value uses a placeholder (#).",
+        "correction_strategy": "Write the tags out in the definition, or use a placeholder for a value",
+        "correction_examples": [
+            {
+                "wrong": "(Definition/Apple, ({b}))",
+                "correct": "(Definition/Apple, (Blue))",
+                "explanation": "Wrote the tag instead of a reference to the column b"
+            },
+            {
+                "wrong": "(Definition/Apple/#, (Label/#, {b}))",
+                "correct": "(Definition/Apple/#, (Label/#))",
+                "explanation": "Removed the reference; the placeholder supplies the value"
+            }
+        ],
+        "specification_reference": "3.2.8.1. The Definition tag; 3.2.9.3. Sidecar curly braces",
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, ({b}))"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Red, {b}))"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple/#, (Label/#, {b}))"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Blue))"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple/#, (Label/#))"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },
@@ -4250,6 +4629,87 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "DEFINITION_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "h"
+        ],
+        "name": "definition-invalid-lower-case-and-long-form",
+        "description": "The Definition tag is written in lower case or in long form. It is the same tag, so every rule for definitions applies: two definitions of one name with different contents are an error.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "uniqueness",
+        "common_causes": [
+            "Checking the rules for definitions only when the tag is written exactly as Definition"
+        ],
+        "explanation": "Tag names are matched without regard to case, and the long form of a tag is the same tag as its short form. A definition is therefore a definition however its Definition tag is written.",
+        "correction_strategy": "Rename one of the definitions or make them identical, whatever form the Definition tag has",
+        "correction_examples": [
+            {
+                "wrong": "(definition/Apple, (Red)), (Definition/Apple, (Blue))",
+                "correct": "(definition/Apple, (Red)), (Definition/AppleBlue, (Blue))",
+                "explanation": "definition and Definition are the same tag, so the name Apple had two different definitions"
+            }
+        ],
+        "specification_reference": "3.2.2. Tag forms; 3.2.8.1. The Definition tag",
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(definition/Apple, (Red))",
+                                "def2": "(Definition/Apple, (Blue))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Property/Organizational-property/Definition/Apple, (Red))",
+                                "def2": "(Definition/Apple, (Blue))"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(definition/Apple, (Red))",
+                                "def2": "(Definition/Banana, (Blue))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Property/Organizational-property/Definition/Apple, (Red))",
+                                "def2": "(Definition/Apple, (Red))"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },
@@ -8365,8 +8825,8 @@
                         "event_code": {
                             "HED": {
                                 "face": "(Def/MyColor, (Blue, (Yellow)), Red))",
-                                "ball": "(Red, ((Blue, Green), Yellow))",
-                                "square": "(Red, ((Blue), Green)), (Yellow)"
+                                "ball": "((Red, ((Blue, Green), Yellow))",
+                                "square": "((Red, ((Blue), Green)), (Yellow)"
                             }
                         }
                     }
@@ -8397,12 +8857,12 @@
                         [
                             5.5,
                             0,
-                            "(Red, ((Blue, Green), Yellow))"
+                            "((Red, ((Blue, Green), Yellow))"
                         ],
                         [
                             6.3,
                             0,
-                            "(Red, ((Blue), Green)), (Yellow)"
+                            "((Red, ((Blue), Green)), (Yellow)"
                         ]
                     ]
                 ],
@@ -9066,9 +9526,9 @@
                 "explanation": "Replaced placeholder with actual numeric value"
             },
             {
-                "wrong": "Distance/# meters",
-                "correct": "Distance/#",
-                "explanation": "Moved placeholder to correct position after slash"
+                "wrong": "Distance/# m",
+                "correct": "Distance/3 m",
+                "explanation": "Replaced placeholder with actual value; the unit stays"
             }
         ],
         "correction_patterns": [
@@ -9420,9 +9880,9 @@
                 "explanation": "Removed extra placeholder to have exactly one"
             },
             {
-                "wrong": "memory: 'Blue, Red, Label/#' (with multiple #)",
-                "correct": "memory: 'Blue, Red, Label/#' (with exactly one #)",
-                "explanation": "Ensured single placeholder for value substitution"
+                "wrong": "memory: 'Blue, Red'",
+                "correct": "memory: 'Blue, Red, Label/#'",
+                "explanation": "Added the missing placeholder, so that the value of the column is used"
             }
         ],
         "correction_patterns": [
@@ -12831,7 +13291,7 @@
             "testclash_26.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Unit class names are case-insensitive (3.1.5), so testaux_1.0.0's auxUnits and testclash_26.0.0's AuxUnits are the same unit class, with the same units auxunit and bigauxunit and the same attributes and description. A difference only in capitalization is not a conflict, and the units are in the same unit class in both libraries. The merged result uses the spelling of the first schema in the version specification that declares the unit class.",
+        "explanation": "Unit class names are case-insensitive, so testaux_1.0.0's auxUnits and testclash_26.0.0's AuxUnits are the same unit class, with the same units auxunit and bigauxunit and the same attributes and description. A difference only in capitalization is not a conflict, and the units are in the same unit class in both libraries. The merged result uses the spelling of the first schema in the version specification that declares the unit class.",
         "common_causes": [
             "Believing a shared element must be spelled with the same capitalization in every library",
             "Comparing unit class names with their case when checking that a shared unit is in the same unit class"
@@ -12870,7 +13330,7 @@
             "testaux_1.0.0"
         ],
         "error_category": "schema",
-        "explanation": "Unit class names are case-insensitive (3.1.5), so testaux_1.0.0's auxUnits and testclash_26.0.0's AuxUnits are the same unit class, with the same units auxunit and bigauxunit and the same attributes and description. A difference only in capitalization is not a conflict, and the units are in the same unit class in both libraries. The merged result uses the spelling of the first schema in the version specification that declares the unit class.",
+        "explanation": "Unit class names are case-insensitive, so testaux_1.0.0's auxUnits and testclash_26.0.0's AuxUnits are the same unit class, with the same units auxunit and bigauxunit and the same attributes and description. A difference only in capitalization is not a conflict, and the units are in the same unit class in both libraries. The merged result uses the spelling of the first schema in the version specification that declares the unit class.",
         "common_causes": [
             "Believing a shared element must be spelled with the same capitalization in every library",
             "Comparing unit class names with their case when checking that a shared unit is in the same unit class"
@@ -15004,6 +15464,123 @@
                         },
                         "b": {
                             "HED": "Label/#"
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "SIDECAR_BRACES_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "c"
+        ],
+        "name": "sidecar-braces-nested-or-unmatched",
+        "description": "The curly braces in a sidecar annotation are nested, or an opening or closing brace has no partner.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Typing two braces instead of one",
+            "Deleting a column reference but not both of its braces"
+        ],
+        "explanation": "A column reference is one opening brace, the name of a column and one closing brace: {response}. Braces cannot be inside other braces, and each brace needs its partner.",
+        "correction_strategy": "Write each column reference with one opening and one closing brace",
+        "correction_examples": [
+            {
+                "wrong": "(Red, {{b}})",
+                "correct": "(Red, {b})",
+                "explanation": "Removed the second pair of braces"
+            },
+            {
+                "wrong": "Red, {b",
+                "correct": "Red, {b}",
+                "explanation": "Added the missing closing brace"
+            },
+            {
+                "wrong": "Red, b}",
+                "correct": "Red, {b}",
+                "explanation": "Added the missing opening brace"
+            }
+        ],
+        "specification_reference": "3.2.9.3. Sidecar curly braces",
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Red, {{b}})"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Red, {b"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Red, b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "(Red, {b})"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Red, {b}"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
                         }
                     }
                 ]
@@ -19998,6 +20575,23 @@
                             0,
                             "(Blue)"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            "1.0",
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ],
+                        [
+                            "3.000000002",
+                            0,
+                            "(Red)"
+                        ]
                     ]
                 ]
             }
@@ -20859,6 +21453,94 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_EXPRESSION_REPEATED",
+        "alt_codes": [],
+        "reason_letters": [
+            "a"
+        ],
+        "name": "tag-expression-repeated-long-and-short-form",
+        "description": "The long, intermediate and short forms of a tag are the same tag, so a tag written in two of these forms is repeated.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "duplication",
+        "common_causes": [
+            "Combining annotations written in short form with annotations written in long form"
+        ],
+        "explanation": "A tag may be written in long form, in short form or with part of its path. All of these are the same tag, so two of them at the same level repeat the tag.",
+        "correction_strategy": "Keep one of the two tags",
+        "correction_examples": [
+            {
+                "wrong": "Red, Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Red-color/Red",
+                "correct": "Red",
+                "explanation": "Both are the tag Red"
+            },
+            {
+                "wrong": "Red, Red-color/Red",
+                "correct": "Red",
+                "explanation": "Red-color/Red is an intermediate form of Red"
+            }
+        ],
+        "specification_reference": "3.2.2. Tag forms; 3.2.7. HED annotations",
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Red, Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Red-color/Red",
+                    "Red, Red-color/Red",
+                    "(Red, Blue), (Blue, Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Red-color/Red)",
+                    "Item/Object/Man-made-object/Blech, Man-made-object/Blech"
+                ],
+                "passes": [
+                    "Blue, Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Red-color/Red",
+                    "Red, Blue-color/Blue"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Red, Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Red-color/Red"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "Red"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Red-color/Red"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },
@@ -22264,7 +22946,8 @@
                     "Item/a+b",
                     "Item/a^b",
                     "Item/a b",
-                    "Item/a:b"
+                    "Item/a:b",
+                    "Item/new*"
                 ],
                 "passes": [
                     "Red-color/Red",
@@ -23536,7 +24219,7 @@
         "correction_patterns": [
             "Enclose tagGroup tags in parentheses",
             "Ensure topLevelTagGroup tags are at top level",
-            "Limit to one topLevelTagGroup per group (except Duration+Delay)",
+            "Limit to one topLevelTagGroup per group (except one Delay with one Duration, Onset, Offset or Inset)",
             "Group temporal tags with required companions",
             "Structure Definition tags properly"
         ],
@@ -24084,7 +24767,7 @@
             "Sidecar substitution breaking top-level requirements",
             "Complex column dependencies affecting tag hierarchy"
         ],
-        "explanation": "When columns are spliced together in sidecar processing, tags with topLevelTagGroup attribute must still end up at the top level of the final assembled annotation. The group rules of a reserved tag are checked on the assembled annotation, so (Duration/3 s, {other}) and (Onset, {other}) are valid when the other column supplies the inner group or the anchor,.",
+        "explanation": "When columns are spliced together in sidecar processing, tags with topLevelTagGroup attribute must still end up at the top level of the final assembled annotation. The group rules of a reserved tag are checked on the assembled annotation, so (Duration/3 s, {other}) and (Onset, {other}) are valid when the other column supplies the inner group or the anchor.",
         "correction_strategy": "Restructure sidecar to maintain top-level positioning",
         "correction_examples": [
             {
@@ -24276,19 +24959,22 @@
                                 "onset",
                                 "duration",
                                 "event_code",
-                                "HED"
+                                "HED",
+                                "ball_type"
                             ],
                             [
                                 4.5,
                                 0,
                                 "face",
-                                "Red, Def/MyColor"
+                                "Red, Def/MyColor",
+                                "large"
                             ],
                             [
                                 5.0,
                                 0,
                                 "ball",
-                                "Green"
+                                "Green",
+                                "small"
                             ]
                         ]
                     }
@@ -24315,19 +25001,22 @@
                                 "onset",
                                 "duration",
                                 "event_code",
-                                "HED"
+                                "HED",
+                                "ball_type"
                             ],
                             [
                                 4.5,
                                 0,
                                 "face",
-                                "Blue"
+                                "Blue",
+                                "large"
                             ],
                             [
                                 5.0,
                                 0,
                                 "ball",
-                                "Green, Def/MyColor"
+                                "Green, Def/MyColor",
+                                "small"
                             ]
                         ]
                     },
@@ -25858,6 +26547,77 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "TAG_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "d"
+        ],
+        "name": "tag-invalid-character-in-tag-name",
+        "description": "The name of a tag contains a character that a tag name cannot contain.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "validation",
+        "common_causes": [
+            "A typing error in the name of a tag",
+            "Punctuation that belongs to the text around the tag"
+        ],
+        "explanation": "The name of a tag has only letters, digits, hyphens and underscores. No schema has a tag whose name contains another character.",
+        "correction_strategy": "Remove the character from the name of the tag",
+        "correction_examples": [
+            {
+                "wrong": "Re$d",
+                "correct": "Red",
+                "explanation": "Removed the dollar sign"
+            },
+            {
+                "wrong": "Red!",
+                "correct": "Red",
+                "explanation": "Removed the exclamation mark"
+            }
+        ],
+        "specification_reference": "3.2.2. Tag forms; 2.2. Character sets and restrictions",
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Re$d",
+                    "Red!"
+                ],
+                "passes": [
+                    "Red"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Re$d"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Red"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },
@@ -28213,7 +28973,15 @@
                 "passes": []
             },
             "sidecar_tests": {
-                "fails": [],
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Onset, Red"
+                            }
+                        }
+                    }
+                ],
                 "passes": [
                     {
                         "event_code": {
@@ -28776,19 +29544,19 @@
             }
         ],
         "correction_patterns": [
-            "Combine extra groups into definition content",
+            "Combine the extra groups into the one inner group",
             "Move unrelated groups outside temporal groups",
-            "Ensure Onset contains only required elements"
+            "Ensure the Onset group holds only its Def tag or Def-expand group, an optional Delay and one inner group"
         ],
         "fix_instructions": [
             "1. Identify extra groups in Onset",
-            "2. Determine if they belong to the definition or are separate",
-            "3. Combine into definition content or move to top level",
+            "2. Determine if they describe the event that starts or are separate",
+            "3. Combine them into the one inner group or move them out of the Onset group",
             "4. Verify Onset group structure compliance"
         ],
         "validation_hints": [
             "Check Onset groups for extra nested groups",
-            "Ensure proper definition content grouping",
+            "Ensure the Onset group has at most one inner group besides a Def-expand group",
             "Verify temporal group simplicity"
         ],
         "specification_reference": "3.2.8. Reserved tags (table column Max groups)",
@@ -28956,7 +29724,7 @@
         "error_category": "structure",
         "common_causes": [
             "Adding extra content to Offset groups",
-            "Misunderstanding that Offset should be standalone",
+            "Not knowing that an Offset group holds only its Def tag or Def-expand group and an optional Delay",
             "Including tags that belong outside the Offset group",
             "Confusion about Offset group structure"
         ],
@@ -28975,19 +29743,19 @@
             }
         ],
         "correction_patterns": [
-            "Keep Offset groups simple and standalone",
+            "Keep only the Def tag or Def-expand group and an optional Delay with the Offset",
             "Move extra content outside Offset groups",
-            "Ensure Offset appears alone"
+            "Ensure the Offset still has its Def tag or Def-expand group"
         ],
         "fix_instructions": [
             "1. Identify extra content in Offset groups",
             "2. Remove or move extra tags/groups to appropriate locations",
-            "3. Ensure Offset stands alone in its group",
+            "3. Ensure the group holds the Offset, its Def tag or Def-expand group and at most a Delay",
             "4. Verify proper temporal structure"
         ],
         "validation_hints": [
             "Check Offset groups for extra content",
-            "Ensure Offset appears without companions",
+            "Ensure the Offset is with exactly one Def tag or Def-expand group",
             "Verify proper temporal sequence"
         ],
         "specification_reference": "3.2.8. Reserved tags",
@@ -29131,7 +29899,7 @@
                             [
                                 5.5,
                                 0,
-                                "((Def-expand/MyColor, (Label/Pie)), Offset, Blue)",
+                                "circle",
                                 "Orange"
                             ]
                         ]
@@ -29474,7 +30242,7 @@
             "h"
         ],
         "name": "temporal-tag-error-extra-tags",
-        "description": "An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.",
+        "description": "An Onset tag group has tags besides the anchor Def or Def-expand that are not in a tag group.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "structure",
@@ -29485,7 +30253,7 @@
             "Confusion about what content belongs in temporal groups"
         ],
         "explanation": "An Onset group holds its Def tag or Def-expand group, optionally a Delay, and at most one inner tag group. Other tags that describe the event go in that inner group; they are not added to the definition, and they may not stand at the top level of the Onset group.",
-        "correction_strategy": "Group extra tags properly within definition content",
+        "correction_strategy": "Put the extra tags in the one inner group of the Onset group",
         "correction_examples": [
             {
                 "wrong": "(Def/MyColor, Blue, Green, Onset)",
@@ -29499,19 +30267,19 @@
             }
         ],
         "correction_patterns": [
-            "Group extra tags within definition content",
+            "Group the extra tags in one inner group",
             "Ensure proper temporal tag ordering",
             "Remove loose tags from temporal groups"
         ],
         "fix_instructions": [
             "1. Identify loose tags in temporal groups",
-            "2. Group them within the definition content",
+            "2. Put them in the one inner group of the Onset group",
             "3. Ensure proper temporal tag structure",
             "4. Verify temporal group compliance"
         ],
         "validation_hints": [
             "Check for ungrouped tags in temporal groups",
-            "Ensure definition content is properly grouped",
+            "Ensure the extra tags are in one inner group",
             "Verify temporal tag order and structure"
         ],
         "specification_reference": "3.2.8. Reserved tags (table column Other tags)",
@@ -30022,6 +30790,28 @@
                             0,
                             "Red"
                         ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(Def/MyColor, Inset)"
+                        ],
+                        [
+                            5.5,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ]
                     ]
                 ]
             },
@@ -30350,7 +31140,7 @@
         "error_category": "structure",
         "common_causes": [
             "Adding extra content to Duration or Delay groups",
-            "Misunderstanding that Duration/Delay should be standalone",
+            "Not knowing that a Duration or Delay group holds exactly one inner group",
             "Including descriptive content that belongs elsewhere",
             "Confusion about temporal tag group structure",
             "Giving a column value the annotation n/a when its column is referenced inside a Duration group"
@@ -30370,19 +31160,19 @@
             }
         ],
         "correction_patterns": [
-            "Keep Duration/Delay groups simple and standalone",
+            "Put everything the Duration or Delay applies to in one inner group",
             "Move extra content outside temporal groups",
-            "Ensure temporal tags contain only time values"
+            "Move tags that the time does not apply to out of the group"
         ],
         "fix_instructions": [
             "1. Identify extra content in Duration/Delay groups",
-            "2. Move extra tags/groups to appropriate locations",
-            "3. Ensure Duration/Delay stand alone with time values only",
+            "2. Put the extra tags and groups in the one inner group, or move them out of the Duration/Delay group",
+            "3. Ensure the group holds the Duration, the Delay or both, and exactly one inner group",
             "4. Verify proper temporal structure"
         ],
         "validation_hints": [
             "Check Duration/Delay groups for extra content",
-            "Ensure temporal tags appear with time values only",
+            "Ensure the group has exactly one inner group",
             "Verify proper separation of temporal and descriptive content",
             "A curly-brace reference that supplies the inner group is not checked for the group in the sidecar; the row is checked after assembly (TEMPORAL_TAG_ERROR or TAG_GROUP_ERROR)"
         ],
@@ -30653,6 +31443,382 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "TEMPORAL_TAG_ERROR",
+        "alt_codes": [
+            "TAG_GROUP_ERROR"
+        ],
+        "reason_letters": [
+            "m"
+        ],
+        "name": "temporal-tag-error-several-markers-in-group",
+        "description": "More than one of the tags Onset, Offset, Inset, Duration and Delay appears in the same group. One Delay may be with one Duration, Onset, Offset or Inset.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Writing the start and the end of an event in one group",
+            "Adding an Inset to the group that starts the event"
+        ],
+        "explanation": "An Onset, Offset or Inset group marks one point of an event with temporal extent. The start, the end and a point between them are at different times, so each needs its own group in the row of its time. Only a Delay may be added to such a group.",
+        "correction_strategy": "Give each marker its own group in the row of its time",
+        "correction_examples": [
+            {
+                "wrong": "(Def/MyColor, Onset, Offset)",
+                "correct": "(Def/MyColor, Onset) in the first row and (Def/MyColor, Offset) in a later row",
+                "explanation": "Separated the start and the end of the event"
+            }
+        ],
+        "specification_reference": "3.2.8. Reserved tags; Appendix B TEMPORAL_TAG_ERROR",
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Def/MyColor, Onset, Offset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Def/MyColor, Onset, Inset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(Def/MyColor, Offset, Inset)"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(Def/MyColor, Inset)"
+                        ],
+                        [
+                            5.5,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Def/MyColor, Onset, Delay/1.0 s)"
+                        ],
+                        [
+                            6.0,
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "TEMPORAL_TAG_ERROR",
+        "alt_codes": [
+            "TAG_GROUP_ERROR"
+        ],
+        "reason_letters": [
+            "f",
+            "h",
+            "k",
+            "l"
+        ],
+        "name": "temporal-tag-error-lower-case-and-long-form",
+        "description": "A reserved tag written in lower case, in upper case or in long form is the same tag, and the rules for its group apply.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "structure",
+        "common_causes": [
+            "Recognizing a reserved tag only when it is written exactly as in the schema"
+        ],
+        "explanation": "Tag names are matched without regard to case, and the long form of a tag is the same tag as its short form. onset, ONSET and the long form of Onset all start an event, and their groups must follow the rules for Onset.",
+        "correction_strategy": "Correct the group; the form in which the tag is written does not matter",
+        "correction_examples": [
+            {
+                "wrong": "(duration/3 s, Red)",
+                "correct": "(duration/3 s, (Red))",
+                "explanation": "A Duration group needs one inner group, also when the tag is written duration"
+            },
+            {
+                "wrong": "(Property/Data-property/Data-marker/Temporal-marker/Onset, Def/MyColor, Red)",
+                "correct": "(Property/Data-property/Data-marker/Temporal-marker/Onset, Def/MyColor, (Red))",
+                "explanation": "Put the extra tag in the inner group of the Onset group"
+            }
+        ],
+        "specification_reference": "3.2.2. Tag forms; 3.2.8. Reserved tags",
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "(duration/3 s, Red)",
+                    "(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/Duration/3 s, Red)"
+                ],
+                "passes": [
+                    "(duration/3 s, (Red))",
+                    "(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/Duration/3 s, (Red))"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(onset, def/mycolor, Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Property/Data-property/Data-marker/Temporal-marker/Onset, Def/MyColor, Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(offset, Def/MyColor)"
+                        ]
+                    ],
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "(onset, Def/MyColor)"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(onset, def/mycolor)"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(OFFSET, DEF/MyColor)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(Property/Data-property/Data-marker/Temporal-marker/Onset, Def/MyColor)"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(Offset, Def/MyColor)"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "TEMPORAL_TAG_ERROR",
+        "alt_codes": [
+            "TAG_GROUP_ERROR"
+        ],
+        "reason_letters": [
+            "f",
+            "h",
+            "l"
+        ],
+        "name": "temporal-tag-error-reserved-tag-with-namespace",
+        "description": "The schema is used with a namespace prefix, and the group of a reserved tag that has the prefix breaks the rules for that tag.",
+        "warning": false,
+        "schema": [
+            "ts:8.5.0"
+        ],
+        "error_category": "structure",
+        "common_causes": [
+            "Recognizing a reserved tag only when it has no namespace prefix"
+        ],
+        "explanation": "A namespace prefix says which schema a tag comes from. ts:Onset is the tag Onset of the schema with the prefix ts:, and its group must follow the rules for Onset.",
+        "correction_strategy": "Correct the group; the prefix does not change the rules",
+        "correction_examples": [
+            {
+                "wrong": "(ts:Duration/3 s, ts:Red)",
+                "correct": "(ts:Duration/3 s, (ts:Red))",
+                "explanation": "A Duration group needs one inner group, with or without a prefix"
+            }
+        ],
+        "specification_reference": "3.2.8. Reserved tags; 3.1.1.1. Namespaces",
+        "definitions": [
+            "(ts:Definition/MyColor, (ts:Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "(ts:Duration/3 s, ts:Red)"
+                ],
+                "passes": [
+                    "(ts:Duration/3 s, (ts:Red))"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "event_tests": {
+                "fails": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(ts:Onset, ts:Def/MyColor, ts:Red)"
+                        ]
+                    ],
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(ts:Offset, ts:Def/MyColor)"
+                        ]
+                    ]
+                ],
+                "passes": [
+                    [
+                        [
+                            "onset",
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            4.5,
+                            0,
+                            "(ts:Onset, ts:Def/MyColor)"
+                        ],
+                        [
+                            5.0,
+                            0,
+                            "(ts:Offset, ts:Def/MyColor)"
+                        ]
+                    ]
+                ]
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },
@@ -31221,6 +32387,46 @@
                             0,
                             "(Def/MyColor, Offset)"
                         ]
+                    ],
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "(Def/MyColor, Onset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "(Def/MyColor, Offset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "(Def/MyColor, Inset)"
+                        ]
+                    ],
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "(Delay/2 s, (Red))"
+                        ]
                     ]
                 ],
                 "passes": [
@@ -31244,6 +32450,16 @@
                         [
                             0,
                             "Red"
+                        ]
+                    ],
+                    [
+                        [
+                            "duration",
+                            "HED"
+                        ],
+                        [
+                            0,
+                            "(Duration/5 s, (Red))"
                         ]
                     ]
                 ]
@@ -31360,7 +32576,7 @@
             "Confusion about required vs optional temporal data"
         ],
         "explanation": "A row whose onset is not a number has no time. Onset, Offset, Inset and Delay place the annotation on the timeline, so they cannot appear in such a row; Duration can, because it does not need the row's time.",
-        "correction_strategy": "Replace n/a with valid onset time or leave empty",
+        "correction_strategy": "Give the row an onset time, or remove the tags that need one",
         "correction_examples": [
             {
                 "wrong": "onset: n/a",
@@ -31369,19 +32585,19 @@
             },
             {
                 "wrong": "onset: n/a",
-                "correct": "onset: (empty)",
-                "explanation": "Left onset empty if no temporal relationship"
+                "correct": "onset: n/a, with no Onset, Offset, Inset or Delay in the annotation of the row",
+                "explanation": "Without a time the row can have other tags, but not the four that need a time; an empty cell means the same as n/a"
             }
         ],
         "correction_patterns": [
             "Provide actual onset times when temporal relationship exists",
-            "Leave onset empty rather than using n/a",
+            "Remove Onset, Offset, Inset and Delay from a row that has no time",
             "Ensure temporal data consistency"
         ],
         "fix_instructions": [
-            "1. Identify n/a values in onset columns",
+            "1. Identify rows whose onset is n/a, empty or not a number",
             "2. Determine if onset time is available",
-            "3. Replace with actual time or leave empty",
+            "3. Write the time, or remove the tags that need one from the annotation of the row",
             "4. Verify temporal sequence consistency"
         ],
         "validation_hints": [
@@ -31733,36 +32949,6 @@
                     }
                 ],
                 "passes": [
-                    {
-                        "sidecar": {
-                            "event_code": {
-                                "HED": {
-                                    "face": "Acceleration/5",
-                                    "ball": "(Black, White)"
-                                }
-                            }
-                        },
-                        "events": [
-                            [
-                                "onset",
-                                "duration",
-                                "event_code",
-                                "HED"
-                            ],
-                            [
-                                5.0,
-                                0,
-                                "face",
-                                "Red, Blue"
-                            ],
-                            [
-                                "n/a",
-                                0,
-                                "ball",
-                                "(Duration/5.0, (Red))"
-                            ]
-                        ]
-                    },
                     {
                         "sidecar": {
                             "event_code": {
@@ -32864,6 +34050,7 @@
         ],
         "name": "temporal-tag-error-nested-group-delay",
         "description": "A delay appears in a group not in the top level.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "structure",
         "common_causes": [
@@ -32882,8 +34069,8 @@
             },
             {
                 "wrong": "Red, ((Delay/3.0 s, Def/Response))",
-                "correct": "Red, (Delay/3.0 s, Def/Response)",
-                "explanation": "Moved Delay to proper top-level group"
+                "correct": "Red, (Delay/3.0 s, (Def/Response))",
+                "explanation": "Moved the Delay group to the top level and put what it delays in one inner group"
             }
         ],
         "correction_patterns": [
@@ -33042,6 +34229,7 @@
         ],
         "name": "temporal-tag-error-wrong-number-of-defs-delay",
         "description": "An Onset or Offset tag is not grouped with exactly one Def-expand tag group or a Def tag.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
         "common_causes": [
@@ -33250,6 +34438,7 @@
         ],
         "name": "temporal-tag-error-onset-has-more-groups-delay",
         "description": "An Onset group has more than one additional tag group.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
         "common_causes": [
@@ -33499,6 +34688,7 @@
         ],
         "name": "temporal-tag-error-offset-has-groups-delay",
         "description": "An Offset appears with one or more tags or additional tag groups.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
         "common_causes": [
@@ -33794,6 +34984,7 @@
         ],
         "name": "temporal-tag-error-mismatch-delay",
         "description": "An Offset tag associated with a given definition appears after a previous Offset tag without the appearance of an intervening Onset of the same name.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal_logic",
         "common_causes": [
@@ -33811,9 +35002,9 @@
                 "explanation": "Added the missing Onset between the two Offsets of Def/MyColor"
             },
             {
-                "wrong": "(Offset, Def/Event), (Delay/1.0 s, Offset, Def/Event)",
-                "correct": "(Onset, Def/Event), (Offset, Def/Event), (Delay/1.0 s, Onset, Def/Event), (Delay/2.0 s, Offset, Def/Event)",
-                "explanation": "Established proper Onset/Offset pairing in delayed temporal sequence"
+                "wrong": "(Offset, Def/MyColor) in the first row that uses Def/MyColor",
+                "correct": "(Onset, Def/MyColor), (Delay/1.0 s, Offset, Def/MyColor)",
+                "explanation": "Started the event before ending it; the Delay puts the Offset at a later time than the Onset"
             }
         ],
         "correction_patterns": [
@@ -33983,6 +35174,7 @@
         ],
         "name": "temporal-tag-error-extra-tags-delay",
         "description": "An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
         "common_causes": [
@@ -34180,6 +35372,7 @@
         ],
         "name": "temporal-tag-error-duplicated-onset-or-offset-delay",
         "description": "An Onset or an Offset with a given Def or Def-expand anchor occurs at the same time (the time of its row plus any Delay) as another Onset or Offset that uses the same anchor.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal_logic",
         "common_causes": [
@@ -34449,6 +35642,7 @@
         ],
         "name": "temporal-tag-error-inset-outside-its-event-delay",
         "description": "An Inset tag is not grouped with a Def or Def-expand of an ongoing Onset.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal_logic",
         "common_causes": [
@@ -34652,6 +35846,7 @@
         ],
         "name": "temporal-tag-error-inset-group-has-extras-delay",
         "description": "An Inset group has tags, other than its anchor and an optional Delay, that are not in a tag group.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
         "common_causes": [
@@ -34862,6 +36057,7 @@
         ],
         "name": "temporal-tag-error-tag-appears-where-not-allowed-delay",
         "description": "An Inset, Offset, or Onset tag appears in a tsv with no onset column",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "context",
         "common_causes": [
@@ -37058,6 +38254,73 @@
     {
         "error_code": "VALUE_INVALID",
         "alt_codes": [
+            "CHARACTER_INVALID"
+        ],
+        "reason_letters": [
+            "b"
+        ],
+        "name": "value-invalid-text-without-value-class",
+        "description": "The value of a tag that takes a value but has no value class is text. The value contains a character that text cannot contain.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "validation",
+        "common_causes": [
+            "Copying a path or an address that contains a tilde or a parenthesis"
+        ],
+        "explanation": "In standard schema 8.5.0 the placeholder of Pathname has no value class, so its value is text. Text may contain punctuation such as the dollar sign, but not the characters that have a meaning in a HED string, such as the tilde, the number sign and parentheses.",
+        "correction_strategy": "Write the value without the character",
+        "correction_examples": [
+            {
+                "wrong": "Pathname/a~b",
+                "correct": "Pathname/a-b",
+                "explanation": "Replaced the tilde with a hyphen"
+            }
+        ],
+        "specification_reference": "3.2.4. Tags that take values; 2.2. Character sets and restrictions",
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Pathname/a~b"
+                ],
+                "passes": [
+                    "Pathname/a-b",
+                    "Pathname/a$b"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Pathname/a~b"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "event_code": {
+                            "HED": {
+                                "face": "Pathname/a$b"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "VALUE_INVALID",
+        "alt_codes": [
             "CHARACTER_INVALID",
             "UNITS_INVALID"
         ],
@@ -37367,7 +38630,6 @@
                     "Weight/3e10 kg",
                     "Weight/3.0 kg",
                     "Weight/3000 kg",
-                    "Weight/3e10 kg",
                     "Weight/3.5e10 kg",
                     "Weight/2.998e8 g",
                     "Weight/6.022e23 g",
@@ -37392,6 +38654,79 @@
                         }
                     }
                 ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "VALUE_INVALID",
+        "alt_codes": [],
+        "reason_letters": [
+            "a"
+        ],
+        "name": "value-invalid-not-a-number",
+        "description": "The value of a tag whose value class is numericClass is a form that some programming languages read as a number but HED does not: nan, inf, a hexadecimal number, or digits grouped with an underscore.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "validation",
+        "common_causes": [
+            "Copying values from a program that writes nan or inf for missing or unlimited values",
+            "Reading values with the number function of a programming language instead of the HED number pattern"
+        ],
+        "explanation": "A HED number is an optional sign, digits with at most one decimal point, and an optional exponent. nan and inf are words, 0x10 is a hexadecimal number and 1_000 is a programming notation; none of them is a HED number.",
+        "correction_strategy": "Write the value as a decimal number, or leave the tag out when there is no value",
+        "correction_examples": [
+            {
+                "wrong": "Item-count/nan",
+                "correct": "Red",
+                "explanation": "Left the tag out because there is no value"
+            },
+            {
+                "wrong": "Item-count/1_000",
+                "correct": "Item-count/1000",
+                "explanation": "Removed the underscore"
+            },
+            {
+                "wrong": "Item-count/0x10",
+                "correct": "Item-count/16",
+                "explanation": "Wrote the number in decimal form"
+            }
+        ],
+        "specification_reference": "3.2.4. Tags that take values; 2.2. Character sets and restrictions",
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [
+                    "Item-count/nan",
+                    "Item-count/inf",
+                    "Item-count/-inf",
+                    "Item-count/Infinity",
+                    "Item-count/0x10",
+                    "Item-count/1_000",
+                    "Item-count/--3",
+                    "Item-count/3e",
+                    "Weight/nan kg",
+                    "Weight/1_000 kg"
+                ],
+                "passes": [
+                    "Item-count/+3",
+                    "Item-count/.5",
+                    "Item-count/5.",
+                    "Item-count/1e5",
+                    "Item-count/1E-5",
+                    "Weight/.5 kg"
+                ]
+            },
+            "sidecar_tests": {
+                "fails": [],
+                "passes": []
             },
             "event_tests": {
                 "fails": [],
@@ -37638,7 +38973,7 @@
             "4. Check that the day exists in that month and year (leap years have February 29)"
         ],
         "validation_hints": [
-            "Both validators apply one regular expression, the value_class_words.dateTimeClass entry of the specification's character_sets.json",
+            "The validators apply one regular expression, the value_class_words.dateTimeClass entry of the specification's character_sets.json",
             "After the format check the date part is checked against the Gregorian calendar; the time part is not (a leap second :60 is allowed)"
         ],
         "specification_reference": "A.1.3. Value classes",

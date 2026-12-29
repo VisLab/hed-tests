@@ -6,6 +6,7 @@
         "attribute-invalid-unknown",
         "attribute-invalid-any-units-not-empty",
         "attribute-invalid-on-property",
+        "attribute-invalid-unknown-property",
         "attribute-on-nonplaceholder-invalid"
     ],
     "SCHEMA_ATTRIBUTE_VALUE_INVALID": [
@@ -14,6 +15,7 @@
         "attribute-conversion-factor-invalid",
         "attribute-default-unit-invalid",
         "attribute-invalid-in-library",
+        "attribute-isPartOf-invalid",
         "attribute-relatedTag-invalid",
         "attribute-suggestedTag-invalid",
         "attribute-invalid-unit-class",
@@ -27,6 +29,7 @@
         "schema-character-invalid-other-term",
         "schema-character-invalid-utf8-other-term",
         "schema-character-allowed-character-unit",
+        "schema-character-invalid-blank-in-unit",
         "schema-character-invalid-description"
     ],
     "SCHEMA_DEPRECATION_ERROR": [
@@ -41,6 +44,7 @@
     "SCHEMA_DUPLICATE_NODE": [
         "attribute-duplicate-node",
         "attribute-duplicate-node-unit",
+        "attribute-duplicate-node-listed-derived-unit",
         "attribute-duplicate-node-derived-in-two-classes",
         "duplicate-node-extra-section-key"
     ],

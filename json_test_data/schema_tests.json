@@ -1094,7 +1094,7 @@
             "Adding units under anyUnits as if it were an ordinary unit class",
             "Giving anyUnits a defaultUnits attribute"
         ],
-        "explanation": "anyUnits (specification 4.0.0, section 3.1.4.4) is a pseudo unit class: a placeholder with unitClass=anyUnits accepts a value with or without a unit, and any unit of any unit class of the schema. The class itself must list no units and must have no defaultUnits: a value without a unit on such a placeholder is valid but has no default unit and no conversion.",
+        "explanation": "anyUnits is a pseudo unit class: a placeholder with unitClass=anyUnits accepts a value with or without a unit, and any unit of any unit class of the schema. The class itself must list no units and must have no defaultUnits: a value without a unit on such a placeholder is valid but has no default unit and no conversion.",
         "correction_strategy": "Keep anyUnits empty; put real units in their own unit classes",
         "correction_examples": [
             {
@@ -1382,6 +1382,76 @@
                         "* deprecatedProperty",
                         "* elementProperty",
                         "* stringRange",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_ATTRIBUTE_INVALID",
+        "reason_letters": [
+            "e"
+        ],
+        "name": "attribute-invalid-unknown-property",
+        "warning": false,
+        "description": "A schema attribute is defined with a schema property that the schema does not define.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Misspelling the name of a property",
+            "Using a property that an earlier or later schema version has"
+        ],
+        "explanation": "The properties of a schema attribute say which kind of element it may be used on and what kind of value it has. Each one must be defined in the Properties section of the schema or, for a partnered library, of its standard schema partner.",
+        "correction_strategy": "Use a property that the schema defines",
+        "correction_examples": [
+            {
+                "wrong": "* newAttribute {tagDomain, noSuchProperty}",
+                "correct": "* newAttribute {tagDomain, boolRange}",
+                "explanation": "Replaced the undefined property with a defined one"
+            }
+        ],
+        "specification_reference": "3.1.2.7. Schema attributes; Appendix B SCHEMA_ATTRIBUTE_INVALID",
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* newAttribute {tagDomain, noSuchProperty}",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* newAttribute {tagDomain, boolRange}",
+                        "'''Properties'''",
                         "'''Epilogue'''",
                         "'''Sources'''",
                         "'''Prefixes'''",
@@ -2129,6 +2199,74 @@
         "reason_letters": [
             "a"
         ],
+        "name": "attribute-isPartOf-invalid",
+        "warning": false,
+        "description": "The value of the isPartOf attribute is not a tag of the schema.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Misspelling the name of the tag",
+            "Naming a tag that was removed or renamed"
+        ],
+        "explanation": "The isPartOf attribute names another tag, the tag of the thing that this one is a part of. It must be an existing tag of the schema or, for a partnered library, of the merged schema.",
+        "correction_strategy": "Name an existing tag",
+        "correction_examples": [
+            {
+                "wrong": "'''NewTag''' {isPartOf=Not-a-real-tag}",
+                "correct": "'''NewTag''' {isPartOf=Human}",
+                "explanation": "Replaced the unknown tag with an existing one"
+            }
+        ],
+        "specification_reference": "3.1.2.7. Schema attributes",
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag''' {isPartOf=Not-a-real-tag}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag''' {isPartOf=Human}",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_ATTRIBUTE_VALUE_INVALID",
+        "reason_letters": [
+            "a"
+        ],
         "name": "attribute-relatedTag-invalid",
         "warning": false,
         "description": "A related tag points to an unknown tag",
@@ -2137,7 +2275,6 @@
         "common_causes": [
             "Referencing non-existent tags in relatedTag attributes",
             "Incorrect tag path specifications in relatedTag",
-            "Circular relatedTag references",
             "Misspelled tag names in relatedTag attributes",
             "Using deprecated tags in relatedTag references"
         ],
@@ -2152,9 +2289,8 @@
         ],
         "correction_patterns": [
             "Verify tag exists in current schema",
-            "Use complete tag paths for relatedTag references",
-            "Check tag spelling and case sensitivity",
-            "Avoid circular tag references"
+            "Write the tag in any valid form: short, long or intermediate",
+            "Check tag spelling and case sensitivity"
         ],
         "fix_instructions": [
             "1. Verify referenced tags exist in schema",
@@ -2164,8 +2300,7 @@
         ],
         "validation_hints": [
             "Cross-reference with available schema tags",
-            "Verify complete tag paths",
-            "Check for circular references"
+            "Verify that each value names an existing tag, in any form"
         ],
         "specification_reference": "3.1.2.7. Schema attributes",
         "related_errors": [
@@ -2265,8 +2400,7 @@
             "Referencing non-existent tags in suggestedTag attributes",
             "Incorrect tag path specifications in suggestedTag",
             "Misspelled tag names in suggestedTag attributes",
-            "Using deprecated tags in suggestedTag references",
-            "Self-referencing suggestedTag attributes"
+            "Using deprecated tags in suggestedTag references"
         ],
         "explanation": "SuggestedTag attributes must reference valid, existing tags in the schema. Invalid references cause schema validation failures and break tag suggestion functionality.",
         "correction_strategy": "Use valid tag references in suggestedTag attributes",
@@ -2279,9 +2413,8 @@
         ],
         "correction_patterns": [
             "Verify tag exists in current schema",
-            "Use complete tag paths for suggestedTag references",
-            "Check tag spelling and case sensitivity",
-            "Avoid self-references in suggestedTag"
+            "Write the tag in any valid form: short, long or intermediate",
+            "Check tag spelling and case sensitivity"
         ],
         "fix_instructions": [
             "1. Verify referenced tags exist in schema",
@@ -2291,8 +2424,7 @@
         ],
         "validation_hints": [
             "Cross-reference with available schema tags",
-            "Verify complete tag paths",
-            "Check that suggestedTag doesn't reference itself"
+            "Verify that each value names an existing tag, in any form"
         ],
         "specification_reference": "3.1.2.7. Schema attributes",
         "related_errors": [
@@ -2521,7 +2653,7 @@
             "Listing two unit classes on one placeholder to accept two kinds of units",
             "Copying a unitClass attribute that was meant for a different placeholder"
         ],
-        "explanation": "A # placeholder has at most one unit class (specification 4.0.0, section 3.1.4.4). Every unit in a class converts to that class's default unit, so one placeholder corresponds to one physical dimension, and a unit string is always checked against exactly one class.",
+        "explanation": "A # placeholder has at most one unit class. Every unit in a class converts to that class's default unit, so one placeholder corresponds to one physical dimension, and a unit string is always checked against exactly one class.",
         "correction_strategy": "Keep one unit class per placeholder; use separate tags for values measured in different dimensions",
         "correction_examples": [
             {
@@ -2608,7 +2740,7 @@
             "Giving a text-valued placeholder a unit class so that units can follow the text",
             "Forgetting the valueClass attribute on a placeholder that takes a unit class"
         ],
-        "explanation": "A value with units is a number that is converted to the default units of its unit class, so a # placeholder with a unit class must have valueClass=numericClass (specification 4.0.0, section 3.1.4.4). The rule applies to standard schemas 8.5.0 and later and to libraries partnered with them; 8.3.0 and earlier have Sampling-rate/# with a unit class and no value class.",
+        "explanation": "A value with units is a number that is converted to the default units of its unit class, so a # placeholder with a unit class must have valueClass=numericClass. The rule applies to standard schemas 8.5.0 and later and to libraries partnered with them; 8.3.0 and earlier have Sampling-rate/# with a unit class and no value class.",
         "correction_strategy": "Add valueClass=numericClass to the placeholder, or remove the unit class if the value is not a number",
         "correction_examples": [
             {
@@ -4103,6 +4235,79 @@
                         "* unitClassDomain",
                         "* tagDomain",
                         "* boolRange",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_CHARACTER_INVALID",
+        "reason_letters": [
+            "c"
+        ],
+        "name": "schema-character-invalid-blank-in-unit",
+        "warning": false,
+        "description": "The name of a unit contains a blank.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Writing a unit of several words as in ordinary text"
+        ],
+        "explanation": "In an annotation one blank separates a value from its unit, so the unit itself cannot contain a blank. The deprecated unit degree Celsius of the standard schema is the only exception.",
+        "correction_strategy": "Join the words of the unit name with hyphens",
+        "correction_examples": [
+            {
+                "wrong": "** big foo",
+                "correct": "** big-foo",
+                "explanation": "Replaced the blank with a hyphen"
+            }
+        ],
+        "specification_reference": "3.1.2.4. Unit classes and units; Appendix B SCHEMA_CHARACTER_INVALID",
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* newUnits {defaultUnits=foo}",
+                        "** foo",
+                        "** big foo",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* newUnits {defaultUnits=foo}",
+                        "** foo",
+                        "** big-foo",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
                         "'''Epilogue'''",
                         "'''Sources'''",
                         "'''Prefixes'''",
@@ -5652,6 +5857,98 @@
     {
         "error_code": "SCHEMA_DUPLICATE_NODE",
         "reason_letters": [
+            "b"
+        ],
+        "name": "attribute-duplicate-node-listed-derived-unit",
+        "warning": false,
+        "description": "A unit class lists a unit that is an SI unit modifier applied to another unit of the same class.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Listing the common multiples of an SI unit one by one"
+        ],
+        "explanation": "A unit with the SIUnit attribute can be used with every SI unit modifier, so the forms with a modifier are derived and are not listed. A listed uQ beside Q would be the same unit twice.",
+        "correction_strategy": "List only the unit without a modifier and give it the SIUnit attribute",
+        "correction_examples": [
+            {
+                "wrong": "** Q {SIUnit, unitSymbol}, ** uQ {unitSymbol}",
+                "correct": "** Q {SIUnit, unitSymbol}",
+                "explanation": "uQ is u applied to Q, so it is not listed"
+            }
+        ],
+        "specification_reference": "3.1.2.4. Unit classes and units; Appendix B SCHEMA_DUPLICATE_NODE",
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* newUnits {defaultUnits=Q}",
+                        "** Q {SIUnit, unitSymbol, conversionFactor=1.0}",
+                        "** uQ {unitSymbol, conversionFactor=0.000001}",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* newUnits {defaultUnits=Q}",
+                        "** Q {SIUnit, unitSymbol, conversionFactor=1.0}",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ],
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "* newUnits {defaultUnits=Q}",
+                        "** Q {unitSymbol, conversionFactor=1.0}",
+                        "** uQ {unitSymbol, conversionFactor=0.000001}",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_DUPLICATE_NODE",
+        "reason_letters": [
             "c"
         ],
         "name": "attribute-duplicate-node-derived-in-two-classes",
@@ -6224,7 +6521,7 @@
             "3. Load the standard schema partner only for unmerged schemas"
         ],
         "validation_hints": [
-            "Check header parsing against 3.1.2.2. Merged vs unmerged"
+            "Check that a schema is unmerged only when the value is true, in any capitalization"
         ],
         "specification_reference": "3.1.1.3. Unmerged loading",
         "related_errors": [

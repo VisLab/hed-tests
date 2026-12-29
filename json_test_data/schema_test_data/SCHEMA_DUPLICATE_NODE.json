@@ -530,6 +530,96 @@
   },
   {
     "error_code": "SCHEMA_DUPLICATE_NODE",
+    "reason_letters": ["b"],
+    "name": "attribute-duplicate-node-listed-derived-unit",
+    "warning": false,
+    "description": "A unit class lists a unit that is an SI unit modifier applied to another unit of the same class.",
+    "schema": "",
+    "error_category": "schema_development",
+    "common_causes": [
+      "Listing the common multiples of an SI unit one by one"
+    ],
+    "explanation": "A unit with the SIUnit attribute can be used with every SI unit modifier, so the forms with a modifier are derived and are not listed. A listed uQ beside Q would be the same unit twice.",
+    "correction_strategy": "List only the unit without a modifier and give it the SIUnit attribute",
+    "correction_examples": [
+      {
+        "wrong": "** Q {SIUnit, unitSymbol}, ** uQ {unitSymbol}",
+        "correct": "** Q {SIUnit, unitSymbol}",
+        "explanation": "uQ is u applied to Q, so it is not listed"
+      }
+    ],
+    "specification_reference": "3.1.2.4. Unit classes and units; Appendix B SCHEMA_DUPLICATE_NODE",
+    "definitions": [],
+    "tests": {
+      "schema_tests": {
+        "fails": [
+          [
+            "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+            "'''Prologue'''",
+            "!# start schema",
+            "'''NewTag'''",
+            "!# end schema",
+            "'''Unit classes'''",
+            "* newUnits {defaultUnits=Q}",
+            "** Q {SIUnit, unitSymbol, conversionFactor=1.0}",
+            "** uQ {unitSymbol, conversionFactor=0.000001}",
+            "'''Unit modifiers'''",
+            "'''Value classes'''",
+            "'''Schema attributes'''",
+            "'''Properties'''",
+            "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
+            "!# end hed"
+          ]
+        ],
+        "passes": [
+          [
+            "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+            "'''Prologue'''",
+            "!# start schema",
+            "'''NewTag'''",
+            "!# end schema",
+            "'''Unit classes'''",
+            "* newUnits {defaultUnits=Q}",
+            "** Q {SIUnit, unitSymbol, conversionFactor=1.0}",
+            "'''Unit modifiers'''",
+            "'''Value classes'''",
+            "'''Schema attributes'''",
+            "'''Properties'''",
+            "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
+            "!# end hed"
+          ],
+          [
+            "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+            "'''Prologue'''",
+            "!# start schema",
+            "'''NewTag'''",
+            "!# end schema",
+            "'''Unit classes'''",
+            "* newUnits {defaultUnits=Q}",
+            "** Q {unitSymbol, conversionFactor=1.0}",
+            "** uQ {unitSymbol, conversionFactor=0.000001}",
+            "'''Unit modifiers'''",
+            "'''Value classes'''",
+            "'''Schema attributes'''",
+            "'''Properties'''",
+            "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
+            "!# end hed"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "error_code": "SCHEMA_DUPLICATE_NODE",
     "reason_letters": ["c"],
     "name": "attribute-duplicate-node-derived-in-two-classes",
     "warning": false,

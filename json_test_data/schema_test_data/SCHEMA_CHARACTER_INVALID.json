@@ -1285,6 +1285,77 @@
   },
   {
     "error_code": "SCHEMA_CHARACTER_INVALID",
+    "reason_letters": ["c"],
+    "name": "schema-character-invalid-blank-in-unit",
+    "warning": false,
+    "description": "The name of a unit contains a blank.",
+    "schema": "",
+    "error_category": "schema_development",
+    "common_causes": [
+      "Writing a unit of several words as in ordinary text"
+    ],
+    "explanation": "In an annotation one blank separates a value from its unit, so the unit itself cannot contain a blank. The deprecated unit degree Celsius of the standard schema is the only exception.",
+    "correction_strategy": "Join the words of the unit name with hyphens",
+    "correction_examples": [
+      {
+        "wrong": "** big foo",
+        "correct": "** big-foo",
+        "explanation": "Replaced the blank with a hyphen"
+      }
+    ],
+    "specification_reference": "3.1.2.4. Unit classes and units; Appendix B SCHEMA_CHARACTER_INVALID",
+    "definitions": [],
+    "tests": {
+      "schema_tests": {
+        "fails": [
+          [
+            "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+            "'''Prologue'''",
+            "!# start schema",
+            "'''NewTag'''",
+            "!# end schema",
+            "'''Unit classes'''",
+            "* newUnits {defaultUnits=foo}",
+            "** foo",
+            "** big foo",
+            "'''Unit modifiers'''",
+            "'''Value classes'''",
+            "'''Schema attributes'''",
+            "'''Properties'''",
+            "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
+            "!# end hed"
+          ]
+        ],
+        "passes": [
+          [
+            "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+            "'''Prologue'''",
+            "!# start schema",
+            "'''NewTag'''",
+            "!# end schema",
+            "'''Unit classes'''",
+            "* newUnits {defaultUnits=foo}",
+            "** foo",
+            "** big-foo",
+            "'''Unit modifiers'''",
+            "'''Value classes'''",
+            "'''Schema attributes'''",
+            "'''Properties'''",
+            "'''Epilogue'''",
+            "'''Sources'''",
+            "'''Prefixes'''",
+            "'''External annotations'''",
+            "!# end hed"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "error_code": "SCHEMA_CHARACTER_INVALID",
     "reason_letters": ["e"],
     "name": "schema-character-invalid-description",
     "warning": false,

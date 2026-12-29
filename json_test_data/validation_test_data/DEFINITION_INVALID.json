@@ -230,6 +230,27 @@
                                 "def3": "(Definition/Blech1, (Red), Blue)"
                             }
                         }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, Definition/Banana, (Blue))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Blech, (Red), Definition/Banana1)"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Blech1, (Red), Blue)"
+                            }
+                        }
                     }
                 ],
                 "passes": [
@@ -375,6 +396,20 @@
                         "defs": {
                             "HED": {
                                 "def2": "(Definition/Blech, (Red, Def/MyColor))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Definition/Banana, (Blue)))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Blech, (Red, (Def-expand/MyColor, (Label/Pie))))"
                             }
                         }
                     }
@@ -523,6 +558,20 @@
                                 "def2": "(Definition/Blech/#, (Red))"
                             }
                         }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple/#, (Label/#, Description/#))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Blech/#, (Red))"
+                            }
+                        }
                     }
                 ],
                 "passes": [
@@ -666,6 +715,20 @@
                             "HED": {
                                 "def1": "(Definition/Apple/#, (Label/#x))",
                                 "def2": "(Definition/Blech/#, (Red, #))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple/#, (Label/#x))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Blech/#, (Red, #))"
                             }
                         }
                     }
@@ -949,6 +1012,21 @@
                                 "def3": "(Definition/MyColor, (Blue))"
                             }
                         }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple/#, (Label/#))",
+                                "def2": "(Definition/Apple/#, (Description/#))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/MyColor, (Blue))"
+                            }
+                        }
                     }
                 ],
                 "passes": [
@@ -1031,15 +1109,15 @@
             "TAG_GROUP_ERROR",
             "TEMPORAL_TAG_ERROR"
         ],
-        "reason_letters": ["c", "i"],
+        "reason_letters": ["c"],
         "name": "definition-invalid-content-has-top-level-tag",
-        "description": "A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context) or a tag with the unique attribute. In standard schema 8.5.0 only Event-context has the unique attribute, and it is also a structural reserved tag, so reason i has no entry of its own here.",
+        "description": "A definition's contents contain, at any level, a structural reserved tag (Definition, Def, Def-expand, Onset, Offset, Inset, Delay, Duration, Event-context). The case definition-invalid-content-has-unique-tag tests a tag that has the unique attribute and is not reserved.",
         "warning": false,
         "schema": "8.5.0",
         "error_category": "content",
         "common_causes": [
             "Using top-level or unique tags within definition content",
-            "Including Event-context or other required tags in definitions",
+            "Including Event-context in a definition",
             "Misunderstanding that definitions should contain reusable content",
             "Adding context-specific tags to generic definitions",
             "Confusion about what content is appropriate in definitions",
@@ -1047,7 +1125,7 @@
             "Referring to another definition with Def inside a definition"
         ],
         "explanation": "Definition content should contain reusable, generic tags. The structural reserved tags and tags with the unique attribute may not appear anywhere in a definition's contents, at any depth: timing tags such as Onset, Delay, and Duration belong in the annotation that uses the definition, and definitions may not refer to other definitions.",
-        "correction_strategy": "Remove reserved, required, and unique tags from definition content; put timing tags in the annotation that uses the definition",
+        "correction_strategy": "Remove structural reserved tags and unique tags from definition content; put timing tags in the annotation that uses the definition",
         "correction_examples": [
             {
                 "wrong": "(Definition/Apple, (Event-context, Red))",
@@ -1071,7 +1149,7 @@
             }
         ],
         "correction_patterns": [
-            "Remove Event-context and similar required tags",
+            "Remove Event-context and the other structural reserved tags",
             "Keep only generic, reusable content in definitions",
             "Avoid context-specific or unique tags in definitions",
             "Focus on core descriptive content"
@@ -1221,6 +1299,199 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "DEFINITION_INVALID",
+        "alt_codes": [],
+        "reason_letters": ["i"],
+        "name": "definition-invalid-content-has-unique-tag",
+        "description": "A definition's contents contain, at any level, a tag with the unique attribute that is not a reserved tag. The test library testinherit supplies such a tag, Uniq-thing. The attribute is inherited, so its child Uniq-child may not be in a definition either; its sibling Uniq-thing-other may.",
+        "warning": false,
+        "schema": [
+            "testinherit_1.0.0"
+        ],
+        "error_category": "content",
+        "common_causes": [
+            "Putting a tag that a library schema marks as unique into a definition",
+            "Not knowing that the children of a unique tag are unique too"
+        ],
+        "explanation": "A tag with the unique attribute may appear only once in the annotation of an event. A definition can be used several times in one annotation, so a unique tag may not be part of its contents, at any depth.",
+        "correction_strategy": "Take the unique tag out of the definition and write it in the annotation of the event",
+        "correction_examples": [
+            {
+                "wrong": "(Definition/Apple, (Uniq-thing))",
+                "correct": "(Definition/Apple, (Red))",
+                "explanation": "Removed the tag with the unique attribute from the contents"
+            },
+            {
+                "wrong": "(Definition/Apple, (Red, (Uniq-child)))",
+                "correct": "(Definition/Apple, (Red, (Uniq-thing-other)))",
+                "explanation": "Uniq-child inherits the unique attribute from Uniq-thing; Uniq-thing-other does not have it"
+            }
+        ],
+        "specification_reference": "3.2.8.1. The Definition tag; Appendix B DEFINITION_INVALID",
+        "definitions": [],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Uniq-thing))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Red, (Uniq-thing)))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Uniq-child))"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Uniq-thing-other))"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
+            }
+        }
+    },
+    {
+        "error_code": "DEFINITION_INVALID",
+        "alt_codes": [],
+        "reason_letters": ["d"],
+        "name": "definition-invalid-curly-braces",
+        "description": "A definition uses curly braces to refer to another column of the sidecar.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "content",
+        "common_causes": [
+            "Trying to build a definition from the annotation of another column",
+            "Using curly braces where a placeholder is meant"
+        ],
+        "explanation": "The contents of a definition are the same wherever the definition is used, so they cannot depend on the values of a column. Curly braces are not allowed anywhere in a definition. A definition that needs a value uses a placeholder (#).",
+        "correction_strategy": "Write the tags out in the definition, or use a placeholder for a value",
+        "correction_examples": [
+            {
+                "wrong": "(Definition/Apple, ({b}))",
+                "correct": "(Definition/Apple, (Blue))",
+                "explanation": "Wrote the tag instead of a reference to the column b"
+            },
+            {
+                "wrong": "(Definition/Apple/#, (Label/#, {b}))",
+                "correct": "(Definition/Apple/#, (Label/#))",
+                "explanation": "Removed the reference; the placeholder supplies the value"
+            }
+        ],
+        "specification_reference": "3.2.8.1. The Definition tag; 3.2.9.3. Sidecar curly braces",
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, ({b}))"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Red, {b}))"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple/#, (Label/#, {b}))"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple, (Blue))"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Definition/Apple/#, (Label/#))"
+                            }
+                        },
+                        "b": {
+                            "HED": {
+                                "x": "Blue"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },
@@ -2390,6 +2661,85 @@
                         ]
                     }
                 ]
+            }
+        }
+    },
+    {
+        "error_code": "DEFINITION_INVALID",
+        "alt_codes": [],
+        "reason_letters": ["h"],
+        "name": "definition-invalid-lower-case-and-long-form",
+        "description": "The Definition tag is written in lower case or in long form. It is the same tag, so every rule for definitions applies: two definitions of one name with different contents are an error.",
+        "warning": false,
+        "schema": "8.5.0",
+        "error_category": "uniqueness",
+        "common_causes": [
+            "Checking the rules for definitions only when the tag is written exactly as Definition"
+        ],
+        "explanation": "Tag names are matched without regard to case, and the long form of a tag is the same tag as its short form. A definition is therefore a definition however its Definition tag is written.",
+        "correction_strategy": "Rename one of the definitions or make them identical, whatever form the Definition tag has",
+        "correction_examples": [
+            {
+                "wrong": "(definition/Apple, (Red)), (Definition/Apple, (Blue))",
+                "correct": "(definition/Apple, (Red)), (Definition/AppleBlue, (Blue))",
+                "explanation": "definition and Definition are the same tag, so the name Apple had two different definitions"
+            }
+        ],
+        "specification_reference": "3.2.2. Tag forms; 3.2.8.1. The Definition tag",
+        "definitions": [
+            "(Definition/Acc/#, (Acceleration/# m-per-s^2, Red))",
+            "(Definition/MyColor, (Label/Pie))"
+        ],
+        "tests": {
+            "string_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "sidecar_tests": {
+                "fails": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(definition/Apple, (Red))",
+                                "def2": "(Definition/Apple, (Blue))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Property/Organizational-property/Definition/Apple, (Red))",
+                                "def2": "(Definition/Apple, (Blue))"
+                            }
+                        }
+                    }
+                ],
+                "passes": [
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(definition/Apple, (Red))",
+                                "def2": "(Definition/Banana, (Blue))"
+                            }
+                        }
+                    },
+                    {
+                        "defs": {
+                            "HED": {
+                                "def1": "(Property/Organizational-property/Definition/Apple, (Red))",
+                                "def2": "(Definition/Apple, (Red))"
+                            }
+                        }
+                    }
+                ]
+            },
+            "event_tests": {
+                "fails": [],
+                "passes": []
+            },
+            "combo_tests": {
+                "fails": [],
+                "passes": []
             }
         }
     },

@@ -232,6 +232,7 @@
         "reason_letters": ["b"],
         "name": "temporal-tag-error-nested-group-delay",
         "description": "A delay appears in a group not in the top level.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "structure",
         "common_causes": [
@@ -250,8 +251,8 @@
             },
             {
                 "wrong": "Red, ((Delay/3.0 s, Def/Response))",
-                "correct": "Red, (Delay/3.0 s, Def/Response)",
-                "explanation": "Moved Delay to proper top-level group"
+                "correct": "Red, (Delay/3.0 s, (Def/Response))",
+                "explanation": "Moved the Delay group to the top level and put what it delays in one inner group"
             }
         ],
         "correction_patterns": [
@@ -408,6 +409,7 @@
         "reason_letters": ["c"],
         "name": "temporal-tag-error-wrong-number-of-defs-delay",
         "description": "An Onset or Offset tag is not grouped with exactly one Def-expand tag group or a Def tag.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
         "common_causes": [
@@ -614,6 +616,7 @@
         "reason_letters": ["d"],
         "name": "temporal-tag-error-onset-has-more-groups-delay",
         "description": "An Onset group has more than one additional tag group.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
         "common_causes": [
@@ -861,6 +864,7 @@
         "reason_letters": ["e"],
         "name": "temporal-tag-error-offset-has-groups-delay",
         "description": "An Offset appears with one or more tags or additional tag groups.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
         "common_causes": [
@@ -1153,6 +1157,7 @@
         "reason_letters": ["f", "g"],
         "name": "temporal-tag-error-mismatch-delay",
         "description": "An Offset tag associated with a given definition appears after a previous Offset tag without the appearance of an intervening Onset of the same name.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal_logic",
         "common_causes": [
@@ -1170,9 +1175,9 @@
                 "explanation": "Added the missing Onset between the two Offsets of Def/MyColor"
             },
             {
-                "wrong": "(Offset, Def/Event), (Delay/1.0 s, Offset, Def/Event)",
-                "correct": "(Onset, Def/Event), (Offset, Def/Event), (Delay/1.0 s, Onset, Def/Event), (Delay/2.0 s, Offset, Def/Event)",
-                "explanation": "Established proper Onset/Offset pairing in delayed temporal sequence"
+                "wrong": "(Offset, Def/MyColor) in the first row that uses Def/MyColor",
+                "correct": "(Onset, Def/MyColor), (Delay/1.0 s, Offset, Def/MyColor)",
+                "explanation": "Started the event before ending it; the Delay puts the Offset at a later time than the Onset"
             }
         ],
         "correction_patterns": [
@@ -1340,6 +1345,7 @@
         "reason_letters": ["h"],
         "name": "temporal-tag-error-extra-tags-delay",
         "description": "An Onset tag group with has tags besides the anchor Def or Def-expand that are not in a tag group.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
         "common_causes": [
@@ -1535,6 +1541,7 @@
         "reason_letters": ["i"],
         "name": "temporal-tag-error-duplicated-onset-or-offset-delay",
         "description": "An Onset or an Offset with a given Def or Def-expand anchor occurs at the same time (the time of its row plus any Delay) as another Onset or Offset that uses the same anchor.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal_logic",
         "common_causes": [
@@ -1802,6 +1809,7 @@
         "reason_letters": ["j"],
         "name": "temporal-tag-error-inset-outside-its-event-delay",
         "description": "An Inset tag is not grouped with a Def or Def-expand of an ongoing Onset.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal_logic",
         "common_causes": [
@@ -2003,6 +2011,7 @@
         "reason_letters": ["h"],
         "name": "temporal-tag-error-inset-group-has-extras-delay",
         "description": "An Inset group has tags, other than its anchor and an optional Delay, that are not in a tag group.",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "temporal",
         "common_causes": [
@@ -2211,6 +2220,7 @@
         "reason_letters": ["k"],
         "name": "temporal-tag-error-tag-appears-where-not-allowed-delay",
         "description": "An Inset, Offset, or Onset tag appears in a tsv with no onset column",
+        "warning": false,
         "schema": "8.5.0",
         "error_category": "context",
         "common_causes": [

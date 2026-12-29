@@ -29,9 +29,9 @@
                 "explanation": "Replaced placeholder with actual numeric value"
             },
             {
-                "wrong": "Distance/# meters",
-                "correct": "Distance/#",
-                "explanation": "Moved placeholder to correct position after slash"
+                "wrong": "Distance/# m",
+                "correct": "Distance/3 m",
+                "explanation": "Replaced placeholder with actual value; the unit stays"
             }
         ],
         "correction_patterns": [
@@ -378,9 +378,9 @@
                 "explanation": "Removed extra placeholder to have exactly one"
             },
             {
-                "wrong": "memory: 'Blue, Red, Label/#' (with multiple #)",
-                "correct": "memory: 'Blue, Red, Label/#' (with exactly one #)",
-                "explanation": "Ensured single placeholder for value substitution"
+                "wrong": "memory: 'Blue, Red'",
+                "correct": "memory: 'Blue, Red, Label/#'",
+                "explanation": "Added the missing placeholder, so that the value of the column is used"
             }
         ],
         "correction_patterns": [

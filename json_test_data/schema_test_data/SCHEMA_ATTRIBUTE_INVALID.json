@@ -203,7 +203,7 @@
             "Adding units under anyUnits as if it were an ordinary unit class",
             "Giving anyUnits a defaultUnits attribute"
         ],
-        "explanation": "anyUnits (specification 4.0.0, section 3.1.4.4) is a pseudo unit class: a placeholder with unitClass=anyUnits accepts a value with or without a unit, and any unit of any unit class of the schema. The class itself must list no units and must have no defaultUnits: a value without a unit on such a placeholder is valid but has no default unit and no conversion.",
+        "explanation": "anyUnits is a pseudo unit class: a placeholder with unitClass=anyUnits accepts a value with or without a unit, and any unit of any unit class of the schema. The class itself must list no units and must have no defaultUnits: a value without a unit on such a placeholder is valid but has no default unit and no conversion.",
         "correction_strategy": "Keep anyUnits empty; put real units in their own unit classes",
         "correction_examples": [
             {
@@ -489,6 +489,74 @@
                         "* deprecatedProperty",
                         "* elementProperty",
                         "* stringRange",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ]
+            }
+        }
+    },
+    {
+        "error_code": "SCHEMA_ATTRIBUTE_INVALID",
+        "reason_letters": ["e"],
+        "name": "attribute-invalid-unknown-property",
+        "warning": false,
+        "description": "A schema attribute is defined with a schema property that the schema does not define.",
+        "schema": "",
+        "error_category": "schema_development",
+        "common_causes": [
+            "Misspelling the name of a property",
+            "Using a property that an earlier or later schema version has"
+        ],
+        "explanation": "The properties of a schema attribute say which kind of element it may be used on and what kind of value it has. Each one must be defined in the Properties section of the schema or, for a partnered library, of its standard schema partner.",
+        "correction_strategy": "Use a property that the schema defines",
+        "correction_examples": [
+            {
+                "wrong": "* newAttribute {tagDomain, noSuchProperty}",
+                "correct": "* newAttribute {tagDomain, boolRange}",
+                "explanation": "Replaced the undefined property with a defined one"
+            }
+        ],
+        "specification_reference": "3.1.2.7. Schema attributes; Appendix B SCHEMA_ATTRIBUTE_INVALID",
+        "definitions": [],
+        "tests": {
+            "schema_tests": {
+                "fails": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* newAttribute {tagDomain, noSuchProperty}",
+                        "'''Properties'''",
+                        "'''Epilogue'''",
+                        "'''Sources'''",
+                        "'''Prefixes'''",
+                        "'''External annotations'''",
+                        "!# end hed"
+                    ]
+                ],
+                "passes": [
+                    [
+                        "HED version=\"1.0.0\" library=\"testconflict\" withStandard=\"8.5.0\" unmerged=\"True\"",
+                        "'''Prologue'''",
+                        "!# start schema",
+                        "'''NewTag'''",
+                        "!# end schema",
+                        "'''Unit classes'''",
+                        "'''Unit modifiers'''",
+                        "'''Value classes'''",
+                        "'''Schema attributes'''",
+                        "* newAttribute {tagDomain, boolRange}",
+                        "'''Properties'''",
                         "'''Epilogue'''",
                         "'''Sources'''",
                         "'''Prefixes'''",
